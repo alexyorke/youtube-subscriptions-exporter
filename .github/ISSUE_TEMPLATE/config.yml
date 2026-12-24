@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation (README)
+    url: https://github.com/alexyorke/youtube-subscriptions-exporter#how-to-use
+    about: How to use, the export formats, and how it works — please check there before filing.

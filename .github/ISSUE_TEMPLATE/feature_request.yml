@@ -1,0 +1,82 @@
+name: Feature request
+description: Suggest a new export format, downstream client support, or another improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting. The most useful requests name the problem (what you can't do today) and the client/format involved, so it can be checked against a real importer instead of guessed.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what can't you do today? Describe the workflow, not just the widget you want.
+      placeholder: e.g. I keep my subscriptions in <app> and have to hand-convert the CSV popup output every time I move machines …
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: format-involved
+    attributes:
+      label: Export format involved
+      description: Pick the closest existing format, "New export format" if you're proposing one, or "Not format-specific".
+      options:
+        - "Text (title, URL) — clipboard"
+        - "URLs only — clipboard"
+        - "yt-dlp batch (.txt) — yt-dlp-batch.txt"
+        - "CSV (Google Takeout) — subscriptions.csv"
+        - "CSV extended (Excel-safe) — subscriptions-extended.csv"
+        - "OPML (RSS readers) — youtube-subscriptions.opml"
+        - "OPML (no Shorts) — youtube-subscriptions-noshorts.opml"
+        - "NewPipe JSON — newpipe-subscriptions.json"
+        - "Rich JSON (full data) — youtube-subscriptions.json"
+        - "NDJSON (.jsonl) — youtube-subscriptions.jsonl"
+        - "Markdown list — youtube-subscriptions.md"
+        - "Markdown table — youtube-subscriptions.md"
+        - "HTML bookmarks — youtube-subscriptions.html"
+        - "Takeout JSON (API-like) — youtube-takeout-subscriptions.json"
+        - "FreeTube (.db) — freetube-subscriptions.db"
+        - "Invidious JSON — invidious-subscriptions.json"
+        - "New export format (describe it below)"
+        - "Import / conversion (Import a file instead)"
+        - "Not format-specific (popup, browser support, packaging…)"
+      default: 18
+    validations:
+      required: false
+  - type: input
+    id: client-involved
+    attributes:
+      label: Downstream client involved (if any)
+      description: The app/tool that must accept the output, with version if known. Leave blank if there is no downstream client.
+      placeholder: e.g. NewPipe 0.27.6 / FreeTube 0.22.x / yt-dlp 2024.x / Feedly / Miniflux
+    validations:
+      required: false
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Proposed solution
+      description: What output/behaviour would solve it? For a new format, link the client's import docs or an example file (with fake/test channel IDs only).
+      placeholder: e.g. Add a <format> option that downloads <filename> shaped like <schema/link>, importable by <client> via its documented import path …
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you already tried, existing formats/clients that almost work, and why they fall short.
+      placeholder: e.g. CSV (Google Takeout) imports into <client>, but <client> drops the handles/titles I need …
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: local-only
+    attributes:
+      label: Local-only constraint
+      description: This extension runs entirely on your device — subscription data and cookies are never uploaded or stored anywhere else.
+      options:
+        - label: I understand the solution must stay local-only (no server, account, or upload of my subscriptions/cookies)
+          required: true
+    validations:
+      required: true

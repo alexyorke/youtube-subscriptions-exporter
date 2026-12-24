@@ -1,0 +1,142 @@
+name: Bug report
+description: Report a wrong/incomplete export count, a failed downstream import, or a browser-specific problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please fill in as much as you can — browser, extension version and the exact popup status text are usually enough to reproduce count and import problems.
+
+        > **Privacy:** never paste cookies (e.g. `SAPISID`, `LOGIN_INFO`), tokens, or a full personal subscription list. Counts, filenames and short error/status lines are enough.
+
+        If this is an automated downstream-verification failure from CI, it is already tracked by the report job in `.github/workflows/verify-clients.yml` — please don't duplicate it here.
+  - type: input
+    id: browser-version
+    attributes:
+      label: Browser and version
+      description: Include the OS if it matters, e.g. Chrome 131 on Windows 11, Edge 131 on macOS, Firefox 140 on Linux.
+      placeholder: e.g. Chrome 131.0.6778.86 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension version
+      description: From the built extension manifest, e.g. `build/manifest.json` (`"version"`), or the version shown on the browser's extensions page for this extension.
+      placeholder: e.g. 2.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: signed-in
+    attributes:
+      label: Were you signed in to youtube.com in this browser?
+      description: The extension disables Copy/Done when no `LOGIN_INFO`/`SAPISID` cookie is present, so this rules out the most common cause of an empty export.
+      options:
+        - "Yes — signed in to youtube.com in the same browser"
+        - "No — signed out (or the popup said to sign in)"
+        - "Unsure"
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: format-selected
+    attributes:
+      label: Export format selected in the popup
+      description: File formats download with the canonical filename shown after the dash. Pick "Import a file instead" for a local conversion problem, or "None" if the export never started.
+      options:
+        - "Text (title, URL) — clipboard"
+        - "URLs only — clipboard"
+        - "yt-dlp batch (.txt) — yt-dlp-batch.txt"
+        - "CSV (Google Takeout) — subscriptions.csv"
+        - "CSV extended (Excel-safe) — subscriptions-extended.csv"
+        - "OPML (RSS readers) — youtube-subscriptions.opml"
+        - "OPML (no Shorts) — youtube-subscriptions-noshorts.opml"
+        - "NewPipe JSON — newpipe-subscriptions.json"
+        - "Rich JSON (full data) — youtube-subscriptions.json"
+        - "NDJSON (.jsonl) — youtube-subscriptions.jsonl"
+        - "Markdown list — youtube-subscriptions.md"
+        - "Markdown table — youtube-subscriptions.md"
+        - "HTML bookmarks — youtube-subscriptions.html"
+        - "Takeout JSON (API-like) — youtube-takeout-subscriptions.json"
+        - "FreeTube (.db) — freetube-subscriptions.db"
+        - "Invidious JSON — invidious-subscriptions.json"
+        - "Import a file instead (local conversion)"
+        - "None — export never started / popup closed"
+      default: 17
+    validations:
+      required: true
+  - type: input
+    id: expected-count
+    attributes:
+      label: Expected subscription count
+      description: Only for a wrong/incomplete-count report. E.g. the total shown at youtube.com/feed/subscriptions, or the popup's verified total if it showed one. Leave blank if this is not a count problem.
+      placeholder: e.g. 214
+    validations:
+      required: false
+  - type: input
+    id: actual-count
+    attributes:
+      label: Actual count delivered
+      description: The count the popup reported and/or the number of entries in the copied/downloaded output. Leave blank if this is not a count problem.
+      placeholder: e.g. 198
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, including whether a youtube.com tab was open, and anything you did in the downstream app for an import failure.
+      placeholder: |
+        1. Opened the popup from a non-YouTube tab while signed in.
+        2. Chose CSV (Google Takeout) and clicked Download subscriptions.
+        3. Popup reported 198, but youtube.com shows 214 subscriptions.
+        4. Imported subscriptions.csv into NewPipe — all 198 imported, 16 missing.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: popup-status
+    attributes:
+      label: Popup status text (verbatim)
+      description: Copy the status/progress line exactly as shown, including any count, "Export incomplete" message, or error. If the popup closed, say when it closed (immediately, mid-export, on completion).
+      placeholder: e.g. Export incomplete — fetched 198 of 214 subscriptions before the feed ended. Nothing was copied — please retry.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: downstream-app
+    attributes:
+      label: Downstream app and version (import failures only)
+      description: The app you tried to import into, with its version. Leave blank if the export itself failed. Examples — NewPipe 0.27.6, FreeTube 0.22.x, Invidious (instance/host), yt-dlp 2024.x, Feedly, Firefox bookmark import.
+      placeholder: e.g. NewPipe 0.27.6 on Android
+    validations:
+      required: false
+  - type: textarea
+    id: downstream-error
+    attributes:
+      label: Downstream import error (verbatim, if any)
+      description: The exact error or rejection message from the downstream app, and which entries it rejected/dropped if it says. Leave blank if you got no downstream error.
+      placeholder: e.g. Import failed — 3 lines could not be parsed …
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: page-context-fallback
+    attributes:
+      label: Page-context fallback warning
+      description: The export normally runs in a youtube.com page context; a direct popup fetch is only a fallback. Check this if you saw a warning/log line about that fallback in the popup console.
+      options:
+        - label: I saw a page-context fallback warning in the popup console (log line pasted below)
+          required: false
+    validations:
+      required: false
+  - type: textarea
+    id: console-log
+    attributes:
+      label: Popup console log line (if applicable)
+      description: Paste only the relevant line(s) from the popup console. Do not paste cookies or tokens. Leave blank if the checkbox above does not apply.
+      placeholder: "e.g. [exporter] MAIN-world injection failed (no youtube.com tab?), falling back to popup fetch …"
+      render: text
+    validations:
+      required: false
