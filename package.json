@@ -11,6 +11,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && vite build --config vite.exporter.config.ts",
     "build:exporter": "vite build --config vite.exporter.config.ts",
+    "build:debug": "tsc --noEmit && vite build --mode debug && vite build --config vite.exporter.config.ts",
+    "debug:server": "node tools/debug-server.mjs",
     "test": "vitest run",
     "preview": "vite preview"
   },
