@@ -394,6 +394,43 @@ test('exports beyond the previous 20-page cap (2500 subscriptions over 25 pages)
   assert.equal(fetches, 26); // feed + guide attempt + 24 continuations
 });
 
+test('re-reads cookies before each API request (SAPISID rotation)', async () => {
+  const { createHash } = require('node:crypto');
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const sapisidValues = ['first-value', 'second-value'];
+  let cookieReads = 0;
+  const calls = [];
+  await exporter.exportSubscriptions({
+    cookies: async () => {
+      const value = sapisidValues[Math.min(cookieReads, sapisidValues.length - 1)];
+      cookieReads++;
+      return [
+        { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+        { name: 'SAPISID', value, domain: '.youtube.com' },
+      ];
+    },
+    fetchFn: async (url, opts) => {
+      calls.push({ url, opts });
+      if (url === 'https://www.youtube.com/feed/channels') {
+        return { ok: true, status: 200, text: async () => html };
+      }
+      return { ok: true, status: 200, json: async () => page2Data };
+    },
+    sleepFn: async () => {},
+  });
+  // Tab metadata supplies the total, so no guide request: reads are the
+  // initial signed-in check plus one fresh read per continuation fetch
+  // (TOKEN1, then the repeated TOKEN2 page that trips the stall guard).
+  assert.equal(cookieReads, 3);
+  const auth = calls[1].opts.headers.Authorization;
+  const m = auth.match(/^SAPISIDHASH (\d+)_([0-9a-f]{40})$/);
+  assert.ok(m, `unexpected Authorization header: ${auth}`);
+  const expected = createHash('sha1').update(`${m[1]} second-value https://www.youtube.com`).digest('hex');
+  assert.equal(m[2], expected);
+});
+
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {
   const fs = require('fs');
   const path = require('path');

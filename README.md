@@ -77,7 +77,10 @@ The popup dropdown offers:
 ## Permissions
 
 - `cookies` — read the `SAPISID`/`LOGIN_INFO` cookies for youtube.com so
-  continuation requests can be authorized. Cookie values never leave your
+  continuation requests can be authorized. They are re-read before each API
+  request because YouTube rotates SAPISID-family cookies on responses (a
+  stale snapshot hash no longer matches the cookie the browser sends).
+  Cookie values never leave your
   device except as headers on requests this extension itself makes to
   youtube.com; they are not stored, logged, or transmitted anywhere else.
   See `privacy-policy.md`.

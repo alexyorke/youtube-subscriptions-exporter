@@ -31,9 +31,8 @@ async function runExport(statusEl, copyEl, format) {
     copyEl.style.pointerEvents = 'none';
     try {
         statusEl.textContent = 'Fetching subscriptions from YouTube…';
-        const cookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
         const subscriptions = await exporterApi.exportSubscriptions({
-            cookies,
+            cookies: () => chrome.cookies.getAll({ domain: 'youtube.com' }),
             onProgress: ({ page, fetched, totalSubscriptions, etaMs }) => {
                 statusEl.textContent =
                     totalSubscriptions != null

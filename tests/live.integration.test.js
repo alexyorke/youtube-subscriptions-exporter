@@ -66,7 +66,7 @@ test('live feed/channels export matches yt-dlp oracle', { skip, timeout: 180000 
 
   const start = Date.now();
   const subs = await exporter.exportSubscriptions({
-    cookies: youtubeCookies,
+    cookies: async () => youtubeCookies,
     fetchFn,
     onProgress: ({ page, fetched, totalSubscriptions, etaMs }) => {
       const elapsed = ((Date.now() - start) / 1000).toFixed(1);

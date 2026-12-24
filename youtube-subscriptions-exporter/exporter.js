@@ -329,8 +329,15 @@ async function exportSubscriptions({
   const userAgent =
     (typeof navigator !== 'undefined' && navigator.userAgent) || DEFAULT_USER_AGENT;
 
-  const hasLoginInfo = (cookies || []).some((c) => c.name === 'LOGIN_INFO');
-  if (cookies.length && !hasLoginInfo && !pickCookie(cookies, 'SAPISID') && !pickCookie(cookies, '__Secure-3PAPISID')) {
+  // Cookies may be a snapshot array or an async getter. A getter is re-read
+  // before every API request (see buildApiHeaders) because YouTube rotates
+  // SAPISID-family cookies on responses; a stale snapshot hash no longer
+  // matches the cookie the browser actually sends, and continuations then
+  // come back as empty 200 responses.
+  const resolveCookies = typeof cookies === 'function' ? cookies : async () => cookies;
+  const initialCookies = (await resolveCookies()) || [];
+  const hasLoginInfo = initialCookies.some((c) => c.name === 'LOGIN_INFO');
+  if (initialCookies.length && !hasLoginInfo && !pickCookie(initialCookies, 'SAPISID') && !pickCookie(initialCookies, '__Secure-3PAPISID')) {
     throw new Error('Not signed in to YouTube in this browser (no LOGIN_INFO/SAPISID cookie). Sign in at youtube.com and try again.');
   }
 
@@ -381,7 +388,7 @@ async function exportSubscriptions({
       ...(visitorData ? { 'X-Goog-Visitor-Id': visitorData } : {}),
       ...(ytcfg.LOGGED_IN ? { 'X-Youtube-Bootstrap-Logged-In': 'true' } : {}),
     };
-    const auth = await buildSidAuthorizationHeader(cookies);
+    const auth = await buildSidAuthorizationHeader((await resolveCookies()) || []);
     if (auth) headers.Authorization = auth;
     return headers;
   };
