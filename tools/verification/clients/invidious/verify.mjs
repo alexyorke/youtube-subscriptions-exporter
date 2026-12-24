@@ -21,25 +21,48 @@
 //   (NewPipe JSON). No CSRF token is required for /data_control or /login.
 // - Session cookie name is SID (src/invidious/user/cookies.cr:21-29).
 // - CRITICAL upstream behaviour: every import path runs the parsed IDs
-//   through get_batch_channels(), which fetches each channel from YouTube
-//   and silently drops failures (src/invidious/channels/channels.cr:150-159).
-//   Fake/synthetic channel IDs therefore import as ZERO. This harness needs
-//   real channel IDs + outbound network to youtube.com, or pre-seeded
-//   `channels` DB rows (<2 days old). If the poll below times out with 0
-//   subscriptions, that is the expected failure mode to look at first.
+//   through get_batch_channels(), which keeps an ID only if get_channel()
+//   resolves it (src/invidious/channels/channels.cr:109-159): a `channels`
+//   DB row <2 days old wins; otherwise it fetches
+//   youtube.com/feeds/videos.xml?channel_id=<ID> and silently drops failures
+//   (RSS 503/bot-wall on some egress IPs, e.g. GitHub runners, therefore
+//   imports as 0 even though the parser accepted the file).
+//
+// Parser-proof strategy (this harness): seed fresh `channels` rows for the
+// fixture IDs (id + CSV title) via `docker compose exec ... psql` after the
+// stack is up and before importing, so get_batch_channels() resolves from
+// the DB and the assertion isolates PARSER acceptance from live YouTube
+// reachability. Seeding is automatic when docker is reachable, best-effort
+// (warn + continue) when not, and re-tried before each import retry. The
+// opt-out is SEED_CHANNELS=0. See REPORT.md in this folder.
 //
 // Env:
 //   INVIDIOUS_BASE_URL   default http://127.0.0.1:3000
 //   INVIDIOUS_USER_EMAIL default verify@example.com (suffixed per format)
 //   INVIDIOUS_USER_PASSWORD default verification-password-1 (<=55 bytes!)
 //   FIXTURES_DIR         default <repo>/verification-out (searched upward)
-//   INVIDIOUS_POLL_MS    default 120000 (per-format timeout waiting for import)
+//   SEED_CHANNELS        auto/1 (default: seed when docker is reachable) |
+//                        0/false/off (skip seeding). The CI workflow should
+//                        set SEED_CHANNELS=1 explicitly.
+//   INVIDIOUS_DB_USER    default invidious (psql seed user)
+//   INVIDIOUS_DB_NAME    default invidious (psql seed database)
+//   INVIDIOUS_DB_PASSWORD default invidious-test-password (psql seed)
+//   INVIDIOUS_COMPOSE_FILE default <this dir>/docker-compose.yml
+//   INVIDIOUS_IMPORT_RETRIES default 2 (extra imports per format after the
+//                        first, with backoff; re-import replaces the user's
+//                        subscriptions upstream, so it is idempotent)
+//   INVIDIOUS_FORMAT_BUDGET_MS default 180000 (~3 min/format total cap,
+//                        including poll + retry backoff)
+//   INVIDIOUS_POLL_MS    per-attempt poll timeout; default derived as
+//                        budget/(retries+1) = 60000. If set explicitly to
+//                        more than the budget, the budget grows to fit.
 //   INVIDIOUS_POLL_INTERVAL_MS default 3000
 //   INVIDIOUS_FORMATS    default "csv,opml,newpipe" (comma list to subset)
 //
 // Exit codes: 0 pass, 1 assertion failed, 2 setup/blocker (service down,
 // fixture missing). Stdlib only (Node >= 18: fetch/FormData/Blob).
 import { readFileSync, existsSync } from 'node:fs';
+import { execFile } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -62,17 +85,140 @@ function findFixturesDir() {
 const FIXTURES = findFixturesDir();
 const BASE = (process.env.INVIDIOUS_BASE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
 const PASSWORD = process.env.INVIDIOUS_USER_PASSWORD || 'verification-password-1';
-const POLL_MS = Number(process.env.INVIDIOUS_POLL_MS || 120000);
 const POLL_INTERVAL = Number(process.env.INVIDIOUS_POLL_INTERVAL_MS || 3000);
+const IMPORT_RETRIES = Math.max(0, Number(process.env.INVIDIOUS_IMPORT_RETRIES || 2));
+const ATTEMPTS = IMPORT_RETRIES + 1;
+const FORMAT_BUDGET_MS = Number(process.env.INVIDIOUS_FORMAT_BUDGET_MS || 180000);
+const POLL_MS = process.env.INVIDIOUS_POLL_MS
+  ? Number(process.env.INVIDIOUS_POLL_MS)
+  : Math.floor(FORMAT_BUDGET_MS / ATTEMPTS);
+const FORMAT_BUDGET_EFFECTIVE_MS = Math.max(FORMAT_BUDGET_MS, POLL_MS);
+const SEED_ENABLED = !['0', 'false', 'off', 'no'].includes(
+  (process.env.SEED_CHANNELS || 'auto').trim().toLowerCase());
+const COMPOSE_FILE = process.env.INVIDIOUS_COMPOSE_FILE
+  || join(SCRIPT_DIR, 'docker-compose.yml');
 
-// Expected channel IDs: first column of the Takeout CSV (header row skipped).
-// Titles (3rd column) may contain commas; column 1 up to the first comma is
-// safe because channel IDs never contain commas or quotes.
-function expectedIdsFromCsv(file) {
-  const lines = readFileSync(file, 'utf8').split(/\r?\n/).filter((l) => l.trim() !== '');
-  if (lines.length < 2) throw new Error(`no data rows in ${file}`);
-  const ids = lines.slice(1).map((l) => l.split(',')[0].trim().replace(/^"|"$/g, ''));
-  return [...new Set(ids)];
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
+// Minimal RFC4180-style CSV parser (quoted fields may contain commas,
+// quotes "" and newlines). Stdlib only by design.
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field); field = '';
+    } else if (ch === '\n') {
+      row.push(field); field = '';
+      rows.push(row); row = [];
+    } else if (ch !== '\r') {
+      field += ch;
+    }
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.trim() !== ''));
+}
+
+// Expected channels: column 1 = ID, column 3 = title (Takeout CSV layout).
+// Falls back to the ID as title when the title column is absent/empty.
+function expectedChannelsFromCsv(file) {
+  const rows = parseCsv(readFileSync(file, 'utf8'));
+  if (rows.length < 2) throw new Error(`no data rows in ${file}`);
+  const byId = new Map();
+  for (const r of rows.slice(1)) {
+    const id = (r[0] || '').trim();
+    if (!id) continue;
+    const title = (r[2] || '').trim() || id;
+    if (!byId.has(id)) byId.set(id, { id, title });
+  }
+  return [...byId.values()];
+}
+
+function sqlLiteral(s) {
+  return `'${String(s).replace(/\0/g, '').replace(/'/g, "''")}'`;
+}
+
+// Seed `channels` rows so get_channel() resolves from the DB (<2 days old)
+// instead of fetching YouTube RSS. Schema (config/sql/channels.sql @1ee5530):
+//   id text NOT NULL UNIQUE, author text, updated timestamptz,
+//   deleted boolean, subscribed timestamptz
+// Crystal InvidiousChannel requires non-null author/updated/deleted
+// (channels.cr:1-9), so seed all three; subscribed stays NULL, mirroring
+// rows Invidious itself inserts (fetch_channel sets subscribed: nil).
+function seedSql(channels) {
+  const valid = channels.filter((c) => /^UC[A-Za-z0-9_-]+$/.test(c.id));
+  if (!valid.length) return null;
+  const values = valid
+    .map((c) => `(${sqlLiteral(c.id)}, ${sqlLiteral(c.title)}, now(), false, NULL)`)
+    .join(',\n  ');
+  return 'INSERT INTO public.channels(id, author, updated, deleted, subscribed) VALUES\n  '
+    + values
+    + '\nON CONFLICT (id) DO UPDATE SET author=EXCLUDED.author, updated=now(), deleted=false;';
+}
+
+function execFileP(file, args, opts = {}) {
+  return new Promise((resolveP, rejectP) => {
+    execFile(file, args, { timeout: 30000, ...opts }, (err, stdout, stderr) => {
+      if (err) {
+        err.stdout = stdout;
+        err.stderr = stderr;
+        rejectP(err);
+      } else resolveP({ stdout, stderr });
+    });
+  });
+}
+
+// One seeding attempt via `docker compose exec -T invidious-db psql`.
+// The `channels` table is created by check_tables on Invidious' first boot,
+// so this must run after the stack is healthy (callers retry a few times
+// to ride out that race). Returns true on success; throws otherwise.
+async function seedChannelsOnce(channels) {
+  const sql = seedSql(channels);
+  if (!sql) throw new Error('no valid UC channel IDs to seed');
+  const dbUser = process.env.INVIDIOUS_DB_USER || 'invidious';
+  const dbName = process.env.INVIDIOUS_DB_NAME || 'invidious';
+  const dbPass = process.env.INVIDIOUS_DB_PASSWORD || 'invidious-test-password';
+  await execFileP('docker', [
+    'compose', '-f', COMPOSE_FILE, 'exec', '-T',
+    '-e', `PGPASSWORD=${dbPass}`,
+    'invidious-db', 'psql', '-h', '127.0.0.1',
+    '-U', dbUser, '-d', dbName, '-v', 'ON_ERROR_STOP=1', '-At',
+    '-c', sql,
+  ]);
+  return true;
+}
+
+async function seedChannels(channels, { retries = 5, delayMs = 3000 } = {}) {
+  if (!SEED_ENABLED) {
+    log('seeding: disabled via SEED_CHANNELS=0 (relying on live YouTube fetches)');
+    return false;
+  }
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      await seedChannelsOnce(channels);
+      log(`seeding: inserted/refreshed ${channels.length} channels row(s) via psql `
+        + `(attempt ${attempt}/${retries})`);
+      return true;
+    } catch (err) {
+      const detail = String((err.stderr || err.stdout || err.message || err)).trim().slice(0, 300);
+      log(`seeding: attempt ${attempt}/${retries} failed (docker reachable? `
+        + `tables created yet?): ${detail}`);
+      if (attempt < retries) await sleep(delayMs);
+    }
+  }
+  log('seeding: giving up after retries; continuing unseeded '
+    + '(imports depend on live YouTube fetches)');
+  return false;
 }
 
 async function fetchTimeout(url, opts = {}, ms = 30000) {
@@ -141,15 +287,22 @@ async function main() {
     log(`BLOCKER: fixture not found: ${csvPath} (set FIXTURES_DIR)`);
     process.exit(2);
   }
-  const expected = new Set(expectedIdsFromCsv(csvPath));
+  const expectedChannels = expectedChannelsFromCsv(csvPath);
+  const expected = new Set(expectedChannels.map((c) => c.id));
   log(`fixtures=${FIXTURES} expected=${expected.size} channels from subscriptions.csv`);
-  log(`base=${BASE} formats=${selected.join(',')}`);
+  log(`base=${BASE} formats=${selected.join(',')} seed=${SEED_ENABLED ? 'auto' : 'off'} `
+    + `attempts=${ATTEMPTS} perAttemptPoll=${POLL_MS}ms formatBudget=${FORMAT_BUDGET_EFFECTIVE_MS}ms`);
+
+  // Seed once before any import (rows are shared across formats/users).
+  // Best-effort: also re-seeded before each retry attempt below.
+  let seeded = await seedChannels(expectedChannels);
 
   let failures = 0;
   for (let i = 0; i < selected.length; i++) {
     const name = selected[i];
     const spec = FORMATS[name];
     const started = Date.now();
+    const formatDeadline = started + FORMAT_BUDGET_EFFECTIVE_MS;
     log(`[${i + 1}/${selected.length}] ${name}: importing ${spec.file} ...`);
     try {
       const filePath = join(FIXTURES, spec.file);
@@ -158,21 +311,53 @@ async function main() {
       // IDs imported via an earlier format.
       const email = (process.env.INVIDIOUS_USER_EMAIL || 'verify@example.com').replace('@', `-${name}@`);
       const cookie = await registerOrLogin(email);
-      await importFile(cookie, spec.field, filePath, spec.mime);
 
-      const deadline = Date.now() + POLL_MS;
       let got = new Set();
-      while (Date.now() < deadline) {
-        got = await exportedIds(cookie);
-        if (setsEqual(got, expected)) break;
-        await new Promise((r) => setTimeout(r, POLL_INTERVAL));
+      let passed = false;
+      for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+        if (attempt > 1) {
+          const backoff = Math.min(15000, 5000 * (attempt - 1));
+          const remaining = formatDeadline - Date.now();
+          if (remaining <= 0) break;
+          log(`[${i + 1}/${selected.length}] ${name}: retry ${attempt}/${ATTEMPTS} `
+            + `after ${Math.min(backoff, remaining)}ms backoff (got ${got.size}/${expected.size})`);
+          await sleep(Math.min(backoff, remaining));
+          // Refresh seed (covers first-boot race / expired rows) before
+          // re-importing; harmless when docker is unavailable.
+          if (SEED_ENABLED) {
+            try {
+              await seedChannelsOnce(expectedChannels);
+              seeded = true;
+              log(`[${i + 1}/${selected.length}] ${name}: re-seeded channels before retry`);
+            } catch (err) {
+              log(`[${i + 1}/${selected.length}] ${name}: re-seed before retry failed `
+                + `(continuing): ${String(err.message || err).slice(0, 200)}`);
+            }
+          }
+        }
+
+        await importFile(cookie, spec.field, filePath, spec.mime);
+
+        const deadline = Math.min(Date.now() + POLL_MS, formatDeadline);
+        while (Date.now() < deadline) {
+          got = await exportedIds(cookie);
+          if (setsEqual(got, expected)) break;
+          await sleep(Math.min(POLL_INTERVAL, Math.max(0, deadline - Date.now())));
+        }
+        // Final read in case the deadline hit exactly on a poll boundary.
+        if (!setsEqual(got, expected) && Date.now() < formatDeadline + POLL_INTERVAL) {
+          got = await exportedIds(cookie);
+        }
+        if (setsEqual(got, expected)) { passed = true; break; }
+        if (Date.now() >= formatDeadline) break;
       }
-      if (setsEqual(got, expected)) {
+      if (passed) {
         log(`[${i + 1}/${selected.length}] ${name}: PASS (${got.size} subscriptions, ${((Date.now() - started) / 1000).toFixed(1)}s)`);
       } else {
         failures++;
         log(`[${i + 1}/${selected.length}] ${name}: FAIL expected ${expected.size}, got ${got.size}` +
-          ` (missing=${expected.size - got.size}; 0 usually means get_batch_channels dropped unfetchable/fake IDs - see header)`);
+          ` (seeded=${seeded}; missing=${expected.size - got.size}; ` +
+          `0 usually means get_batch_channels dropped unfetchable IDs - see header/REPORT.md)`);
       }
     } catch (err) {
       failures++;
