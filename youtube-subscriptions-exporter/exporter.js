@@ -620,7 +620,7 @@ async function waitForTabComplete(chromeApi, tabId) {
   });
 }
 
-async function exportInYouTubePage(chromeApi, snapshotCookies) {
+async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () => {}) {
   const tabs = await chromeApi.tabs.query({ url: ['*://*.youtube.com/*'] });
   const existing = tabs.find((t) => t.active) || tabs[0];
   let tabId;
@@ -635,7 +635,8 @@ async function exportInYouTubePage(chromeApi, snapshotCookies) {
   }
   try {
     await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
-    const results = await chromeApi.scripting.executeScript({
+    let settled = false;
+    const exportPromise = chromeApi.scripting.executeScript({
       target: { tabId },
       world: 'MAIN',
       func: async (cookiesSnapshot) => {
@@ -652,10 +653,42 @@ async function exportInYouTubePage(chromeApi, snapshotCookies) {
           }
           return [...byName.values()];
         };
-        return window.YouTubeSubscriptionsExporter.exportSubscriptions({ cookies: freshCookies });
+        window.__yseProgress = null;
+        return window.YouTubeSubscriptionsExporter.exportSubscriptions({
+          cookies: freshCookies,
+          onProgress: (p) => { window.__yseProgress = p; },
+        });
       },
       args: [snapshotCookies],
     });
+    // Poll progress published by the in-page export (page callbacks cannot
+    // reach this context directly) and forward new pages to onProgress.
+    const pollProgress = (async () => {
+      let lastPage = 0;
+      while (!settled) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        if (settled) break;
+        try {
+          const polled = await chromeApi.scripting.executeScript({
+            target: { tabId },
+            world: 'MAIN',
+            func: () => window.__yseProgress || null,
+          });
+          const p = polled?.[0]?.result;
+          if (p && p.page !== lastPage) {
+            lastPage = p.page;
+            onProgress(p);
+          }
+        } catch { /* tab navigating/closed: keep polling until the export settles */ }
+      }
+    })();
+    let results;
+    try {
+      results = await exportPromise;
+    } finally {
+      settled = true;
+      await pollProgress.catch(() => {});
+    }
     const subscriptions = results?.[0]?.result;
     if (!Array.isArray(subscriptions)) throw new Error('Page-context export returned no result');
     return subscriptions;

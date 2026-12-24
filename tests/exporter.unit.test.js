@@ -448,6 +448,7 @@ test('exportInYouTubePage injects exporter into an existing youtube tab', async 
       executeScript: async (opts) => {
         calls.push(opts);
         if (opts.files) return [{}];
+        if (!opts.args) return [{ result: null }]; // progress poll
         assert.equal(opts.world, 'MAIN');
         assert.deepEqual(opts.args, [[{ name: 'SAPISID', value: 'v', domain: '.youtube.com' }]]);
         return [{ result: [{ id: 'UCaaa' }] }];
@@ -458,9 +459,10 @@ test('exportInYouTubePage injects exporter into an existing youtube tab', async 
     { name: 'SAPISID', value: 'v', domain: '.youtube.com' },
   ]);
   assert.deepEqual(result, [{ id: 'UCaaa' }]);
-  assert.equal(calls.length, 2);
-  assert.deepEqual(calls[0].files, ['exporter.js']);
-  assert.equal(calls[0].target.tabId, 7);
+  const mainCalls = calls.filter((c) => c.files || c.args);
+  assert.equal(mainCalls.length, 2);
+  assert.deepEqual(mainCalls[0].files, ['exporter.js']);
+  assert.equal(mainCalls[0].target.tabId, 7);
 });
 
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {

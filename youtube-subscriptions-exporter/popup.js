@@ -26,6 +26,13 @@ const FORMATTERS = {
     invidious: 'formatInvidiousJson',
 };
 
+function formatProgress({ page, fetched, totalSubscriptions, etaMs }) {
+    return totalSubscriptions != null
+        ? `Fetching… page ${page}: ${fetched} / ${totalSubscriptions} subscriptions ` +
+          `(${Math.round((fetched / totalSubscriptions) * 100)}% · ETA ~${Math.ceil(etaMs / 1000)}s)`
+        : `Fetching… page ${page}: ${fetched} subscriptions`;
+}
+
 async function runExport(statusEl, copyEl, format) {
     const exporterApi = globalThis.YouTubeSubscriptionsExporter;
     copyEl.disabled = true;
@@ -34,16 +41,14 @@ async function runExport(statusEl, copyEl, format) {
         const snapshotCookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
         let subscriptions;
         try {
-            subscriptions = await exporterApi.exportInYouTubePage(chrome, snapshotCookies);
+            subscriptions = await exporterApi.exportInYouTubePage(chrome, snapshotCookies, (p) => {
+                statusEl.textContent = formatProgress(p);
+            });
         } catch (pageErr) {
             subscriptions = await exporterApi.exportSubscriptions({
                 cookies: () => chrome.cookies.getAll({ domain: 'youtube.com' }),
-                onProgress: ({ page, fetched, totalSubscriptions, etaMs }) => {
-                    statusEl.textContent =
-                        totalSubscriptions != null
-                            ? `Fetching… page ${page}: ${fetched} / ${totalSubscriptions} subscriptions ` +
-                              `(${Math.round((fetched / totalSubscriptions) * 100)}% · ETA ~${Math.ceil(etaMs / 1000)}s)`
-                            : `Fetching… page ${page}: ${fetched} subscriptions`;
+                onProgress: (p) => {
+                    statusEl.textContent = formatProgress(p);
                 },
             });
         }
