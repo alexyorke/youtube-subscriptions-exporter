@@ -1,0 +1,159 @@
+/*
+ * ImportHelperFixtureExecTest - executes LibreTube's REAL subscription
+ * parser against this repo's generated fixtures.
+ * NOT compiled in this repo - this file is a template (.java.txt, following
+ * the newpipe harness convention; the test itself is Kotlin) to copy into a
+ * LibreTube clone. Proven locally 2026-12-23 (BUILD SUCCESSFUL, 4/4 tests;
+ * see preview-mockup/libretube-exec/REPORT.md).
+ *
+ * UPSTREAM PIN: libre-tube/LibreTube @ fdaac35017df039df00f74571d5375d9e0d9c6e8
+ * (2026-12-16). CI clones exactly this commit (see the `libretube` job in
+ * .github/workflows/verify-clients.yml and README.md alongside this file).
+ *
+ * PLACEMENT + RUN (in the LibreTube clone):
+ *   cp ImportHelperFixtureExecTest.java.txt \
+ *     <LibreTube>/app/src/test/java/com/github/libretube/ImportHelperFixtureExecTest.kt
+ *   cp <verification-out>/subscriptions.csv \
+ *      <verification-out>/newpipe-subscriptions.json \
+ *      <verification-out>/freetube-subscriptions.db \
+ *      <verification-out>/youtube-subscriptions.opml \
+ *     <LibreTube>/app/src/test/resources/fixtures/
+ *   # + one clone-only line in app/build.gradle.kts (upstream test deps are
+ *   # JUnit 4.13.2 only; no Robolectric/Mockito):
+ *   testImplementation("org.mockito:mockito-core:5.11.0")
+ *   #   (proven diff inserts it directly after testImplementation(libs.junit))
+ *   ./gradlew :app:testDebugUnitTest --tests "*ImportHelperFixtureExecTest*"
+ *   # ANDROID_HOME must point at an SDK with platforms;android-36 +
+ *   # build-tools;36.0.0 (compileSdk = 36); licenses pre-accepted.
+ *
+ * WHAT IT DOES: Mockito-mocks Context/ContentResolver/Uri (stub
+ * openInputStream returns a fresh ByteArrayInputStream over the fixture
+ * bytes per call) and invokes the PRIVATE
+ * ImportHelper.getChannelsFromUri(context, uri, format) via reflection on
+ * the real ImportHelper object. The public importSubscriptions() entry is
+ * bypassed deliberately - it goes on to network/DB writes. Everything
+ * upstream of the ID list (CSV column/length filter, JsonHelper decoding,
+ * the https://www.youtube.com/channel/ prefix strip) is 100% upstream code.
+ *
+ * EXPECTED RESULTS (fixtures = the generated 10 synthetic channels):
+ * - subscriptions.csv (YOUTUBECSV): parsed 10/10, IDs = fixture set.
+ * - newpipe-subscriptions.json (NEWPIPE): parsed 10/10 (app_version inside
+ *   the fixture is accepted unchecked; canonical URLs stripped to IDs).
+ * - freetube-subscriptions.db (FREETUBE): parsed 10/10 (url-less items
+ *   default url from id, then prefix-stripped upstream).
+ * - youtube-subscriptions.opml: REJECTED - no ImportFormat.OPML exists;
+ *   as YOUTUBEJSON it throws IllegalArgumentException (else-branch,
+ *   ImportHelper.kt:103), as YOUTUBECSV it yields 0 IDs. Asserted, so the
+ *   OPML gap stays visible in CI instead of passing silently.
+ *
+ * The body below is the locally proven test verbatim (only this header was
+ * added); no CI path adjustments were needed - fixtures are read from the
+ * test classpath (/fixtures/<name>), expected IDs are the stable synthetic
+ * fixture IDs from tools/verification/core/fixture-channels.json.
+ */
+package com.github.libretube
+
+import android.content.ContentResolver
+import android.content.Context
+import android.net.Uri
+import com.github.libretube.enums.ImportFormat
+import com.github.libretube.helpers.ImportHelper
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Test
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.`when`
+import org.mockito.stubbing.Answer
+import java.io.ByteArrayInputStream
+import java.lang.reflect.InvocationTargetException
+
+/**
+ * Executes LibreTube's real subscription parser ImportHelper.getChannelsFromUri
+ * (private, helpers/ImportHelper.kt:68) against this repo's generated fixtures.
+ * Context/ContentResolver/Uri are Mockito mocks (no Robolectric in upstream test deps);
+ * the parse logic itself (JsonHelper decode / CSV col-0 len-24 / prefix strip) is upstream code.
+ * Fixtures live in src/test/resources/fixtures/ (copies of repo-root verification-out/).
+ */
+class ImportHelperFixtureExecTest {
+
+    private val expectedIds = listOf(
+        "UCJuliettPipeChannel0001",
+        "UCGolfAtChannel000000001",
+        "UCHotelEqualsCooking0001",
+        "UCDeltaRocketDaily000001",
+        "UCAlphaQuotedKitchen0001",
+        "UCBravoOBrienDiaries0001",
+        "UCCharlieTomToons0000001",
+        "UCEchoCJKNewsChannel0001",
+        "UCFoxtrotArabicCooking01",
+        "UCIndiaMultiline00000001"
+    )
+
+    private fun fixtureBytes(name: String): ByteArray {
+        val stream = javaClass.getResourceAsStream("/fixtures/$name")
+            ?: error("fixture not on test classpath: $name")
+        return stream.use { it.readBytes() }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun parse(bytes: ByteArray, format: ImportFormat): List<String> {
+        val uri = mock(Uri::class.java)
+        val resolver = mock(ContentResolver::class.java)
+        `when`(resolver.openInputStream(uri))
+            .thenAnswer(Answer { ByteArrayInputStream(bytes) })
+        val context = mock(Context::class.java)
+        `when`(context.contentResolver).thenReturn(resolver)
+
+        val method = ImportHelper::class.java.getDeclaredMethod(
+            "getChannelsFromUri",
+            Context::class.java,
+            Uri::class.java,
+            ImportFormat::class.java
+        )
+        method.isAccessible = true
+        return method.invoke(ImportHelper, context, uri, format) as List<String>
+    }
+
+    @Test
+    fun csvFixtureParsesAllChannels() {
+        assertTrue(expectedIds.all { it.length == 24 })
+        val result = parse(fixtureBytes("subscriptions.csv"), ImportFormat.YOUTUBECSV)
+        println("EXEC CSV n=${result.size} ids=$result")
+        assertEquals(10, result.size)
+        assertEquals(expectedIds.toSet(), result.toSet())
+    }
+
+    @Test
+    fun newPipeFixtureParsesAllChannels() {
+        val result = parse(fixtureBytes("newpipe-subscriptions.json"), ImportFormat.NEWPIPE)
+        println("EXEC NEWPIPE n=${result.size} ids=$result")
+        assertEquals(10, result.size)
+        assertEquals(expectedIds.toSet(), result.toSet())
+    }
+
+    @Test
+    fun freeTubeFixtureParsesAllChannels() {
+        val result = parse(fixtureBytes("freetube-subscriptions.db"), ImportFormat.FREETUBE)
+        println("EXEC FREETUBE n=${result.size} ids=$result")
+        assertEquals(10, result.size)
+        assertEquals(expectedIds.toSet(), result.toSet())
+    }
+
+    @Test
+    fun opmlFixtureIsRejected() {
+        val opml = fixtureBytes("youtube-subscriptions.opml")
+        // No ImportFormat.OPML exists; unsupported formats hit the else-branch (ImportHelper.kt:103)
+        try {
+            val result = parse(opml, ImportFormat.YOUTUBEJSON)
+            fail("expected IllegalArgumentException, got result=$result")
+        } catch (e: InvocationTargetException) {
+            println("EXEC OPML-as-YOUTUBEJSON threw ${e.targetException}")
+            assertTrue(e.targetException is IllegalArgumentException)
+        }
+        // Even mis-fed as YOUTUBECSV, OPML yields zero channel IDs (col-0 len-24 filter)
+        val asCsv = parse(opml, ImportFormat.YOUTUBECSV)
+        println("EXEC OPML-as-CSV n=${asCsv.size} ids=$asCsv")
+        assertEquals(0, asCsv.size)
+    }
+}
