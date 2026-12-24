@@ -53,6 +53,30 @@ jobs:
       - name: Unit tests (live test skips without cookies env)
         run: npm test
 
+  e2e:
+    name: e2e (headless Chromium popup)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build (typecheck + Vite popup + exporter bundle)
+        run: npm run build
+      - name: Install Chrome for Testing
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+      - name: Install E2E harness dependencies
+        run: npm ci --prefix tools/verification/e2e
+      - name: Run popup E2E (signed-out, import, filter, download, snapshot diff)
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: node tools/verification/e2e/popup-e2e.mjs
+
   gitleaks:
     runs-on: ubuntu-latest
     steps:

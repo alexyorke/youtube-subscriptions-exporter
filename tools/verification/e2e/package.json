@@ -1,0 +1,17 @@
+{
+  "name": "popup-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless Chromium/Edge E2E for the built extension popup (puppeteer-core only).",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "e2e": "node popup-e2e.mjs",
+    "test": "node popup-e2e.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "26.3.0"
+  }
+}

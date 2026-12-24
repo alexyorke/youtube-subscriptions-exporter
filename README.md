@@ -47,7 +47,8 @@ channels become the current result set — pick any export format (or filter
 by name/handle first) and copy or download as usual. Nothing is uploaded,
 and importing never subscribes or unsubscribes anything on any account.
 
-After a successful export the popup remembers that delivered list locally
+After a successful export the popup remembers that exact delivered list
+(including any filter/import subset) locally
 (channel IDs + titles) and reports `+N added, −M removed` on the next
 export compared with it.
 
@@ -97,7 +98,14 @@ export itself runs in a youtube.com page context.
 
 The popup dropdown offers (clipboard formats copy in place; file formats
 download with their canonical filename so downstream importers that select
-parsers by extension work without renaming):
+parsers by extension work without renaming). Download filenames, in
+dropdown order: `yt-dlp-batch.txt`, `subscriptions.csv`,
+`subscriptions-extended.csv`, `youtube-subscriptions.opml`,
+`youtube-subscriptions-noshorts.opml`, `newpipe-subscriptions.json`,
+`youtube-subscriptions.json`, `youtube-subscriptions.jsonl`,
+`youtube-subscriptions.md` (both Markdown formats),
+`youtube-subscriptions.html`, `youtube-takeout-subscriptions.json`,
+`freetube-subscriptions.db`, `invidious-subscriptions.json`:
 
 - **Text** — `title<TAB>channel URL` per line (the original clipboard format).
 - **URLs only** — one channel URL per line.
@@ -206,6 +214,10 @@ from a browser that's signed in to YouTube — never commit this file):
 # channel into a video and its PO-token provider may launch a real browser.
 yt-dlp --cookies-from-browser firefox --cookies cookies.txt \
   --flat-playlist --simulate --playlist-end 1 https://www.youtube.com/feed/channels
+
+# Optional oracle for exact comparison (one JSON object per line):
+yt-dlp --cookies-from-browser firefox --cookies cookies.txt \
+  --flat-playlist --dump-json https://www.youtube.com/feed/channels > subscriptions.jsonl
 
 YSE_COOKIES_TXT=cookies.txt YSE_ORACLE_JSONL=subscriptions.jsonl \
   npx vitest run tests/live.integration.test.ts
