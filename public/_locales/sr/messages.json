@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Извозник претплата за YouTube (незванични)"
+  },
+  "appDescription": {
+    "message": "Извези претплате на своје YouTube канале са линковима и URL адресама. Незванични."
+  },
+  "heading": {
+    "message": "Извези претплате"
+  },
+  "formatLabel": {
+    "message": "Формат"
+  },
+  "copyButton": {
+    "message": "Копирај претплате у клипборд"
+  },
+  "cancelButton": {
+    "message": "Откажи"
+  },
+  "cancelling": {
+    "message": "Отказивање…"
+  },
+  "copying": {
+    "message": "Копирање претплата…"
+  },
+  "etaLeft": {
+    "message": "Преостало је ~$1 с"
+  },
+  "consequence": {
+    "message": "Отказивање одбацује делимичну листу — ништа се не копира."
+  },
+  "copiedOne": {
+    "message": "$1 претплата је копирана у клипборд."
+  },
+  "copiedOther": {
+    "message": "$1 претплата је копирано у клипборд."
+  },
+  "cancelled": {
+    "message": "Отказано — ништа није копирано."
+  },
+  "failedPrefix": {
+    "message": "Неуспело: $1"
+  },
+  "notSignedInLead": {
+    "message": "Нисте пријављени на YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Пријавите се на youtube.com у овом прегледачу и покушајте поново."
+  },
+  "srDeterminate": {
+    "message": "$1 од $2 претплата, $3 одсто."
+  },
+  "srIndeterminate": {
+    "message": "Преузето је $1 претплата до сада."
+  },
+  "ariaCopying": {
+    "message": "Копирање претплата"
+  },
+  "disclaimer": {
+    "message": "Незванични. Није повезан, одобрен или спонзорисан од стране YouTube-а или Google-а. YouTube је заштитни знак компаније Google LLC."
+  },
+  "fmtText": {
+    "message": "Текст (наслов, URL)"
+  },
+  "fmtUrls": {
+    "message": "Само URL адресе"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS читачи)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (сличан API-ју)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Извоз је непотпун: преузето је $1 од $2 претплата пре него што се фид завршио. Ништа није копирано — покушај поново."
+  }
+}

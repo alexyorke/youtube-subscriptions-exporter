@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube dışa aktarıcı (resmi olmayan)"
+  },
+  "appDescription": {
+    "message": "YouTube kanal aboneliklerinizi bağlantılar ve URL'lerle dışa aktarın. Resmi olmayan."
+  },
+  "heading": {
+    "message": "Abonelikleri dışa aktar"
+  },
+  "formatLabel": {
+    "message": "Biçim"
+  },
+  "copyButton": {
+    "message": "Abonelikleri panoya kopyala"
+  },
+  "cancelButton": {
+    "message": "İptal"
+  },
+  "cancelling": {
+    "message": "İptal ediliyor…"
+  },
+  "copying": {
+    "message": "Abonelikler kopyalanıyor…"
+  },
+  "etaLeft": {
+    "message": "~$1 sn kaldı"
+  },
+  "consequence": {
+    "message": "İptal etmek kısmi listeyi atar — hiçbir şey kopyalanmaz."
+  },
+  "copiedOne": {
+    "message": "$1 abonelik panoya kopyalandı."
+  },
+  "copiedOther": {
+    "message": "$1 abonelik panoya kopyalandı."
+  },
+  "cancelled": {
+    "message": "İptal edildi — hiçbir şey kopyalanmadı."
+  },
+  "failedPrefix": {
+    "message": "Başarısız: $1"
+  },
+  "notSignedInLead": {
+    "message": "YouTube'a giriş yapmadınız."
+  },
+  "notSignedInBody": {
+    "message": "Bu tarayıcıda youtube.com'a giriş yapın ve tekrar deneyin."
+  },
+  "srDeterminate": {
+    "message": "$2 abonelikten $1 tanesi, yüzde $3."
+  },
+  "srIndeterminate": {
+    "message": "Şu ana kadar $1 abonelik alındı."
+  },
+  "ariaCopying": {
+    "message": "Abonelikler kopyalanıyor"
+  },
+  "disclaimer": {
+    "message": "Resmi olmayan. YouTube veya Google ile ilişkili, onaylı ya da sponsorlu değildir. YouTube, Google LLC'nin ticari markasıdır."
+  },
+  "fmtText": {
+    "message": "Metin (başlık, URL)"
+  },
+  "fmtUrls": {
+    "message": "Yalnızca URL'ler"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS okuyucuları)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API benzeri)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Dışa aktarma eksik: akış bitmeden önce $2 abonelikten $1 tanesi alındı. Hiçbir şey kopyalanmadı — lütfen tekrar deneyin."
+  }
+}

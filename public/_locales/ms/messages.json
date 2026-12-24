@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Pengeksport langganan YouTube (tidak rasmi)"
+  },
+  "appDescription": {
+    "message": "Eksport langganan saluran YouTube anda dengan pautan dan URL. Tidak rasmi."
+  },
+  "heading": {
+    "message": "Eksport langganan"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Salin langganan ke papan klip"
+  },
+  "cancelButton": {
+    "message": "Batal"
+  },
+  "cancelling": {
+    "message": "Membatalkan…"
+  },
+  "copying": {
+    "message": "Menyalin langganan…"
+  },
+  "etaLeft": {
+    "message": "~$1 s lagi"
+  },
+  "consequence": {
+    "message": "Membatalkan akan membuang senarai separa — tiada apa-apa disalin."
+  },
+  "copiedOne": {
+    "message": "$1 langganan disalin ke papan klip."
+  },
+  "copiedOther": {
+    "message": "$1 langganan disalin ke papan klip."
+  },
+  "cancelled": {
+    "message": "Dibatalkan — tiada apa-apa disalin."
+  },
+  "failedPrefix": {
+    "message": "Gagal: $1"
+  },
+  "notSignedInLead": {
+    "message": "Anda belum log masuk ke YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Log masuk ke youtube.com dalam pelayar ini, kemudian cuba lagi."
+  },
+  "srDeterminate": {
+    "message": "$1 daripada $2 langganan, $3 peratus."
+  },
+  "srIndeterminate": {
+    "message": "$1 langganan diambil setakat ini."
+  },
+  "ariaCopying": {
+    "message": "Menyalin langganan"
+  },
+  "disclaimer": {
+    "message": "Tidak rasmi. Tidak bergabung, diluluskan atau ditaja oleh YouTube atau Google. YouTube ialah tanda dagangan Google LLC."
+  },
+  "fmtText": {
+    "message": "Teks (tajuk, URL)"
+  },
+  "fmtUrls": {
+    "message": "URL sahaja"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (pembaca RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (seakan API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Eksport tidak lengkap: $1 daripada $2 langganan diambil sebelum suapan berakhir. Tiada apa-apa disalin — sila cuba lagi."
+  }
+}

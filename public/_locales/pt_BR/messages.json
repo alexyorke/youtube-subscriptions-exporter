@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Exportador do YouTube (não oficial)"
+  },
+  "appDescription": {
+    "message": "Exporte as inscrições dos seus canais do YouTube com links e URLs. Não oficial."
+  },
+  "heading": {
+    "message": "Exportar inscrições"
+  },
+  "formatLabel": {
+    "message": "Formato"
+  },
+  "copyButton": {
+    "message": "Copiar inscrições para a área de transferência"
+  },
+  "cancelButton": {
+    "message": "Cancelar"
+  },
+  "cancelling": {
+    "message": "Cancelando…"
+  },
+  "copying": {
+    "message": "Copiando inscrições…"
+  },
+  "etaLeft": {
+    "message": "Restam ~$1 s"
+  },
+  "consequence": {
+    "message": "Cancelar descarta a lista parcial — nada é copiado."
+  },
+  "copiedOne": {
+    "message": "$1 subscrição copiada para a área de transferência."
+  },
+  "copiedOther": {
+    "message": "$1 subscrições copiadas para a área de transferência."
+  },
+  "cancelled": {
+    "message": "Cancelado — nada foi copiado."
+  },
+  "failedPrefix": {
+    "message": "Falha: $1"
+  },
+  "notSignedInLead": {
+    "message": "Você não entrou no YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Entre em youtube.com neste navegador e tente novamente."
+  },
+  "srDeterminate": {
+    "message": "$1 de $2 inscrições, $3 por cento."
+  },
+  "srIndeterminate": {
+    "message": "$1 inscrições obtidas até agora."
+  },
+  "ariaCopying": {
+    "message": "Copiando inscrições"
+  },
+  "disclaimer": {
+    "message": "Não oficial. Sem afiliação, endosso ou patrocínio do YouTube ou do Google. YouTube é uma marca da Google LLC."
+  },
+  "fmtText": {
+    "message": "Texto (título, URL)"
+  },
+  "fmtUrls": {
+    "message": "Apenas URLs"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (leitores RSS)"
+  },
+  "fmtTakeout": {
+    "message": "JSON do Takeout (tipo API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Exportação incompleta: $1 de $2 inscrições obtidas antes do fim do feed. Nada foi copiado — tente novamente."
+  }
+}

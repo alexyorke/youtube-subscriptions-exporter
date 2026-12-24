@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube 订阅导出工具（非官方）"
+  },
+  "appDescription": {
+    "message": "导出您的 YouTube 频道订阅（含链接和网址）。非官方。"
+  },
+  "heading": {
+    "message": "导出订阅"
+  },
+  "formatLabel": {
+    "message": "格式"
+  },
+  "copyButton": {
+    "message": "复制订阅到剪贴板"
+  },
+  "cancelButton": {
+    "message": "取消"
+  },
+  "cancelling": {
+    "message": "正在取消…"
+  },
+  "copying": {
+    "message": "正在复制订阅…"
+  },
+  "etaLeft": {
+    "message": "剩余约 $1 秒"
+  },
+  "consequence": {
+    "message": "取消会丢弃部分列表——不会复制任何内容。"
+  },
+  "copiedOne": {
+    "message": "已复制 $1 个订阅到剪贴板。"
+  },
+  "copiedOther": {
+    "message": "已复制 $1 个订阅到剪贴板。"
+  },
+  "cancelled": {
+    "message": "已取消——未复制任何内容。"
+  },
+  "failedPrefix": {
+    "message": "失败：$1"
+  },
+  "notSignedInLead": {
+    "message": "您尚未登录 YouTube。"
+  },
+  "notSignedInBody": {
+    "message": "请在此浏览器中登录 youtube.com，然后重试。"
+  },
+  "srDeterminate": {
+    "message": "$2 个订阅中的 $1 个，$3%。"
+  },
+  "srIndeterminate": {
+    "message": "迄今已获取 $1 个订阅。"
+  },
+  "ariaCopying": {
+    "message": "正在复制订阅"
+  },
+  "disclaimer": {
+    "message": "非官方。与 YouTube 或 Google 无关联、未获其批准或赞助。YouTube 是 Google LLC 的商标。"
+  },
+  "fmtText": {
+    "message": "文本（标题、网址）"
+  },
+  "fmtUrls": {
+    "message": "仅网址"
+  },
+  "fmtCsv": {
+    "message": "CSV（Google Takeout）"
+  },
+  "fmtOpml": {
+    "message": "OPML（RSS 阅读器）"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON（类 API）"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "导出不完整：在订阅源结束前仅获取了 $2 个中的 $1 个订阅。未复制任何内容——请重试。"
+  }
+}

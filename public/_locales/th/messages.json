@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "ตัวส่งออก YouTube (ไม่เป็นทางการ)"
+  },
+  "appDescription": {
+    "message": "ส่งออกการสมัครสมาชิกช่อง YouTube ของคุณพร้อมลิงก์และ URL ไม่เป็นทางการ"
+  },
+  "heading": {
+    "message": "ส่งออกการสมัครสมาชิก"
+  },
+  "formatLabel": {
+    "message": "รูปแบบ"
+  },
+  "copyButton": {
+    "message": "คัดลอกการสมัครสมาชิกไปยังคลิปบอร์ด"
+  },
+  "cancelButton": {
+    "message": "ยกเลิก"
+  },
+  "cancelling": {
+    "message": "กำลังยกเลิก…"
+  },
+  "copying": {
+    "message": "กำลังคัดลอกการสมัครสมาชิก…"
+  },
+  "etaLeft": {
+    "message": "เหลือ ~$1 วินาที"
+  },
+  "consequence": {
+    "message": "การยกเลิกจะทิ้งรายการบางส่วน — จะไม่มีการคัดลอกสิ่งใด"
+  },
+  "copiedOne": {
+    "message": "คัดลอกการสมัครสมาชิก $1 รายการไปยังคลิปบอร์ดแล้ว"
+  },
+  "copiedOther": {
+    "message": "คัดลอกการสมัครสมาชิก $1 รายการไปยังคลิปบอร์ดแล้ว"
+  },
+  "cancelled": {
+    "message": "ยกเลิกแล้ว — ไม่ได้คัดลอกสิ่งใด"
+  },
+  "failedPrefix": {
+    "message": "ล้มเหลว: $1"
+  },
+  "notSignedInLead": {
+    "message": "คุณยังไม่ได้ลงชื่อเข้าใช้ YouTube"
+  },
+  "notSignedInBody": {
+    "message": "ลงชื่อเข้าใช้ youtube.com ในเบราว์เซอร์นี้ แล้วลองอีกครั้ง"
+  },
+  "srDeterminate": {
+    "message": "การสมัครสมาชิก $1 จาก $2 รายการ คิดเป็น $3 เปอร์เซ็นต์"
+  },
+  "srIndeterminate": {
+    "message": "ดึงข้อมูลการสมัครสมาชิกมาแล้ว $1 รายการจนถึงขณะนี้"
+  },
+  "ariaCopying": {
+    "message": "กำลังคัดลอกการสมัครสมาชิก"
+  },
+  "disclaimer": {
+    "message": "ไม่เป็นทางการ ไม่ได้เป็นพันธมิตร รับรอง หรือสนับสนุนโดย YouTube หรือ Google YouTube เป็นเครื่องหมายการค้าของ Google LLC"
+  },
+  "fmtText": {
+    "message": "ข้อความ (ชื่อเรื่อง, URL)"
+  },
+  "fmtUrls": {
+    "message": "URL เท่านั้น"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (โปรแกรมอ่าน RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (คล้าย API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "การส่งออกไม่สมบูรณ์: ดึงข้อมูลการสมัครสมาชิก $1 จาก $2 รายการก่อนที่ฟีดจะสิ้นสุด ไม่ได้คัดลอกสิ่งใด — โปรดลองอีกครั้ง"
+  }
+}

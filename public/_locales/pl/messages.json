@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Eksporter subskrypcji YouTube (nieoficjalny)"
+  },
+  "appDescription": {
+    "message": "Eksportuj subskrypcje kanałów YouTube wraz z linkami i adresami URL. Nieoficjalny."
+  },
+  "heading": {
+    "message": "Eksportuj subskrypcje"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Kopiuj subskrypcje do schowka"
+  },
+  "cancelButton": {
+    "message": "Anuluj"
+  },
+  "cancelling": {
+    "message": "Anulowanie…"
+  },
+  "copying": {
+    "message": "Kopiowanie subskrypcji…"
+  },
+  "etaLeft": {
+    "message": "Pozostało ~$1 s"
+  },
+  "consequence": {
+    "message": "Anulowanie odrzuca częściową listę — nic nie jest kopiowane."
+  },
+  "copiedOne": {
+    "message": "Skopiowano $1 subskrypcję do schowka."
+  },
+  "copiedOther": {
+    "message": "Skopiowano $1 subskrypcji do schowka."
+  },
+  "cancelled": {
+    "message": "Anulowano — nie skopiowano niczego."
+  },
+  "failedPrefix": {
+    "message": "Niepowodzenie: $1"
+  },
+  "notSignedInLead": {
+    "message": "Nie jesteś zalogowany w YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Zaloguj się na youtube.com w tej przeglądarce i spróbuj ponownie."
+  },
+  "srDeterminate": {
+    "message": "$1 z $2 subskrypcji, $3 procent."
+  },
+  "srIndeterminate": {
+    "message": "Pobrano dotychczas $1 subskrypcji."
+  },
+  "ariaCopying": {
+    "message": "Kopiowanie subskrypcji"
+  },
+  "disclaimer": {
+    "message": "Nieoficjalny. Niepowiązany z YouTube ani Google, przez nie niezatwierdzony ani niesponsorowany. YouTube jest znakiem towarowym Google LLC."
+  },
+  "fmtText": {
+    "message": "Tekst (tytuł, URL)"
+  },
+  "fmtUrls": {
+    "message": "Tylko adresy URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (czytniki RSS)"
+  },
+  "fmtTakeout": {
+    "message": "JSON Takeout (podobny do API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Eksport niepełny: pobrano $1 z $2 subskrypcji, zanim kanał się skończył. Nic nie skopiowano — spróbuj ponownie."
+  }
+}

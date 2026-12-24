@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "صادرکننده اشتراک‌های YouTube (غیررسمی)"
+  },
+  "appDescription": {
+    "message": "اشتراک‌های کانال YouTube خود را با پیوندها و نشانی‌های URL صادر کنید. غیررسمی."
+  },
+  "heading": {
+    "message": "صدور اشتراک‌ها"
+  },
+  "formatLabel": {
+    "message": "قالب"
+  },
+  "copyButton": {
+    "message": "کپی اشتراک‌ها در کلیپ‌بورد"
+  },
+  "cancelButton": {
+    "message": "لغو"
+  },
+  "cancelling": {
+    "message": "در حال لغو…"
+  },
+  "copying": {
+    "message": "در حال کپی اشتراک‌ها…"
+  },
+  "etaLeft": {
+    "message": "~$1 ثانیه باقی است"
+  },
+  "consequence": {
+    "message": "لغو، فهرست جزئی را دور می‌اندازد — چیزی کپی نمی‌شود."
+  },
+  "copiedOne": {
+    "message": "$1 اشتراک در کلیپ‌بورد کپی شد."
+  },
+  "copiedOther": {
+    "message": "$1 اشتراک در کلیپ‌بورد کپی شد."
+  },
+  "cancelled": {
+    "message": "لغو شد — چیزی کپی نشد."
+  },
+  "failedPrefix": {
+    "message": "ناموفق: $1"
+  },
+  "notSignedInLead": {
+    "message": "وارد YouTube نشده‌اید."
+  },
+  "notSignedInBody": {
+    "message": "در این مرورگر وارد youtube.com شوید و دوباره تلاش کنید."
+  },
+  "srDeterminate": {
+    "message": "$1 از $2 اشتراک، $3 درصد."
+  },
+  "srIndeterminate": {
+    "message": "تا کنون $1 اشتراک دریافت شده است."
+  },
+  "ariaCopying": {
+    "message": "در حال کپی اشتراک‌ها"
+  },
+  "disclaimer": {
+    "message": "غیررسمی. وابسته، تأییدشده یا حمایت‌شده توسط YouTube یا Google نیست. YouTube علامت تجاری Google LLC است."
+  },
+  "fmtText": {
+    "message": "متن (عنوان، URL)"
+  },
+  "fmtUrls": {
+    "message": "فقط نشانی‌های URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS‌خوان‌ها)"
+  },
+  "fmtTakeout": {
+    "message": "JSON ‏Takeout (شبیه API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "صدور ناقص است: پیش از پایان خوراک، $1 از $2 اشتراک دریافت شد. چیزی کپی نشد — لطفاً دوباره تلاش کنید."
+  }
+}

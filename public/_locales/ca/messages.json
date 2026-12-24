@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Exportador de YouTube (no oficial)"
+  },
+  "appDescription": {
+    "message": "Exporta les subscripcions als teus canals de YouTube amb enllaços i URL. No oficial."
+  },
+  "heading": {
+    "message": "Exporta subscripcions"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Copia les subscripcions al porta-retalls"
+  },
+  "cancelButton": {
+    "message": "Cancel·la"
+  },
+  "cancelling": {
+    "message": "S’està cancel·lant…"
+  },
+  "copying": {
+    "message": "S’estan copiant les subscripcions…"
+  },
+  "etaLeft": {
+    "message": "Queden ~$1 s"
+  },
+  "consequence": {
+    "message": "Cancel·lar descarta la llista parcial: no es copia res."
+  },
+  "copiedOne": {
+    "message": "S’ha copiat $1 subscripció al porta-retalls."
+  },
+  "copiedOther": {
+    "message": "S’han copiat $1 subscripcions al porta-retalls."
+  },
+  "cancelled": {
+    "message": "Cancel·lat — no s’ha copiat res."
+  },
+  "failedPrefix": {
+    "message": "Ha fallat: $1"
+  },
+  "notSignedInLead": {
+    "message": "No has iniciat sessió a YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Inicia sessió a youtube.com en aquest navegador i torna-ho a provar."
+  },
+  "srDeterminate": {
+    "message": "$1 de $2 subscripcions, $3 per cent."
+  },
+  "srIndeterminate": {
+    "message": "S’han recuperat $1 subscripcions fins ara."
+  },
+  "ariaCopying": {
+    "message": "Copiant subscripcions"
+  },
+  "disclaimer": {
+    "message": "No oficial. Sense afiliació, aprovació ni patrocini de YouTube o Google. YouTube és una marca de Google LLC."
+  },
+  "fmtText": {
+    "message": "Text (títol, URL)"
+  },
+  "fmtUrls": {
+    "message": "Només URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (lectors RSS)"
+  },
+  "fmtTakeout": {
+    "message": "JSON de Takeout (tipus API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Exportació incompleta: s’han obtingut $1 de $2 subscripcions abans que acabés el feed. No s’ha copiat res — torna-ho a provar."
+  }
+}

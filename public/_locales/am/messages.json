@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "የYouTube ደንበኝነት ወደ ውጪ መላኪያ (ይፋዊ ያልሆነ)"
+  },
+  "appDescription": {
+    "message": "የYouTube ቻናል ደንበኝነትዎን ከአገናኞች እና URL ዎች ጋር ወደ ውጪ ይላኩ። ይፋዊ ያልሆነ።"
+  },
+  "heading": {
+    "message": "ደንበኝነቶችን ወደ ውጪ ላክ"
+  },
+  "formatLabel": {
+    "message": "ቅርጽ"
+  },
+  "copyButton": {
+    "message": "ደንበኝነቶችን ወደ ቅንጥብ ሰሌዳ ቅዳ"
+  },
+  "cancelButton": {
+    "message": "ሰርዝ"
+  },
+  "cancelling": {
+    "message": "በማስቀረት ላይ…"
+  },
+  "copying": {
+    "message": "ደንበኝነቶችን በመቅዳት ላይ…"
+  },
+  "etaLeft": {
+    "message": "~$1 ሰከንድ ቀርቷል"
+  },
+  "consequence": {
+    "message": "መሰረዝ ከፊል ዝርዝሩን ይተወዋል — ምንም አይቀድምም።"
+  },
+  "copiedOne": {
+    "message": "$1 ደንበኝነት ወደ ቅንጥብ ሰሌዳ ተቀድቷል።"
+  },
+  "copiedOther": {
+    "message": "$1 ደንበኝነቶች ወደ ቅንጥብ ሰሌዳ ተቀድተዋል።"
+  },
+  "cancelled": {
+    "message": "ተሰርዟል — ምንም አልተቀደመም።"
+  },
+  "failedPrefix": {
+    "message": "አልተሳካም፡ $1"
+  },
+  "notSignedInLead": {
+    "message": "ወደ YouTube አልገቡም።"
+  },
+  "notSignedInBody": {
+    "message": "በዚህ አሳሽ ውስጥ ወደ youtube.com ግቡ እና እንደገና ይሞክሩ።"
+  },
+  "srDeterminate": {
+    "message": "$1 ከ $2 ደንበኝነቶች፣ $3 በመቶ።"
+  },
+  "srIndeterminate": {
+    "message": "እስካሁ $1 ደንበኝነቶች ተገኝተዋል።"
+  },
+  "ariaCopying": {
+    "message": "ደንበኝነቶችን በመቅዳት ላይ"
+  },
+  "disclaimer": {
+    "message": "ይፋዊ ያልሆነ። ከ YouTube ወይም Google ጋር የተገናኘ፣ የተፈቀደለት ወይም የተደገፈ አይደለም። YouTube የGoogle LLC የንግድ ምልክት ነው።"
+  },
+  "fmtText": {
+    "message": "ጽሑፍ (ርዕስ፣ URL)"
+  },
+  "fmtUrls": {
+    "message": "URL ዎች ብቻ"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS አንባቢዎች)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (እንደ API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "ወደ ውጪ መላኩ ያልተሟላ ነው፡ ከ $2 ደንበኝነቶች ውስጥ $1 እስኪገኝ ድረስ መግቢያው አልቋል። ምንም አልተቀደመም — እባክዎ እንደገና ይሞክሩ።"
+  }
+}

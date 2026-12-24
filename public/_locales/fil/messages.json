@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Exporter ng YouTube (hindi opisyal)"
+  },
+  "appDescription": {
+    "message": "I-export ang iyong mga subscription sa YouTube channel kasama ang mga link at URL. Hindi opisyal."
+  },
+  "heading": {
+    "message": "I-export ang mga subscription"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Kopyahin ang mga subscription sa clipboard"
+  },
+  "cancelButton": {
+    "message": "Kanselahin"
+  },
+  "cancelling": {
+    "message": "Kinakansela…"
+  },
+  "copying": {
+    "message": "Kinokopya ang mga subscription…"
+  },
+  "etaLeft": {
+    "message": "~$1 s ang natitira"
+  },
+  "consequence": {
+    "message": "Ang pagkansela ay nagtatapon ng bahagyang listahan — walang makokopya."
+  },
+  "copiedOne": {
+    "message": "$1 subscription ang nakopya sa clipboard."
+  },
+  "copiedOther": {
+    "message": "$1 (na) subscription ang nakopya sa clipboard."
+  },
+  "cancelled": {
+    "message": "Kinansela — walang kinopya."
+  },
+  "failedPrefix": {
+    "message": "Nabigo: $1"
+  },
+  "notSignedInLead": {
+    "message": "Hindi ka naka-sign in sa YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Mag-sign in sa youtube.com sa browser na ito, pagkatapos ay subukan muli."
+  },
+  "srDeterminate": {
+    "message": "$1 sa $2 subscription, $3 porsyento."
+  },
+  "srIndeterminate": {
+    "message": "$1 subscription ang nakuha hanggang ngayon."
+  },
+  "ariaCopying": {
+    "message": "Kinokopya ang mga subscription"
+  },
+  "disclaimer": {
+    "message": "Hindi opisyal. Hindi kaugnay, inaprubahan, o ini-sponsor ng YouTube o Google. Ang YouTube ay trademark ng Google LLC."
+  },
+  "fmtText": {
+    "message": "Teksto (pamagat, URL)"
+  },
+  "fmtUrls": {
+    "message": "Mga URL lang"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (mga RSS reader)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (parang API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Hindi kumpleto ang pag-export: $1 sa $2 subscription ang nakuha bago natapos ang feed. Walang kinopya — pakisubukang muli."
+  }
+}

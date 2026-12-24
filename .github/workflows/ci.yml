@@ -17,12 +17,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Syntax checks
-        run: |
-          node --check youtube-subscriptions-exporter/exporter.js
-          node --check youtube-subscriptions-exporter/popup.js
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build (typecheck + Vite popup + exporter bundle)
+        run: npm run build
       - name: Unit tests (live test skips without cookies env)
-        run: node --test tests/exporter.unit.test.js tests/live.integration.test.js
+        run: npm test
 
   gitleaks:
     runs-on: ubuntu-latest

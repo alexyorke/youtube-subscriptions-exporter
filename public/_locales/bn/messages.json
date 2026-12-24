@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube এক্সপোর্টার (অফিসিয়াল নয়)"
+  },
+  "appDescription": {
+    "message": "লিঙ্ক ও URL সহ আপনার YouTube চ্যানেল সাবস্ক্রিপশন এক্সপোর্ট করুন। অফিসিয়াল নয়।"
+  },
+  "heading": {
+    "message": "সাবস্ক্রিপশন এক্সপোর্ট করুন"
+  },
+  "formatLabel": {
+    "message": "ফরম্যাট"
+  },
+  "copyButton": {
+    "message": "সাবস্ক্রিপশন ক্লিপবোর্ডে কপি করুন"
+  },
+  "cancelButton": {
+    "message": "বাতিল"
+  },
+  "cancelling": {
+    "message": "বাতিল করা হচ্ছে…"
+  },
+  "copying": {
+    "message": "সাবস্ক্রিপশন কপি হচ্ছে…"
+  },
+  "etaLeft": {
+    "message": "~$1 সেকেন্ড বাকি"
+  },
+  "consequence": {
+    "message": "বাতিল করলে আংশিক তালিকা বাতিল হয়ে যায় — কিছুই কপি হয় না।"
+  },
+  "copiedOne": {
+    "message": "$1টি সাবস্ক্রিপশন ক্লিপবোর্ডে কপি করা হয়েছে।"
+  },
+  "copiedOther": {
+    "message": "$1টি সাবস্ক্রিপশন ক্লিপবোর্ডে কপি করা হয়েছে।"
+  },
+  "cancelled": {
+    "message": "বাতিল করা হয়েছে — কিছুই কপি হয়নি।"
+  },
+  "failedPrefix": {
+    "message": "ব্যর্থ: $1"
+  },
+  "notSignedInLead": {
+    "message": "আপনি YouTube-এ সাইন ইন নেই।"
+  },
+  "notSignedInBody": {
+    "message": "এই ব্রাউজারে youtube.com-এ সাইন ইন করুন এবং আবার চেষ্টা করুন।"
+  },
+  "srDeterminate": {
+    "message": "$2টি সাবস্ক্রিপশনের মধ্যে $1টি, $3 শতাংশ।"
+  },
+  "srIndeterminate": {
+    "message": "এখন পর্যন্ত $1টি সাবস্ক্রিপশন পাওয়া গেছে।"
+  },
+  "ariaCopying": {
+    "message": "সাবস্ক্রিপশন কপি হচ্ছে"
+  },
+  "disclaimer": {
+    "message": "অফিসিয়াল নয়। YouTube বা Google-এর সাথে অনুমোদিত, সমর্থিত বা স্পনসর করা নয়। YouTube, Google LLC-এর ট্রেডমার্ক।"
+  },
+  "fmtText": {
+    "message": "টেক্সট (শিরোনাম, URL)"
+  },
+  "fmtUrls": {
+    "message": "শুধু URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS রিডার)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API-এর মতো)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "এক্সপোর্ট অসম্পূর্ণ: ফিড শেষ হওয়ার আগে $2টির মধ্যে $1টি সাবস্ক্রিপশন পাওয়া গেছে। কিছুই কপি হয়নি — আবার চেষ্টা করুন।"
+  }
+}

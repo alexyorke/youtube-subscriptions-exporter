@@ -23,10 +23,10 @@ Available on the [Chrome Extension Webstore](https://chromewebstore.google.com/d
 
 ### From source
 
-- Clone this repo.
-- Load the `youtube-subscriptions-exporter` sub-folder as an unpacked
-  extension (`chrome://extensions` or `edge://extensions` → Developer mode →
-  Load unpacked).
+- Clone this repo, then `npm ci && npm run build`.
+- Load the generated `build/` folder as an unpacked extension
+  (`chrome://extensions` or `edge://extensions` → Developer mode →
+  Load unpacked). Rebuild after every pull to refresh it.
 - Make sure you're signed in to youtube.com in that browser.
 - Click the extension's icon, choose an export format from the dropdown,
   then click "Click here to copy subscriptions to clipboard" and wait for
@@ -112,10 +112,21 @@ The popup dropdown offers:
   `Origin: chrome-extension://…`), which makes YouTube reject the
   SAPISIDHASH-authenticated continuation requests with HTTP 403.
 
+## Development
+
+The popup is a React + TypeScript app (`src/popup/`); the export engine is
+TypeScript in `src/exporter.ts`, built twice — bundled into the popup and as
+a standalone `exporter.js` for MAIN-world injection into youtube.com tabs.
+`npm run dev` previews the popup in a browser (English fallback strings;
+real locales come from `chrome.i18n` inside the extension). The extension is
+localized into all 55 Chrome locales under `public/_locales/`; any missing
+string falls back to English. Store listing text/screenshots still need
+separate per-language dashboard entries.
+
 ## Tests
 
 ```sh
-node --test tests/exporter.unit.test.js
+npm test
 ```
 
 Live integration test (optional, needs a Netscape `cookies.txt` exported
@@ -128,6 +139,6 @@ yt-dlp --cookies-from-browser firefox --cookies cookies.txt \
   --flat-playlist --simulate --playlist-end 1 https://www.youtube.com/feed/channels
 
 YSE_COOKIES_TXT=cookies.txt YSE_ORACLE_JSONL=subscriptions.jsonl \
-  node --test tests/live.integration.test.js
+  npx vitest run tests/live.integration.test.ts
 ```
 

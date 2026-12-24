@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Abonnementeksport for YouTube (uoffisiell)"
+  },
+  "appDescription": {
+    "message": "Eksporter YouTube-kanalabonnementene dine med lenker og URL-er. Uoffisiell."
+  },
+  "heading": {
+    "message": "Eksporter abonnementer"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Kopier abonnementer til utklippstavlen"
+  },
+  "cancelButton": {
+    "message": "Avbryt"
+  },
+  "cancelling": {
+    "message": "Avbryter…"
+  },
+  "copying": {
+    "message": "Kopierer abonnementer…"
+  },
+  "etaLeft": {
+    "message": "~$1 s igjen"
+  },
+  "consequence": {
+    "message": "Å avbryte forkaster den delvise listen — ingenting kopieres."
+  },
+  "copiedOne": {
+    "message": "$1 abonnement kopiert til utklippstavlen."
+  },
+  "copiedOther": {
+    "message": "$1 abonnementer kopiert til utklippstavlen."
+  },
+  "cancelled": {
+    "message": "Avbrutt — ingenting ble kopiert."
+  },
+  "failedPrefix": {
+    "message": "Mislyktes: $1"
+  },
+  "notSignedInLead": {
+    "message": "Ikke logget inn på YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Logg inn på youtube.com i denne nettleseren, og prøv igjen."
+  },
+  "srDeterminate": {
+    "message": "$1 av $2 abonnementer, $3 prosent."
+  },
+  "srIndeterminate": {
+    "message": "$1 abonnementer hentet så langt."
+  },
+  "ariaCopying": {
+    "message": "Kopierer abonnementer"
+  },
+  "disclaimer": {
+    "message": "Uoffisiell. Ikke tilknyttet, godkjent av eller sponset av YouTube eller Google. YouTube er et varemerke som tilhører Google LLC."
+  },
+  "fmtText": {
+    "message": "Tekst (tittel, URL)"
+  },
+  "fmtUrls": {
+    "message": "Bare URL-er"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-lesere)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout-JSON (API-lignende)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Eksporten er ufullstendig: hentet $1 av $2 abonnementer før feeden tok slutt. Ingenting ble kopiert — prøv igjen."
+  }
+}

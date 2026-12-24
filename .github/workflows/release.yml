@@ -15,11 +15,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
       - name: Test
-        run: node --test tests/exporter.unit.test.js tests/live.integration.test.js
+        run: npm test
+      - name: Build extension (Vite)
+        run: npm run build
       - name: Build extension zip (manifest at zip root)
         run: |
-          cd youtube-subscriptions-exporter
+          cd build
           zip -r "../youtube-subscriptions-exporter-${GITHUB_REF_NAME}.zip" .
           unzip -l "../youtube-subscriptions-exporter-${GITHUB_REF_NAME}.zip"
       - uses: softprops/action-gh-release@v2

@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube 구독 내보내기 (비공식)"
+  },
+  "appDescription": {
+    "message": "링크와 URL이 포함된 YouTube 채널 구독을 내보냅니다. 비공식입니다."
+  },
+  "heading": {
+    "message": "구독 내보내기"
+  },
+  "formatLabel": {
+    "message": "형식"
+  },
+  "copyButton": {
+    "message": "구독을 클립보드에 복사"
+  },
+  "cancelButton": {
+    "message": "취소"
+  },
+  "cancelling": {
+    "message": "취소 중…"
+  },
+  "copying": {
+    "message": "구독을 복사하는 중…"
+  },
+  "etaLeft": {
+    "message": "~$1초 남음"
+  },
+  "consequence": {
+    "message": "취소하면 부분 목록이 삭제됩니다. 아무것도 복사되지 않습니다."
+  },
+  "copiedOne": {
+    "message": "구독 $1개를 클립보드에 복사했습니다."
+  },
+  "copiedOther": {
+    "message": "구독 $1개를 클립보드에 복사했습니다."
+  },
+  "cancelled": {
+    "message": "취소되었습니다. 아무것도 복사되지 않았습니다."
+  },
+  "failedPrefix": {
+    "message": "실패: $1"
+  },
+  "notSignedInLead": {
+    "message": "YouTube에 로그인되어 있지 않습니다."
+  },
+  "notSignedInBody": {
+    "message": "이 브라우저에서 youtube.com에 로그인한 후 다시 시도하세요."
+  },
+  "srDeterminate": {
+    "message": "전체 $2개 중 $1개, $3%."
+  },
+  "srIndeterminate": {
+    "message": "지금까지 구독 $1개를 가져왔습니다."
+  },
+  "ariaCopying": {
+    "message": "구독 복사 중"
+  },
+  "disclaimer": {
+    "message": "비공식. YouTube 또는 Google과 제휴, 승인 또는 후원을 받지 않았습니다. YouTube는 Google LLC의 상표입니다."
+  },
+  "fmtText": {
+    "message": "텍스트 (제목, URL)"
+  },
+  "fmtUrls": {
+    "message": "URL만"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS 리더)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API 형식)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "내보내기가 불완전합니다. 피드가 끝나기 전에 전체 $2개 중 $1개를 가져왔습니다. 아무것도 복사되지 않았습니다. 다시 시도해 주세요."
+  }
+}

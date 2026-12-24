@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Export odběrů YouTube (neoficiální)"
+  },
+  "appDescription": {
+    "message": "Exportujte odběry svých kanálů YouTube s odkazy a adresami URL. Neoficiální."
+  },
+  "heading": {
+    "message": "Exportovat odběry"
+  },
+  "formatLabel": {
+    "message": "Formát"
+  },
+  "copyButton": {
+    "message": "Kopírovat odběry do schránky"
+  },
+  "cancelButton": {
+    "message": "Zrušit"
+  },
+  "cancelling": {
+    "message": "Rušení…"
+  },
+  "copying": {
+    "message": "Kopírování odběrů…"
+  },
+  "etaLeft": {
+    "message": "Zbývá ~$1 s"
+  },
+  "consequence": {
+    "message": "Zrušení zahodí částečný seznam — nic se nezkopíruje."
+  },
+  "copiedOne": {
+    "message": "Do schránky byla zkopírována $1 odběr."
+  },
+  "copiedOther": {
+    "message": "Do schránky bylo zkopírováno $1 odběrů."
+  },
+  "cancelled": {
+    "message": "Zrušeno — nic nebylo zkopírováno."
+  },
+  "failedPrefix": {
+    "message": "Selhalo: $1"
+  },
+  "notSignedInLead": {
+    "message": "Nejste přihlášeni k YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Přihlaste se v tomto prohlížeči na youtube.com a zkuste to znovu."
+  },
+  "srDeterminate": {
+    "message": "$1 z $2 odběrů, $3 procenta."
+  },
+  "srIndeterminate": {
+    "message": "Dosud bylo načteno $1 odběrů."
+  },
+  "ariaCopying": {
+    "message": "Kopírování odběrů"
+  },
+  "disclaimer": {
+    "message": "Neoficiální. Není přidruženo, schváleno ani sponzorováno společností YouTube nebo Google. YouTube je ochranná známka společnosti Google LLC."
+  },
+  "fmtText": {
+    "message": "Text (název, URL)"
+  },
+  "fmtUrls": {
+    "message": "Pouze adresy URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS čtečky)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (podobný API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Export je neúplný: před koncem feedu bylo načteno $1 z $2 odběrů. Nic nebylo zkopírováno — zkuste to prosím znovu."
+  }
+}

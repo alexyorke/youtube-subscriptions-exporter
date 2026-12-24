@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube 購読エクスポーター（非公式）"
+  },
+  "appDescription": {
+    "message": "リンクと URL 付きで YouTube チャンネル購読をエクスポートします。非公式。"
+  },
+  "heading": {
+    "message": "購読をエクスポート"
+  },
+  "formatLabel": {
+    "message": "形式"
+  },
+  "copyButton": {
+    "message": "購読をクリップボードにコピー"
+  },
+  "cancelButton": {
+    "message": "キャンセル"
+  },
+  "cancelling": {
+    "message": "キャンセル中…"
+  },
+  "copying": {
+    "message": "購読をコピーしています…"
+  },
+  "etaLeft": {
+    "message": "残り約 $1 秒"
+  },
+  "consequence": {
+    "message": "キャンセルすると部分的なリストは破棄されます — 何もコピーされません。"
+  },
+  "copiedOne": {
+    "message": "$1 件の購読をクリップボードにコピーしました。"
+  },
+  "copiedOther": {
+    "message": "$1 件の購読をクリップボードにコピーしました。"
+  },
+  "cancelled": {
+    "message": "キャンセルされました — 何もコピーされていません。"
+  },
+  "failedPrefix": {
+    "message": "失敗しました: $1"
+  },
+  "notSignedInLead": {
+    "message": "YouTube にサインインしていません。"
+  },
+  "notSignedInBody": {
+    "message": "このブラウザーで youtube.com にサインインして、もう一度お試しください。"
+  },
+  "srDeterminate": {
+    "message": "$2 件中 $1 件、$3 %。"
+  },
+  "srIndeterminate": {
+    "message": "現在までに $1 件の購読を取得しました。"
+  },
+  "ariaCopying": {
+    "message": "購読をコピーしています"
+  },
+  "disclaimer": {
+    "message": "非公式。YouTube または Google と提携、承認、後援されていません。YouTube は Google LLC の商標です。"
+  },
+  "fmtText": {
+    "message": "テキスト（タイトル、URL）"
+  },
+  "fmtUrls": {
+    "message": "URL のみ"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS リーダー)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API 形式)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "エクスポートが不完全です: フィードが終了する前に $2 件中 $1 件の購読を取得しました。何もコピーされていません。もう一度お試しください。"
+  }
+}

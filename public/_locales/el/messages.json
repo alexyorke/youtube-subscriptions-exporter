@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Εξαγωγέας συνδρομών YouTube (ανεπίσημο)"
+  },
+  "appDescription": {
+    "message": "Εξαγάγετε τις συνδρομές σας σε κανάλια YouTube με συνδέσμους και URL. Ανεπίσημο."
+  },
+  "heading": {
+    "message": "Εξαγωγή συνδρομών"
+  },
+  "formatLabel": {
+    "message": "Μορφή"
+  },
+  "copyButton": {
+    "message": "Αντιγραφή συνδρομών στο πρόχειρο"
+  },
+  "cancelButton": {
+    "message": "Ακύρωση"
+  },
+  "cancelling": {
+    "message": "Ακύρωση…"
+  },
+  "copying": {
+    "message": "Αντιγραφή συνδρομών…"
+  },
+  "etaLeft": {
+    "message": "Απομένουν ~$1 δευτ."
+  },
+  "consequence": {
+    "message": "Η ακύρωση απορρίπτει την επιμέρους λίστα — δεν αντιγράφονται τίποτα."
+  },
+  "copiedOne": {
+    "message": "Αντιγράφηκε $1 συνδρομή στο πρόχειρο."
+  },
+  "copiedOther": {
+    "message": "Αντιγράφηκαν $1 συνδρομές στο πρόχειρο."
+  },
+  "cancelled": {
+    "message": "Ακυρώθηκε — δεν αντιγράφηκε τίποτα."
+  },
+  "failedPrefix": {
+    "message": "Αποτυχία: $1"
+  },
+  "notSignedInLead": {
+    "message": "Δεν έχετε συνδεθεί στο YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Συνδεθείτε στο youtube.com σε αυτό το πρόγραμμα περιήγησης και δοκιμάστε ξανά."
+  },
+  "srDeterminate": {
+    "message": "$1 από $2 συνδρομές, $3 τοις εκατό."
+  },
+  "srIndeterminate": {
+    "message": "Λήφθηκαν $1 συνδρομές μέχρι τώρα."
+  },
+  "ariaCopying": {
+    "message": "Αντιγραφή συνδρομών"
+  },
+  "disclaimer": {
+    "message": "Ανεπίσημο. Δεν συνδέεται, δεν εγκρίνεται ούτε χορηγείται από το YouTube ή την Google. Το YouTube είναι εμπορικό σήμα της Google LLC."
+  },
+  "fmtText": {
+    "message": "Κείμενο (τίτλος, URL)"
+  },
+  "fmtUrls": {
+    "message": "Μόνο URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (αναγνώστες RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (τύπου API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Η εξαγωγή είναι ελλιπής: λήφθηκαν $1 από $2 συνδρομές πριν από το τέλος της ροής. Δεν αντιγράφηκε τίποτα — δοκιμάστε ξανά."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Izvoznik pretplata za YouTube (neslužbeni)"
+  },
+  "appDescription": {
+    "message": "Izvezi pretplate na svoje YouTube kanale s poveznicama i URL-ovima. Neslužbeni."
+  },
+  "heading": {
+    "message": "Izvezi pretplate"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Kopiraj pretplate u međuspremnik"
+  },
+  "cancelButton": {
+    "message": "Odustani"
+  },
+  "cancelling": {
+    "message": "Otkazivanje…"
+  },
+  "copying": {
+    "message": "Kopiranje pretplata…"
+  },
+  "etaLeft": {
+    "message": "Preostalo ~$1 s"
+  },
+  "consequence": {
+    "message": "Otkazivanje odbacuje djelomični popis — ništa se ne kopira."
+  },
+  "copiedOne": {
+    "message": "$1 pretplata kopirana u međuspremnik."
+  },
+  "copiedOther": {
+    "message": "$1 pretplata kopirano u međuspremnik."
+  },
+  "cancelled": {
+    "message": "Otkazano — ništa nije kopirano."
+  },
+  "failedPrefix": {
+    "message": "Nije uspjelo: $1"
+  },
+  "notSignedInLead": {
+    "message": "Niste prijavljeni na YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Prijavite se na youtube.com u ovom pregledniku i pokušajte ponovno."
+  },
+  "srDeterminate": {
+    "message": "$1 od $2 pretplata, $3 posto."
+  },
+  "srIndeterminate": {
+    "message": "Preuzeto je $1 pretplata do sada."
+  },
+  "ariaCopying": {
+    "message": "Kopiranje pretplata"
+  },
+  "disclaimer": {
+    "message": "Neslužbeno. Nije povezan, odobren ni sponzoriran od strane YouTubea ili Googlea. YouTube je zaštitni znak tvrtke Google LLC."
+  },
+  "fmtText": {
+    "message": "Tekst (naslov, URL)"
+  },
+  "fmtUrls": {
+    "message": "Samo URL-ovi"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS čitači)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (nalik API-ju)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Izvoz je nepotpun: preuzeto je $1 od $2 pretplata prije završetka feeda. Ništa nije kopirano — pokušaj ponovno."
+  }
+}

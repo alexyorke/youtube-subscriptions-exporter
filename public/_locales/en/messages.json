@@ -1,0 +1,93 @@
+{
+  "appName": {
+    "message": "Subs Exporter for YouTube (Unofficial)",
+    "description": "Extension name in the toolbar and store listing. Keep the (Unofficial) suffix."
+  },
+  "appDescription": {
+    "message": "Export your YouTube channel subscriptions with links and channel URLs. Unofficial."
+  },
+  "heading": {
+    "message": "Export subscriptions"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Copy subscriptions to clipboard"
+  },
+  "cancelButton": {
+    "message": "Cancel"
+  },
+  "cancelling": {
+    "message": "Cancelling…"
+  },
+  "copying": {
+    "message": "Copying subscriptions…"
+  },
+  "etaLeft": {
+    "message": "~$1s left",
+    "description": "Estimated seconds remaining, e.g. ~42s left. $1 is a whole number of seconds."
+  },
+  "consequence": {
+    "message": "Cancelling discards the partial list — nothing is copied."
+  },
+  "copiedOne": {
+    "message": "Copied $1 subscription to the clipboard."
+  },
+  "copiedOther": {
+    "message": "Copied $1 subscriptions to the clipboard."
+  },
+  "cancelled": {
+    "message": "Cancelled — nothing was copied."
+  },
+  "failedPrefix": {
+    "message": "Failed: $1"
+  },
+  "notSignedInLead": {
+    "message": "Not signed in to YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Sign in to youtube.com in this browser, then try again."
+  },
+  "srDeterminate": {
+    "message": "$1 of $2 subscriptions, $3 percent.",
+    "description": "Screen-reader progress text. $1 fetched, $2 total, $3 percent."
+  },
+  "srIndeterminate": {
+    "message": "$1 subscriptions fetched so far."
+  },
+  "ariaCopying": {
+    "message": "Copying subscriptions"
+  },
+  "disclaimer": {
+    "message": "Unofficial. Not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC."
+  },
+  "fmtText": {
+    "message": "Text (title, URL)"
+  },
+  "fmtUrls": {
+    "message": "URLs only"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS readers)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API-like)"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Export incomplete: fetched $1 of $2 subscriptions before the feed ended. Nothing was copied — please retry.",
+    "description": "$1 fetched count, $2 expected total."
+  }
+}

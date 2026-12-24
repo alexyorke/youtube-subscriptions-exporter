@@ -1,7 +1,8 @@
 {
-  "name": "Subs Exporter for YouTube (Unofficial)",
+  "name": "__MSG_appName__",
   "version": "2.2.0",
-  "description": "Export your YouTube channel subscriptions with links and channel URLs. Unofficial.",
+  "description": "__MSG_appDescription__",
+  "default_locale": "en",
   "manifest_version": 3,
   "permissions": [
     "cookies",
@@ -23,8 +24,8 @@
     "https://*.youtube.com/*"
   ],
   "action": {
-    "default_title": "Subs Exporter for YouTube (Unofficial)",
+    "default_title": "__MSG_appName__",
     "default_icon": "icon.png",
-    "default_popup": "popup.html"
+    "default_popup": "index.html"
   }
 }

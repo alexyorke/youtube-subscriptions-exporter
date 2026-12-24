@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Abonnementexport voor YouTube (onofficieel)"
+  },
+  "appDescription": {
+    "message": "Exporteer je YouTube-kanaalabonnementen met links en URL’s. Onofficieel."
+  },
+  "heading": {
+    "message": "Abonnementen exporteren"
+  },
+  "formatLabel": {
+    "message": "Formaat"
+  },
+  "copyButton": {
+    "message": "Abonnementen naar klembord kopiëren"
+  },
+  "cancelButton": {
+    "message": "Annuleren"
+  },
+  "cancelling": {
+    "message": "Annuleren…"
+  },
+  "copying": {
+    "message": "Abonnementen kopiëren…"
+  },
+  "etaLeft": {
+    "message": "Nog ~$1 s"
+  },
+  "consequence": {
+    "message": "Annuleren verwijdert de gedeeltelijke lijst — er wordt niets gekopieerd."
+  },
+  "copiedOne": {
+    "message": "$1 abonnement naar klembord gekopieerd."
+  },
+  "copiedOther": {
+    "message": "$1 abonnementen naar klembord gekopieerd."
+  },
+  "cancelled": {
+    "message": "Geannuleerd — er is niets gekopieerd."
+  },
+  "failedPrefix": {
+    "message": "Mislukt: $1"
+  },
+  "notSignedInLead": {
+    "message": "Niet aangemeld bij YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Meld je in deze browser aan bij youtube.com en probeer het opnieuw."
+  },
+  "srDeterminate": {
+    "message": "$1 van $2 abonnementen, $3 procent."
+  },
+  "srIndeterminate": {
+    "message": "$1 abonnementen tot nu toe opgehaald."
+  },
+  "ariaCopying": {
+    "message": "Abonnementen kopiëren"
+  },
+  "disclaimer": {
+    "message": "Onofficieel. Niet gelieerd aan, goedgekeurd door of gesponsord door YouTube of Google. YouTube is een handelsmerk van Google LLC."
+  },
+  "fmtText": {
+    "message": "Tekst (titel, URL)"
+  },
+  "fmtUrls": {
+    "message": "Alleen URL’s"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-readers)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout-JSON (API-achtig)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Export onvolledig: $1 van $2 abonnementen opgehaald voordat de feed eindigde. Er is niets gekopieerd — probeer het opnieuw."
+  }
+}

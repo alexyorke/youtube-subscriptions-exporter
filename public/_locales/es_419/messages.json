@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Exportador de YouTube (no oficial)"
+  },
+  "appDescription": {
+    "message": "Exporta tus suscripciones de canales de YouTube con enlaces y URLs. No oficial."
+  },
+  "heading": {
+    "message": "Exportar suscripciones"
+  },
+  "formatLabel": {
+    "message": "Formato"
+  },
+  "copyButton": {
+    "message": "Copiar suscripciones al portapapeles"
+  },
+  "cancelButton": {
+    "message": "Cancelar"
+  },
+  "cancelling": {
+    "message": "Cancelando…"
+  },
+  "copying": {
+    "message": "Copiando suscripciones…"
+  },
+  "etaLeft": {
+    "message": "~$1 s restantes"
+  },
+  "consequence": {
+    "message": "Cancelar descarta la lista parcial: no se copia nada."
+  },
+  "copiedOne": {
+    "message": "$1 suscripción copiada al portapapeles."
+  },
+  "copiedOther": {
+    "message": "$1 suscripciones copiadas al portapapeles."
+  },
+  "cancelled": {
+    "message": "Cancelado — no se copió nada."
+  },
+  "failedPrefix": {
+    "message": "Error: $1"
+  },
+  "notSignedInLead": {
+    "message": "No has iniciado sesión en YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Inicia sesión en youtube.com en este navegador y vuelve a intentarlo."
+  },
+  "srDeterminate": {
+    "message": "$1 de $2 suscripciones, $3 por ciento."
+  },
+  "srIndeterminate": {
+    "message": "$1 suscripciones recuperadas hasta ahora."
+  },
+  "ariaCopying": {
+    "message": "Copiando suscripciones"
+  },
+  "disclaimer": {
+    "message": "No oficial. Sin afiliación, respaldo ni patrocinio de YouTube o Google. YouTube es una marca de Google LLC."
+  },
+  "fmtText": {
+    "message": "Texto (título, URL)"
+  },
+  "fmtUrls": {
+    "message": "Solo URLs"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (lectores RSS)"
+  },
+  "fmtTakeout": {
+    "message": "JSON de Takeout (tipo API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Exportación incompleta: se obtuvieron $1 de $2 suscripciones antes de que terminara el feed. No se copió nada: inténtalo de nuevo."
+  }
+}

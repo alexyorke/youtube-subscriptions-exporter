@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Prenumerationsexport (inofficiell)"
+  },
+  "appDescription": {
+    "message": "Exportera dina YouTube-kanalprenumerationer med länkar och URL:er. Inofficiell."
+  },
+  "heading": {
+    "message": "Exportera prenumerationer"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Kopiera prenumerationer till urklipp"
+  },
+  "cancelButton": {
+    "message": "Avbryt"
+  },
+  "cancelling": {
+    "message": "Avbryter…"
+  },
+  "copying": {
+    "message": "Kopierar prenumerationer…"
+  },
+  "etaLeft": {
+    "message": "~$1 s kvar"
+  },
+  "consequence": {
+    "message": "Att avbryta kasserar den partiella listan — inget kopieras."
+  },
+  "copiedOne": {
+    "message": "$1 prenumeration kopierad till urklipp."
+  },
+  "copiedOther": {
+    "message": "$1 prenumerationer kopierade till urklipp."
+  },
+  "cancelled": {
+    "message": "Avbrutet — inget kopierades."
+  },
+  "failedPrefix": {
+    "message": "Misslyckades: $1"
+  },
+  "notSignedInLead": {
+    "message": "Inte inloggad på YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Logga in på youtube.com i den här webbläsaren och försök igen."
+  },
+  "srDeterminate": {
+    "message": "$1 av $2 prenumerationer, $3 procent."
+  },
+  "srIndeterminate": {
+    "message": "$1 prenumerationer hämtade hittills."
+  },
+  "ariaCopying": {
+    "message": "Kopierar prenumerationer"
+  },
+  "disclaimer": {
+    "message": "Inofficiell. Inte ansluten till, godkänd av eller sponsrad av YouTube eller Google. YouTube är ett varumärke som tillhör Google LLC."
+  },
+  "fmtText": {
+    "message": "Text (titel, URL)"
+  },
+  "fmtUrls": {
+    "message": "Endast URL:er"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-läsare)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout-JSON (API-liknande)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Exporten är ofullständig: $1 av $2 prenumerationer hämtades innan flödet slutade. Inget kopierades — försök igen."
+  }
+}

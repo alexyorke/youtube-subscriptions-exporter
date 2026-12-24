@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube ఎగుమతిదారు (అధికారికం కానిది)"
+  },
+  "appDescription": {
+    "message": "లింక్‌లు మరియు URL లతో మీ YouTube ఛానెల్ సబ్‌స్క్రిప్షన్‌లను ఎగుమతి చేయండి. అధికారికం కానిది."
+  },
+  "heading": {
+    "message": "సబ్‌స్క్రిప్షన్‌లను ఎగుమతి చేయండి"
+  },
+  "formatLabel": {
+    "message": "ఆకృతి"
+  },
+  "copyButton": {
+    "message": "సబ్‌స్క్రిప్షన్‌లను క్లిప్‌బోర్డ్‌కు కాపీ చేయండి"
+  },
+  "cancelButton": {
+    "message": "రద్దు చేయండి"
+  },
+  "cancelling": {
+    "message": "రద్దు చేయబడుతోంది…"
+  },
+  "copying": {
+    "message": "సబ్‌స్క్రిప్షన్‌లు కాపీ చేయబడుతున్నాయి…"
+  },
+  "etaLeft": {
+    "message": "~$1 సెకనులు మిగిలి ఉన్నాయి"
+  },
+  "consequence": {
+    "message": "రద్దు చేయడం వల్ల పాక్షిక జాబితా విస్మరించబడుతుంది — ఏదీ కాపీ చేయబడదు."
+  },
+  "copiedOne": {
+    "message": "$1 సబ్‌స్క్రిప్షన్ క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది."
+  },
+  "copiedOther": {
+    "message": "$1 సబ్‌స్క్రిప్షన్‌లు క్లిప్‌బోర్డ్‌కు కాపీ చేయబడ్డాయి."
+  },
+  "cancelled": {
+    "message": "రద్దు చేయబడింది — ఏదీ కాపీ చేయబడలేదు."
+  },
+  "failedPrefix": {
+    "message": "విఫలమైంది: $1"
+  },
+  "notSignedInLead": {
+    "message": "మీరు YouTube లో సైన్ ఇన్ చేయలేదు."
+  },
+  "notSignedInBody": {
+    "message": "ఈ బ్రౌజర్‌లో youtube.com లో సైన్ ఇన్ చేసి మళ్లీ ప్రయత్నించండి."
+  },
+  "srDeterminate": {
+    "message": "$2 సబ్‌స్క్రిప్షన్‌లలో $1, $3 శాతం."
+  },
+  "srIndeterminate": {
+    "message": "ఇప్పటివరకు $1 సబ్‌స్క్రిప్షన్‌లు పొందబడ్డాయి."
+  },
+  "ariaCopying": {
+    "message": "సబ్‌స్క్రిప్షన్‌లు కాపీ చేయబడుతున్నాయి"
+  },
+  "disclaimer": {
+    "message": "అధికారికం కానిది. YouTube లేదా Google తో అనుబంధించబడలేదు, ఆమోదించబడలేదు లేదా స్పాన్సర్ చేయబడలేదు. YouTube అనేది Google LLC యొక్క ట్రేడ్‌మార్క్."
+  },
+  "fmtText": {
+    "message": "వచనం (శీర్షిక, URL)"
+  },
+  "fmtUrls": {
+    "message": "URL లు మాత్రమే"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS రీడర్‌లు)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API వంటిది)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "ఎగుమతి అసంపూర్ణం: ఫీడ్ ముగిసే ముందు $2 లో $1 సబ్‌స్క్రిప్షన్‌లు పొందబడ్డాయి. ఏదీ కాపీ చేయబడలేదు — దయచేసి మళ్లీ ప్రయత్నించండి."
+  }
+}
