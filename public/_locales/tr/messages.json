@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Yalnızca uzun biçimli videolar için YouTube belgelenmemiş UULF oynatma listesi beslemelerini kullanır. Bildirim olmadan çalışmayı durdurabilir ve Invidious UULF beslemelerini reddeder."
+  },
+  "importButton": {
+    "message": "Bunun yerine bir dosya içe aktarın"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML yer işaretleri veya düz bir liste — yerel olarak dönüştürülür, hiçbir şey yüklenmez."
+  },
+  "searchPlaceholder": {
+    "message": "Ad veya kullanıcı adına göre filtrele…"
+  },
+  "filterCount": {
+    "message": "$2 içinden $1 gösteriliyor"
+  },
+  "importedSummary": {
+    "message": "Bir dosyadan $1 kanal içe aktarıldı."
+  },
+  "importFailed": {
+    "message": "İçe aktarma başarısız oldu: $1"
+  },
+  "importErrorZip": {
+    "message": "Bu arşivde subscriptions.csv yok."
+  },
+  "importErrorUnsupported": {
+    "message": "Bu dosya türü henüz desteklenmiyor."
+  },
+  "importErrorEmpty": {
+    "message": "Bu dosyada kanal bulunamadı."
+  },
+  "diffSummary": {
+    "message": "Son dışa aktarmadan bu yana: +$1 eklendi, −$2 kaldırıldı."
+  },
+  "diffNone": {
+    "message": "Son dışa aktarmadan bu yana değişiklik yok."
   }
 }

@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Naudoja nedokumentuotus YouTube UULF grojaraščių srautus tik ilgiems vaizdo įrašams. Jie gali nustoti veikti be įspėjimo, o Invidious atmeta UULF srautus."
+  },
+  "importButton": {
+    "message": "Vietoj to importuokite failą"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML žymės arba paprastas sąrašas — konvertuojama vietoje, niekas neįkeliama."
+  },
+  "searchPlaceholder": {
+    "message": "Filtruoti pagal pavadinimą arba vardą…"
+  },
+  "filterCount": {
+    "message": "Rodoma $1 iš $2"
+  },
+  "importedSummary": {
+    "message": "Importuota $1 kanalų iš failo."
+  },
+  "importFailed": {
+    "message": "Importuoti nepavyko: $1"
+  },
+  "importErrorZip": {
+    "message": "Šiame archyve nėra subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Šis failo tipas dar nepalaikomas."
+  },
+  "importErrorEmpty": {
+    "message": "Šiame faile kanalų nerasta."
+  },
+  "diffSummary": {
+    "message": "Nuo paskutinio eksportavimo: pridėta +$1, pašalinta −$2."
+  },
+  "diffNone": {
+    "message": "Nuo paskutinio eksportavimo pakeitimų nėra."
   }
 }

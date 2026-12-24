@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Hutumia feed za orodha ya kucheza za UULF zisizoandikwa za YouTube kwa video ndefu pekee. Inaweza kuacha kufanya kazi bila ilani, na Invidious hukataa feed za UULF."
+  },
+  "importButton": {
+    "message": "Ingiza faili badala yake"
+  },
+  "importHint": {
+    "message": "Faili .zip za Takeout, CSV, JSON, OPML, alamisho za HTML au orodha rahisi — hubadilishwa kwenye kifaa, hakuna kinachopakiwa."
+  },
+  "searchPlaceholder": {
+    "message": "Chuja kwa jina au handle…"
+  },
+  "filterCount": {
+    "message": "$1 kati ya $2 zinaonyeshwa"
+  },
+  "importedSummary": {
+    "message": "Imeingiza channel $1 kutoka faili."
+  },
+  "importFailed": {
+    "message": "Kuingiza kumeshindwa: $1"
+  },
+  "importErrorZip": {
+    "message": "Kumbukumbu hiyo haina subscriptions.csv ndani yake."
+  },
+  "importErrorUnsupported": {
+    "message": "Aina hiyo ya faili bado haijaungwa mkono."
+  },
+  "importErrorEmpty": {
+    "message": "Hakuna channel iliyopatikana katika faili hiyo."
+  },
+  "diffSummary": {
+    "message": "Tangu uhamisho wa mwisho: +$1 vimeongezwa, −$2 vimeondolewa."
+  },
+  "diffNone": {
+    "message": "Hakuna mabadiliko tangu uhamisho wa mwisho."
   }
 }

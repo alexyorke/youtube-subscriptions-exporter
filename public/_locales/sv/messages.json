@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Använder YouTubes odokumenterade UULF-spellisteflöden endast för långa videor. Kan sluta fungera utan förvarning, och Invidious avvisar UULF-flöden."
+  },
+  "importButton": {
+    "message": "Importera en fil i stället"
+  },
+  "importHint": {
+    "message": "Takeout-.zip, CSV, JSON, OPML, HTML-bokmärken eller en vanlig lista — konverteras lokalt, ingenting laddas upp."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrera efter namn eller handle…"
+  },
+  "filterCount": {
+    "message": "$1 av $2 visas"
+  },
+  "importedSummary": {
+    "message": "Importerade $1 kanaler från en fil."
+  },
+  "importFailed": {
+    "message": "Importen misslyckades: $1"
+  },
+  "importErrorZip": {
+    "message": "Det arkivet innehåller ingen subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Den filtypen stöds ännu inte."
+  },
+  "importErrorEmpty": {
+    "message": "Inga kanaler hittades i den filen."
+  },
+  "diffSummary": {
+    "message": "Sedan senaste exporten: +$1 tillagda, −$2 borttagna."
+  },
+  "diffNone": {
+    "message": "Inga ändringar sedan senaste exporten."
   }
 }

@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Gumagamit ng hindi dokumentadong UULF playlist feed ng YouTube para lang sa mahahabang video. Maaari itong tumigil sa paggana nang walang abiso, at tinatanggihan ng Invidious ang mga UULF feed."
+  },
+  "importButton": {
+    "message": "Mag-import ng file sa halip"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML bookmarks o simpleng listahan — iko-convert nang lokal, walang ina-upload."
+  },
+  "searchPlaceholder": {
+    "message": "I-filter ayon sa pangalan o handle…"
+  },
+  "filterCount": {
+    "message": "$1 sa $2 ang ipinapakita"
+  },
+  "importedSummary": {
+    "message": "Nag-import ng $1 channel mula sa file."
+  },
+  "importFailed": {
+    "message": "Nabigo ang pag-import: $1"
+  },
+  "importErrorZip": {
+    "message": "Walang subscriptions.csv sa archive na iyon."
+  },
+  "importErrorUnsupported": {
+    "message": "Hindi pa suportado ang uri ng file na iyon."
+  },
+  "importErrorEmpty": {
+    "message": "Walang nahanap na channel sa file na iyon."
+  },
+  "diffSummary": {
+    "message": "Mula noong huling export: +$1 ang idinagdag, −$2 ang tinanggal."
+  },
+  "diffNone": {
+    "message": "Walang mga pagbabago mula noong huling export."
   }
 }

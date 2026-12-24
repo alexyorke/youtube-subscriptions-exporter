@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "దీర్ఘ వీడియోల కోసం మాత్రమే YouTube యొక్క నమోదు చేయని UULF ప్లేలిస్ట్ ఫీడ్‌లను ఉపయోగిస్తుంది. ఇది నోటీసు లేకుండా పని చేయడం ఆపవచ్చు, మరియు Invidious UULF ఫీడ్‌లను తిరస్కరిస్తుంది."
+  },
+  "importButton": {
+    "message": "దానికి బదులుగా ఫైల్‌ను దిగుమతి చేయండి"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML బుక్‌మార్క్‌లు లేదా సరళ జాబితా — స్థానికంగా మార్చబడుతుంది, ఏదీ అప్‌లోడ్ చేయబడదు."
+  },
+  "searchPlaceholder": {
+    "message": "పేరు లేదా హ్యాండిల్ ద్వారా ఫిల్టర్ చేయండి…"
+  },
+  "filterCount": {
+    "message": "$2లో $1 చూపబడుతోంది"
+  },
+  "importedSummary": {
+    "message": "ఫైల్ నుండి $1 ఛానెల్‌లు దిగుమతి చేయబడ్డాయి."
+  },
+  "importFailed": {
+    "message": "దిగుమతి విఫలమైంది: $1"
+  },
+  "importErrorZip": {
+    "message": "ఈ ఆర్కైవ్‌లో subscriptions.csv లేదు."
+  },
+  "importErrorUnsupported": {
+    "message": "ఈ ఫైల్ రకానికి ఇంకా మద్దతు లేదు."
+  },
+  "importErrorEmpty": {
+    "message": "ఈ ఫైల్‌లో ఛానెల్‌లు ఏవీ కనుగొనబడలేదు."
+  },
+  "diffSummary": {
+    "message": "చివరి ఎగుమతి తర్వాత: +$1 జోడించబడింది, −$2 తీసివేయబడింది."
+  },
+  "diffNone": {
+    "message": "చివరి ఎగుమతి తర్వాత మార్పులు ఏవీ లేవు."
   }
 }

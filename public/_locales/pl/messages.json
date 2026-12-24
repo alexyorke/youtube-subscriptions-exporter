@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Używa niedokumentowanych kanałów playlist UULF YouTube tylko dla długich filmów. Mogą przestać działać bez ostrzeżenia, a Invidious odrzuca kanały UULF."
+  },
+  "importButton": {
+    "message": "Zaimportuj plik zamiast tego"
+  },
+  "importHint": {
+    "message": "Archiwum Takeout .zip, CSV, JSON, OPML, zakładki HTML lub zwykła lista — przetwarzane lokalnie, nic nie jest wysyłane."
+  },
+  "searchPlaceholder": {
+    "message": "Filtruj po nazwie lub identyfikatorze…"
+  },
+  "filterCount": {
+    "message": "Wyświetlono $1 z $2"
+  },
+  "importedSummary": {
+    "message": "Zaimportowano $1 kanałów z pliku."
+  },
+  "importFailed": {
+    "message": "Import nie powiódł się: $1"
+  },
+  "importErrorZip": {
+    "message": "To archiwum nie zawiera pliku subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ten typ pliku nie jest jeszcze obsługiwany."
+  },
+  "importErrorEmpty": {
+    "message": "Nie znaleziono kanałów w tym pliku."
+  },
+  "diffSummary": {
+    "message": "Od ostatniego eksportu: +$1 dodanych, −$2 usuniętych."
+  },
+  "diffNone": {
+    "message": "Brak zmian od ostatniego eksportu."
   }
 }

@@ -51,6 +51,18 @@ export const EN_FALLBACK: Record<string, string> = {
   chunkWarningCsv: 'Note: Invidious imports at most $1 CSV rows at a time. This export has $2 subscriptions.',
   noShortsHint:
     "Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds.",
+  importButton: 'Import a file instead',
+  importHint:
+    'Takeout .zip, CSV, JSON, OPML, HTML bookmarks or a plain list — converted locally, nothing is uploaded.',
+  searchPlaceholder: 'Filter by name or handle…',
+  filterCount: '$1 of $2 shown',
+  importedSummary: 'Imported $1 channels from a file.',
+  importFailed: 'Import failed: $1',
+  importErrorZip: 'That archive has no subscriptions.csv in it.',
+  importErrorUnsupported: "That file type isn't supported yet.",
+  importErrorEmpty: 'No channels were found in that file.',
+  diffSummary: 'Since last export: +$1 added, −$2 removed.',
+  diffNone: 'No changes since the last export.',
 };
 
 export function t(key: string, subs?: string | string[]): string {

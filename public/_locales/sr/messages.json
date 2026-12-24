@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Користи недокументоване UULF фидове плејлиста услуге YouTube само за дугачке снимке. Могу престати да раде без упозорења, а Invidious одбија UULF фидове."
+  },
+  "importButton": {
+    "message": "Увезите датотеку уместо тога"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML обележивачи или обична листа — претвара се локално, ништа се не отпрема."
+  },
+  "searchPlaceholder": {
+    "message": "Филтрирајте по називу или корисничком имену…"
+  },
+  "filterCount": {
+    "message": "Приказано $1 од $2"
+  },
+  "importedSummary": {
+    "message": "Увезено $1 канала из датотеке."
+  },
+  "importFailed": {
+    "message": "Увоз није успео: $1"
+  },
+  "importErrorZip": {
+    "message": "Ова архива не садржи subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ова врста датотеке још није подржана."
+  },
+  "importErrorEmpty": {
+    "message": "У овој датотеци нису пронађени канали."
+  },
+  "diffSummary": {
+    "message": "Од последњег извоза: +$1 додато, −$2 уклоњено."
+  },
+  "diffNone": {
+    "message": "Нема промена од последњег извоза."
   }
 }

@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Käyttää YouTuben dokumentoimattomia UULF-soittolistas syötteitä vain pitkiin videoihin. Saattaa lakata toimimasta ilman varoitusta, ja Invidious hylkää UULF-syötteet."
+  },
+  "importButton": {
+    "message": "Tuo tiedosto sen sijaan"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML-kirjanmerkit tai tavallinen luettelo — muunnetaan paikallisesti, mitään ei ladata palvelimelle."
+  },
+  "searchPlaceholder": {
+    "message": "Suodata nimen tai käyttäjänimen mukaan…"
+  },
+  "filterCount": {
+    "message": "$1 / $2 näytetään"
+  },
+  "importedSummary": {
+    "message": "Tuotiin $1 kanavaa tiedostosta."
+  },
+  "importFailed": {
+    "message": "Tuonti epäonnistui: $1"
+  },
+  "importErrorZip": {
+    "message": "Arkistossa ei ole subscriptions.csv-tiedostoa."
+  },
+  "importErrorUnsupported": {
+    "message": "Tätä tiedostotyyppiä ei vielä tueta."
+  },
+  "importErrorEmpty": {
+    "message": "Tiedostosta ei löytynyt kanavia."
+  },
+  "diffSummary": {
+    "message": "Edellisestä viennistä lähtien: +$1 lisätty, −$2 poistettu."
+  },
+  "diffNone": {
+    "message": "Muutoksia edellisen viennin jälkeen ei ole."
   }
 }

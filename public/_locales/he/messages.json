@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "משתמש בפידי הפלייליסטים UULF הלא מתועדים של YouTube עבור סרטונים ארוכים בלבד. הפידים עלולים להפסיק לעבוד ללא הודעה מוקדמת, ו-Invidious דוחה פידי UULF."
+  },
+  "importButton": {
+    "message": "ייבוא קובץ במקום זאת"
+  },
+  "importHint": {
+    "message": "‎Takeout ‏‎.zip‎‏, ‏CSV‏, ‏JSON‏, ‏OPML‏, סימניות HTML או רשימה רגילה — מומר מקומית, לא מועלה שום דבר."
+  },
+  "searchPlaceholder": {
+    "message": "סינון לפי שם או ידית…"
+  },
+  "filterCount": {
+    "message": "מוצגים $1 מתוך $2"
+  },
+  "importedSummary": {
+    "message": "יובאו $1 ערוצים מקובץ."
+  },
+  "importFailed": {
+    "message": "הייבוא נכשל: $1"
+  },
+  "importErrorZip": {
+    "message": "בארכיון הזה אין subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "סוג הקובץ הזה עדיין לא נתמך."
+  },
+  "importErrorEmpty": {
+    "message": "לא נמצאו ערוצים בקובץ הזה."
+  },
+  "diffSummary": {
+    "message": "מאז הייצוא האחרון: נוספו ‎+$1‎, הוסרו ‎−$2‎."
+  },
+  "diffNone": {
+    "message": "אין שינויים מאז הייצוא האחרון."
   }
 }

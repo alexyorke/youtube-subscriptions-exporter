@@ -36,6 +36,21 @@ Available on the [Chrome Extension Webstore](https://chromewebstore.google.com/d
   `youtube-subscriptions.opml`, `newpipe-subscriptions.json`) and wait for
   the popup to report the count.
 
+## Importing and converting
+
+The quiet **Import a file instead** button under the main action converts
+lists from other tools locally, in the popup: Google Takeout `.zip`
+archives (any account language — the CSV is matched positionally, header
+text is never trusted), Takeout CSV/JSON, NewPipe JSON, Rich JSON, OPML,
+Netscape HTML bookmarks, and plain URL/TSV/@handle lists. The imported
+channels become the current result set — pick any export format (or filter
+by name/handle first) and copy or download as usual. Nothing is uploaded,
+and importing never subscribes or unsubscribes anything on any account.
+
+After a successful export the popup remembers that delivered list locally
+(channel IDs + titles) and reports `+N added, −M removed` on the next
+export compared with it.
+
 ## How it works
 
 Since v2.0.0 the exporter uses the same approach as yt-dlp's
@@ -135,6 +150,9 @@ OPML imports, Invidious CSV row limit) instead of silently truncating.
   only returns `.youtube.com` cookies (e.g. `SAPISID`) under a subdomain
   pattern; script injection itself is restricted to www.youtube.com tabs.
 - `clipboardWrite` — copy the exported list in the popup.
+- `storage` — remember your last successful export (channel IDs + titles
+  only, stored locally) so the popup can show added/removed counts since
+  then. Never transmitted anywhere.
 - `scripting` — inject the export engine into a youtube.com tab (MAIN
   world) and poll its progress/cancellation state.
 - `tabs` — find an existing loaded www.youtube.com tab (or create a

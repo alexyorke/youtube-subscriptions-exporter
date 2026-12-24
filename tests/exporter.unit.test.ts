@@ -627,6 +627,7 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.ok(!manifest.permissions.includes('alarms'));
   assert.ok(manifest.permissions.includes('scripting'));
   assert.ok(manifest.permissions.includes('tabs'));
+  assert.ok(manifest.permissions.includes('storage'));
   assert.equal(manifest.background, undefined);
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('google.com')));
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('127.0.0.1')));

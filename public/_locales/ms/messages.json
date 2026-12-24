@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Menggunakan suapan senarai main UULF YouTube yang tidak didokumenkan hanya untuk video panjang. Ia boleh berhenti berfungsi tanpa notis, dan Invidious menolak suapan UULF."
+  },
+  "importButton": {
+    "message": "Import fail sebaliknya"
+  },
+  "importHint": {
+    "message": "Fail .zip Takeout, CSV, JSON, OPML, penanda halaman HTML atau senarai biasa — ditukar secara setempat, tiada apa-apa yang dimuat naik."
+  },
+  "searchPlaceholder": {
+    "message": "Tapis mengikut nama atau handle…"
+  },
+  "filterCount": {
+    "message": "$1 daripada $2 dipaparkan"
+  },
+  "importedSummary": {
+    "message": "Berjaya mengimport $1 saluran daripada fail."
+  },
+  "importFailed": {
+    "message": "Import gagal: $1"
+  },
+  "importErrorZip": {
+    "message": "Arkib itu tiada subscriptions.csv di dalamnya."
+  },
+  "importErrorUnsupported": {
+    "message": "Jenis fail itu belum disokong."
+  },
+  "importErrorEmpty": {
+    "message": "Tiada saluran ditemui dalam fail itu."
+  },
+  "diffSummary": {
+    "message": "Sejak eksport terakhir: +$1 ditambah, −$2 dialih keluar."
+  },
+  "diffNone": {
+    "message": "Tiada perubahan sejak eksport terakhir."
   }
 }

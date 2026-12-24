@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "ใช้ฟีดเพลย์ลิสต์ UULF ของ YouTube ที่ไม่มีเอกสารประกอบสำหรับวิดีโอยาวเท่านั้น ฟีดนี้อาจหยุดทำงานโดยไม่มีการแจ้งเตือน และ Invidious จะปฏิเสธฟีด UULF"
+  },
+  "importButton": {
+    "message": "นำเข้าไฟล์แทน"
+  },
+  "importHint": {
+    "message": "ไฟล์ .zip จาก Takeout, CSV, JSON, OPML บุ๊กมาร์ก HTML หรือรายการธรรมดา — แปลงบนอุปกรณ์ ไม่มีการอัปโหลดใดๆ"
+  },
+  "searchPlaceholder": {
+    "message": "กรองตามชื่อหรือแฮนเดิล…"
+  },
+  "filterCount": {
+    "message": "แสดง $1 จาก $2 รายการ"
+  },
+  "importedSummary": {
+    "message": "นำเข้า $1 ช่องจากไฟล์แล้ว"
+  },
+  "importFailed": {
+    "message": "นำเข้าไม่สำเร็จ: $1"
+  },
+  "importErrorZip": {
+    "message": "ไฟล์เก็บถาวรนั้นไม่มี subscriptions.csv อยู่ข้างใน"
+  },
+  "importErrorUnsupported": {
+    "message": "ยังไม่รองรับประเภทไฟล์นั้น"
+  },
+  "importErrorEmpty": {
+    "message": "ไม่พบช่องใดในไฟล์นั้น"
+  },
+  "diffSummary": {
+    "message": "ตั้งแต่การส่งออกครั้งล่าสุด: เพิ่ม +$1, ลบ −$2"
+  },
+  "diffNone": {
+    "message": "ไม่มีการเปลี่ยนแปลงตั้งแต่การส่งออกครั้งล่าสุด"
   }
 }

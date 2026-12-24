@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Fa servir els feeds de llista de reproducció UULF no documentats de YouTube només per a vídeos llargs. Poden deixar de funcionar sense avís, i Invidious rebutja els feeds UULF."
+  },
+  "importButton": {
+    "message": "Importa un fitxer en lloc seu"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, marcadors d’HTML o una llista senzilla — es converteix localment, no es puja res."
+  },
+  "searchPlaceholder": {
+    "message": "Filtra per nom o identificador…"
+  },
+  "filterCount": {
+    "message": "Es mostren $1 de $2"
+  },
+  "importedSummary": {
+    "message": "S’han importat $1 canals des d’un fitxer."
+  },
+  "importFailed": {
+    "message": "La importació ha fallat: $1"
+  },
+  "importErrorZip": {
+    "message": "Aquest arxiu no conté cap subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Aquest tipus de fitxer encara no és compatible."
+  },
+  "importErrorEmpty": {
+    "message": "No s’ha trobat cap canal en aquest fitxer."
+  },
+  "diffSummary": {
+    "message": "Des de l’última exportació: +$1 afegits, −$2 eliminats."
+  },
+  "diffNone": {
+    "message": "Sense canvis des de l’última exportació."
   }
 }

@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "僅使用 YouTube 未公開的 UULF 播放清單訂閱源來取得長影片。它可能會無預告地失效，且 Invidious 會拒絕 UULF 訂閱源。"
+  },
+  "importButton": {
+    "message": "改為匯入檔案"
+  },
+  "importHint": {
+    "message": "Takeout .zip、CSV、JSON、OPML、HTML 書籤或純文字清單——在本機轉換，不會上傳任何內容。"
+  },
+  "searchPlaceholder": {
+    "message": "依名稱或使用者名稱篩選…"
+  },
+  "filterCount": {
+    "message": "已顯示 $1 個（共 $2 個）"
+  },
+  "importedSummary": {
+    "message": "已從檔案匯入 $1 個頻道。"
+  },
+  "importFailed": {
+    "message": "匯入失敗：$1"
+  },
+  "importErrorZip": {
+    "message": "該封存檔中沒有 subscriptions.csv 檔案。"
+  },
+  "importErrorUnsupported": {
+    "message": "尚不支援該檔案類型。"
+  },
+  "importErrorEmpty": {
+    "message": "在該檔案中未找到任何頻道。"
+  },
+  "diffSummary": {
+    "message": "自上次匯出以來：新增 +$1 個，移除 −$2 個。"
+  },
+  "diffNone": {
+    "message": "自上次匯出以來沒有變化。"
   }
 }

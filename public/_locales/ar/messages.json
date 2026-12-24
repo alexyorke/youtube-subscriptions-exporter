@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "يستخدم تغذيات قوائم تشغيل UULF غير الموثقة في YouTube لمقاطع الفيديو الطويلة فقط. قد يتوقف عن العمل دون إشعار، ويرفض Invidious تغذيات UULF."
+  },
+  "importButton": {
+    "message": "استيراد ملف بدلًا من ذلك"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, إشارات HTML المرجعية أو قائمة عادية — يتم تحويلها محليًا، ولا يتم تحميل أي شيء."
+  },
+  "searchPlaceholder": {
+    "message": "التصفية بالاسم أو المعرف…"
+  },
+  "filterCount": {
+    "message": "يتم عرض $1 من $2"
+  },
+  "importedSummary": {
+    "message": "تم استيراد $1 قناة من ملف."
+  },
+  "importFailed": {
+    "message": "فشل الاستيراد: $1"
+  },
+  "importErrorZip": {
+    "message": "لا يحتوي هذا الأرشيف على subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "هذا النوع من الملفات غير مدعوم بعد."
+  },
+  "importErrorEmpty": {
+    "message": "لم يتم العثور على أي قنوات في هذا الملف."
+  },
+  "diffSummary": {
+    "message": "منذ آخر تصدير: تمت إضافة +$1، وإزالة −$2."
+  },
+  "diffNone": {
+    "message": "لا توجد تغييرات منذ آخر تصدير."
   }
 }

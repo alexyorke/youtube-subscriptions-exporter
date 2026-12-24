@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Usa las fuentes de listas UULF no documentadas de YouTube solo para vídeos largos. Pueden dejar de funcionar sin previo aviso, e Invidious rechaza las fuentes UULF."
+  },
+  "importButton": {
+    "message": "Importar un archivo en su lugar"
+  },
+  "importHint": {
+    "message": "ZIP de Takeout, CSV, JSON, OPML, marcadores HTML o una lista sencilla: se convierte localmente, no se sube nada."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrar por nombre o usuario…"
+  },
+  "filterCount": {
+    "message": "$1 de $2 mostradas"
+  },
+  "importedSummary": {
+    "message": "Se importaron $1 canales desde un archivo."
+  },
+  "importFailed": {
+    "message": "Error al importar: $1"
+  },
+  "importErrorZip": {
+    "message": "Ese archivo no contiene subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ese tipo de archivo aún no es compatible."
+  },
+  "importErrorEmpty": {
+    "message": "No se encontraron canales en ese archivo."
+  },
+  "diffSummary": {
+    "message": "Desde la última exportación: +$1 añadidos, −$2 eliminados."
+  },
+  "diffNone": {
+    "message": "Sin cambios desde la última exportación."
   }
 }

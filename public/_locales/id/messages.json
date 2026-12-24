@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Menggunakan feed playlist UULF YouTube yang tidak terdokumentasi hanya untuk video panjang. Feed ini dapat berhenti bekerja tanpa pemberitahuan, dan Invidious menolak feed UULF."
+  },
+  "importButton": {
+    "message": "Impor file sebagai gantinya"
+  },
+  "importHint": {
+    "message": "File .zip Takeout, CSV, JSON, OPML, bookmark HTML, atau daftar teks biasa — dikonversi secara lokal, tidak ada yang diunggah."
+  },
+  "searchPlaceholder": {
+    "message": "Filter menurut nama atau handle…"
+  },
+  "filterCount": {
+    "message": "$1 dari $2 ditampilkan"
+  },
+  "importedSummary": {
+    "message": "Berhasil mengimpor $1 channel dari file."
+  },
+  "importFailed": {
+    "message": "Impor gagal: $1"
+  },
+  "importErrorZip": {
+    "message": "Arsip tersebut tidak berisi subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Jenis file tersebut belum didukung."
+  },
+  "importErrorEmpty": {
+    "message": "Tidak ditemukan channel di file tersebut."
+  },
+  "diffSummary": {
+    "message": "Sejak ekspor terakhir: +$1 ditambahkan, −$2 dihapus."
+  },
+  "diffNone": {
+    "message": "Tidak ada perubahan sejak ekspor terakhir."
   }
 }

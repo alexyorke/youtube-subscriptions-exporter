@@ -33,6 +33,17 @@ collected by the developer, not transmitted to the developer or any third
 party, not stored beyond the in-memory export operation, and not used for
 advertising or analytics.
 
+## Local storage (last-export snapshot)
+
+With your permission the extension stores a minimal copy of your last
+successful export — channel IDs and titles only — in the browser's local
+extension storage (`chrome.storage.local`) on your device. It is used to
+show how many channels were added or removed since that export. It is
+never transmitted anywhere, is overwritten on your next successful export,
+and is removed when you uninstall the extension or clear its storage.
+Imported files (Takeout archives, CSV/JSON/OPML/bookmark files or lists)
+are likewise processed only in memory on your device.
+
 ## Other permissions
 
 - `scripting` and `tabs` — to run the export inside a (loaded)

@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Uporablja nedokumentirane vire seznama predvajanja UULF na YouTubu samo za dolge videoposnetke. Lahko preneha delovati brez opozorila, Invidious pa zavrača vire UULF."
+  },
+  "importButton": {
+    "message": "Namesto tega uvozite datoteko"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML zaznamki ali navaden seznam — pretvorjeno lokalno, nič se ne nalaga."
+  },
+  "searchPlaceholder": {
+    "message": "Filtriraj po imenu ali ročici…"
+  },
+  "filterCount": {
+    "message": "Prikazanih $1 od $2"
+  },
+  "importedSummary": {
+    "message": "Uvoženih $1 kanalov iz datoteke."
+  },
+  "importFailed": {
+    "message": "Uvoz ni uspel: $1"
+  },
+  "importErrorZip": {
+    "message": "Ta arhiv ne vsebuje datoteke subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ta vrsta datoteke še ni podprta."
+  },
+  "importErrorEmpty": {
+    "message": "V tej datoteki ni bilo najdenih kanalov."
+  },
+  "diffSummary": {
+    "message": "Od zadnjega izvoza: +$1 dodanih, −$2 odstranjenih."
+  },
+  "diffNone": {
+    "message": "Od zadnjega izvoza ni sprememb."
   }
 }

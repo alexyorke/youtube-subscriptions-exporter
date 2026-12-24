@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Kasutab YouTube'i dokumenteerimata UULF esitusloendi vooge ainult pikkade videote jaoks. See võib ilma hoiatuseta töötamise lõpetada ja Invidious lükkab UULF-vood tagasi."
+  },
+  "importButton": {
+    "message": "Impordi selle asemel fail"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML-järjehoidjad või tavaline loend — teisendatakse kohalikult, midagi ei laadita üles."
+  },
+  "searchPlaceholder": {
+    "message": "Filtreeri nime või kasutajanime järgi…"
+  },
+  "filterCount": {
+    "message": "Kuvatakse $1 / $2-st"
+  },
+  "importedSummary": {
+    "message": "Imporditi $1 kanalit failist."
+  },
+  "importFailed": {
+    "message": "Import ebaõnnestus: $1"
+  },
+  "importErrorZip": {
+    "message": "Selles arhiivis pole faili subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Seda failitüüpi ei toetata veel."
+  },
+  "importErrorEmpty": {
+    "message": "Sellest failist ei leitud ühtegi kanalit."
+  },
+  "diffSummary": {
+    "message": "Alates viimasest ekspordist: lisatud +$1, eemaldatud −$2."
+  },
+  "diffNone": {
+    "message": "Viimasest ekspordist alates pole muudatusi."
   }
 }

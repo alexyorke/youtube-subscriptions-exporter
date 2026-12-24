@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "केवळ लांब व्हिडिओंसाठी YouTube च्या दस्तऐवज नसलेल्या UULF प्लेलिस्ट फीडचा वापर करते. ते सूचना न देता काम करणे थांबवू शकते, आणि Invidious UULF फीड नाकारते."
+  },
+  "importButton": {
+    "message": "त्याऐवजी फाइल आयात करा"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML बुकमार्क किंवा साधी यादी — स्थानिकरित्या रूपांतरित केले जाते, काहीही अपलोड होत नाही."
+  },
+  "searchPlaceholder": {
+    "message": "नाव किंवा हँडलने फिल्टर करा…"
+  },
+  "filterCount": {
+    "message": "$2 पैकी $1 दाखवले आहेत"
+  },
+  "importedSummary": {
+    "message": "फाइलमधून $1 वाहिन्या आयात केल्या."
+  },
+  "importFailed": {
+    "message": "आयात अयशस्वी: $1"
+  },
+  "importErrorZip": {
+    "message": "या संग्रहात subscriptions.csv नाही."
+  },
+  "importErrorUnsupported": {
+    "message": "या फाइल प्रकाराला अद्याप समर्थन नाही."
+  },
+  "importErrorEmpty": {
+    "message": "या फाइलमध्ये कोणतीही वाहिनी सापडली नाही."
+  },
+  "diffSummary": {
+    "message": "शेवटच्या निर्यातीनंतर: +$1 जोडले, −$2 काढले."
+  },
+  "diffNone": {
+    "message": "शेवटच्या निर्यातीनंतर कोणतेही बदल नाहीत."
   }
 }

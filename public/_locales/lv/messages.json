@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Tiek izmantotas YouTube nedokumentētās UULF atskaņošanas sarakstu plūsmas tikai garformāta videoklipiem. Tās var pārtraukt darboties bez brīdinājuma, un Invidious noraida UULF plūsmas."
+  },
+  "importButton": {
+    "message": "Importēt failu tā vietā"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML grāmatzīmes vai vienkāršs saraksts — tiek konvertēts lokāli, nekas netiek augšupielādēts."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrēt pēc nosaukuma vai roktura…"
+  },
+  "filterCount": {
+    "message": "Parādīts $1 no $2"
+  },
+  "importedSummary": {
+    "message": "Importēti $1 kanāli no faila."
+  },
+  "importFailed": {
+    "message": "Importēšana neizdevās: $1"
+  },
+  "importErrorZip": {
+    "message": "Šajā arhīvā nav subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Šis faila tips vēl netiek atbalstīts."
+  },
+  "importErrorEmpty": {
+    "message": "Šajā failā netika atrasts neviens kanāls."
+  },
+  "diffSummary": {
+    "message": "Kopš pēdējās eksporta reizes: pievienoti +$1, noņemti −$2."
+  },
+  "diffNone": {
+    "message": "Kopš pēdējās eksporta reizes izmaiņu nav."
   }
 }

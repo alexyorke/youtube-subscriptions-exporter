@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Usa os feeds de playlist UULF não documentados do YouTube apenas para vídeos longos. Eles podem parar de funcionar sem aviso, e o Invidious rejeita feeds UULF."
+  },
+  "importButton": {
+    "message": "Importar um arquivo em vez disso"
+  },
+  "importHint": {
+    "message": "ZIP do Takeout, CSV, JSON, OPML, marcadores HTML ou uma lista simples — convertido localmente, nada é enviado."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrar por nome ou handle…"
+  },
+  "filterCount": {
+    "message": "$1 de $2 exibidas"
+  },
+  "importedSummary": {
+    "message": "$1 canais importados de um arquivo."
+  },
+  "importFailed": {
+    "message": "Falha na importação: $1"
+  },
+  "importErrorZip": {
+    "message": "Esse arquivo não contém subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Esse tipo de arquivo ainda não é compatível."
+  },
+  "importErrorEmpty": {
+    "message": "Nenhum canal foi encontrado nesse arquivo."
+  },
+  "diffSummary": {
+    "message": "Desde a última exportação: +$1 adicionados, −$2 removidos."
+  },
+  "diffNone": {
+    "message": "Nenhuma alteração desde a última exportação."
   }
 }

@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "از خوراک‌های فهرست پخش UULF مستندنشدهٔ YouTube فقط برای ویدیوهای بلند استفاده می‌کند. ممکن است بدون اطلاع از کار بیفتد و Invidious خوراک‌های UULF را رد می‌کند."
+  },
+  "importButton": {
+    "message": "در عوض، یک فایل وارد کنید"
+  },
+  "importHint": {
+    "message": "Takeout .zip، CSV، JSON، OPML، نشانه‌های HTML یا یک فهرست ساده — به‌صورت محلی تبدیل می‌شود و هیچ چیزی بارگذاری نمی‌شود."
+  },
+  "searchPlaceholder": {
+    "message": "پالایش بر اساس نام یا شناسه…"
+  },
+  "filterCount": {
+    "message": "$1 از $2 نمایش داده شده است"
+  },
+  "importedSummary": {
+    "message": "$1 کانال از یک فایل وارد شد."
+  },
+  "importFailed": {
+    "message": "وارد کردن ناموفق بود: $1"
+  },
+  "importErrorZip": {
+    "message": "این بایگانی حاوی subscriptions.csv نیست."
+  },
+  "importErrorUnsupported": {
+    "message": "این نوع فایل هنوز پشتیبانی نمی‌شود."
+  },
+  "importErrorEmpty": {
+    "message": "در این فایل کانالی پیدا نشد."
+  },
+  "diffSummary": {
+    "message": "از زمان آخرین برون‌بری: +$1 اضافه شده، −$2 حذف شده است."
+  },
+  "diffNone": {
+    "message": "از زمان آخرین برون‌بری تغییری وجود ندارد."
   }
 }

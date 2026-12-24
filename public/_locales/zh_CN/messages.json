@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "仅使用 YouTube 未公开的 UULF 播放列表订阅源来获取长视频。它可能会无预告地失效，且 Invidious 会拒绝 UULF 订阅源。"
+  },
+  "importButton": {
+    "message": "改为导入文件"
+  },
+  "importHint": {
+    "message": "Takeout .zip、CSV、JSON、OPML、HTML 书签或纯文本列表——在本地转换，不会上传任何内容。"
+  },
+  "searchPlaceholder": {
+    "message": "按名称或用户名筛选…"
+  },
+  "filterCount": {
+    "message": "已显示 $1 个（共 $2 个）"
+  },
+  "importedSummary": {
+    "message": "已从文件中导入 $1 个频道。"
+  },
+  "importFailed": {
+    "message": "导入失败：$1"
+  },
+  "importErrorZip": {
+    "message": "该压缩包中没有 subscriptions.csv 文件。"
+  },
+  "importErrorUnsupported": {
+    "message": "暂不支持该文件类型。"
+  },
+  "importErrorEmpty": {
+    "message": "在该文件中未找到任何频道。"
+  },
+  "diffSummary": {
+    "message": "自上次导出以来：新增 +$1 个，移除 −$2 个。"
+  },
+  "diffNone": {
+    "message": "自上次导出以来没有变化。"
   }
 }

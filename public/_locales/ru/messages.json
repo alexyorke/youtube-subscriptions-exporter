@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Использует недокументированные ленты плейлистов UULF YouTube только для длинных видео. Они могут перестать работать без предупреждения, а Invidious отклоняет ленты UULF."
+  },
+  "importButton": {
+    "message": "Импортировать файл вместо этого"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, закладки HTML или обычный список — преобразуется локально, ничего не загружается."
+  },
+  "searchPlaceholder": {
+    "message": "Фильтр по имени или идентификатору…"
+  },
+  "filterCount": {
+    "message": "Показано $1 из $2"
+  },
+  "importedSummary": {
+    "message": "Импортировано $1 каналов из файла."
+  },
+  "importFailed": {
+    "message": "Импорт не удался: $1"
+  },
+  "importErrorZip": {
+    "message": "В этом архиве нет файла subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Этот тип файла пока не поддерживается."
+  },
+  "importErrorEmpty": {
+    "message": "В этом файле не найдено каналов."
+  },
+  "diffSummary": {
+    "message": "С последнего экспорта: добавлено +$1, удалено −$2."
+  },
+  "diffNone": {
+    "message": "С последнего экспорта изменений нет."
   }
 }

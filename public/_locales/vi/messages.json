@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Chỉ sử dụng nguồn cấp danh sách phát UULF chưa được ghi chép của YouTube cho video dài. Tính năng này có thể ngừng hoạt động mà không báo trước, và Invidious từ chối nguồn cấp UULF."
+  },
+  "importButton": {
+    "message": "Thay vào đó, hãy nhập tệp"
+  },
+  "importHint": {
+    "message": "Tệp .zip từ Takeout, CSV, JSON, OPML, dấu trang HTML hoặc danh sách thuần — được chuyển đổi cục bộ, không tải lên bất cứ thứ gì."
+  },
+  "searchPlaceholder": {
+    "message": "Lọc theo tên hoặc handle…"
+  },
+  "filterCount": {
+    "message": "Hiển thị $1 trong $2"
+  },
+  "importedSummary": {
+    "message": "Đã nhập $1 kênh từ một tệp."
+  },
+  "importFailed": {
+    "message": "Nhập thất bại: $1"
+  },
+  "importErrorZip": {
+    "message": "Tệp lưu trữ đó không chứa subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Loại tệp đó chưa được hỗ trợ."
+  },
+  "importErrorEmpty": {
+    "message": "Không tìm thấy kênh nào trong tệp đó."
+  },
+  "diffSummary": {
+    "message": "Kể từ lần xuất trước: đã thêm +$1, đã xóa −$2."
+  },
+  "diffNone": {
+    "message": "Không có thay đổi nào kể từ lần xuất trước."
   }
 }

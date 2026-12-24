@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Bruger YouTubes udokumenterede UULF-playlistfeeds kun til lange videoer. Kan holde op med at virke uden varsel, og Invidious afviser UULF-feeds."
+  },
+  "importButton": {
+    "message": "Importer i stedet en fil"
+  },
+  "importHint": {
+    "message": "Takeout-.zip, CSV, JSON, OPML, HTML-bogmærker eller en almindelig liste — konverteres lokalt, intet uploades."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrer efter navn eller handle…"
+  },
+  "filterCount": {
+    "message": "$1 af $2 vises"
+  },
+  "importedSummary": {
+    "message": "Importerede $1 kanaler fra en fil."
+  },
+  "importFailed": {
+    "message": "Import mislykkedes: $1"
+  },
+  "importErrorZip": {
+    "message": "Det arkiv indeholder ingen subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Den filtype understøttes endnu ikke."
+  },
+  "importErrorEmpty": {
+    "message": "Der blev ikke fundet nogen kanaler i den fil."
+  },
+  "diffSummary": {
+    "message": "Siden sidste eksport: +$1 tilføjet, −$2 fjernet."
+  },
+  "diffNone": {
+    "message": "Ingen ændringer siden sidste eksport."
   }
 }

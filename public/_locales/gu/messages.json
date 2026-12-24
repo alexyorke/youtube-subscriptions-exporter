@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "ફક્ત લાંબા વિડિયો માટે YouTube ના અદસ્તાવેજીકૃત UULF પ્લેલિસ્ટ ફીડ વાપરે છે. તે સૂચના વિના કામ કરવાનું બંધ કરી શકે છે, અને Invidious UULF ફીડ નકારે છે."
+  },
+  "importButton": {
+    "message": "તેના બદલે ફાઇલ આયાત કરો"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML બુકમાર્ક્સ અથવા સાદી યાદી — સ્થાનિક રીતે રૂપાંતર થાય છે, કશું અપલોડ થતું નથી."
+  },
+  "searchPlaceholder": {
+    "message": "નામ અથવા હેન્ડલથી ફિલ્ટર કરો…"
+  },
+  "filterCount": {
+    "message": "$2 માંથી $1 બતાવવામાં આવ્યા છે"
+  },
+  "importedSummary": {
+    "message": "ફાઇલમાંથી $1 ચેનલ આયાત કરવામાં આવી."
+  },
+  "importFailed": {
+    "message": "આયાત નિષ્ફળ: $1"
+  },
+  "importErrorZip": {
+    "message": "આ આર્કાઇવમાં subscriptions.csv નથી."
+  },
+  "importErrorUnsupported": {
+    "message": "આ ફાઇલ પ્રકાર હજુ સમર્થિત નથી."
+  },
+  "importErrorEmpty": {
+    "message": "આ ફાઇલમાં કોઈ ચેનલ મળી નથી."
+  },
+  "diffSummary": {
+    "message": "છેલ્લા નિકાસ પછી: +$1 ઉમેર્યા, −$2 દૂર કર્યા."
+  },
+  "diffNone": {
+    "message": "છેલ્લા નિકાસ પછી કોઈ ફેરફાર નથી."
   }
 }

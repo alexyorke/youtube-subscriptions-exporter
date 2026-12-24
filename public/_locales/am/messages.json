@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "ይፋዊ ያልሆነ የ YouTube የ UULF የፕሌይሊስት feedዎችን ለረጅም ቪዲዮዎች ብቻ ይጠቀማል። ያለማስጠንቅቂያ መሥራቱ ሊቆም ይችላል፣ Invidious ደግሞ የ UULF feedዎችን ውድቅ ያደርጋል።"
+  },
+  "importButton": {
+    "message": "በምትኩ ፋይል ያስገቡ"
+  },
+  "importHint": {
+    "message": "የ Takeout .zip፣ CSV፣ JSON፣ OPML፣ የHTML ዕልባቶች ወይም ቀላል ዝርዝር — በዚህ መሣሪያ ላይ ይቀየራል፣ ምንም ነገር አይላክም።"
+  },
+  "searchPlaceholder": {
+    "message": "በስም ወይም በhandle ያጣሩ…"
+  },
+  "filterCount": {
+    "message": "$1 ከ $2 ታይቷል"
+  },
+  "importedSummary": {
+    "message": "$1 ቻናሎች ከፋይሉ ተገብተዋል።"
+  },
+  "importFailed": {
+    "message": "ማስገባት አልተሳካም፦ $1"
+  },
+  "importErrorZip": {
+    "message": "በዚያ ማህደር ውስጥ subscriptions.csv የለም።"
+  },
+  "importErrorUnsupported": {
+    "message": "ዚያ የፋይል አይነት ገና አይደገፍም።"
+  },
+  "importErrorEmpty": {
+    "message": "በዚያ ፋይል ውስጥ ምንም ቻናል አልተገኘም።"
+  },
+  "diffSummary": {
+    "message": "ከመጨረሻው መላክ ጀምሮ፦ +$1 ተጨምሯል፣ −$2 ተወግዷል።"
+  },
+  "diffNone": {
+    "message": "ከመጨረሻው መላክ ጀምሮ ምንም ለውጥ የለም።"
   }
 }

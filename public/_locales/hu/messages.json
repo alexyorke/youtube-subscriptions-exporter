@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "A YouTube nem dokumentált UULF-lejátszási-lista feedjeit használja csak hosszú videókhoz. Figyelmeztetés nélkül leállhat, az Invidious pedig elutasítja a UULF-feedeket."
+  },
+  "importButton": {
+    "message": "Fájl importálása helyette"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML-könyvjelzők vagy egyszerű lista — helyben átalakítva, semmi sem töltődik fel."
+  },
+  "searchPlaceholder": {
+    "message": "Szűrés név vagy felhasználónév alapján…"
+  },
+  "filterCount": {
+    "message": "Megjelenítve: $1 / $2"
+  },
+  "importedSummary": {
+    "message": "$1 csatorna importálva fájlból."
+  },
+  "importFailed": {
+    "message": "Importálás sikertelen: $1"
+  },
+  "importErrorZip": {
+    "message": "Ebben az archívumban nincs subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ez a fájltípus még nem támogatott."
+  },
+  "importErrorEmpty": {
+    "message": "Nem találhatók csatornák ebben a fájlban."
+  },
+  "diffSummary": {
+    "message": "Az utolsó exportálás óta: +$1 hozzáadva, −$2 eltávolítva."
+  },
+  "diffNone": {
+    "message": "Nincs változás az utolsó exportálás óta."
   }
 }

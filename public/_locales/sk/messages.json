@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Používa nedokumentované feedy playlistov UULF služby YouTube iba pre dlhé videá. Môžu bez upozornenia prestat fungovať a Invidious feedy UULF odmieta."
+  },
+  "importButton": {
+    "message": "Importovať namiesto toho súbor"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, záložky HTML alebo obyčajný zoznam — prevedie sa lokálne, nič sa nenahráva."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrovať podľa názvu alebo používateľského mena…"
+  },
+  "filterCount": {
+    "message": "Zobrazené $1 z $2"
+  },
+  "importedSummary": {
+    "message": "Zo súboru bolo importovaných $1 kanálov."
+  },
+  "importFailed": {
+    "message": "Import zlyhal: $1"
+  },
+  "importErrorZip": {
+    "message": "Tento archív neobsahuje subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Tento typ súboru zatiaľ nie je podporovaný."
+  },
+  "importErrorEmpty": {
+    "message": "V tomto súbore sa nenašli žiadne kanály."
+  },
+  "diffSummary": {
+    "message": "Od posledného exportu: +$1 pridaných, −$2 odstránených."
+  },
+  "diffNone": {
+    "message": "Od posledného exportu žiadne zmeny."
   }
 }

@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds."
+  },
+  "importButton": {
+    "message": "Import a file instead"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML bookmarks or a plain list — converted locally, nothing is uploaded."
+  },
+  "searchPlaceholder": {
+    "message": "Filter by name or handle…"
+  },
+  "filterCount": {
+    "message": "$1 of $2 shown"
+  },
+  "importedSummary": {
+    "message": "Imported $1 channels from a file."
+  },
+  "importFailed": {
+    "message": "Import failed: $1"
+  },
+  "importErrorZip": {
+    "message": "That archive has no subscriptions.csv in it."
+  },
+  "importErrorUnsupported": {
+    "message": "That file type isn't supported yet."
+  },
+  "importErrorEmpty": {
+    "message": "No channels were found in that file."
+  },
+  "diffSummary": {
+    "message": "Since last export: +$1 added, −$2 removed."
+  },
+  "diffNone": {
+    "message": "No changes since the last export."
   }
 }

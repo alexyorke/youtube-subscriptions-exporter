@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
   exportInYouTubePage,
   exportSubscriptions,
@@ -23,7 +23,16 @@ import {
   type CookieLike,
   type ProgressPayload,
 } from '../exporter';
+import {
+  diffChannels,
+  filterChannels,
+  importChannels,
+  makeSnapshot,
+  type SnapshotChannel,
+} from '../importer';
 import { initI18n, t } from '../i18n';
+
+const SNAPSHOT_KEY = 'yse:lastExport:v1';
 
 const FORMATTERS: Record<string, (channels: Channel[]) => string> = {
   text: formatSubscriptionsText,
@@ -132,6 +141,44 @@ export default function App() {
   const [plainText, setPlainText] = useState<string | null>(null);
   const cancelRequestedRef = useRef(false);
   const runningRef = useRef(false);
+  const [resultChannels, setResultChannels] = useState<Channel[] | null>(null);
+  const resultChannelsRef = useRef<Channel[] | null>(null);
+  const [filterQuery, setFilterQuery] = useState('');
+  const priorSnapshotRef = useRef<SnapshotChannel[] | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const filteredChannels = useMemo(
+    () => (resultChannels ? filterChannels(resultChannels, filterQuery) : null),
+    [resultChannels, filterQuery],
+  );
+
+  const setResult = (channels: Channel[] | null) => {
+    resultChannelsRef.current = channels;
+    setResultChannels(channels);
+  };
+
+  const diffSuffix = (list: Channel[]): string => {
+    const prior = priorSnapshotRef.current;
+    if (!prior) return '';
+    const d = diffChannels(prior, list);
+    return (
+      ' ' +
+      (d.added || d.removed
+        ? t('diffSummary', [String(d.added), String(d.removed)])
+        : t('diffNone'))
+    );
+  };
+
+  const saveSnapshot = async (list: Channel[]): Promise<void> => {
+    try {
+      const snap = makeSnapshot(list);
+      await chrome.storage?.local.set({
+        [SNAPSHOT_KEY]: { v: 1, savedAt: new Date().toISOString(), channels: snap },
+      });
+      priorSnapshotRef.current = snap;
+    } catch {
+      /* storage unavailable (preview): diff simply stays unavailable */
+    }
+  };
 
   const updateProgress = (p: ProgressPayload) => {
     if (p.totalSubscriptions != null && p.totalSubscriptions > 0) {
@@ -157,6 +204,17 @@ export default function App() {
     let cancelled = false;
     (async () => {
       try {
+        if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+          const stored = (await chrome.storage.local.get(SNAPSHOT_KEY)) as Record<string, any>;
+          const val = stored?.[SNAPSHOT_KEY];
+          if (!cancelled && val && Array.isArray(val.channels)) {
+            priorSnapshotRef.current = val.channels as SnapshotChannel[];
+          }
+        }
+      } catch {
+        /* no snapshot available; diff line is skipped */
+      }
+      try {
         if (typeof chrome === 'undefined' || !chrome.cookies?.getAll) return;
         const cookies = (await chrome.cookies.getAll({
           url: 'https://www.youtube.com/',
@@ -171,7 +229,48 @@ export default function App() {
     };
   }, []);
 
+  const deliver = async (list: Channel[]): Promise<void> => {
+    const formatName = FORMATTERS[format] ? format : 'text';
+    const text = FORMATTERS[formatName](list);
+    const download = DOWNLOAD_FILES[formatName];
+    if (download) {
+      downloadTextFile(text, download.filename, download.mime);
+    } else {
+      await copyToClipboard(text);
+    }
+    setProgress(null);
+    const count = String(list.length);
+    let message = download
+      ? list.length === 1
+        ? t('savedOne', [count, download.filename])
+        : t('savedOther', [count, download.filename])
+      : list.length === 1
+        ? t('copiedOne', [count])
+        : t('copiedOther', [count]);
+    // Downstream import ceilings worth surfacing instead of silent truncation.
+    if ((formatName === 'opml' || formatName === 'opml-noshorts') && list.length > 100) {
+      message += ' ' + t('chunkWarningOpml', ['100', count]);
+    }
+    if ((formatName === 'csv' || formatName === 'csv-extended') && list.length > 1200) {
+      message += ' ' + t('chunkWarningCsv', ['1,200', count]);
+    }
+    message += diffSuffix(list);
+    setPlainText(message);
+    await saveSnapshot(list);
+  };
+
   const runExport = async () => {
+    // Retained list (fetched earlier this popup session or imported):
+    // export the current filtered subset without refetching.
+    if (resultChannelsRef.current) {
+      setPlainText(null);
+      try {
+        await deliver(filterChannels(resultChannelsRef.current, filterQuery));
+      } catch (e) {
+        setPlainText(t('failedPrefix', [(e as { message?: string })?.message || String(e)]));
+      }
+      return;
+    }
     cancelRequestedRef.current = false;
     setSignedOut(false);
     setPlainText(null);
@@ -202,31 +301,9 @@ export default function App() {
           shouldCancel: () => cancelRequestedRef.current,
         });
       }
-      const formatName = FORMATTERS[format] ? format : 'text';
-      const text = FORMATTERS[formatName](subscriptions);
-      const download = DOWNLOAD_FILES[formatName];
-      if (download) {
-        downloadTextFile(text, download.filename, download.mime);
-      } else {
-        await copyToClipboard(text);
-      }
-      setProgress(null);
-      const count = String(subscriptions.length);
-      let message = download
-        ? subscriptions.length === 1
-          ? t('savedOne', [count, download.filename])
-          : t('savedOther', [count, download.filename])
-        : subscriptions.length === 1
-          ? t('copiedOne', [count])
-          : t('copiedOther', [count]);
-      // Downstream import ceilings worth surfacing instead of silent truncation.
-      if ((formatName === 'opml' || formatName === 'opml-noshorts') && subscriptions.length > 100) {
-        message += ' ' + t('chunkWarningOpml', ['100', count]);
-      }
-      if ((formatName === 'csv' || formatName === 'csv-extended') && subscriptions.length > 1200) {
-        message += ' ' + t('chunkWarningCsv', ['1,200', count]);
-      }
-      setPlainText(message);
+      resultChannelsRef.current = subscriptions;
+      setResultChannels(subscriptions);
+      await deliver(filterChannels(subscriptions, filterQuery));
     } catch (e) {
       setProgress(null);
       const message = (e as { message?: string })?.message || String(e);
@@ -244,6 +321,33 @@ export default function App() {
       setRunning(false);
       runningRef.current = false;
       setCancelling(false);
+    }
+  };
+
+  const onImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setSignedOut(false);
+    setPlainText(null);
+    setProgress(null);
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const { channels } = importChannels({ filename: file.name, bytes });
+      setResult(channels);
+      setFilterQuery('');
+      setPlainText(t('importedSummary', [String(channels.length)]) + diffSuffix(channels));
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      setPlainText(
+        code === 'IMPORT_NO_CSV_IN_ZIP'
+          ? t('importErrorZip')
+          : code === 'IMPORT_EMPTY'
+            ? t('importErrorEmpty')
+            : code === 'IMPORT_UNSUPPORTED'
+              ? t('importErrorUnsupported')
+              : t('importFailed', [(err as Error)?.message || String(err)]),
+      );
     }
   };
 
@@ -275,6 +379,24 @@ export default function App() {
           </option>
         ))}
       </select>
+      {resultChannels && filteredChannels && (
+        <div className="filter-row">
+          <label className="vh" htmlFor="filter">
+            {t('searchPlaceholder')}
+          </label>
+          <input
+            id="filter"
+            type="search"
+            placeholder={t('searchPlaceholder')}
+            value={filterQuery}
+            disabled={running}
+            onChange={(e) => setFilterQuery(e.target.value)}
+          />
+          <span className="filter-count">
+            {t('filterCount', [String(filteredChannels.length), String(resultChannels.length)])}
+          </span>
+        </div>
+      )}
       <button
         id="copy"
         type="button"
@@ -285,6 +407,22 @@ export default function App() {
       >
         {running ? t('cancelButton') : DOWNLOAD_FILES[format] ? t('downloadButton') : t('copyButton')}
       </button>
+      <button
+        type="button"
+        className="quiet"
+        disabled={running}
+        onClick={() => fileInputRef.current?.click()}
+      >
+        {t('importButton')}
+      </button>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".zip,.csv,.json,.opml,.html,.txt"
+        hidden
+        onChange={onImportFile}
+      />
+      <div className="hint">{t('importHint')}</div>
       <div
         id="status"
         className={progress ? 'status is-progress' : 'status'}

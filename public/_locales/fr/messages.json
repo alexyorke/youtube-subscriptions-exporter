@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Utilise les flux de playlist UULF non documentés de YouTube pour les vidéos longues uniquement. Peut cesser de fonctionner sans préavis, et Invidious refuse les flux UULF."
+  },
+  "importButton": {
+    "message": "Importer plutôt un fichier"
+  },
+  "importHint": {
+    "message": "ZIP Takeout, CSV, JSON, OPML, signets HTML ou liste simple — converti localement, rien n’est envoyé."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrer par nom ou handle…"
+  },
+  "filterCount": {
+    "message": "$1 sur $2 affichés"
+  },
+  "importedSummary": {
+    "message": "$1 chaînes importées depuis un fichier."
+  },
+  "importFailed": {
+    "message": "Échec de l’import : $1"
+  },
+  "importErrorZip": {
+    "message": "Cette archive ne contient pas de subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ce type de fichier n’est pas encore pris en charge."
+  },
+  "importErrorEmpty": {
+    "message": "Aucune chaîne n’a été trouvée dans ce fichier."
+  },
+  "diffSummary": {
+    "message": "Depuis le dernier export : +$1 ajouté(s), −$2 retiré(s)."
+  },
+  "diffNone": {
+    "message": "Aucun changement depuis le dernier export."
   }
 }

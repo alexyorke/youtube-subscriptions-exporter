@@ -9,7 +9,8 @@
     "clipboardWrite",
     "declarativeNetRequest",
     "scripting",
-    "tabs"
+    "tabs",
+    "storage"
   ],
   "declarative_net_request": {
     "rule_resources": [

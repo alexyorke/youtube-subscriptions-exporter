@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Gebruikt YouTube's ongedocumenteerde UULF-playlistfeeds alleen voor lange video's. Kan zonder waarschuwing stoppen met werken, en Invidious weigert UULF-feeds."
+  },
+  "importButton": {
+    "message": "Importeer in plaats daarvan een bestand"
+  },
+  "importHint": {
+    "message": "Takeout-.zip, CSV, JSON, OPML, HTML-bladwijzers of een gewone lijst — lokaal geconverteerd, er wordt niets geüpload."
+  },
+  "searchPlaceholder": {
+    "message": "Filter op naam of handle…"
+  },
+  "filterCount": {
+    "message": "$1 van $2 weergegeven"
+  },
+  "importedSummary": {
+    "message": "$1 kanalen geïmporteerd uit een bestand."
+  },
+  "importFailed": {
+    "message": "Import mislukt: $1"
+  },
+  "importErrorZip": {
+    "message": "Dat archief bevat geen subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Dat bestandstype wordt nog niet ondersteund."
+  },
+  "importErrorEmpty": {
+    "message": "Er zijn geen kanalen gevonden in dat bestand."
+  },
+  "diffSummary": {
+    "message": "Sinds de laatste export: +$1 toegevoegd, −$2 verwijderd."
+  },
+  "diffNone": {
+    "message": "Geen wijzigingen sinds de laatste export."
   }
 }

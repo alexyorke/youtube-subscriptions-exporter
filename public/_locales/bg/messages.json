@@ -127,5 +127,38 @@
   },
   "noShortsHint": {
     "message": "Използва недокументираните плейлист емисии UULF на YouTube само за дълги видеоклипове. Може да спрат да работят без предизвестие, а Invidious отхвърля UULF емисиите."
+  },
+  "importButton": {
+    "message": "Импортирайте файл вместо това"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML отметки или обикновен списък — преобразува се локално, нищо не се качва."
+  },
+  "searchPlaceholder": {
+    "message": "Филтрирайте по име или потребителско име…"
+  },
+  "filterCount": {
+    "message": "Показани $1 от $2"
+  },
+  "importedSummary": {
+    "message": "Импортирани $1 канала от файл."
+  },
+  "importFailed": {
+    "message": "Импортът се провали: $1"
+  },
+  "importErrorZip": {
+    "message": "Този архив не съдържа subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Този тип файл все още не се поддържа."
+  },
+  "importErrorEmpty": {
+    "message": "В този файл не са намерени канали."
+  },
+  "diffSummary": {
+    "message": "От последния експорт: +$1 добавени, −$2 премахнати."
+  },
+  "diffNone": {
+    "message": "Няма промени от последния експорт."
   }
 }
