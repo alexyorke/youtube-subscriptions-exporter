@@ -3,6 +3,18 @@ name: Release
 "on":
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag name for the zip (dry-run default is a dev label)"
+        required: true
+        default: "v2.2.0-dev"
+        type: string
+      dry_run:
+        description: "Build and verify only; do not publish a GitHub Release"
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -23,11 +35,21 @@ jobs:
       - name: Build extension (Vite)
         run: npm run build
       - name: Build extension zip (manifest at zip root)
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           cd build
-          zip -r "../youtube-subscriptions-exporter-${GITHUB_REF_NAME}.zip" .
-          unzip -l "../youtube-subscriptions-exporter-${GITHUB_REF_NAME}.zip"
-      - uses: softprops/action-gh-release@v2
+          zip -r "../youtube-subscriptions-exporter-${RELEASE_TAG}.zip" .
+          unzip -l "../youtube-subscriptions-exporter-${RELEASE_TAG}.zip"
+      - name: Upload zip artifact
+        uses: actions/upload-artifact@v4
         with:
-          files: youtube-subscriptions-exporter-${{ github.ref_name }}.zip
+          name: youtube-subscriptions-exporter-${{ inputs.tag || github.ref_name }}.zip
+          path: youtube-subscriptions-exporter-${{ inputs.tag || github.ref_name }}.zip
+          if-no-files-found: error
+      - uses: softprops/action-gh-release@v2
+        if: ${{ inputs.dry_run != true }}
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: youtube-subscriptions-exporter-${{ inputs.tag || github.ref_name }}.zip
           generate_release_notes: true

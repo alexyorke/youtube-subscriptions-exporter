@@ -2,6 +2,9 @@
   "name": "youtube-subscriptions-exporter",
   "private": true,
   "version": "2.2.0",
+  "engines": {
+    "node": ">=20.19"
+  },
   "type": "module",
   "description": "Subs Exporter for YouTube (Unofficial) — MV3 extension built with Vite + React + TypeScript.",
   "scripts": {
