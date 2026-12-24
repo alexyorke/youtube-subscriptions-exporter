@@ -13,6 +13,7 @@
   --accent-hover: #0842a0;
   --accent-active: #063579;
   --accent-text: #ffffff;
+  --accent-disabled-bg: #62707f;
   --danger: #b3261e;
   --danger-hover-bg: #fdf0ef;
   --danger-active-bg: #f9e3e1;
@@ -28,9 +29,10 @@
     --field-bg: #292a2d;
     --field-disabled-bg: #202124;
     --muted: #9aa0a6;
-    --accent: #1a73e8;
+    --accent: #1870d8;
     --accent-hover: #1765cc;
     --accent-active: #185abc;
+    --accent-disabled-bg: #62707f;
     --danger: #f2b8b5;
     --danger-hover-bg: #3d2a29;
     --danger-active-bg: #4a3331;
@@ -133,7 +135,8 @@ button.cancel:active:not(:disabled) {
 }
 
 button:disabled {
-  opacity: 0.55;
+  background: var(--accent-disabled-bg);
+  color: var(--accent-text);
   cursor: default;
 }
 
@@ -141,32 +144,48 @@ button:disabled {
    the disabled attribute, so keyboard/screen-reader users can still land
    on the button and hear the reason via aria-describedby. */
 button.disabled-visual {
-  opacity: 0.55;
+  background: var(--accent-disabled-bg);
+  color: var(--accent-text);
   cursor: default;
 }
 
-button.disabled-visual:hover:not(:disabled) {
-  background: var(--accent);
+button.disabled-visual:hover:not(:disabled),
+button.disabled-visual:active:not(:disabled) {
+  background: var(--accent-disabled-bg);
 }
 
-/* Quiet secondary actions (Import) and the result filter row. */
+/* Quiet secondary actions (Import) and the result filter row.
+   Text uses --focus, the on-background action colour (--accent is too
+   dark on --bg in dark scheme). */
 button.quiet {
   margin-top: 12px;
   min-height: 40px;
   padding: 8px 16px;
   background: transparent;
-  color: var(--accent);
+  color: var(--focus);
   border: 1px solid var(--border);
 }
 
 button.quiet:hover:not(:disabled) {
   background: var(--field-disabled-bg);
-  color: var(--accent);
+  color: var(--focus);
 }
 
 button.quiet:active:not(:disabled) {
   background: var(--field-disabled-bg);
-  color: var(--accent);
+  color: var(--focus);
+}
+
+button.cancel:disabled,
+button.quiet:disabled {
+  background: var(--bg);
+  color: var(--muted);
+  border-color: var(--muted);
+}
+
+button.quiet:disabled {
+  background: transparent;
+  border-color: var(--border);
 }
 
 .hint {
@@ -202,6 +221,11 @@ button.quiet:active:not(:disabled) {
   color: var(--text);
   -webkit-text-fill-color: var(--text);
   cursor: default;
+}
+
+.filter-row input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .filter-count {
