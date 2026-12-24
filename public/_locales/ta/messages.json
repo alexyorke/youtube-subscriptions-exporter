@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube ஏற்றுமதியாளர் (அதிகாரப்பூர்வமற்றது)"
+  },
+  "appDescription": {
+    "message": "இணைப்புகள் மற்றும் URL களுடன் உங்கள் YouTube சேனல் சந்தாக்களை ஏற்றுமதி செய்யவும். அதிகாரப்பூர்வமற்றது."
+  },
+  "heading": {
+    "message": "சந்தாக்களை ஏற்றுமதி செய்"
+  },
+  "formatLabel": {
+    "message": "வடிவம்"
+  },
+  "copyButton": {
+    "message": "சந்தாக்களை கிளிப்போர்டில் நகலெடு"
+  },
+  "cancelButton": {
+    "message": "ரத்து செய்"
+  },
+  "cancelling": {
+    "message": "ரத்து செய்யப்படுகிறது…"
+  },
+  "copying": {
+    "message": "சந்தாக்கள் நகலெடுக்கப்படுகின்றன…"
+  },
+  "etaLeft": {
+    "message": "~$1 வினாடிகள் மீதம்"
+  },
+  "consequence": {
+    "message": "ரத்து செய்வது பகுதி பட்டியலை நிராகரிக்கிறது — எதுவும் நகலெடுக்கப்படாது."
+  },
+  "copiedOne": {
+    "message": "$1 சந்தா கிளிப்போர்டில் நகலெடுக்கப்பட்டது."
+  },
+  "copiedOther": {
+    "message": "$1 சந்தாக்கள் கிளிப்போர்டில் நகலெடுக்கப்பட்டன."
+  },
+  "cancelled": {
+    "message": "ரத்து செய்யப்பட்டது — எதுவும் நகலெடுக்கப்படவில்லை."
+  },
+  "failedPrefix": {
+    "message": "தோல்வி: $1"
+  },
+  "notSignedInLead": {
+    "message": "நீங்கள் YouTube இல் உள்நுழையவில்லை."
+  },
+  "notSignedInBody": {
+    "message": "இந்த உலாவியில் youtube.com இல் உள்நுழைந்து மீண்டும் முயற்சிக்கவும்."
+  },
+  "srDeterminate": {
+    "message": "$2 சந்தாக்களில் $1, $3 சதவீதம்."
+  },
+  "srIndeterminate": {
+    "message": "இதுவரை $1 சந்தாக்கள் பெறப்பட்டன."
+  },
+  "ariaCopying": {
+    "message": "சந்தாக்கள் நகலெடுக்கப்படுகின்றன"
+  },
+  "disclaimer": {
+    "message": "அதிகாரப்பூர்வமற்றது. YouTube அல்லது Google உடன் இணைக்கப்படவோ, அங்கீகரிக்கப்படவோ அல்லது ஆதரவளிக்கப்படவோ இல்லை. YouTube என்பது Google LLC இன் வர்த்தக முத்திரை ஆகும்."
+  },
+  "fmtText": {
+    "message": "உரை (தலைப்பு, URL)"
+  },
+  "fmtUrls": {
+    "message": "URL கள் மட்டும்"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS வாசகர்கள்)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API போன்றது)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "ஏற்றுமதி முழுமையடையவில்லை: ஊட்டம் முடிவதற்கு முன் $2 இல் $1 சந்தாக்கள் பெறப்பட்டன. எதுவும் நகலெடுக்கப்படவில்லை — மீண்டும் முயற்சிக்கவும்."
+  }
+}

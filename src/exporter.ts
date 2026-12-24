@@ -1,4 +1,3 @@
-'use strict';
 /*
  * YouTube subscriptions exporter — clean port of yt-dlp's `feed/channels` logic
  * (yt_dlp/extractor/youtube/_tab.py `YoutubeTabIE` + `_extract_channel_renderer`),
@@ -13,20 +12,17 @@
  *  4. Follow `continuationItemRenderer` tokens against the InnerTube `browse`
  *     endpoint (SAPISIDHASH auth from the SAPISID cookie, as yt-dlp does in
  *     `_base.py` `_get_sid_authorization_header`), de-duping by channel ID.
- *  One extra paced request to the InnerTube `guide` endpoint (the sidebar
- *  payload) yields a verified subscription total up front for ETA progress;
- *  it is best-effort only and never blocks the export.
+ * One extra paced request to the InnerTube `guide` endpoint (the sidebar
+ * payload) yields a verified subscription total up front for ETA progress;
+ * it is best-effort only and never blocks the export.
  *
- * Environment-agnostic: load as a classic script in the popup (exposes
- * `globalThis.YouTubeSubscriptionsExporter`) or `require()` it in Node tests.
- * Cookie retrieval is the caller's job (`chrome.cookies.getAll` in the popup),
- * which keeps this core testable without a browser.
+ * This module is built twice: bundled into the React popup, and as a classic
+ * IIFE script (build/exporter.js) injected into youtube.com pages (MAIN world),
+ * where it exposes `globalThis.YouTubeSubscriptionsExporter`. Cookie retrieval
+ * is the caller's job (`chrome.cookies` in the popup), which keeps this core
+ * testable without a browser.
  */
 
-// Bare block scope: this file is also injected into youtube.com pages
-// (MAIN world) where it may be evaluated repeatedly in the same realm;
-// block-scoped declarations avoid "already declared" errors on re-injection.
-{
 const FEED_URL = 'https://www.youtube.com/feed/channels';
 const API_URL = 'https://www.youtube.com/youtubei/v1/browse';
 const GUIDE_URL = 'https://www.youtube.com/youtubei/v1/guide';
@@ -38,19 +34,78 @@ const DEFAULT_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
 
+export interface CookieLike {
+  name: string;
+  value: string;
+  domain?: string;
+}
+
+export interface Channel {
+  id: string;
+  channel: string;
+  title: string;
+  channel_url: string;
+  uploader_id: string | null;
+  uploader_url: string | null;
+  channel_follower_count: number | null;
+  playlist_count: number | null;
+  description: string | null;
+  thumbnails: Array<{ url: string; width: number | null; height: number | null }>;
+  channel_is_verified: boolean | null;
+}
+
+export interface ProgressPayload {
+  page: number;
+  fetched: number;
+  totalSubscriptions: number | null;
+  elapsedMs: number;
+  etaMs: number | null;
+}
+
+export type FetchFn = (url: string, options?: Record<string, unknown>) => Promise<any>;
+
+export interface ExportOptions {
+  cookies?: CookieLike[] | (() => Promise<CookieLike[]>);
+  fetchFn?: FetchFn;
+  onProgress?: (p: ProgressPayload) => void;
+  maxPages?: number | null;
+  requestDelayMs?: number;
+  maxRetries?: number;
+  sleepFn?: (ms: number) => Promise<void>;
+  fetchGuideTotal?: boolean;
+  shouldCancel?: () => boolean;
+}
+
+/** Minimal structural subset of chrome.tabs/chrome.scripting used below. */
+export interface ChromeApiLike {
+  tabs: {
+    query: (query: { url: string[] }) => Promise<Array<{ id?: number; active?: boolean; url?: string; status?: string }>>;
+    create: (props: { url: string; active: boolean }) => Promise<{ id?: number }>;
+    remove: (tabId: number) => Promise<void>;
+    get: (tabId: number) => Promise<{ status?: string }>;
+    onUpdated: {
+      addListener: (fn: (id: number, info: { status?: string }) => void) => void;
+      removeListener: (fn: (id: number, info: { status?: string }) => void) => void;
+    };
+  };
+  scripting: {
+    executeScript: (opts: Record<string, unknown>) => Promise<Array<{ result?: unknown }>>;
+  };
+}
+
 /* ---------------- pure helpers ---------------- */
 
-function textOf(node) {
+function textOf(node: any): string | null {
   if (!node || typeof node !== 'object') return null;
   if (typeof node.simpleText === 'string') return node.simpleText;
   if (Array.isArray(node.runs)) {
-    const text = node.runs.map((r) => r.text || '').join('');
+    const text = node.runs.map((r: any) => r.text || '').join('');
     return text === '' ? null : text;
   }
   return null;
 }
 
-function parseCount(text) {
+function parseCount(text: unknown): number | null {
   if (!text) return null;
   const m = String(text).replace(/,/g, '').match(/([\d.]+)\s*([KMB])?/i);
   if (!m) return null;
@@ -58,17 +113,17 @@ function parseCount(text) {
   return Math.round(parseFloat(m[1]) * mult);
 }
 
-function handleFromUrl(url) {
+function handleFromUrl(url: unknown): string | null {
   if (!url) return null;
   const m = String(url).match(/\/(@[\w.\-]+)(?:[/?#]|$)/);
   return m ? m[1] : null;
 }
 
-function channelTitle(channel) {
+function channelTitle(channel: Pick<Channel, 'title' | 'channel'>): string {
   return channel.title || channel.channel || '';
 }
 
-function extractChannel(renderer) {
+function extractChannel(renderer: any): Channel | null {
   const channelId = renderer && renderer.channelId;
   if (typeof channelId !== 'string' || !channelId) return null;
   const title = textOf(renderer.title) || '';
@@ -94,22 +149,22 @@ function extractChannel(renderer) {
     playlist_count: subscriberText ? parseCount(videoText) : null,
     description: textOf(renderer.descriptionSnippet),
     thumbnails: (renderer.thumbnail?.thumbnails || [])
-      .filter((t) => t && t.url)
-      .map((t) => ({ url: t.url, width: t.width || null, height: t.height || null })),
+      .filter((t: any) => t && t.url)
+      .map((t: any) => ({ url: t.url, width: t.width || null, height: t.height || null })),
     channel_is_verified: Array.isArray(badges) && /verified/i.test(JSON.stringify(badges)) ? true : null,
   };
 }
 
-function walk(node, seen, visit) {
+function walk(node: any, seen: Set<unknown>, visit: (node: any) => void): void {
   if (!node || typeof node !== 'object' || seen.has(node)) return;
   seen.add(node);
   visit(node);
   for (const child of Array.isArray(node) ? node : Object.values(node)) walk(child, seen, visit);
 }
 
-function collectChannels(payload) {
-  const channels = [];
-  walk(payload, new Set(), (node) => {
+function collectChannels(payload: unknown): Channel[] {
+  const channels: Channel[] = [];
+  walk(payload, new Set(), (node: any) => {
     if (node.channelRenderer) {
       const channel = extractChannel(node.channelRenderer);
       if (channel) channels.push(channel);
@@ -118,7 +173,7 @@ function collectChannels(payload) {
   return channels;
 }
 
-function findContinuationToken(node, seen = new Set()) {
+function findContinuationToken(node: any, seen: Set<unknown> = new Set()): string | null {
   if (!node || typeof node !== 'object' || seen.has(node)) return null;
   seen.add(node);
   const token = node.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
@@ -132,7 +187,7 @@ function findContinuationToken(node, seen = new Set()) {
 
 /* Balanced-brace JSON extraction (string/escape aware) — more robust than a
  * single regex over a multi-KB script blob. */
-function balancedJsonFrom(text, fromIndex) {
+function balancedJsonFrom(text: string, fromIndex: number): any | null {
   const start = text.indexOf('{', fromIndex);
   if (start < 0) return null;
   let depth = 0;
@@ -153,7 +208,7 @@ function balancedJsonFrom(text, fromIndex) {
   return null;
 }
 
-function extractYtInitialData(html) {
+function extractYtInitialData(html: string | null | undefined): any | null {
   if (!html) return null;
   const dedicated = html.match(/<script\b[^>]*\bid=["']yt-initial-data["'][^>]*>([\s\S]*?)<\/script>/i);
   if (dedicated) {
@@ -163,7 +218,7 @@ function extractYtInitialData(html) {
   return marker >= 0 ? balancedJsonFrom(html, marker) : null;
 }
 
-function extractYtcfg(html) {
+function extractYtcfg(html: string | null | undefined): any {
   if (!html) return {};
   // Pages contain several `ytcfg.set(...)` calls; only one is the config object.
   // Try each candidate (plus `ytConfigData = {...}`) and keep the first that parses
@@ -171,8 +226,8 @@ function extractYtcfg(html) {
   const markers = [
     ...html.matchAll(/ytcfg\.set\s*\(\s*/g),
     ...html.matchAll(/ytConfigData\s*=\s*/g),
-  ].map((m) => m.index);
-  let fallback = {};
+  ].map((m) => m.index ?? 0);
+  let fallback: any = {};
   for (const idx of markers) {
     const obj = balancedJsonFrom(html, idx);
     if (!obj) continue;
@@ -186,14 +241,14 @@ function extractYtcfg(html) {
 
 /* ---------------- InnerTube auth (SAPISIDHASH) ---------------- */
 
-function pickCookie(cookies, name) {
+function pickCookie(cookies: CookieLike[] | null | undefined, name: string): string | null {
   const matches = (cookies || []).filter((c) => c.name === name && c.value);
   return (matches.find((c) => String(c.domain || '').includes('youtube')) || matches[0])?.value || null;
 }
 
 /* Signed-out iff the browser has youtube.com cookies but none of the
  * sign-in cookies (mirrors the check exportSubscriptions has always made). */
-function isSignedOutCookies(cookies) {
+function isSignedOutCookies(cookies: CookieLike[] | null | undefined): boolean {
   const list = cookies || [];
   return (
     list.length > 0 &&
@@ -203,28 +258,28 @@ function isSignedOutCookies(cookies) {
   );
 }
 
-async function sha1Hex(text) {
+async function sha1Hex(text: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function buildSidAuthorizationHeader(cookies) {
+async function buildSidAuthorizationHeader(cookies: CookieLike[] | null | undefined): Promise<string | null> {
   const threePSapisid = pickCookie(cookies, '__Secure-3PAPISID');
-  const sidValues = [
+  const sidValues: Array<[string, string | null]> = [
     ['SAPISIDHASH', pickCookie(cookies, 'SAPISID') || threePSapisid],
     ['SAPISID1PHASH', pickCookie(cookies, '__Secure-1PAPISID')],
     ['SAPISID3PHASH', threePSapisid],
-  ].filter(([, v]) => v);
+  ].filter((entry): entry is [string, string] => !!entry[1]);
   if (!sidValues.length) return null;
   const ts = String(Math.round(Date.now() / 1000));
-  const parts = [];
+  const parts: string[] = [];
   for (const [scheme, sid] of sidValues) {
     parts.push(`${scheme} ${ts}_${await sha1Hex(`${ts} ${sid} ${ORIGIN}`)}`);
   }
   return parts.join(' ');
 }
 
-function buildContext(ytcfg, visitorData) {
+function buildContext(ytcfg: any, visitorData?: string | null): any {
   const raw = ytcfg && typeof ytcfg === 'object' ? ytcfg.INNERTUBE_CONTEXT : null;
   const ctx = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : { client: {} };
   ctx.client = { clientName: 'WEB', ...(ctx.client || {}) };
@@ -236,21 +291,21 @@ function buildContext(ytcfg, visitorData) {
 
 /* ---------------- main export ---------------- */
 
-function cancelledError() {
-  const err = new Error('Export cancelled.');
+function cancelledError(): Error & { code?: string } {
+  const err = new Error('Export cancelled.') as Error & { code?: string };
   err.name = 'ExportCancelledError';
   err.code = 'EXPORT_CANCELLED';
   return err;
 }
 
-function throwIfCancelled(shouldCancel) {
+function throwIfCancelled(shouldCancel?: () => boolean): void {
   if (typeof shouldCancel === 'function' && shouldCancel()) throw cancelledError();
 }
 
 const RETRYABLE_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
-const defaultSleepFn = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const defaultSleepFn = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
-function parseRetryAfterMs(headers) {
+function parseRetryAfterMs(headers: any): number | null {
   try {
     const value = headers?.get?.('retry-after');
     if (!value) return null;
@@ -263,15 +318,23 @@ function parseRetryAfterMs(headers) {
   }
 }
 
-async function fetchWithRetries(fetchFn, url, options, { what, requestDelayMs, maxRetries, sleepFn, shouldCancel }) {
-  let lastError = null;
+interface RetryOptions {
+  what: string;
+  requestDelayMs: number;
+  maxRetries: number;
+  sleepFn: (ms: number) => Promise<void>;
+  shouldCancel?: () => boolean;
+}
+
+async function fetchWithRetries(fetchFn: FetchFn, url: string, options: Record<string, unknown>, { what, requestDelayMs, maxRetries, sleepFn, shouldCancel }: RetryOptions): Promise<any> {
+  let lastError: any = null;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     throwIfCancelled(shouldCancel);
     if (attempt > 0) {
       await sleepFn(lastError.retryAfterMs ?? Math.min(requestDelayMs * 2 ** (attempt - 1), 30000));
       throwIfCancelled(shouldCancel);
     }
-    let res;
+    let res: any;
     try {
       res = await fetchFn(url, options);
     } catch (e) {
@@ -280,7 +343,7 @@ async function fetchWithRetries(fetchFn, url, options, { what, requestDelayMs, m
       continue;
     }
     if (res.ok) return res;
-    const err = new Error(`${what} failed: HTTP ${res.status}`);
+    const err = new Error(`${what} failed: HTTP ${res.status}`) as Error & { status?: number; retryAfterMs?: number | null };
     err.status = res.status;
     err.retryAfterMs = parseRetryAfterMs(res.headers);
     if (!RETRYABLE_STATUSES.has(res.status) || attempt === maxRetries) throw err;
@@ -289,7 +352,7 @@ async function fetchWithRetries(fetchFn, url, options, { what, requestDelayMs, m
   throw lastError;
 }
 
-function findTotalSubscriptions(data) {
+function findTotalSubscriptions(data: any): number | null {
   const tabs = data?.contents?.twoColumnBrowseResultsRenderer?.tabs || [];
   for (const tab of tabs) {
     const r = tab.tabRenderer || tab.expandableTabRenderer;
@@ -302,7 +365,7 @@ function findTotalSubscriptions(data) {
   return null;
 }
 
-function channelIdFromGuideEntry(entry) {
+function channelIdFromGuideEntry(entry: any): string | null {
   const ep = entry?.navigationEndpoint || entry?.endpoint || {};
   const bid = ep.browseEndpoint?.browseId;
   if (typeof bid === 'string' && bid.startsWith('UC')) return bid;
@@ -316,13 +379,13 @@ function channelIdFromGuideEntry(entry) {
  * holding the rest in `expandableItems`. Counting those unique channel IDs
  * gives a verified total before paging — YouTube exposes no numeric total
  * field on feed/channels or in continuation tokens. */
-function countGuideSubscriptions(guide) {
+function countGuideSubscriptions(guide: any): number | null {
   if (!guide || typeof guide !== 'object') return null;
-  const candidates = [];
-  walk(guide, new Set(), (node) => {
+  const candidates: Array<{ title: string; count: number }> = [];
+  walk(guide, new Set(), (node: any) => {
     const col = node.guideCollapsibleSectionEntryRenderer;
     if (!col || !Array.isArray(col.sectionItems)) return;
-    const ids = new Set();
+    const ids = new Set<string>();
     for (const item of col.sectionItems) {
       const direct = channelIdFromGuideEntry(item.guideEntryRenderer);
       if (direct) {
@@ -346,7 +409,7 @@ function countGuideSubscriptions(guide) {
 
 async function exportSubscriptions({
   cookies = [],
-  fetchFn = fetch,
+  fetchFn = ((url: string, options?: Record<string, unknown>) => fetch(url, options as RequestInit)) as FetchFn,
   onProgress = () => {},
   maxPages = null, // null = follow continuations until the feed ends; token/stall guards below terminate loops
   requestDelayMs = 750,
@@ -354,7 +417,7 @@ async function exportSubscriptions({
   sleepFn = defaultSleepFn,
   fetchGuideTotal = true,
   shouldCancel = () => false,
-} = {}) {
+}: ExportOptions = {}): Promise<Channel[]> {
   if (typeof fetchFn !== 'function') throw new Error('exportSubscriptions requires a fetchFn');
   const userAgent =
     (typeof navigator !== 'undefined' && navigator.userAgent) || DEFAULT_USER_AGENT;
@@ -364,7 +427,8 @@ async function exportSubscriptions({
   // SAPISID-family cookies on responses; a stale snapshot hash no longer
   // matches the cookie the browser actually sends, and continuations then
   // come back as empty 200 responses.
-  const resolveCookies = typeof cookies === 'function' ? cookies : async () => cookies;
+  const resolveCookies: () => Promise<CookieLike[]> =
+    typeof cookies === 'function' ? (cookies as () => Promise<CookieLike[]>) : async () => cookies as CookieLike[];
   const initialCookies = (await resolveCookies()) || [];
   if (isSignedOutCookies(initialCookies)) {
     throw new Error('Not signed in to YouTube in this browser (no LOGIN_INFO/SAPISID cookie). Sign in at youtube.com and try again.');
@@ -389,8 +453,8 @@ async function exportSubscriptions({
     ytcfg.VISITOR_DATA || ytcfg.INNERTUBE_CONTEXT?.client?.visitorData || data.responseContext?.visitorData || null;
 
   let totalSubscriptions = findTotalSubscriptions(data);
-  const byId = new Map();
-  const addFrom = (payload) => {
+  const byId = new Map<string, Channel>();
+  const addFrom = (payload: unknown): number => {
     let added = 0;
     for (const ch of collectChannels(payload)) {
       if (!byId.has(ch.id)) { byId.set(ch.id, ch); added++; }
@@ -398,7 +462,7 @@ async function exportSubscriptions({
     return added;
   };
 
-  const emitProgress = (pageNum) => {
+  const emitProgress = (pageNum: number): void => {
     const fetched = byId.size;
     const elapsedMs = Date.now() - startTime;
     const etaMs =
@@ -408,8 +472,8 @@ async function exportSubscriptions({
     onProgress({ page: pageNum, fetched, totalSubscriptions, elapsedMs, etaMs });
   };
 
-  const buildApiHeaders = async (context) => {
-    const headers = {
+  const buildApiHeaders = async (context: any): Promise<Record<string, string>> => {
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       'User-Agent': userAgent,
       'X-YouTube-Client-Name': '1',
@@ -423,7 +487,7 @@ async function exportSubscriptions({
     return headers;
   };
 
-  const fetchGuideTotalCount = async () => {
+  const fetchGuideTotalCount = async (): Promise<void> => {
     if (!fetchGuideTotal || totalSubscriptions != null) return;
     try {
       if (requestDelayMs > 0) await sleepFn(requestDelayMs);
@@ -445,13 +509,14 @@ async function exportSubscriptions({
       // signed-out-style guide response); ignore it rather than letting a
       // bogus small total mask a partial export.
       if (counted != null && counted >= byId.size) totalSubscriptions = counted;
-    } catch (e) {
+    } catch (e: any) {
       if (e && e.code === 'EXPORT_CANCELLED') throw e;
       // Guide total is a progress nicety only; the export continues without it.
     }
   };
 
-  const fetchContinuationPage = async (token) => {
+  let page = 1;
+  const fetchContinuationPage = async (token: string): Promise<any> => {
     const context = buildContext(ytcfg, visitorData);
     const res = await fetchWithRetries(
       fetchFn,
@@ -467,14 +532,13 @@ async function exportSubscriptions({
     return res.json();
   };
 
-  let page = 1;
   addFrom(data);
   if (totalSubscriptions != null && totalSubscriptions < byId.size) totalSubscriptions = null;
 
   await fetchGuideTotalCount();
   emitProgress(page);
   let token = findContinuationToken(data);
-  const seenTokens = new Set();
+  const seenTokens = new Set<string>();
 
   while (token && (maxPages == null || page < maxPages)) {
     throwIfCancelled(shouldCancel);
@@ -508,25 +572,25 @@ async function exportSubscriptions({
 
 /* ---------------- export formatters (all title-sorted) ---------------- */
 
-function sortChannels(channels) {
+function sortChannels(channels: Channel[]): Channel[] {
   return [...channels].sort((a, b) =>
     channelTitle(a).localeCompare(channelTitle(b), undefined, { sensitivity: 'base' }),
   );
 }
 
-function formatSubscriptionsText(channels) {
+function formatSubscriptionsText(channels: Channel[]): string {
   return sortChannels(channels)
     .map((c) => `${channelTitle(c)}\t${c.channel_url}`)
     .join('\n');
 }
 
-function formatSubscriptionsUrls(channels) {
+function formatSubscriptionsUrls(channels: Channel[]): string {
   return sortChannels(channels)
     .map((c) => c.channel_url)
     .join('\n');
 }
 
-function csvCell(value) {
+function csvCell(value: unknown): string {
   const s = String(value ?? '');
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
@@ -534,14 +598,14 @@ function csvCell(value) {
 /* Google Takeout subscriptions.csv layout: header row plus
  * `Channel Id,Channel Url,Channel Title` per row (importable by
  * NewPipe/FreeTube and spreadsheets). */
-function formatSubscriptionsCsv(channels) {
+function formatSubscriptionsCsv(channels: Channel[]): string {
   const rows = sortChannels(channels).map((c) =>
     [c.id, c.channel_url, channelTitle(c)].map(csvCell).join(','),
   );
   return ['Channel Id,Channel Url,Channel Title', ...rows].join('\n');
 }
 
-function xmlEscapeAttr(value) {
+function xmlEscapeAttr(value: unknown): string {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -551,7 +615,7 @@ function xmlEscapeAttr(value) {
 
 /* OPML for RSS readers: one rss outline per channel, feed URL derived
  * from the channel ID. */
-function formatSubscriptionsOpml(channels) {
+function formatSubscriptionsOpml(channels: Channel[]): string {
   const outlines = sortChannels(channels).map((c) => {
     const title = xmlEscapeAttr(channelTitle(c));
     const feed = `${ORIGIN}/feeds/videos.xml?channel_id=${xmlEscapeAttr(c.id)}`;
@@ -572,7 +636,7 @@ function formatSubscriptionsOpml(channels) {
 
 /* NewPipe/FreeTube "previous export" JSON schema, matching the format
  * this repo's newpipe-export branch already produced. */
-function formatNewPipeJson(channels) {
+function formatNewPipeJson(channels: Channel[]): string {
   return JSON.stringify({
     app_version: '0.19.8',
     app_version_int: 953,
@@ -584,7 +648,7 @@ function formatNewPipeJson(channels) {
   });
 }
 
-function thumbnailUrl(channel, index) {
+function thumbnailUrl(channel: Channel, index: number): string {
   const thumbs = channel.thumbnails || [];
   if (!thumbs.length) return '';
   return thumbs[index < 0 ? thumbs.length - 1 : Math.min(index, thumbs.length - 1)]?.url || '';
@@ -593,7 +657,7 @@ function thumbnailUrl(channel, index) {
 /* Google Takeout / YouTube Data API-like subscription resources,
  * following this repo's newpipe-export branch template (with
  * snippet.channelId populated, unlike the branch template). */
-function formatTakeoutJson(channels) {
+function formatTakeoutJson(channels: Channel[]): string {
   return JSON.stringify(
     sortChannels(channels).map((c) => ({
       kind: 'youtube#subscription',
@@ -620,7 +684,7 @@ function formatTakeoutJson(channels) {
  * (plus the trailing newline FreeTube's importer expects), holding every
  * channel as {id, name, thumbnail} in the "All Channels" profile. Colours
  * are fixed to FreeTube's own example profile values. */
-function formatFreeTubeDb(channels) {
+function formatFreeTubeDb(channels: Channel[]): string {
   const profile = {
     _id: 'allChannels',
     name: 'All Channels',
@@ -637,7 +701,7 @@ function formatFreeTubeDb(channels) {
 
 /* Invidious subscription_manager.json shape (subscriptions subset):
  * a bare array of channel IDs, which Invidious's importer reads directly. */
-function formatInvidiousJson(channels) {
+function formatInvidiousJson(channels: Channel[]): string {
   return JSON.stringify({ subscriptions: sortChannels(channels).map((c) => c.id) });
 }
 
@@ -648,13 +712,13 @@ function formatInvidiousJson(channels) {
  * surface (tabs + scripting); cookies are passed in as a snapshot fallback
  * and merged with fresh document.cookie values per request so the
  * SAPISIDHASH matches the cookie actually sent. */
-async function waitForTabComplete(chromeApi, tabId) {
-  await new Promise((resolve) => {
+async function waitForTabComplete(chromeApi: ChromeApiLike, tabId: number): Promise<void> {
+  await new Promise<void>((resolve) => {
     const timer = setTimeout(finish, 15000);
-    function listener(id, info) {
+    function listener(id: number, info: { status?: string }): void {
       if (id === tabId && info.status === 'complete') finish();
     }
-    function finish() {
+    function finish(): void {
       clearTimeout(timer);
       chromeApi.tabs.onUpdated.removeListener(listener);
       resolve();
@@ -664,25 +728,30 @@ async function waitForTabComplete(chromeApi, tabId) {
   });
 }
 
-async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () => {}, { shouldCancel = () => false } = {}) {
+async function exportInYouTubePage(
+  chromeApi: ChromeApiLike,
+  snapshotCookies: CookieLike[],
+  onProgress: (p: ProgressPayload) => void = () => {},
+  { shouldCancel = () => false }: { shouldCancel?: () => boolean } = {},
+): Promise<Channel[]> {
   const tabs = await chromeApi.tabs.query({ url: ['*://*.youtube.com/*'] });
-  // Only www.youtube.com is in host_permissions, so script injection into
-  // other subdomains (music., m.) is refused by the browser. Prefer an
-  // existing www tab; if there is none, fall through to creating one below.
+  // Only www.youtube.com tabs are injected into (host_permissions covers
+  // subdomains now, but www is where the logged-in feed lives); other
+  // subdomains (music., m.) find nothing usable here. Discarded tabs
+  // (status 'unloaded') refuse injection with a misleading host-permission
+  // error; skip them in favour of a loaded www tab.
   const wwwTabs = tabs.filter((t) => {
-    try { return new URL(t.url).hostname === 'www.youtube.com'; } catch { return false; }
+    try { return new URL(t.url || '').hostname === 'www.youtube.com'; } catch { return false; }
   });
-  // Discarded tabs (status 'unloaded') refuse injection with a misleading
-  // host-permission error; skip them in favour of a loaded www tab.
   const usableTabs = wwwTabs.filter((t) => t.status !== 'unloaded');
   const existing = usableTabs.find((t) => t.active) || usableTabs[0];
-  let tabId;
+  let tabId: number;
   let created = false;
   if (existing?.id != null) {
     tabId = existing.id;
   } else {
     const tab = await chromeApi.tabs.create({ url: FEED_URL, active: false });
-    tabId = tab.id;
+    tabId = tab.id as number;
     created = true;
     await waitForTabComplete(chromeApi, tabId);
   }
@@ -694,7 +763,7 @@ async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () =
       // The chosen tab may have been discarded or navigated since it was
       // picked; retry once in a fresh www tab instead of failing outright.
       const tab = await chromeApi.tabs.create({ url: FEED_URL, active: false });
-      tabId = tab.id;
+      tabId = tab.id as number;
       created = true;
       await waitForTabComplete(chromeApi, tabId);
       await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
@@ -703,9 +772,9 @@ async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () =
     const exportPromise = chromeApi.scripting.executeScript({
       target: { tabId },
       world: 'MAIN',
-      func: async (cookiesSnapshot) => {
-        const freshCookies = () => {
-          const byName = new Map(
+      func: async (cookiesSnapshot: CookieLike[]) => {
+        const freshCookies = (): CookieLike[] => {
+          const byName = new Map<string, CookieLike>(
             (cookiesSnapshot || []).map((c) => [c.name, { name: c.name, value: c.value, domain: c.domain || '.youtube.com' }]),
           );
           for (const pair of document.cookie.split('; ')) {
@@ -717,12 +786,13 @@ async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () =
           }
           return [...byName.values()];
         };
-        window.__yseProgress = null;
-        window.__yseCancelRequested = false;
-        return window.YouTubeSubscriptionsExporter.exportSubscriptions({
+        const win = window as unknown as Record<string, any>;
+        win.__yseProgress = null;
+        win.__yseCancelRequested = false;
+        return win.YouTubeSubscriptionsExporter.exportSubscriptions({
           cookies: freshCookies,
-          onProgress: (p) => { window.__yseProgress = p; },
-          shouldCancel: () => window.__yseCancelRequested === true,
+          onProgress: (p: ProgressPayload) => { win.__yseProgress = p; },
+          shouldCancel: () => win.__yseCancelRequested === true,
         });
       },
       args: [snapshotCookies],
@@ -741,15 +811,15 @@ async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () =
             await chromeApi.scripting.executeScript({
               target: { tabId },
               world: 'MAIN',
-              func: () => { window.__yseCancelRequested = true; },
+              func: () => { (window as unknown as Record<string, any>).__yseCancelRequested = true; },
             });
           }
           const polled = await chromeApi.scripting.executeScript({
             target: { tabId },
             world: 'MAIN',
-            func: () => window.__yseProgress || null,
+            func: () => (window as unknown as Record<string, any>).__yseProgress || null,
           });
-          const p = polled?.[0]?.result;
+          const p = polled?.[0]?.result as ProgressPayload | undefined;
           if (p && p.page !== lastPage) {
             lastPage = p.page;
             onProgress(p);
@@ -757,14 +827,14 @@ async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () =
         } catch { /* tab navigating/closed: keep polling until the export settles */ }
       }
     })();
-    let results;
+    let results: Array<{ result?: unknown }>;
     try {
       results = await exportPromise;
     } finally {
       settled = true;
       await pollProgress.catch(() => {});
     }
-    const subscriptions = results?.[0]?.result;
+    const subscriptions = results?.[0]?.result as Channel[] | undefined;
     if (!Array.isArray(subscriptions)) throw new Error('Page-context export returned no result');
     return subscriptions;
   } finally {
@@ -795,6 +865,30 @@ const api = {
   isSignedOutCookies,
 };
 
-if (typeof module !== 'undefined' && module.exports) module.exports = api;
-if (typeof globalThis !== 'undefined') globalThis.YouTubeSubscriptionsExporter = api;
-} // bare block (see top of file)
+export {
+  api,
+  exportSubscriptions,
+  buildContext,
+  buildSidAuthorizationHeader,
+  collectChannels,
+  countGuideSubscriptions,
+  exportInYouTubePage,
+  extractYtInitialData,
+  extractYtcfg,
+  findContinuationToken,
+  findTotalSubscriptions,
+  formatFreeTubeDb,
+  formatInvidiousJson,
+  formatNewPipeJson,
+  formatSubscriptionsCsv,
+  formatSubscriptionsOpml,
+  formatSubscriptionsText,
+  formatSubscriptionsUrls,
+  formatTakeoutJson,
+  isSignedOutCookies,
+  parseCount,
+};
+
+// Classic-script builds (MAIN-world injection) read the API off the global,
+// exactly as the pre-TypeScript exporter.js did.
+(globalThis as unknown as Record<string, unknown>).YouTubeSubscriptionsExporter = api;

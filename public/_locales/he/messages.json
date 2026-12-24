@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "מייצא המנויים של YouTube (לא רשמי)"
+  },
+  "appDescription": {
+    "message": "ייצא את המנויים לערוצי YouTube עם קישורים וכתובות URL. לא רשמי."
+  },
+  "heading": {
+    "message": "ייצא מנויים"
+  },
+  "formatLabel": {
+    "message": "פורמט"
+  },
+  "copyButton": {
+    "message": "העתק מנויים ללוח"
+  },
+  "cancelButton": {
+    "message": "ביטול"
+  },
+  "cancelling": {
+    "message": "מבטל…"
+  },
+  "copying": {
+    "message": "מעתיק מנויים…"
+  },
+  "etaLeft": {
+    "message": "נותרו ~$1 שנ׳"
+  },
+  "consequence": {
+    "message": "ביטול משליך את הרשימה החלקית — לא מועתק דבר."
+  },
+  "copiedOne": {
+    "message": "מנוי אחד ($1) הועתק ללוח."
+  },
+  "copiedOther": {
+    "message": "‎$1 מנויים הועתקו ללוח."
+  },
+  "cancelled": {
+    "message": "בוטל — לא הועתק דבר."
+  },
+  "failedPrefix": {
+    "message": "נכשל: $1"
+  },
+  "notSignedInLead": {
+    "message": "אינך מחובר ל-YouTube."
+  },
+  "notSignedInBody": {
+    "message": "התחבר ל-youtube.com בדפדפן זה ונסה שוב."
+  },
+  "srDeterminate": {
+    "message": "‎$1 מתוך $2 מנויים, $3 אחוזים."
+  },
+  "srIndeterminate": {
+    "message": "עד כה נאספו $1 מנויים."
+  },
+  "ariaCopying": {
+    "message": "מעתיק מנויים"
+  },
+  "disclaimer": {
+    "message": "לא רשמי. אינו קשור, מאושר או ממומן על ידי YouTube או Google. YouTube הוא סימן מסחרי של Google LLC."
+  },
+  "fmtText": {
+    "message": "טקסט (כותרת, URL)"
+  },
+  "fmtUrls": {
+    "message": "כתובות URL בלבד"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (קוראי RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (בסגנון API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "הייצוא אינו שלם: נאספו $1 מתוך $2 מנויים לפני שהפיד הסתיים. לא הועתק דבר — נסה שוב."
+  }
+}

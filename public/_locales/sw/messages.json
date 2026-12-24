@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Kihamishaji cha YouTube (isiyo rasmi)"
+  },
+  "appDescription": {
+    "message": "Hamisha usajili wako wa chaneli za YouTube pamoja na viungo na URL. Isiyo rasmi."
+  },
+  "heading": {
+    "message": "Hamisha usajili"
+  },
+  "formatLabel": {
+    "message": "Muundo"
+  },
+  "copyButton": {
+    "message": "Nakili usajili kwenye ubao wa kunakili"
+  },
+  "cancelButton": {
+    "message": "Ghairi"
+  },
+  "cancelling": {
+    "message": "Inaghairi…"
+  },
+  "copying": {
+    "message": "Inanakili usajili…"
+  },
+  "etaLeft": {
+    "message": "Imesalia sekunde ~$1"
+  },
+  "consequence": {
+    "message": "Kughairi hutupilia mbali orodha ya sehemu — hakuna kinachonalikwa."
+  },
+  "copiedOne": {
+    "message": "Usajili $1 umenakiliwa kwenye ubao wa kunakili."
+  },
+  "copiedOther": {
+    "message": "Usajili $1 umenakiliwa kwenye ubao wa kunakili."
+  },
+  "cancelled": {
+    "message": "Imeghairiwa — hakuna kilichonalikwa."
+  },
+  "failedPrefix": {
+    "message": "Imeshindwa: $1"
+  },
+  "notSignedInLead": {
+    "message": "Hujaingia katika YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Ingia katika youtube.com kwenye kivinjari hiki kisha ujaribu tena."
+  },
+  "srDeterminate": {
+    "message": "Usajili $1 kati ya $2, asilimia $3."
+  },
+  "srIndeterminate": {
+    "message": "Usajili $1 umepatikana hadi sasa."
+  },
+  "ariaCopying": {
+    "message": "Inanakili usajili"
+  },
+  "disclaimer": {
+    "message": "Isiyo rasmi. Haishiriki, haidhinishwi au haidhaminiwi na YouTube au Google. YouTube ni alama ya biashara ya Google LLC."
+  },
+  "fmtText": {
+    "message": "Maandishi (kichwa, URL)"
+  },
+  "fmtUrls": {
+    "message": "URL pekee"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (visomaji vya RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (kama API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Uhamishaji haukukamilika: usajili $1 kati ya $2 ulipatikana kabla mkondo kuisha. Hakuna kilichonalikwa — tafadhali jaribu tena."
+  }
+}

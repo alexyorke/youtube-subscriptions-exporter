@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube abonementu eksportētājs (neoficiāls)"
+  },
+  "appDescription": {
+    "message": "Eksportējiet savu YouTube kanālu abonementus ar saitēm un URL adresēm. Neoficiāls."
+  },
+  "heading": {
+    "message": "Eksportēt abonementus"
+  },
+  "formatLabel": {
+    "message": "Formāts"
+  },
+  "copyButton": {
+    "message": "Kopēt abonementus starpliktuvē"
+  },
+  "cancelButton": {
+    "message": "Atcelt"
+  },
+  "cancelling": {
+    "message": "Atceļ…"
+  },
+  "copying": {
+    "message": "Kopē abonementus…"
+  },
+  "etaLeft": {
+    "message": "Atlicis ~$1 s"
+  },
+  "consequence": {
+    "message": "Atcelšana iznīcina daļējo sarakstu — nekas netiek kopēts."
+  },
+  "copiedOne": {
+    "message": "$1 abonements nokopēts starpliktuvē."
+  },
+  "copiedOther": {
+    "message": "$1 abonements nokopēti starpliktuvē."
+  },
+  "cancelled": {
+    "message": "Atcelts — nekas netika nokopēts."
+  },
+  "failedPrefix": {
+    "message": "Neizdevās: $1"
+  },
+  "notSignedInLead": {
+    "message": "Neesat pierakstījies vietnē YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Pierakstieties vietnē youtube.com šajā pārlūkā un mēģiniet vēlreiz."
+  },
+  "srDeterminate": {
+    "message": "$1 no $2 abonementiem, $3 procenti."
+  },
+  "srIndeterminate": {
+    "message": "Līdz šim izgūti $1 abonementi."
+  },
+  "ariaCopying": {
+    "message": "Kopē abonementus"
+  },
+  "disclaimer": {
+    "message": "Neoficiāls. Nav saistīts ar YouTube vai Google, nav viņu apstiprināts vai sponsorēts. YouTube ir Google LLC preču zīme."
+  },
+  "fmtText": {
+    "message": "Teksts (nosaukums, URL)"
+  },
+  "fmtUrls": {
+    "message": "Tikai URL adreses"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS lasītāji)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (līdzīgs API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Eksports ir nepilnīgs: pirms plūsmas beigām tika izgūti $1 no $2 abonementiem. Nekas netika nokopēts — mēģiniet vēlreiz."
+  }
+}

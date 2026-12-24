@@ -1,7 +1,11 @@
-'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const exporter = require('../youtube-subscriptions-exporter/exporter.js');
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'vitest';
+import * as exporter from '../src/exporter';
+import { EN_FALLBACK } from '../src/i18n';
 
 const channel = (id, title, extra = {}) => ({
   channelId: id,
@@ -395,7 +399,6 @@ test('exports beyond the previous 20-page cap (2500 subscriptions over 25 pages)
 });
 
 test('re-reads cookies before each API request (SAPISID rotation)', async () => {
-  const { createHash } = require('node:crypto');
   const html =
     `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
     `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
@@ -466,43 +469,66 @@ test('exportInYouTubePage injects exporter into an existing youtube tab', async 
 });
 
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {
-  const fs = require('fs');
-  const path = require('path');
-  const extDir = path.join(__dirname, '..', 'youtube-subscriptions-exporter');
-  const manifest = JSON.parse(fs.readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
+  const rootDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'manifest.json'), 'utf8'));
   assert.equal(manifest.manifest_version, 3);
+  assert.equal(manifest.default_locale, 'en');
+  assert.equal(manifest.name, '__MSG_appName__');
+  assert.equal(manifest.description, '__MSG_appDescription__');
+  assert.equal(manifest.action.default_title, '__MSG_appName__');
+  assert.equal(manifest.action.default_popup, 'index.html');
   assert.ok(manifest.permissions.includes('cookies'));
-  assert.match(manifest.name, /Unofficial\)$/);
-  assert.ok(!manifest.name.startsWith('YouTube'));
-  assert.equal(manifest.action.default_title, manifest.name);
-  assert.ok(!manifest.host_permissions.some((h) => h.includes('google.com')));
-  assert.ok(manifest.name.length <= 45);
-  assert.match(manifest.description, /Unofficial\.$/);
-  const popupHtml = fs.readFileSync(path.join(extDir, 'popup.html'), 'utf8');
-  assert.ok(popupHtml.includes('Not affiliated with'));
-  assert.ok(popupHtml.includes('Export subscriptions</h1>'));
-  assert.ok(popupHtml.includes('id="bar"'));
-  assert.ok(popupHtml.includes('role="progressbar"'));
-  const popupJs = fs.readFileSync(path.join(extDir, 'popup.js'), 'utf8');
-  assert.ok(popupJs.includes("classList.add('cancel')"));
-  assert.ok(popupJs.includes('isSignedOutCookies'));
-  assert.ok(popupJs.includes('shouldCancel'));
   assert.ok(manifest.permissions.includes('declarativeNetRequest'));
   assert.ok(!manifest.permissions.includes('alarms'));
   assert.ok(manifest.permissions.includes('scripting'));
   assert.ok(manifest.permissions.includes('tabs'));
   assert.equal(manifest.background, undefined);
-  assert.ok(!manifest.host_permissions.some((h) => h.includes('127.0.0.1')));
-  assert.ok(!fs.existsSync(path.join(extDir, 'background.js')));
-  assert.ok(manifest.host_permissions.some((h) => h.includes('youtube.com')));
-  assert.ok(fs.existsSync(path.join(extDir, manifest.action.default_popup)));
-  const rulesPath = path.join(extDir, manifest.declarative_net_request.rule_resources[0].path);
+  assert.ok(!manifest.host_permissions.some((h: string) => h.includes('google.com')));
+  assert.ok(!manifest.host_permissions.some((h: string) => h.includes('127.0.0.1')));
+  assert.ok(manifest.host_permissions.some((h: string) => h.includes('youtube.com')));
+  assert.ok(fs.existsSync(path.join(rootDir, manifest.action.default_popup)));
+
+  // English strings behind the __MSG__ placeholders keep the branding rules.
+  const enMsgs = JSON.parse(fs.readFileSync(path.join(rootDir, 'public/_locales/en/messages.json'), 'utf8'));
+  assert.match(enMsgs.appName.message, /Unofficial\)$/);
+  assert.ok(!enMsgs.appName.message.startsWith('YouTube'));
+  assert.ok(enMsgs.appName.message.length <= 45);
+  assert.match(enMsgs.appDescription.message, /Unofficial\.$/);
+  assert.ok(enMsgs.disclaimer.message.includes('Not affiliated with'));
+
+  // Every Chrome-supported locale is present with full key parity.
+  const expectedLocales = [
+    'ar', 'am', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'en_AU', 'en_GB', 'en_US',
+    'es', 'es_419', 'et', 'fa', 'fi', 'fil', 'fr', 'gu', 'he', 'hi', 'hr', 'hu', 'id',
+    'it', 'ja', 'kn', 'ko', 'lt', 'lv', 'ml', 'mr', 'ms', 'nl', 'no', 'pl', 'pt_BR',
+    'pt_PT', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'sw', 'ta', 'te', 'th', 'tr', 'uk',
+    'vi', 'zh_CN', 'zh_TW',
+  ];
+  const localesDir = path.join(rootDir, 'public/_locales');
+  assert.deepEqual(fs.readdirSync(localesDir).sort(), [...expectedLocales].sort());
+  const enKeys = Object.keys(enMsgs).sort();
+  assert.deepEqual(Object.keys(EN_FALLBACK).sort(), enKeys);
+  for (const loc of expectedLocales) {
+    const msgs = JSON.parse(fs.readFileSync(path.join(localesDir, loc, 'messages.json'), 'utf8'));
+    assert.deepEqual(Object.keys(msgs).sort(), enKeys, loc);
+    for (const k of enKeys) assert.ok(String(msgs[k].message).length > 0, `${loc}.${k}`);
+    assert.ok(msgs.appName.message.length <= 45, `${loc}.appName too long`);
+  }
+
+  // Popup source wiring (React entry renders the progress bar / cancel states).
+  const appTsx = fs.readFileSync(path.join(rootDir, 'src/popup/App.tsx'), 'utf8');
+  assert.ok(appTsx.includes('progressbar'));
+  assert.ok(appTsx.includes("'cancel'"));
+  assert.ok(appTsx.includes('isSignedOutCookies'));
+  assert.ok(appTsx.includes('shouldCancel'));
+
+  const rulesPath = path.join(rootDir, 'public', manifest.declarative_net_request.rule_resources[0].path);
   const rules = JSON.parse(fs.readFileSync(rulesPath, 'utf8'));
   assert.equal(rules[0].action.type, 'modifyHeaders');
-  assert.ok(rules[0].action.requestHeaders.some((h) => h.header === 'Origin' && h.operation === 'set' && h.value === 'https://www.youtube.com'));
+  assert.ok(rules[0].action.requestHeaders.some((h: any) => h.header === 'Origin' && h.operation === 'set' && h.value === 'https://www.youtube.com'));
   assert.ok(rules[0].condition.urlFilter.includes('youtubei/v1'));
-  for (const f of ['exporter.js', 'popup.js', 'popup.html', 'icon.png', 'rules.json']) {
-    assert.ok(fs.existsSync(path.join(extDir, f)), f);
+  for (const f of ['index.html', 'src/exporter.ts', 'src/i18n.ts', 'src/popup/App.tsx', 'src/popup/main.tsx', 'public/icon.png', 'public/rules.json']) {
+    assert.ok(fs.existsSync(path.join(rootDir, f)), f);
   }
 });
 

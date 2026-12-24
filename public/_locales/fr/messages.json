@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Exportateur YouTube (non officiel)"
+  },
+  "appDescription": {
+    "message": "Exportez vos abonnements de chaînes YouTube avec liens et URLs. Non officiel."
+  },
+  "heading": {
+    "message": "Exporter les abonnements"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Copier les abonnements dans le presse-papiers"
+  },
+  "cancelButton": {
+    "message": "Annuler"
+  },
+  "cancelling": {
+    "message": "Annulation…"
+  },
+  "copying": {
+    "message": "Copie des abonnements…"
+  },
+  "etaLeft": {
+    "message": "~$1 s restantes"
+  },
+  "consequence": {
+    "message": "L’annulation supprime la liste partielle — rien n’est copié."
+  },
+  "copiedOne": {
+    "message": "$1 abonnement copié dans le presse-papiers."
+  },
+  "copiedOther": {
+    "message": "$1 abonnements copiés dans le presse-papiers."
+  },
+  "cancelled": {
+    "message": "Annulé — rien n’a été copié."
+  },
+  "failedPrefix": {
+    "message": "Échec : $1"
+  },
+  "notSignedInLead": {
+    "message": "Non connecté à YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Connectez-vous à youtube.com dans ce navigateur, puis réessayez."
+  },
+  "srDeterminate": {
+    "message": "$1 abonnement sur $2, $3 pour cent."
+  },
+  "srIndeterminate": {
+    "message": "$1 abonnements récupérés jusqu’ici."
+  },
+  "ariaCopying": {
+    "message": "Copie des abonnements"
+  },
+  "disclaimer": {
+    "message": "Non officiel. Ni affilié à, ni approuvé par, ni sponsorisé par YouTube ou Google. YouTube est une marque de Google LLC."
+  },
+  "fmtText": {
+    "message": "Texte (titre, URL)"
+  },
+  "fmtUrls": {
+    "message": "URLs uniquement"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (lecteurs RSS)"
+  },
+  "fmtTakeout": {
+    "message": "JSON Takeout (type API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Export incomplet : $1 abonnement(s) récupéré(s) sur $2 avant la fin du flux. Rien n’a été copié — veuillez réessayer."
+  }
+}

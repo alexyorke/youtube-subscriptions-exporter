@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Abo-Exporter für YouTube (Inoffiziell)"
+  },
+  "appDescription": {
+    "message": "Exportieren Sie Ihre YouTube-Kanäle mit Links und Kanal-URLs. Inoffiziell."
+  },
+  "heading": {
+    "message": "Abonnements exportieren"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Abonnements in die Zwischenablage kopieren"
+  },
+  "cancelButton": {
+    "message": "Abbrechen"
+  },
+  "cancelling": {
+    "message": "Wird abgebrochen…"
+  },
+  "copying": {
+    "message": "Abonnements werden kopiert…"
+  },
+  "etaLeft": {
+    "message": "~$1s übrig"
+  },
+  "consequence": {
+    "message": "Beim Abbrechen geht die Teilliste verloren — nichts wird kopiert."
+  },
+  "copiedOne": {
+    "message": "$1 Abo in die Zwischenablage kopiert."
+  },
+  "copiedOther": {
+    "message": "$1 Abonnements in die Zwischenablage kopiert."
+  },
+  "cancelled": {
+    "message": "Abgebrochen — nichts wurde kopiert."
+  },
+  "failedPrefix": {
+    "message": "Fehler: $1"
+  },
+  "notSignedInLead": {
+    "message": "Nicht bei YouTube angemeldet."
+  },
+  "notSignedInBody": {
+    "message": "Melden Sie sich in diesem Browser bei youtube.com an und versuchen Sie es erneut."
+  },
+  "srDeterminate": {
+    "message": "$1 von $2 Abonnements, $3 Prozent."
+  },
+  "srIndeterminate": {
+    "message": "$1 Abonnements bisher abgerufen."
+  },
+  "ariaCopying": {
+    "message": "Abonnements werden kopiert"
+  },
+  "disclaimer": {
+    "message": "Inoffiziell. Nicht verbunden mit, unterstützt oder gesponsert von YouTube oder Google. YouTube ist eine Marke von Google LLC."
+  },
+  "fmtText": {
+    "message": "Text (Titel, URL)"
+  },
+  "fmtUrls": {
+    "message": "Nur URLs"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-Reader)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout-JSON (API-artig)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Export unvollständig: $1 von $2 Abonnements abgerufen, bevor der Feed endete. Nichts wurde kopiert — bitte erneut versuchen."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "مصدّر اشتراكات YouTube (غير رسمي)"
+  },
+  "appDescription": {
+    "message": "صدّر اشتراكات قنوات YouTube مع الروابط وعناوين URL. غير رسمي."
+  },
+  "heading": {
+    "message": "تصدير الاشتراكات"
+  },
+  "formatLabel": {
+    "message": "التنسيق"
+  },
+  "copyButton": {
+    "message": "نسخ الاشتراكات إلى الحافظة"
+  },
+  "cancelButton": {
+    "message": "إلغاء"
+  },
+  "cancelling": {
+    "message": "جارٍ الإلغاء…"
+  },
+  "copying": {
+    "message": "جارٍ نسخ الاشتراكات…"
+  },
+  "etaLeft": {
+    "message": "تبقى ~$1 ث"
+  },
+  "consequence": {
+    "message": "يؤدي الإلغاء إلى تجاهل القائمة الجزئية — لا يتم نسخ أي شيء."
+  },
+  "copiedOne": {
+    "message": "تم نسخ اشتراك واحد ($1) إلى الحافظة."
+  },
+  "copiedOther": {
+    "message": "تم نسخ $1 اشتراكًا إلى الحافظة."
+  },
+  "cancelled": {
+    "message": "تم الإلغاء — لم يتم نسخ أي شيء."
+  },
+  "failedPrefix": {
+    "message": "فشل: $1"
+  },
+  "notSignedInLead": {
+    "message": "لست مسجلاً الدخول إلى YouTube."
+  },
+  "notSignedInBody": {
+    "message": "سجّل الدخول إلى youtube.com في هذا المتصفح ثم حاول مرة أخرى."
+  },
+  "srDeterminate": {
+    "message": "$1 من $2 اشتراك، $3 بالمئة."
+  },
+  "srIndeterminate": {
+    "message": "تم جلب $1 اشتراك حتى الآن."
+  },
+  "ariaCopying": {
+    "message": "جارٍ نسخ الاشتراكات"
+  },
+  "disclaimer": {
+    "message": "غير رسمي. غير تابع لـ YouTube أو Google، وغير معتمد أو مرعى منهما. YouTube علامة تجارية لشركة Google LLC."
+  },
+  "fmtText": {
+    "message": "نص (العنوان، URL)"
+  },
+  "fmtUrls": {
+    "message": "عناوين URL فقط"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (قارئات RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (شبيه بواجهة API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "التصدير غير مكتمل: تم جلب $1 من $2 اشتراك قبل انتهاء الخلاصة. لم يتم نسخ أي شيء — يرجى المحاولة مرة أخرى."
+  }
+}

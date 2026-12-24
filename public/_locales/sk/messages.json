@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Export odberov YouTube (neoficiálny)"
+  },
+  "appDescription": {
+    "message": "Exportujte odbery svojich kanálov YouTube s odkazmi a adresami URL. Neoficiálny."
+  },
+  "heading": {
+    "message": "Exportovať odbery"
+  },
+  "formatLabel": {
+    "message": "Formát"
+  },
+  "copyButton": {
+    "message": "Kopírovať odbery do schránky"
+  },
+  "cancelButton": {
+    "message": "Zrušiť"
+  },
+  "cancelling": {
+    "message": "Rušenie…"
+  },
+  "copying": {
+    "message": "Kopírovanie odberov…"
+  },
+  "etaLeft": {
+    "message": "Zostáva ~$1 s"
+  },
+  "consequence": {
+    "message": "Zrušenie zahodí čiastočný zoznam — nič sa neskopíruje."
+  },
+  "copiedOne": {
+    "message": "Do schránky sa skopíroval $1 odber."
+  },
+  "copiedOther": {
+    "message": "Do schránky sa skopírovalo $1 odberov."
+  },
+  "cancelled": {
+    "message": "Zrušené — nič sa neskopírovalo."
+  },
+  "failedPrefix": {
+    "message": "Zlyhalo: $1"
+  },
+  "notSignedInLead": {
+    "message": "Nie ste prihlásení na YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Prihláste sa v tomto prehliadači na youtube.com a skúste to znova."
+  },
+  "srDeterminate": {
+    "message": "$1 z $2 odberov, $3 percentá."
+  },
+  "srIndeterminate": {
+    "message": "Doteraz sa načítalo $1 odberov."
+  },
+  "ariaCopying": {
+    "message": "Kopírovanie odberov"
+  },
+  "disclaimer": {
+    "message": "Neoficiálny. Nie je pridružený, schválený ani sponzorovaný spoločnosťou YouTube alebo Google. YouTube je ochranná známka spoločnosti Google LLC."
+  },
+  "fmtText": {
+    "message": "Text (názov, URL)"
+  },
+  "fmtUrls": {
+    "message": "Iba adresy URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS čítačky)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (podobný API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Export je neúplný: pred koncom feedu sa načítalo $1 z $2 odberov. Nič sa neskopírovalo — skúste to prosím znova."
+  }
+}

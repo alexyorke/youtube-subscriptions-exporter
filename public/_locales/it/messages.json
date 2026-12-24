@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Esportatore YouTube (non ufficiale)"
+  },
+  "appDescription": {
+    "message": "Esporta le iscrizioni ai canali YouTube con link e URL. Non ufficiale."
+  },
+  "heading": {
+    "message": "Esporta iscrizioni"
+  },
+  "formatLabel": {
+    "message": "Formato"
+  },
+  "copyButton": {
+    "message": "Copia le iscrizioni negli appunti"
+  },
+  "cancelButton": {
+    "message": "Annulla"
+  },
+  "cancelling": {
+    "message": "Annullamento…"
+  },
+  "copying": {
+    "message": "Copia delle iscrizioni…"
+  },
+  "etaLeft": {
+    "message": "Mancano ~$1 s"
+  },
+  "consequence": {
+    "message": "Annullare elimina l’elenco parziale: non viene copiato nulla."
+  },
+  "copiedOne": {
+    "message": "$1 iscrizione copiata negli appunti."
+  },
+  "copiedOther": {
+    "message": "$1 iscrizioni copiate negli appunti."
+  },
+  "cancelled": {
+    "message": "Annullato — non è stato copiato nulla."
+  },
+  "failedPrefix": {
+    "message": "Non riuscito: $1"
+  },
+  "notSignedInLead": {
+    "message": "Accesso a YouTube non effettuato."
+  },
+  "notSignedInBody": {
+    "message": "Accedi a youtube.com in questo browser e riprova."
+  },
+  "srDeterminate": {
+    "message": "$1 di $2 iscrizioni, $3 per cento."
+  },
+  "srIndeterminate": {
+    "message": "$1 iscrizioni recuperate finora."
+  },
+  "ariaCopying": {
+    "message": "Copia delle iscrizioni"
+  },
+  "disclaimer": {
+    "message": "Non ufficiale. Non affiliato, approvato o sponsorizzato da YouTube o Google. YouTube è un marchio di Google LLC."
+  },
+  "fmtText": {
+    "message": "Testo (titolo, URL)"
+  },
+  "fmtUrls": {
+    "message": "Solo URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (lettori RSS)"
+  },
+  "fmtTakeout": {
+    "message": "JSON Takeout (tipo API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Esportazione incompleta: recuperate $1 iscrizioni su $2 prima della fine del feed. Non è stato copiato nulla — riprova."
+  }
+}

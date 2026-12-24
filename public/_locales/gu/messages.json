@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube સબ્સ્ક્રિપ્શન નિર્યાતક (બિનસત્તાવાર)"
+  },
+  "appDescription": {
+    "message": "લિંક અને URL સાથે તમારા YouTube ચૅનલ સબ્સ્ક્રિપ્શન નિકાસ કરો. બિનસત્તાવાર."
+  },
+  "heading": {
+    "message": "સબ્સ્ક્રિપ્શન નિકાસ કરો"
+  },
+  "formatLabel": {
+    "message": "ફોર્મેટ"
+  },
+  "copyButton": {
+    "message": "સબ્સ્ક્રિપ્શન ક્લિપબોર્ડ પર કૉપિ કરો"
+  },
+  "cancelButton": {
+    "message": "રદ કરો"
+  },
+  "cancelling": {
+    "message": "રદ કરવામાં આવી રહ્યું છે…"
+  },
+  "copying": {
+    "message": "સબ્સ્ક્રિપ્શન કૉપિ થઈ રહ્યાં છે…"
+  },
+  "etaLeft": {
+    "message": "~$1 સેકન્ડ બાકી"
+  },
+  "consequence": {
+    "message": "રદ કરવાથી આંશિક સૂચિ કાઢી નાખવામાં આવે છે — કંઈ કૉપિ થતું નથી."
+  },
+  "copiedOne": {
+    "message": "$1 સબ્સ્ક્રિપ્શન ક્લિપબોર્ડ પર કૉપિ થયું."
+  },
+  "copiedOther": {
+    "message": "$1 સબ્સ્ક્રિપ્શન ક્લિપબોર્ડ પર કૉપિ થયાં."
+  },
+  "cancelled": {
+    "message": "રદ કર્યું — કંઈ કૉપિ થયું નથી."
+  },
+  "failedPrefix": {
+    "message": "નિષ્ફળ: $1"
+  },
+  "notSignedInLead": {
+    "message": "તમે YouTube પર સાઇન ઇન નથી."
+  },
+  "notSignedInBody": {
+    "message": "આ બ્રાઉઝરમાં youtube.com પર સાઇન ઇન કરો અને ફરી પ્રયાસ કરો."
+  },
+  "srDeterminate": {
+    "message": "$2 માંથી $1 સબ્સ્ક્રિપ્શન, $3 ટકા."
+  },
+  "srIndeterminate": {
+    "message": "અત્યાર સુધી $1 સબ્સ્ક્રિપ્શન મળ્યાં."
+  },
+  "ariaCopying": {
+    "message": "સબ્સ્ક્રિપ્શન કૉપિ થઈ રહ્યાં છે"
+  },
+  "disclaimer": {
+    "message": "બિનસત્તાવાર. YouTube કે Google સાથે સંકળાયેલ, મંજૂર કે પ્રાયોજિત નથી. YouTube એ Google LLC નો ટ્રેડમાર્ક છે."
+  },
+  "fmtText": {
+    "message": "ટેક્સ્ટ (શીર્ષક, URL)"
+  },
+  "fmtUrls": {
+    "message": "ફક્ત URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS રીડર)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API જેવું)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "નિકાસ અધૂરી છે: ફીડ પૂરો થાય તે પહેલાં $2 માંથી $1 સબ્સ્ક્રિપ્શન મળ્યા. કંઈ કૉપિ થયું નથી — કૃપા કરી ફરી પ્રયાસ કરો."
+  }
+}

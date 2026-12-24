@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Izvoznik naročnin na YouTube (neuradno)"
+  },
+  "appDescription": {
+    "message": "Izvozite naročnine na svoje YouTube kanale s povezavami in URL-ji. Neuradno."
+  },
+  "heading": {
+    "message": "Izvozi naročnine"
+  },
+  "formatLabel": {
+    "message": "Oblika"
+  },
+  "copyButton": {
+    "message": "Kopiraj naročnine v odložišče"
+  },
+  "cancelButton": {
+    "message": "Prekliči"
+  },
+  "cancelling": {
+    "message": "Preklicevanje…"
+  },
+  "copying": {
+    "message": "Kopiranje naročnin…"
+  },
+  "etaLeft": {
+    "message": "Preostane še ~$1 s"
+  },
+  "consequence": {
+    "message": "Preklic zavrže delni seznam — nič se ne kopira."
+  },
+  "copiedOne": {
+    "message": "$1 naročnina kopirana v odložišče."
+  },
+  "copiedOther": {
+    "message": "$1 naročnin kopiranih v odložišče."
+  },
+  "cancelled": {
+    "message": "Preklicano — nič ni bilo kopirano."
+  },
+  "failedPrefix": {
+    "message": "Ni uspelo: $1"
+  },
+  "notSignedInLead": {
+    "message": "Niste prijavljeni v YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Prijavite se v youtube.com v tem brskalniku in poskusite znova."
+  },
+  "srDeterminate": {
+    "message": "$1 od $2 naročnin, $3 odstotkov."
+  },
+  "srIndeterminate": {
+    "message": "Doslej pridobljenih $1 naročnin."
+  },
+  "ariaCopying": {
+    "message": "Kopiranje naročnin"
+  },
+  "disclaimer": {
+    "message": "Neuradno. Brez povezave z YouTubom ali Googlom, ki ju ne odobravata ali sponzorirata. YouTube je blagovna znamka družbe Google LLC."
+  },
+  "fmtText": {
+    "message": "Besedilo (naslov, URL)"
+  },
+  "fmtUrls": {
+    "message": "Samo URL-ji"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (bralniki RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (kot API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Izvoz je nepopoln: pridobljenih je bilo $1 od $2 naročnin, preden se je vir končal. Nič ni bilo kopirano — poskusite znova."
+  }
+}

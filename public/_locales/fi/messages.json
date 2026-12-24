@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTuben tilausten viejä (epävirallinen)"
+  },
+  "appDescription": {
+    "message": "Vie YouTube-kanavatilauksesi linkkeineen ja URL-osoitteineen. Epävirallinen."
+  },
+  "heading": {
+    "message": "Vie tilaukset"
+  },
+  "formatLabel": {
+    "message": "Muoto"
+  },
+  "copyButton": {
+    "message": "Kopioi tilaukset leikepöydälle"
+  },
+  "cancelButton": {
+    "message": "Peruuta"
+  },
+  "cancelling": {
+    "message": "Peruutetaan…"
+  },
+  "copying": {
+    "message": "Kopioidaan tilauksia…"
+  },
+  "etaLeft": {
+    "message": "~$1 s jäljellä"
+  },
+  "consequence": {
+    "message": "Peruuttaminen hylkää osittaisen luettelon — mitään ei kopioida."
+  },
+  "copiedOne": {
+    "message": "$1 tilaus kopioitu leikepöydälle."
+  },
+  "copiedOther": {
+    "message": "$1 tilausta kopioitu leikepöydälle."
+  },
+  "cancelled": {
+    "message": "Peruutettu — mitään ei kopioitu."
+  },
+  "failedPrefix": {
+    "message": "Epäonnistui: $1"
+  },
+  "notSignedInLead": {
+    "message": "Ei kirjautunut YouTubeen."
+  },
+  "notSignedInBody": {
+    "message": "Kirjaudu youtube.com-sivustolle tässä selaimessa ja yritä uudelleen."
+  },
+  "srDeterminate": {
+    "message": "$1 / $2 tilauksesta, $3 prosenttia."
+  },
+  "srIndeterminate": {
+    "message": "$1 tilausta haettu tähän mennessä."
+  },
+  "ariaCopying": {
+    "message": "Kopioidaan tilauksia"
+  },
+  "disclaimer": {
+    "message": "Epävirallinen. Ei sidoksissa YouTubeen tai Googleen eikä niiden tukema tai sponsoroima. YouTube on Google LLC:n tavaramerkki."
+  },
+  "fmtText": {
+    "message": "Teksti (otsikko, URL)"
+  },
+  "fmtUrls": {
+    "message": "Vain URL-osoitteet"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-lukijat)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout-JSON (API:n kaltainen)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Vienti on keskeneräinen: haettiin $1/$2 tilausta ennen syötteen loppumista. Mitään ei kopioitu — yritä uudelleen."
+  }
+}

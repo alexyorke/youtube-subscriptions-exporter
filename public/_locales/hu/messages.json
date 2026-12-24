@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube-előfizetés-exportáló (nem hivatalos)"
+  },
+  "appDescription": {
+    "message": "Exportáld YouTube-csatorna-előfizetéseidet linkekkel és URL-ekkel. Nem hivatalos."
+  },
+  "heading": {
+    "message": "Előfizetések exportálása"
+  },
+  "formatLabel": {
+    "message": "Formátum"
+  },
+  "copyButton": {
+    "message": "Előfizetések másolása a vágólapra"
+  },
+  "cancelButton": {
+    "message": "Mégse"
+  },
+  "cancelling": {
+    "message": "Mégse folyamatban…"
+  },
+  "copying": {
+    "message": "Előfizetések másolása…"
+  },
+  "etaLeft": {
+    "message": "~$1 mp van hátra"
+  },
+  "consequence": {
+    "message": "A megszakítás eldobja a részleges listát — semmi sem másolódik."
+  },
+  "copiedOne": {
+    "message": "$1 előfizetés a vágólapra másolva."
+  },
+  "copiedOther": {
+    "message": "$1 előfizetés a vágólapra másolva."
+  },
+  "cancelled": {
+    "message": "Megszakítva — semmi sem másolódott."
+  },
+  "failedPrefix": {
+    "message": "Sikertelen: $1"
+  },
+  "notSignedInLead": {
+    "message": "Nincs bejelentkezve a YouTube-ra."
+  },
+  "notSignedInBody": {
+    "message": "Jelentkezz be a youtube.com oldalra ebben a böngészőben, majd próbáld újra."
+  },
+  "srDeterminate": {
+    "message": "$1 / $2 előfizetés, $3 százalék."
+  },
+  "srIndeterminate": {
+    "message": "Eddig $1 előfizetés lekérve."
+  },
+  "ariaCopying": {
+    "message": "Előfizetések másolása"
+  },
+  "disclaimer": {
+    "message": "Nem hivatalos. Nem kapcsolódik a YouTube-hoz vagy a Google-höz, azok nem hagyták jóvá és nem szponzorálják. A YouTube a Google LLC védjegye."
+  },
+  "fmtText": {
+    "message": "Szöveg (cím, URL)"
+  },
+  "fmtUrls": {
+    "message": "Csak URL-ek"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-olvasók)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API-szerű)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Az exportálás hiányos: a hírfolyam vége előtt $1 / $2 előfizetés lett lekérve. Semmi sem másolódott — próbáld újra."
+  }
+}

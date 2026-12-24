@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube prenumeratų eksportas (neoficialus)"
+  },
+  "appDescription": {
+    "message": "Eksportuokite „YouTube“ kanalo prenumeratas su nuorodomis ir URL adresais. Neoficialus."
+  },
+  "heading": {
+    "message": "Eksportuoti prenumeratas"
+  },
+  "formatLabel": {
+    "message": "Formatas"
+  },
+  "copyButton": {
+    "message": "Kopijuoti prenumeratas į iškarpinę"
+  },
+  "cancelButton": {
+    "message": "Atšaukti"
+  },
+  "cancelling": {
+    "message": "Atšaukiama…"
+  },
+  "copying": {
+    "message": "Kopijuojamos prenumeratos…"
+  },
+  "etaLeft": {
+    "message": "Liko ~$1 s"
+  },
+  "consequence": {
+    "message": "Atšaukus dalinis sąrašas bus atmestas — niekas nebus nukopijuota."
+  },
+  "copiedOne": {
+    "message": "Į iškarpinę nukopijuota $1 prenumerata."
+  },
+  "copiedOther": {
+    "message": "Į iškarpinę nukopijuota $1 prenumeratų."
+  },
+  "cancelled": {
+    "message": "Atšaukta — niekas nebuvo nukopijuota."
+  },
+  "failedPrefix": {
+    "message": "Nepavyko: $1"
+  },
+  "notSignedInLead": {
+    "message": "Nesate prisijungę prie „YouTube“."
+  },
+  "notSignedInBody": {
+    "message": "Prisijunkite prie youtube.com šiame naršyklėje ir bandykite dar kartą."
+  },
+  "srDeterminate": {
+    "message": "$1 iš $2 prenumeratų, $3 procentai."
+  },
+  "srIndeterminate": {
+    "message": "Iki šiol gauta $1 prenumeratų."
+  },
+  "ariaCopying": {
+    "message": "Kopijuojamos prenumeratos"
+  },
+  "disclaimer": {
+    "message": "Neoficialus. Nesiejamas, nepatvirtintas ir neremiamas „YouTube“ ar „Google“. „YouTube“ yra „Google LLC“ prekės ženklas."
+  },
+  "fmtText": {
+    "message": "Tekstas (pavadinimas, URL)"
+  },
+  "fmtUrls": {
+    "message": "Tik URL adresai"
+  },
+  "fmtCsv": {
+    "message": "CSV („Google Takeout“)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS skaitytuvai)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (panašus į API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Eksportas neišsamus: prieš baigiantis srautui gauta $1 iš $2 prenumeratų. Nieko nenukopijuota — bandykite dar kartą."
+  }
+}

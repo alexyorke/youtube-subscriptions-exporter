@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Trình xuất đăng ký YouTube (không chính thức)"
+  },
+  "appDescription": {
+    "message": "Xuất đăng ký kênh YouTube của bạn kèm liên kết và URL. Không chính thức."
+  },
+  "heading": {
+    "message": "Xuất đăng ký"
+  },
+  "formatLabel": {
+    "message": "Định dạng"
+  },
+  "copyButton": {
+    "message": "Sao chép đăng ký vào bảng tạm"
+  },
+  "cancelButton": {
+    "message": "Hủy"
+  },
+  "cancelling": {
+    "message": "Đang hủy…"
+  },
+  "copying": {
+    "message": "Đang sao chép đăng ký…"
+  },
+  "etaLeft": {
+    "message": "Còn ~$1 giây"
+  },
+  "consequence": {
+    "message": "Hủy sẽ loại bỏ danh sách một phần — không có gì được sao chép."
+  },
+  "copiedOne": {
+    "message": "Đã sao chép $1 đăng ký vào bảng tạm."
+  },
+  "copiedOther": {
+    "message": "Đã sao chép $1 đăng ký vào bảng tạm."
+  },
+  "cancelled": {
+    "message": "Đã hủy — không có gì được sao chép."
+  },
+  "failedPrefix": {
+    "message": "Thất bại: $1"
+  },
+  "notSignedInLead": {
+    "message": "Bạn chưa đăng nhập YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Đăng nhập vào youtube.com trong trình duyệt này rồi thử lại."
+  },
+  "srDeterminate": {
+    "message": "$1 trong số $2 đăng ký, $3 phần trăm."
+  },
+  "srIndeterminate": {
+    "message": "Đã lấy $1 đăng ký cho đến nay."
+  },
+  "ariaCopying": {
+    "message": "Đang sao chép đăng ký"
+  },
+  "disclaimer": {
+    "message": "Không chính thức. Không liên kết, không được YouTube hoặc Google phê duyệt hay tài trợ. YouTube là thương hiệu của Google LLC."
+  },
+  "fmtText": {
+    "message": "Văn bản (tiêu đề, URL)"
+  },
+  "fmtUrls": {
+    "message": "Chỉ URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (trình đọc RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (giống API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Xuất không đầy đủ: đã lấy $1 trong số $2 đăng ký trước khi nguồn cấp kết thúc. Không có gì được sao chép — vui lòng thử lại."
+  }
+}

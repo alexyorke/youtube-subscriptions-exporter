@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Eksportir langganan YouTube (tidak resmi)"
+  },
+  "appDescription": {
+    "message": "Ekspor langganan kanal YouTube Anda dengan tautan dan URL. Tidak resmi."
+  },
+  "heading": {
+    "message": "Ekspor langganan"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Salin langganan ke papan klip"
+  },
+  "cancelButton": {
+    "message": "Batal"
+  },
+  "cancelling": {
+    "message": "Membatalkan…"
+  },
+  "copying": {
+    "message": "Menyalin langganan…"
+  },
+  "etaLeft": {
+    "message": "Sisa ~$1 dtk"
+  },
+  "consequence": {
+    "message": "Membatalkan akan membuang daftar sebagian — tidak ada yang disalin."
+  },
+  "copiedOne": {
+    "message": "$1 langganan disalin ke papan klip."
+  },
+  "copiedOther": {
+    "message": "$1 langganan disalin ke papan klip."
+  },
+  "cancelled": {
+    "message": "Dibatalkan — tidak ada yang disalin."
+  },
+  "failedPrefix": {
+    "message": "Gagal: $1"
+  },
+  "notSignedInLead": {
+    "message": "Anda belum masuk ke YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Masuk ke youtube.com di browser ini, lalu coba lagi."
+  },
+  "srDeterminate": {
+    "message": "$1 dari $2 langganan, $3 persen."
+  },
+  "srIndeterminate": {
+    "message": "$1 langganan diambil sejauh ini."
+  },
+  "ariaCopying": {
+    "message": "Menyalin langganan"
+  },
+  "disclaimer": {
+    "message": "Tidak resmi. Tidak berafiliasi, disetujui, atau disponsori oleh YouTube atau Google. YouTube adalah merek dagang Google LLC."
+  },
+  "fmtText": {
+    "message": "Teks (judul, URL)"
+  },
+  "fmtUrls": {
+    "message": "Hanya URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (pembaca RSS)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (mirip API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Ekspor tidak lengkap: $1 dari $2 langganan diambil sebelum feed berakhir. Tidak ada yang disalin — silakan coba lagi."
+  }
+}

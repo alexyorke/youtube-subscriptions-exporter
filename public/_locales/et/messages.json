@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube'i tellimuste eksportija (ametlik)"
+  },
+  "appDescription": {
+    "message": "Ekspordi oma YouTube'i kanali tellimused koos linkide ja URL-idega. Ametlik."
+  },
+  "heading": {
+    "message": "Ekspordi tellimused"
+  },
+  "formatLabel": {
+    "message": "Vorming"
+  },
+  "copyButton": {
+    "message": "Kopeeri tellimused lõikelauale"
+  },
+  "cancelButton": {
+    "message": "Tühista"
+  },
+  "cancelling": {
+    "message": "Tühistamine…"
+  },
+  "copying": {
+    "message": "Tellimuste kopeerimine…"
+  },
+  "etaLeft": {
+    "message": "Järele on ~$1 s"
+  },
+  "consequence": {
+    "message": "Tühistamine viskab osalise loendi ära — midagi ei kopeerita."
+  },
+  "copiedOne": {
+    "message": "$1 tellimus kopeeriti lõikelauale."
+  },
+  "copiedOther": {
+    "message": "$1 tellimust kopeeriti lõikelauale."
+  },
+  "cancelled": {
+    "message": "Tühistatud — midagi ei kopeeritud."
+  },
+  "failedPrefix": {
+    "message": "Ebaõnnestus: $1"
+  },
+  "notSignedInLead": {
+    "message": "Te pole YouTube'i sisse logitud."
+  },
+  "notSignedInBody": {
+    "message": "Logige selles brauseris sisse youtube.com-i ja proovige uuesti."
+  },
+  "srDeterminate": {
+    "message": "$1 / $2 tellimust, $3 protsenti."
+  },
+  "srIndeterminate": {
+    "message": "Siiani on toodud $1 tellimust."
+  },
+  "ariaCopying": {
+    "message": "Tellimuste kopeerimine"
+  },
+  "disclaimer": {
+    "message": "Ametlik. Ei ole seotud, heaks kiidetud ega sponsoreeritud YouTube'i või Google'i poolt. YouTube on Google LLC kaubamärk."
+  },
+  "fmtText": {
+    "message": "Tekst (pealkiri, URL)"
+  },
+  "fmtUrls": {
+    "message": "Ainult URL-id"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-lugejad)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API-sarnane)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Eksport on mittetäielik: enne voo lõppemist toodi $1 / $2 tellimust. Midagi ei kopeeritud — proovige uuesti."
+  }
+}

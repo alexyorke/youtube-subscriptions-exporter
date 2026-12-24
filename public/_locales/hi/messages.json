@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube सदस्यता निर्यातक (अनौपचारिक)"
+  },
+  "appDescription": {
+    "message": "अपनी YouTube चैनल सदस्यताएँ लिंक और URL के साथ निर्यात करें। अनौपचारिक।"
+  },
+  "heading": {
+    "message": "सदस्यताएँ निर्यात करें"
+  },
+  "formatLabel": {
+    "message": "प्रारूप"
+  },
+  "copyButton": {
+    "message": "सदस्यताएँ क्लिपबोर्ड पर कॉपी करें"
+  },
+  "cancelButton": {
+    "message": "रद्द करें"
+  },
+  "cancelling": {
+    "message": "रद्द किया जा रहा है…"
+  },
+  "copying": {
+    "message": "सदस्यताएँ कॉपी हो रही हैं…"
+  },
+  "etaLeft": {
+    "message": "~$1 सेकंड शेष"
+  },
+  "consequence": {
+    "message": "रद्द करने से आंशिक सूची त्याग दी जाती है — कुछ भी कॉपी नहीं होता।"
+  },
+  "copiedOne": {
+    "message": "$1 सदस्यता क्लिपबोर्ड पर कॉपी की गई।"
+  },
+  "copiedOther": {
+    "message": "$1 सदस्यताएँ क्लिपबोर्ड पर कॉपी की गईं।"
+  },
+  "cancelled": {
+    "message": "रद्द किया गया — कुछ भी कॉपी नहीं हुआ।"
+  },
+  "failedPrefix": {
+    "message": "विफल: $1"
+  },
+  "notSignedInLead": {
+    "message": "आप YouTube पर साइन इन नहीं हैं।"
+  },
+  "notSignedInBody": {
+    "message": "इस ब्राउज़र में youtube.com पर साइन इन करें और फिर से प्रयास करें।"
+  },
+  "srDeterminate": {
+    "message": "$2 सदस्यताओं में से $1, $3 प्रतिशत।"
+  },
+  "srIndeterminate": {
+    "message": "अब तक $1 सदस्यताएँ प्राप्त की गईं।"
+  },
+  "ariaCopying": {
+    "message": "सदस्यताएँ कॉपी हो रही हैं"
+  },
+  "disclaimer": {
+    "message": "अनौपचारिक। YouTube या Google से संबद्ध, अनुमोदित या प्रायोजित नहीं। YouTube, Google LLC का ट्रेडमार्क है।"
+  },
+  "fmtText": {
+    "message": "पाठ (शीर्षक, URL)"
+  },
+  "fmtUrls": {
+    "message": "केवल URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS रीडर)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API जैसी)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "निर्यात अधूरा है: फ़ीड समाप्त होने से पहले $2 में से $1 सदस्यताएँ प्राप्त की गईं। कुछ भी कॉपी नहीं हुआ — कृपया फिर प्रयास करें।"
+  }
+}

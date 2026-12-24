@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Экспорт подписок YouTube (неофициально)"
+  },
+  "appDescription": {
+    "message": "Экспортируйте подписки на каналы YouTube со ссылками и URL. Неофициально."
+  },
+  "heading": {
+    "message": "Экспорт подписок"
+  },
+  "formatLabel": {
+    "message": "Формат"
+  },
+  "copyButton": {
+    "message": "Копировать подписки в буфер обмена"
+  },
+  "cancelButton": {
+    "message": "Отмена"
+  },
+  "cancelling": {
+    "message": "Отмена…"
+  },
+  "copying": {
+    "message": "Копирование подписок…"
+  },
+  "etaLeft": {
+    "message": "Осталось ~$1 с"
+  },
+  "consequence": {
+    "message": "Отмена отбрасывает частичный список — ничего не копируется."
+  },
+  "copiedOne": {
+    "message": "Подписка ($1) скопирована в буфер обмена."
+  },
+  "copiedOther": {
+    "message": "Подписки ($1) скопированы в буфер обмена."
+  },
+  "cancelled": {
+    "message": "Отменено — ничего не скопировано."
+  },
+  "failedPrefix": {
+    "message": "Ошибка: $1"
+  },
+  "notSignedInLead": {
+    "message": "Вы не вошли в YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Войдите на youtube.com в этом браузере и попробуйте снова."
+  },
+  "srDeterminate": {
+    "message": "$1 из $2 подписок, $3 процентов."
+  },
+  "srIndeterminate": {
+    "message": "Получено подписок: $1."
+  },
+  "ariaCopying": {
+    "message": "Копирование подписок"
+  },
+  "disclaimer": {
+    "message": "Неофициально. Не связано, не одобрено и не спонсируется YouTube или Google. YouTube является товарным знаком Google LLC."
+  },
+  "fmtText": {
+    "message": "Текст (название, URL)"
+  },
+  "fmtUrls": {
+    "message": "Только URL"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-читалки)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (похоже на API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Экспорт неполный: получено $1 из $2 подписок до окончания ленты. Ничего не скопировано — попробуйте ещё раз."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "YouTube എക്‌സ്‌പോർട്ടർ (അനൗദ്യോഗികം)"
+  },
+  "appDescription": {
+    "message": "ലിങ്കുകളും URL-കളും സഹിതം നിങ്ങളുടെ YouTube ചാനൽ സബ്‌സ്‌ക്രിപ്ഷനുകൾ കയറ്റുമതി ചെയ്യുക. അനൗദ്യോഗികം."
+  },
+  "heading": {
+    "message": "സബ്‌സ്‌ക്രിപ്ഷനുകൾ കയറ്റുമതി ചെയ്യുക"
+  },
+  "formatLabel": {
+    "message": "ഫോർമാറ്റ്"
+  },
+  "copyButton": {
+    "message": "സബ്‌സ്‌ക്രിപ്ഷനുകൾ ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക"
+  },
+  "cancelButton": {
+    "message": "റദ്ദാക്കുക"
+  },
+  "cancelling": {
+    "message": "റദ്ദാക്കുന്നു…"
+  },
+  "copying": {
+    "message": "സബ്‌സ്‌ക്രിപ്ഷനുകൾ പകർത്തുന്നു…"
+  },
+  "etaLeft": {
+    "message": "~$1 സെക്കൻഡ് ബാക്കി"
+  },
+  "consequence": {
+    "message": "റദ്ദാക്കുന്നത് ഭാഗിക പട്ടിക ഉപേക്ഷിക്കുന്നു — ഒന്നും പകർത്തപ്പെടില്ല."
+  },
+  "copiedOne": {
+    "message": "$1 സബ്‌സ്‌ക്രിപ്ഷൻ ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി."
+  },
+  "copiedOther": {
+    "message": "$1 സബ്‌സ്‌ക്രിപ്ഷനുകൾ ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി."
+  },
+  "cancelled": {
+    "message": "റദ്ദാക്കി — ഒന്നും പകർത്തിയില്ല."
+  },
+  "failedPrefix": {
+    "message": "പരാജയപ്പെട്ടു: $1"
+  },
+  "notSignedInLead": {
+    "message": "നിങ്ങൾ YouTube-ൽ സൈൻ ഇൻ ചെയ്തിട്ടില്ല."
+  },
+  "notSignedInBody": {
+    "message": "ഈ ബ്രൗസറിൽ youtube.com-ൽ സൈൻ ഇൻ ചെയ്ത് വീണ്ടും ശ്രമിക്കുക."
+  },
+  "srDeterminate": {
+    "message": "$2 സബ്‌സ്‌ക്രിപ്ഷനുകളിൽ $1, $3 ശതമാനം."
+  },
+  "srIndeterminate": {
+    "message": "ഇതുവരെ $1 സബ്‌സ്‌ക്രിപ്ഷനുകൾ ലഭിച്ചു."
+  },
+  "ariaCopying": {
+    "message": "സബ്‌സ്‌ക്രിപ്ഷനുകൾ പകർത്തുന്നു"
+  },
+  "disclaimer": {
+    "message": "അനൗദ്യോഗികം. YouTube-നോടോ Google-നോടോ ബന്ധപ്പെട്ടതോ അംഗീകരിച്ചതോ സ്പോൺസർ ചെയ്തതോ അല്ല. YouTube എന്നത് Google LLC-യുടെ വ്യാപാരമുദ്രയാണ്."
+  },
+  "fmtText": {
+    "message": "വാചകം (ശീർഷകം, URL)"
+  },
+  "fmtUrls": {
+    "message": "URL-കൾ മാത്രം"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS റീഡറുകൾ)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (API-പോലെ)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "കയറ്റുമതി അപൂർണ്ണമാണ്: ഫീഡ് അവസാനിക്കുന്നതിന് മുമ്പ് $2-ൽ $1 സബ്‌സ്‌ക്രിപ്ഷനുകൾ ലഭിച്ചു. ഒന്നും പകർത്തിയില്ല — ദയവായി വീണ്ടും ശ്രമിക്കുക."
+  }
+}

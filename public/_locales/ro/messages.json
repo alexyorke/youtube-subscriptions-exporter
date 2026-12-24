@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Exportator de abonamente YouTube (neoficial)"
+  },
+  "appDescription": {
+    "message": "Exportă abonamentele la canalele tale YouTube cu linkuri și URL-uri. Neoficial."
+  },
+  "heading": {
+    "message": "Exportă abonamentele"
+  },
+  "formatLabel": {
+    "message": "Format"
+  },
+  "copyButton": {
+    "message": "Copiază abonamentele în clipboard"
+  },
+  "cancelButton": {
+    "message": "Anulează"
+  },
+  "cancelling": {
+    "message": "Se anulează…"
+  },
+  "copying": {
+    "message": "Se copiază abonamentele…"
+  },
+  "etaLeft": {
+    "message": "Au mai rămas ~$1 s"
+  },
+  "consequence": {
+    "message": "Anularea renunță la lista parțială — nu se copiază nimic."
+  },
+  "copiedOne": {
+    "message": "$1 abonament copiat în clipboard."
+  },
+  "copiedOther": {
+    "message": "$1 abonamente copiate în clipboard."
+  },
+  "cancelled": {
+    "message": "Anulat — nu s-a copiat nimic."
+  },
+  "failedPrefix": {
+    "message": "Eșuat: $1"
+  },
+  "notSignedInLead": {
+    "message": "Nu ești autentificat pe YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Autentifică-te pe youtube.com în acest browser și încearcă din nou."
+  },
+  "srDeterminate": {
+    "message": "$1 din $2 abonamente, $3 la sută."
+  },
+  "srIndeterminate": {
+    "message": "$1 abonamente preluate până acum."
+  },
+  "ariaCopying": {
+    "message": "Se copiază abonamentele"
+  },
+  "disclaimer": {
+    "message": "Neoficial. Neafiliat, ne aprobat și nesponsorizat de YouTube sau Google. YouTube este o marcă comercială a Google LLC."
+  },
+  "fmtText": {
+    "message": "Text (titlu, URL)"
+  },
+  "fmtUrls": {
+    "message": "Numai URL-uri"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (cititoare RSS)"
+  },
+  "fmtTakeout": {
+    "message": "JSON Takeout (tip API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Export incomplet: s-au preluat $1 din $2 abonamente înainte de încheierea fluxului. Nu s-a copiat nimic — încearcă din nou."
+  }
+}

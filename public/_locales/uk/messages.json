@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Експорт підписок YouTube (неофіційно)"
+  },
+  "appDescription": {
+    "message": "Експортуйте підписки на свої канали YouTube із посиланнями й URL-адресами. Неофіційно."
+  },
+  "heading": {
+    "message": "Експортувати підписки"
+  },
+  "formatLabel": {
+    "message": "Формат"
+  },
+  "copyButton": {
+    "message": "Копіювати підписки в буфер обміну"
+  },
+  "cancelButton": {
+    "message": "Скасувати"
+  },
+  "cancelling": {
+    "message": "Скасування…"
+  },
+  "copying": {
+    "message": "Копіювання підписок…"
+  },
+  "etaLeft": {
+    "message": "Залишилося ~$1 с"
+  },
+  "consequence": {
+    "message": "Скасування відкидає частковий список — нічого не копіюється."
+  },
+  "copiedOne": {
+    "message": "Підписку ($1) скопійовано в буфер обміну."
+  },
+  "copiedOther": {
+    "message": "Підписки ($1) скопійовано в буфер обміну."
+  },
+  "cancelled": {
+    "message": "Скасовано — нічого не скопійовано."
+  },
+  "failedPrefix": {
+    "message": "Не вдалося: $1"
+  },
+  "notSignedInLead": {
+    "message": "Ви не ввійшли в YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Увійдіть на youtube.com у цьому браузері й спробуйте ще раз."
+  },
+  "srDeterminate": {
+    "message": "$1 із $2 підписок, $3 відсотків."
+  },
+  "srIndeterminate": {
+    "message": "Отримано підписок: $1."
+  },
+  "ariaCopying": {
+    "message": "Копіювання підписок"
+  },
+  "disclaimer": {
+    "message": "Неофіційно. Не пов’язано, не схвалено й не спонсорується YouTube або Google. YouTube є товарним знаком Google LLC."
+  },
+  "fmtText": {
+    "message": "Текст (назва, URL)"
+  },
+  "fmtUrls": {
+    "message": "Лише URL-адреси"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS-читалки)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (подібний до API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Експорт неповний: отримано $1 із $2 підписок, перш ніж стрічка завершилася. Нічого не скопійовано — спробуйте ще раз."
+  }
+}

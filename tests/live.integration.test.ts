@@ -1,4 +1,3 @@
-'use strict';
 /*
  * Live integration test against youtube.com/feed/channels.
  * Skipped unless YSE_COOKIES_TXT (Netscape cookies.txt) is set, e.g.:
@@ -7,10 +6,10 @@
  * Optionally set YSE_ORACLE_JSONL to a yt-dlp --dump-json subscriptions.jsonl
  * to compare channel ID/title sets exactly. Never commit a cookies.txt.
  */
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const exporter = require('../youtube-subscriptions-exporter/exporter.js');
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { test } from 'vitest';
+import * as exporter from '../src/exporter';
 
 function parseCookiesTxt(path) {
   const cookies = [];

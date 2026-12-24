@@ -6,3 +6,7 @@ dist/
 *.zip
 # Edge/Chrome-generated declarativeNetRequest indexed ruleset cache
 youtube-subscriptions-exporter/_metadata/
+
+# Vite/React build toolchain
+node_modules/
+build/

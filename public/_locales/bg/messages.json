@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Експортьор за YouTube (неофициален)"
+  },
+  "appDescription": {
+    "message": "Експортирайте абонаментите си за YouTube канали с връзки и URL адреси. Неофициален."
+  },
+  "heading": {
+    "message": "Експортиране на абонаменти"
+  },
+  "formatLabel": {
+    "message": "Формат"
+  },
+  "copyButton": {
+    "message": "Копиране на абонаментите в клипборда"
+  },
+  "cancelButton": {
+    "message": "Отказ"
+  },
+  "cancelling": {
+    "message": "Отмяна…"
+  },
+  "copying": {
+    "message": "Копиране на абонаментите…"
+  },
+  "etaLeft": {
+    "message": "Остават ~$1 с изчакване"
+  },
+  "consequence": {
+    "message": "Отмяната изхвърля частичния списък — нищо не се копира."
+  },
+  "copiedOne": {
+    "message": "$1 абонамент е копиран в клипборда."
+  },
+  "copiedOther": {
+    "message": "$1 абонамента са копирани в клипборда."
+  },
+  "cancelled": {
+    "message": "Отменено — нищо не е копирано."
+  },
+  "failedPrefix": {
+    "message": "Неуспешно: $1"
+  },
+  "notSignedInLead": {
+    "message": "Не сте влезли в YouTube."
+  },
+  "notSignedInBody": {
+    "message": "Влезте в youtube.com в този браузър и опитайте отново."
+  },
+  "srDeterminate": {
+    "message": "$1 от $2 абонамента, $3 процента."
+  },
+  "srIndeterminate": {
+    "message": "Досега са изтеглени $1 абонамента."
+  },
+  "ariaCopying": {
+    "message": "Копиране на абонаментите"
+  },
+  "disclaimer": {
+    "message": "Неофициален. Не е свързан, одобрен или спонсориран от YouTube или Google. YouTube е търговска марка на Google LLC."
+  },
+  "fmtText": {
+    "message": "Текст (заглавие, URL)"
+  },
+  "fmtUrls": {
+    "message": "Само URL адреси"
+  },
+  "fmtCsv": {
+    "message": "CSV (Google Takeout)"
+  },
+  "fmtOpml": {
+    "message": "OPML (RSS четци)"
+  },
+  "fmtTakeout": {
+    "message": "Takeout JSON (подобен на API)"
+  },
+  "fmtNewPipe": {
+    "message": "NewPipe JSON"
+  },
+  "fmtFreeTube": {
+    "message": "FreeTube (.db)"
+  },
+  "fmtInvidious": {
+    "message": "Invidious JSON"
+  },
+  "incomplete": {
+    "message": "Експортирането е непълно: изтеглени са $1 от $2 абонамента, преди фийдът да приключи. Нищо не е копирано — моля, опитайте отново."
+  }
+}
