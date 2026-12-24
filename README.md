@@ -4,9 +4,10 @@
 [![Release](https://img.shields.io/github/v/release/alexyorke/youtube-subscriptions-exporter)](https://github.com/alexyorke/youtube-subscriptions-exporter/releases)
 [![License: MIT](https://img.shields.io/github/license/alexyorke/youtube-subscriptions-exporter)](LICENSE)
 
-Export your YouTube subscriptions to your clipboard as text, CSV, OPML,
-JSON and more — formats importable by NewPipe, FreeTube, Invidious and
-RSS readers. Free, no ads, for Chrome and Microsoft Edge (Manifest V3).
+Export your YouTube subscriptions as text, CSV, OPML, JSON and more —
+copied to the clipboard or downloaded as ready-to-import files for
+NewPipe, FreeTube, Invidious, yt-dlp, RSS readers and browsers.
+Free, no ads, for Chrome and Microsoft Edge (Manifest V3).
 
 Subs Exporter for YouTube (Unofficial) is an unofficial extension.
 Not affiliated with, endorsed by, or sponsored by YouTube or Google.
@@ -23,15 +24,17 @@ Available on the [Chrome Extension Webstore](https://chromewebstore.google.com/d
 
 ### From source
 
-- Clone this repo, then `npm ci && npm run build`.
+- Clone this repo, then `npm ci && npm run build` (requires Node >=20.19).
 - Load the generated `build/` folder as an unpacked extension
   (`chrome://extensions` or `edge://extensions` → Developer mode →
   Load unpacked). Rebuild after every pull to refresh it.
 - Make sure you're signed in to youtube.com in that browser.
 - Click the extension's icon, choose an export format from the dropdown,
-  then click "Click here to copy subscriptions to clipboard" and wait for
-  the popup to report how many were copied. Paste the clipboard into a
-  file with the matching extension (`.txt`, `.csv`, `.opml`, `.json`).
+  then click the button (it reads "Copy subscriptions to clipboard" for the
+  clipboard formats, or "Download subscriptions" for file formats, which
+  save with their canonical filename — e.g. `subscriptions.csv`,
+  `youtube-subscriptions.opml`, `newpipe-subscriptions.json`) and wait for
+  the popup to report the count.
 
 ## How it works
 
@@ -48,7 +51,8 @@ Since v2.0.0 the exporter uses the same approach as yt-dlp's
 3. Follow `continuationItemRenderer` tokens against the InnerTube `browse`
    API (`youtubei/v1/browse`), authorizing with a SAPISIDHASH derived from
    the `SAPISID` cookie read via `chrome.cookies`.
-4. De-duplicate by channel ID, sort by title, copy to the clipboard. While
+4. De-duplicate by channel ID, sort by title, then copy to the clipboard or
+   download a file, depending on the chosen format. While
    an export runs, the Copy button becomes Cancel (it stops between pages;
    an in-flight request finishes first), and Copy is disabled up front when
    no `LOGIN_INFO`/`SAPISID` cookie is present (signed out).
@@ -67,6 +71,9 @@ entries gives a verified total before paging begins. If that request fails,
 the export simply proceeds with fetched-count progress. Paging then follows
 continuations until YouTube ends the feed — there is no arbitrary page cap
 (repeated-token and zero-new-channel stall guards terminate loops instead).
+If a verified total is known and paging stops short of it, the export fails
+with an "Export incomplete" message and copies/downloads nothing, rather
+than delivering a partial list.
 
 No DOM scraping is involved — the popup can be opened from any tab; the
 export itself runs in a youtube.com page context.
@@ -97,8 +104,8 @@ parsers by extension work without renaming):
   (`{app_version, app_version_int, subscriptions:[{service_id,url,name}]}`),
   also accepted by FreeTube/Invidious-style importers. (Some older Piped
   builds reject the top-level version keys — use CSV/OPML there.)
-- **Rich JSON (full data)** — lossless snapshot with `exportedAt`, count and
-  per-channel handle/subscriber/RSS fields for jq/Python/diff workflows.
+- **Rich JSON (full data)** — structured snapshot with `exportedAt`, count
+  and per-channel handle/subscriber/RSS fields for jq/Python/diff workflows.
 - **NDJSON (.jsonl)** — the rich records, one JSON object per line.
 - **Markdown list / Markdown table** — clickable channel lists for notes,
   PKM vaults and published lists.
@@ -128,6 +135,10 @@ OPML imports, Invidious CSV row limit) instead of silently truncating.
   only returns `.youtube.com` cookies (e.g. `SAPISID`) under a subdomain
   pattern; script injection itself is restricted to www.youtube.com tabs.
 - `clipboardWrite` — copy the exported list in the popup.
+- `scripting` — inject the export engine into a youtube.com tab (MAIN
+  world) and poll its progress/cancellation state.
+- `tabs` — find an existing loaded www.youtube.com tab (or create a
+  temporary background one) to run the page-context export in.
 - `declarativeNetRequest` — set `Origin`/`Referer` on this extension's own
   `youtubei/v1/*` requests to the YouTube page values. Extension pages
   cannot set `Origin` in `fetch()` (browsers send
@@ -149,9 +160,19 @@ For live debugging in a real browser, `npm run build:debug` additionally
 embeds a loopback-only debug service worker (`debug/debug-sw.js`,
 controlled via `tools/debug-server.mjs` on `127.0.0.1:17379`, started with
 `npm run debug:server`); it can trigger a remote export and streams
-progress to `dist/debug-log.txt`. Normal and release builds never include
-it — the switch is the `VITE_DEBUG_RIG` env flag in `.env.debug`, applied
-by the manifest-copy plugin in `vite.config.ts`.
+progress to `dist/debug-log.txt`. That debug build's manifest also requests
+the `alarms` permission, a `http://127.0.0.1:17379/*` host permission and
+registers `debug-sw.js` as a background service worker — none of which
+exists in normal builds. The switch is the `VITE_DEBUG_RIG` env flag in
+`.env.debug`, applied by the manifest-copy plugin in `vite.config.ts`;
+CI asserts the normal build contains no `debug-sw.js`.
+
+CI also generates downstream-verification fixtures from the built exporter
+and parses the OPML/batch outputs with independent Python checks
+(`tools/verification/core/`), and a weekly workflow
+(`verify-clients.yml`) exercises real downstream clients (Invidious,
+Piped, TubeArchivist, FreeTube, RSS readers, Firefox bookmark import)
+against those fixtures, opening an issue when one stops parsing.
 
 ## Tests
 

@@ -635,7 +635,7 @@ function sortChannels(channels: Channel[]): Channel[] {
 
 function formatSubscriptionsText(channels: Channel[]): string {
   return sortChannels(channels)
-    .map((c) => `${channelTitle(c)}\t${c.channel_url}`)
+    .map((c) => `${stripNewlines(channelTitle(c)).replace(/\t/g, ' ')}\t${c.channel_url}`)
     .join('\n');
 }
 
@@ -832,8 +832,9 @@ function richChannelRecord(c: Channel): Record<string, unknown> {
   };
 }
 
-/* Rich structured JSON: lossless snapshot (envelope with export metadata
- * plus every scraped attribute) for jq/Python/diff workflows. */
+/* Rich structured JSON: structured snapshot (envelope with export metadata
+ * plus titles, handles, URLs, subscriber counts and RSS feed URLs) for
+ * jq/Python/diff workflows. */
 function formatRichJson(channels: Channel[], exportedAt: Date = new Date()): string {
   const sorted = sortChannels(channels);
   return JSON.stringify(
@@ -984,6 +985,12 @@ async function exportInYouTubePage(
       await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
     }
     let settled = false;
+    // Only the cookies the export actually needs cross into the page
+    // context (MAIN world): sign-in check + SAPISIDHASH family. Session
+    // cookies from the snapshot stay in the extension side only.
+    const pageCookies = (snapshotCookies || []).filter((c) =>
+      ['SAPISID', '__Secure-1PAPISID', '__Secure-3PAPISID', 'LOGIN_INFO'].includes(c.name),
+    );
     const exportPromise = chromeApi.scripting.executeScript({
       target: { tabId },
       world: 'MAIN',
@@ -1010,7 +1017,7 @@ async function exportInYouTubePage(
           shouldCancel: () => win.__yseCancelRequested === true,
         });
       },
-      args: [snapshotCookies],
+      args: [pageCookies],
     });
     // Poll progress published by the in-page export (page callbacks cannot
     // reach this context directly) and forward new pages to onProgress.

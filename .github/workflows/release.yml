@@ -57,6 +57,8 @@ jobs:
         run: npm test
       - name: Build extension (Vite)
         run: npm run build
+      - name: Assert release build contains no debug rig
+        run: test ! -e build/debug-sw.js
       - name: Generate downstream-verification fixtures from built exporter
         run: node tools/verification/core/generate-fixtures.mjs
       - name: Parse fixtures with independent parsers (OPML XML + yt-dlp batch rules)

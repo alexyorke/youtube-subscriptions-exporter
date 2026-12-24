@@ -1,72 +1,63 @@
-<h1>Privacy Policy for YouTube Subscriptions Exporter Chrome Extension</h1>
+# Privacy Policy — Subs Exporter for YouTube (Unofficial)
 
-<p>At YouTube Subscriptions Exporter, accessible from https://github.com/alexyorke/youtube-subscriptions-exporter, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by YouTube Subscriptions Exporter and how we use it.</p>
+Last updated: 2026-12-23
 
-<p>If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us.</p>
+Subs Exporter for YouTube (Unofficial) is an unofficial browser extension.
+Not affiliated with, endorsed by, or sponsored by YouTube or Google.
+YouTube is a trademark of Google LLC.
 
-<p>This Privacy Policy applies only to our online activities and is valid for visitors to our website with regards to the information that they shared and/or collect in YouTube Subscriptions Exporter. This policy is not applicable to any information collected offline or via channels other than this website.
+## What the extension does
 
-<h2>Consent</h2>
+When you click the export button, the extension fetches your YouTube
+subscription list from youtube.com using your own browser session, formats
+it in the format you selected, and either copies it to your clipboard or
+downloads it as a file — whichever the chosen format uses. All processing
+happens locally, on your device, in the extension popup and in a
+youtube.com page context (a tab of your own browser session, also on your
+device). The subscription list is never transmitted to the developer or to
+any third party.
 
-<p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
+## Cookies
 
-<h2>Information we collect</h2>
+The extension requests the `cookies` permission and host permissions for
+youtube.com and its subdomains (`*.youtube.com` — the subdomain scope is
+required for the cookies API to return `.youtube.com` cookies at all).
+When you click export, it reads the cookies needed to (a) check that you
+are signed in and (b) obtain the `SAPISID`-family cookies
+(`SAPISID`, `__Secure-1PAPISID`, `__Secure-3PAPISID`, and the presence of
+`LOGIN_INFO`). Cookie values are used only to derive a SAPISIDHASH
+authorization header (a SHA-1 hash of timestamp, cookie value and origin)
+for requests the extension itself makes to youtube.com/youtubei on your
+behalf, from your own device and browser profile. Cookie values are not
+collected by the developer, not transmitted to the developer or any third
+party, not stored beyond the in-memory export operation, and not used for
+advertising or analytics.
 
-<p>The personal information that you are asked to provide, and the reasons why you are asked to provide it, will be made clear to you at the point we ask you to provide your personal information.</p>
-<p>If you contact us directly, we may receive additional information about you such as your name, email address, phone number, the contents of the message and/or attachments you may send us, and any other information you may choose to provide.</p>
+## Other permissions
 
-<h2>How we use your information</h2>
+- `scripting` and `tabs` — to run the export inside a (loaded)
+  www.youtube.com tab of your browser session and poll its progress.
+- `clipboardWrite` — to copy the exported list when you choose a
+  clipboard format.
+- `declarativeNetRequest` — to set `Origin`/`Referer` headers on the
+  extension's own youtubei requests to the values YouTube's web client
+  sends; without them YouTube rejects the authenticated continuation
+  requests.
 
-<p>We use the information we collect in various ways, including to:</p>
+## What is not collected
 
-<ul>
-<li>Provide, operate, and maintain our website</li>
-<li>Improve, personalize, and expand our website</li>
-<li>Understand and analyze how you use our website</li>
-<li>Develop new products, services, features, and functionality</li>
-</ul>
+The released extension has no accounts, no analytics, no advertising, no
+trackers and no remote servers. It does not use `chrome.storage` or
+`localStorage` to persist your subscriptions or cookies, creates no log
+files, and makes no network requests other than to youtube.com (and, in
+the optional developer debug build only, to a debug server on your own
+machine at `127.0.0.1`, which logs cookie *names*, progress and counts —
+never cookie values or subscription lists — to a local file).
 
-<h2>Extension Cookies Permission</h2>
+## Your choices
 
-<p>The extension requests the browser <code>cookies</code> permission and host permissions for youtube.com and google.com. When you click export, it reads cookies for youtube.com (specifically to check that you are signed in and to obtain the <code>SAPISID</code> cookie) using the browser's cookies API. These values are used only to authorize requests that the extension itself makes directly to youtube.com/youtubei on your behalf, from your own device and browser profile. Cookie values are not collected by the developer, not transmitted to the developer or any third party, not stored beyond the in-memory export operation, and not used for advertising or analytics.</p>
-
-<p>Your subscription list is processed locally in the extension popup and copied to your clipboard only when you click export. It is not transmitted anywhere.</p>
-
-<h2>Log Files</h2>
-
-<p>YouTube Subscriptions Exporter follows a standard procedure of using log files. The log files are created by Google. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services' analytics. The information collected by log files include internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site, tracking users' movement on the website, and gathering demographic information.</p>
-
-<h2>Advertising Partners Privacy Policies</h2>
-
-<p>Note that YouTube Subscriptions Exporter has no access to or control over these cookies that are used by third-party advertisers.</p>
-
-<h2>Third Party Privacy Policies</h2>
-
-<p>YouTube Subscriptions Exporter's Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options. </p>
-
-<p>You can choose to disable cookies through your individual browser options. To know more detailed information about cookie management with specific web browsers, it can be found at the browsers' respective websites.</p>
-
-<h2>CCPA Privacy Rights (Do Not Sell My Personal Information)</h2>
-
-<p>Under the CCPA, among other rights, California consumers have the right to:</p>
-<p>Request that a business that collects a consumer's personal data disclose the categories and specific pieces of personal data that a business has collected about consumers.</p>
-<p>Request that a business delete any personal data about the consumer that a business has collected.</p>
-<p>Request that a business that sells a consumer's personal data, not sell the consumer's personal data.</p>
-<p>If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please contact us.</p>
-
-<h2>GDPR Data Protection Rights</h2>
-
-<p>We would like to make sure you are fully aware of all of your data protection rights. Every user is entitled to the following:</p>
-<p>The right to access – You have the right to request copies of your personal data. We may charge you a small fee for this service.</p>
-<p>The right to rectification – You have the right to request that we correct any information you believe is inaccurate. You also have the right to request that we complete the information you believe is incomplete.</p>
-<p>The right to erasure – You have the right to request that we erase your personal data, under certain conditions.</p>
-<p>The right to restrict processing – You have the right to request that we restrict the processing of your personal data, under certain conditions.</p>
-<p>The right to object to processing – You have the right to object to our processing of your personal data, under certain conditions.</p>
-<p>The right to data portability – You have the right to request that we transfer the data that we have collected to another organization, or directly to you, under certain conditions.</p>
-<p>If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please contact us.</p>
-
-<h2>Children's Information</h2>
-
-<p>Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity.</p>
-
-<p>YouTube Subscriptions Exporter does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.</p>
+Uninstalling the extension removes it and any in-memory data immediately.
+Because no user data is collected or stored by the developer, there is
+nothing held on a server to access, correct, export or delete. Questions
+about this policy can be raised at
+https://github.com/alexyorke/youtube-subscriptions-exporter/issues.
