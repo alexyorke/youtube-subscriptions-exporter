@@ -17,8 +17,10 @@ Available on the [Chrome Extension Webstore](https://chrome.google.com/webstore/
   extension (`chrome://extensions` or `edge://extensions` → Developer mode →
   Load unpacked).
 - Make sure you're signed in to youtube.com in that browser.
-- Click the extension's icon, then "Click here to copy subscriptions to
-  clipboard", and wait for the popup to report how many were copied.
+- Click the extension's icon, choose an export format from the dropdown,
+  then click "Click here to copy subscriptions to clipboard" and wait for
+  the popup to report how many were copied. Paste the clipboard into a
+  file with the matching extension (`.txt`, `.csv`, `.opml`, `.json`).
 
 ## How it works
 
@@ -48,6 +50,23 @@ the export simply proceeds with fetched-count progress.
 
 No page navigation or DOM scraping is required any more — the popup can be
 used from any tab.
+
+## Export formats
+
+The popup dropdown offers:
+
+- **Text** — `title<TAB>channel URL` per line (the original clipboard format).
+- **URLs only** — one channel URL per line.
+- **CSV (Google Takeout)** — `Channel Id,Channel Url,Channel Title` rows,
+  matching Takeout's `subscriptions.csv` (importable by NewPipe/FreeTube
+  as a YouTube subscription list, and by spreadsheets).
+- **OPML (RSS readers)** — one `rss` outline per channel with
+  `feeds/videos.xml?channel_id=…` feed URLs for import into a feed reader.
+- **NewPipe JSON** — the “previous export” schema
+  (`{app_version, app_version_int, subscriptions:[{service_id,url,name}]}`),
+  also accepted by FreeTube/Invidious-style importers.
+- **Takeout JSON (API-like)** — YouTube Data API subscription resources
+  (`kind: youtube#subscription`, `snippet.resourceId.channelId`, …).
 
 ## Permissions
 

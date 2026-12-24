@@ -436,16 +436,122 @@ async function exportSubscriptions({
   return [...byId.values()];
 }
 
+function sortChannels(channels) {
+  return [...channels].sort((a, b) =>
+    (a.title || a.channel || '').localeCompare(b.title || b.channel || '', undefined, { sensitivity: 'base' }),
+  );
+}
+
 function formatSubscriptionsText(channels) {
-  return [...channels]
-    .sort((a, b) => (a.title || a.channel || '').localeCompare(b.title || b.channel || '', undefined, { sensitivity: 'base' }))
+  return sortChannels(channels)
     .map((c) => `${c.title || c.channel}\t${c.channel_url}`)
     .join('\n');
+}
+
+function formatSubscriptionsUrls(channels) {
+  return sortChannels(channels)
+    .map((c) => c.channel_url)
+    .join('\n');
+}
+
+function csvCell(value) {
+  const s = String(value ?? '');
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/* Google Takeout subscriptions.csv layout: header row plus
+ * `Channel Id,Channel Url,Channel Title` per row (importable by
+ * NewPipe/FreeTube and spreadsheets). */
+function formatSubscriptionsCsv(channels) {
+  const rows = sortChannels(channels).map((c) =>
+    [c.id, c.channel_url, c.title || c.channel || ''].map(csvCell).join(','),
+  );
+  return ['Channel Id,Channel Url,Channel Title', ...rows].join('\n');
+}
+
+function xmlEscapeAttr(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* OPML for RSS readers: one rss outline per channel, feed URL derived
+ * from the channel ID. */
+function formatSubscriptionsOpml(channels) {
+  const outlines = sortChannels(channels).map((c) => {
+    const title = xmlEscapeAttr(c.title || c.channel || '');
+    const feed = `https://www.youtube.com/feeds/videos.xml?channel_id=${xmlEscapeAttr(c.id)}`;
+    return `<outline type="rss" text="${title}" title="${title}" xmlUrl="${feed}" htmlUrl="${xmlEscapeAttr(c.channel_url)}" />`;
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<opml version="1.0">',
+    '<head><title>YouTube Subscriptions</title></head>',
+    '<body>',
+    '<outline text="YouTube" title="YouTube">',
+    ...outlines,
+    '</outline>',
+    '</body>',
+    '</opml>',
+  ].join('\n');
+}
+
+/* NewPipe/FreeTube "previous export" JSON schema, matching the format
+ * this repo's newpipe-export branch already produced. */
+function formatNewPipeJson(channels) {
+  return JSON.stringify({
+    app_version: '0.19.8',
+    app_version_int: 953,
+    subscriptions: sortChannels(channels).map((c) => ({
+      service_id: 0,
+      url: c.channel_url,
+      name: c.title || c.channel || '',
+    })),
+  });
+}
+
+function thumbnailUrl(channel, index) {
+  const thumbs = channel.thumbnails || [];
+  if (!thumbs.length) return '';
+  return thumbs[index < 0 ? thumbs.length - 1 : Math.min(index, thumbs.length - 1)]?.url || '';
+}
+
+/* Google Takeout / YouTube Data API-like subscription resources,
+ * following this repo's newpipe-export branch template (with
+ * snippet.channelId populated, unlike the branch template). */
+function formatTakeoutJson(channels) {
+  return JSON.stringify(
+    sortChannels(channels).map((c) => ({
+      kind: 'youtube#subscription',
+      etag: '',
+      id: '',
+      contentDetails: { activityType: 'all', newItemCount: 0, totalItemCount: 0 },
+      snippet: {
+        channelId: c.id,
+        title: c.title || c.channel || '',
+        description: c.description || '',
+        publishedAt: '',
+        thumbnails: {
+          default: { url: thumbnailUrl(c, 0) },
+          medium: { url: thumbnailUrl(c, -1) },
+          high: { url: thumbnailUrl(c, -1) },
+        },
+        resourceId: { kind: 'youtube#channel', channelId: c.id },
+      },
+    })),
+  );
 }
 
 const api = {
   exportSubscriptions,
   formatSubscriptionsText,
+  formatSubscriptionsUrls,
+  formatSubscriptionsCsv,
+  formatSubscriptionsOpml,
+  formatNewPipeJson,
+  formatTakeoutJson,
   extractYtInitialData,
   extractYtcfg,
   collectChannels,

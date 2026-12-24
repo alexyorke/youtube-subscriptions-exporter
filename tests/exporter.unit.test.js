@@ -273,6 +273,64 @@ test('guide preflight supplies total when page has none', async () => {
   assert.match(urls[1], /\/youtubei\/v1\/guide\?key=test-key/);
 });
 
+test('export formats: urls, csv, opml, newpipe, takeout', () => {
+  const channels = [
+    {
+      id: 'UCccc',
+      title: 'Gamma, "Quoted" & <Co>',
+      channel: 'Gamma, "Quoted" & <Co>',
+      channel_url: 'https://www.youtube.com/channel/UCccc',
+      description: 'gamma desc',
+      thumbnails: [{ url: 'https://img.example/g.jpg' }],
+    },
+    {
+      id: 'UCaaa',
+      title: 'Alpha Channel',
+      channel: 'Alpha Channel',
+      channel_url: 'https://www.youtube.com/channel/UCaaa',
+      description: 'About alpha',
+      thumbnails: [{ url: 'https://img.example/a.jpg', width: 88, height: 88 }],
+    },
+  ];
+
+  assert.equal(
+    exporter.formatSubscriptionsUrls(channels),
+    'https://www.youtube.com/channel/UCaaa\nhttps://www.youtube.com/channel/UCccc',
+  );
+
+  const csvLines = exporter.formatSubscriptionsCsv(channels).split('\n');
+  assert.equal(csvLines[0], 'Channel Id,Channel Url,Channel Title');
+  assert.equal(csvLines[1], 'UCaaa,https://www.youtube.com/channel/UCaaa,Alpha Channel');
+  assert.equal(csvLines[2], 'UCccc,https://www.youtube.com/channel/UCccc,"Gamma, ""Quoted"" & <Co>"');
+
+  const opml = exporter.formatSubscriptionsOpml(channels);
+  assert.match(opml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assert.match(opml, /<outline type="rss" text="Alpha Channel" title="Alpha Channel" xmlUrl="https:\/\/www\.youtube\.com\/feeds\/videos\.xml\?channel_id=UCaaa" htmlUrl="https:\/\/www\.youtube\.com\/channel\/UCaaa" \/>/);
+  assert.ok(opml.includes('Gamma, &quot;Quoted&quot; &amp; &lt;Co&gt;'));
+  assert.ok(opml.trimEnd().endsWith('</opml>'));
+
+  const newPipe = JSON.parse(exporter.formatNewPipeJson(channels));
+  assert.equal(newPipe.app_version, '0.19.8');
+  assert.equal(newPipe.app_version_int, 953);
+  assert.deepEqual(newPipe.subscriptions[0], {
+    service_id: 0,
+    url: 'https://www.youtube.com/channel/UCaaa',
+    name: 'Alpha Channel',
+  });
+  assert.equal(newPipe.subscriptions.length, 2);
+
+  const takeout = JSON.parse(exporter.formatTakeoutJson(channels));
+  assert.equal(takeout.length, 2);
+  assert.equal(takeout[0].kind, 'youtube#subscription');
+  assert.equal(takeout[0].snippet.channelId, 'UCaaa');
+  assert.equal(takeout[0].snippet.resourceId.channelId, 'UCaaa');
+  assert.equal(takeout[0].snippet.resourceId.kind, 'youtube#channel');
+  assert.equal(takeout[0].snippet.title, 'Alpha Channel');
+  assert.equal(takeout[0].snippet.description, 'About alpha');
+  assert.equal(takeout[0].snippet.thumbnails.default.url, 'https://img.example/a.jpg');
+  assert.equal(takeout[0].snippet.thumbnails.high.url, 'https://img.example/a.jpg');
+});
+
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {
   const fs = require('fs');
   const path = require('path');

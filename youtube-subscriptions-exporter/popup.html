@@ -28,6 +28,15 @@
         <ol>
             <li>Make sure you're signed in to youtube.com in this browser</li>
             <li>
+                <label for="format">Export format:</label>
+                <select id="format">
+                    <option value="text" selected>Text (title, URL)</option>
+                    <option value="urls">URLs only</option>
+                    <option value="csv">CSV (Google Takeout)</option>
+                    <option value="opml">OPML (RSS readers)</option>
+                    <option value="newpipe">NewPipe JSON</option>
+                    <option value="takeout">Takeout JSON (API-like)</option>
+                </select>
                 <div class="bold pointer" id="copy">Click here to copy subscriptions to clipboard</div>
             </li>
             <li>Wait until this popup says they were successfully copied</li>

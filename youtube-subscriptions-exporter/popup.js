@@ -15,7 +15,16 @@ async function copyToClipboard(text) {
     document.body.removeChild(input);
 }
 
-async function runExport(statusEl, copyEl) {
+const FORMATTERS = {
+    text: 'formatSubscriptionsText',
+    urls: 'formatSubscriptionsUrls',
+    csv: 'formatSubscriptionsCsv',
+    opml: 'formatSubscriptionsOpml',
+    newpipe: 'formatNewPipeJson',
+    takeout: 'formatTakeoutJson',
+};
+
+async function runExport(statusEl, copyEl, formatEl) {
     copyEl.style.pointerEvents = 'none';
     try {
         statusEl.textContent = 'Fetching subscriptions from YouTube…';
@@ -30,9 +39,11 @@ async function runExport(statusEl, copyEl) {
                         : `Fetching… page ${page}: ${fetched} subscriptions`;
             },
         });
-        const text = globalThis.YouTubeSubscriptionsExporter.formatSubscriptionsText(subscriptions);
+        const format = formatEl?.value || 'text';
+        const formatterName = FORMATTERS[format] || FORMATTERS.text;
+        const text = globalThis.YouTubeSubscriptionsExporter[formatterName](subscriptions);
         await copyToClipboard(text);
-        statusEl.textContent = `Copied ${subscriptions.length} subscriptions to the clipboard.`;
+        statusEl.textContent = `Copied ${subscriptions.length} subscriptions (${format}) to the clipboard.`;
     } catch (e) {
         statusEl.textContent = `Failed: ${e.message}`;
     } finally {
@@ -43,5 +54,5 @@ async function runExport(statusEl, copyEl) {
 document.addEventListener('DOMContentLoaded', function () {
     const copyEl = document.getElementById('copy');
     const statusEl = document.getElementById('status');
-    copyEl.addEventListener('click', () => runExport(statusEl, copyEl));
+    copyEl.addEventListener('click', () => runExport(statusEl, copyEl, document.getElementById('format')));
 });
