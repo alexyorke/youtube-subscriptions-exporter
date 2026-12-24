@@ -38,10 +38,13 @@ Since v2.0.0 the exporter uses the same approach as yt-dlp's
 Requests are paced 750ms apart (yt-dlp's `--preset sleep` value for
 `--sleep-requests`); transient failures (network errors, 408/429/5xx) are
 retried up to 3 times with exponential backoff, honouring `Retry-After`.
-The popup shows the fetched count per page. YouTube does not expose a
-subscription total on this page (yt-dlp counts entries only after fetching
-them), so a percentage/ETA is shown only if a total is present in the
-selected tab's metadata.
+The popup shows fetched/total, percentage and ETA per page. YouTube exposes
+no numeric total on the feed/channels page (yt-dlp counts entries only after
+fetching them), so the total is obtained from one extra paced request to
+the guide endpoint the web sidebar uses: its "Subscriptions" section
+contains every subscribed channel in a single response, and counting those
+entries gives a verified total before paging begins. If that request fails,
+the export simply proceeds with fetched-count progress.
 
 No page navigation or DOM scraping is required any more — the popup can be
 used from any tab.

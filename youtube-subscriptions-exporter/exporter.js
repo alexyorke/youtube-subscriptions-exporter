@@ -13,6 +13,9 @@
  *  4. Follow `continuationItemRenderer` tokens against the InnerTube `browse`
  *     endpoint (SAPISIDHASH auth from the SAPISID cookie, as yt-dlp does in
  *     `_base.py` `_get_sid_authorization_header`), de-duping by channel ID.
+ *  One extra paced request to the InnerTube `guide` endpoint (the sidebar
+ *  payload) yields a verified subscription total up front for ETA progress;
+ *  it is best-effort only and never blocks the export.
  *
  * Environment-agnostic: load as a classic script in the popup (exposes
  * `globalThis.YouTubeSubscriptionsExporter`) or `require()` it in Node tests.
@@ -22,6 +25,7 @@
 
 const FEED_URL = 'https://www.youtube.com/feed/channels';
 const API_URL = 'https://www.youtube.com/youtubei/v1/browse';
+const GUIDE_URL = 'https://www.youtube.com/youtubei/v1/guide';
 const ORIGIN = 'https://www.youtube.com';
 // Fallback only, mirroring yt-dlp's web-client default (_base.py INNERTUBE_CLIENTS.web);
 // normally the page's own ytcfg provides the current client version.
@@ -264,6 +268,48 @@ function findTotalSubscriptions(data) {
   return null;
 }
 
+function channelIdFromGuideEntry(entry) {
+  const ep = entry?.navigationEndpoint || entry?.endpoint || {};
+  const bid = ep.browseEndpoint?.browseId;
+  if (typeof bid === 'string' && bid.startsWith('UC')) return bid;
+  const m = String(ep.commandMetadata?.webCommandMetadata?.url || '').match(/\/channel\/(UC[\w-]+)/);
+  return m ? m[1] : null;
+}
+
+/* The guide (`POST /youtubei/v1/guide`, the same call the web sidebar makes)
+ * contains every subscription in one response: a "Subscriptions" collapsible
+ * whose sectionItems are the first few channels plus a collapsible entry
+ * holding the rest in `expandableItems`. Counting those unique channel IDs
+ * gives a verified total before paging — YouTube exposes no numeric total
+ * field on feed/channels or in continuation tokens. */
+function countGuideSubscriptions(guide) {
+  if (!guide || typeof guide !== 'object') return null;
+  const candidates = [];
+  walk(guide, new Set(), (node) => {
+    const col = node.guideCollapsibleSectionEntryRenderer;
+    if (!col || !Array.isArray(col.sectionItems)) return;
+    const ids = new Set();
+    for (const item of col.sectionItems) {
+      const direct = channelIdFromGuideEntry(item.guideEntryRenderer);
+      if (direct) {
+        ids.add(direct);
+        continue;
+      }
+      for (const ex of item.guideCollapsibleEntryRenderer?.expandableItems || []) {
+        const cid = channelIdFromGuideEntry(ex.guideEntryRenderer);
+        if (cid) ids.add(cid);
+      }
+    }
+    if (!ids.size) return;
+    const header = col.headerEntry?.guideEntryRenderer;
+    const title = (textOf(header?.formattedTitle) || textOf(header?.title) || '').trim().toLowerCase();
+    candidates.push({ title, count: ids.size });
+  });
+  const named = candidates.find((c) => c.title === 'subscriptions');
+  if (named) return named.count;
+  return candidates.length ? Math.max(...candidates.map((c) => c.count)) : null;
+}
+
 async function exportSubscriptions({
   cookies = [],
   fetchFn = fetch,
@@ -272,6 +318,7 @@ async function exportSubscriptions({
   requestDelayMs = 750,
   maxRetries = 3,
   sleepFn = defaultSleepFn,
+  fetchGuideTotal = true,
 } = {}) {
   if (typeof fetchFn !== 'function') throw new Error('exportSubscriptions requires a fetchFn');
   const userAgent =
@@ -299,7 +346,7 @@ async function exportSubscriptions({
   let visitorData =
     ytcfg.VISITOR_DATA || ytcfg.INNERTUBE_CONTEXT?.client?.visitorData || data.responseContext?.visitorData || null;
 
-  const totalSubscriptions = findTotalSubscriptions(data);
+  let totalSubscriptions = findTotalSubscriptions(data);
   const byId = new Map();
   const addFrom = (payload) => {
     let added = 0;
@@ -319,17 +366,7 @@ async function exportSubscriptions({
     onProgress({ page: pageNum, fetched, totalSubscriptions, elapsedMs, etaMs });
   };
 
-  let page = 1;
-  addFrom(data);
-  emitProgress(page);
-  let token = findContinuationToken(data);
-  const seenTokens = new Set();
-
-  while (token && page < maxPages) {
-    if (seenTokens.has(token)) break;
-    seenTokens.add(token);
-    if (requestDelayMs > 0) await sleepFn(requestDelayMs);
-    const context = buildContext(ytcfg, visitorData);
+  const buildApiHeaders = async (context) => {
     const headers = {
       'Content-Type': 'application/json',
       'User-Agent': userAgent,
@@ -341,6 +378,43 @@ async function exportSubscriptions({
     };
     const auth = await buildSidAuthorizationHeader(cookies);
     if (auth) headers.Authorization = auth;
+    return headers;
+  };
+
+  let page = 1;
+  addFrom(data);
+
+  if (fetchGuideTotal && totalSubscriptions == null) {
+    try {
+      if (requestDelayMs > 0) await sleepFn(requestDelayMs);
+      const context = buildContext(ytcfg, visitorData);
+      const guideRes = await fetchWithRetries(
+        fetchFn,
+        `${GUIDE_URL}?key=${encodeURIComponent(apiKey)}&prettyPrint=false`,
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: await buildApiHeaders(context),
+          body: JSON.stringify({ context }),
+        },
+        { what: 'Fetching subscription guide (for total count)', requestDelayMs, maxRetries, sleepFn },
+      );
+      totalSubscriptions = countGuideSubscriptions(await guideRes.json().catch(() => null)) ?? totalSubscriptions;
+    } catch {
+      // Guide total is a progress nicety only; the export continues without it.
+    }
+  }
+
+  emitProgress(page);
+  let token = findContinuationToken(data);
+  const seenTokens = new Set();
+
+  while (token && page < maxPages) {
+    if (seenTokens.has(token)) break;
+    seenTokens.add(token);
+    if (requestDelayMs > 0) await sleepFn(requestDelayMs);
+    const context = buildContext(ytcfg, visitorData);
+    const headers = await buildApiHeaders(context);
 
     const res = await fetchWithRetries(
       fetchFn,
@@ -380,6 +454,7 @@ const api = {
   buildContext,
   buildSidAuthorizationHeader,
   findTotalSubscriptions,
+  countGuideSubscriptions,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = api;

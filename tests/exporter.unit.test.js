@@ -66,6 +66,54 @@ const page2Data = {
   }],
 };
 
+const guideData = {
+  items: [{
+    guideSectionRenderer: {
+      items: [
+        {
+          guideEntryRenderer: {
+            formattedTitle: { runs: [{ text: 'Home' }] },
+            navigationEndpoint: { browseEndpoint: { browseId: 'FEwhat_to_watch' } },
+          },
+        },
+        {
+          guideCollapsibleSectionEntryRenderer: {
+            headerEntry: {
+              guideEntryRenderer: { formattedTitle: { runs: [{ text: 'Subscriptions' }] } },
+            },
+            sectionItems: [
+              {
+                guideEntryRenderer: {
+                  formattedTitle: { runs: [{ text: 'Alpha Channel' }] },
+                  navigationEndpoint: { browseEndpoint: { browseId: 'UCaaa' } },
+                },
+              },
+              {
+                guideCollapsibleEntryRenderer: {
+                  expandableItems: [
+                    {
+                      guideEntryRenderer: {
+                        formattedTitle: { runs: [{ text: 'beta' }] },
+                        navigationEndpoint: { browseEndpoint: { browseId: 'UCbbb' } },
+                      },
+                    },
+                    {
+                      guideEntryRenderer: {
+                        formattedTitle: { runs: [{ text: 'Gamma' }] },
+                        navigationEndpoint: { commandMetadata: { webCommandMetadata: { url: '/channel/UCccc' } } },
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+  }],
+};
+
 const ytcfg = {
   INNERTUBE_API_KEY: 'test-key',
   INNERTUBE_CLIENT_VERSION: '2.20260101.00.00',
@@ -128,6 +176,7 @@ test('exportSubscriptions pages, dedupes and normalizes channels', async () => {
   assert.equal(subs[0].thumbnails[0].url, 'https://yt3.example/UCaaa.jpg');
   assert.equal(subs[1].channel_follower_count, null);
 
+  // Tab metadata already supplied the total, so no guide pre-flight request was made.
   assert.match(calls[1].url, /youtubei\/v1\/browse\?key=test-key/);
   assert.equal(JSON.parse(calls[1].opts.body).continuation, 'TOKEN1');
   assert.equal(JSON.parse(calls[1].opts.body).context.client.visitorData, 'visitor123');
@@ -183,7 +232,45 @@ test('retries transient failures with backoff and honours Retry-After', async ()
   assert.equal(pageAttempts, 3);
   assert.equal(contAttempts, 3);
   // page retries: 750, 1500 · pacing before continuation: 750 · 429 Retry-After: 2000 · pacing: 750
+  // (tab metadata supplies the total here, so no guide pre-flight request/delay occurs)
   assert.deepEqual(delays, [750, 1500, 750, 2000, 750]);
+});
+
+test('guide preflight supplies total when page has none', async () => {
+  const dataNoTotal = JSON.parse(JSON.stringify(page1Data));
+  delete dataNoTotal.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.expandedText;
+  assert.equal(exporter.findTotalSubscriptions(dataNoTotal), null);
+  assert.equal(exporter.countGuideSubscriptions(guideData), 3);
+
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(dataNoTotal)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const urls = [];
+  const delays = [];
+  const progress = [];
+  const subs = await exporter.exportSubscriptions({
+    cookies: [
+      { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+      { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+    ],
+    fetchFn: async (url) => {
+      urls.push(url);
+      if (url === 'https://www.youtube.com/feed/channels') {
+        return { ok: true, status: 200, text: async () => html };
+      }
+      if (url.includes('/youtubei/v1/guide')) {
+        return { ok: true, status: 200, json: async () => guideData };
+      }
+      return { ok: true, status: 200, json: async () => page2Data };
+    },
+    sleepFn: async (ms) => { delays.push(ms); },
+    onProgress: (p) => progress.push(p),
+  });
+
+  assert.deepEqual(subs.map((s) => s.id), ['UCaaa', 'UCbbb', 'UCccc']);
+  assert.deepEqual(progress.map((p) => p.totalSubscriptions), [3, 3, 3]);
+  assert.deepEqual(delays, [750, 750, 750]);
+  assert.match(urls[1], /\/youtubei\/v1\/guide\?key=test-key/);
 });
 
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {
