@@ -622,6 +622,8 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.equal(manifest.description, '__MSG_appDescription__');
   assert.equal(manifest.action.default_title, '__MSG_appName__');
   assert.equal(manifest.action.default_popup, 'index.html');
+  assert.equal(manifest.icons['128'], 'icon128.png');
+  assert.equal(manifest.action.default_icon['48'], 'icon48.png');
   assert.ok(manifest.permissions.includes('cookies'));
   assert.ok(manifest.permissions.includes('declarativeNetRequest'));
   assert.ok(!manifest.permissions.includes('alarms'));
@@ -673,7 +675,7 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.equal(rules[0].action.type, 'modifyHeaders');
   assert.ok(rules[0].action.requestHeaders.some((h: any) => h.header === 'Origin' && h.operation === 'set' && h.value === 'https://www.youtube.com'));
   assert.ok(rules[0].condition.urlFilter.includes('youtubei/v1'));
-  for (const f of ['index.html', 'src/exporter.ts', 'src/i18n.ts', 'src/popup/App.tsx', 'src/popup/main.tsx', 'public/icon.png', 'public/rules.json']) {
+  for (const f of ['index.html', 'src/exporter.ts', 'src/i18n.ts', 'src/popup/App.tsx', 'src/popup/main.tsx', 'public/icon.png', 'public/icon16.png', 'public/icon32.png', 'public/icon48.png', 'public/icon128.png', 'public/rules.json']) {
     assert.ok(fs.existsSync(path.join(rootDir, f)), f);
   }
 });
