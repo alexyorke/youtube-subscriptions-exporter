@@ -314,7 +314,7 @@ async function exportSubscriptions({
   cookies = [],
   fetchFn = fetch,
   onProgress = () => {},
-  maxPages = 20,
+  maxPages = null, // null = follow continuations until the feed ends; token/stall guards below terminate loops
   requestDelayMs = 750,
   maxRetries = 3,
   sleepFn = defaultSleepFn,
@@ -409,7 +409,7 @@ async function exportSubscriptions({
   let token = findContinuationToken(data);
   const seenTokens = new Set();
 
-  while (token && page < maxPages) {
+  while (token && (maxPages == null || page < maxPages)) {
     if (seenTokens.has(token)) break;
     seenTokens.add(token);
     if (requestDelayMs > 0) await sleepFn(requestDelayMs);
@@ -425,8 +425,9 @@ async function exportSubscriptions({
     const payload = await res.json();
     visitorData = payload.responseContext?.visitorData || visitorData;
     page++;
-    addFrom(payload);
+    const added = addFrom(payload);
     emitProgress(page);
+    if (added === 0) break; // stall guard: server repeating a page under fresh tokens
     token = findContinuationToken(payload);
   }
 

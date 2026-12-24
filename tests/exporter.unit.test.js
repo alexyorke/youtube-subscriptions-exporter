@@ -348,6 +348,52 @@ test('export formats: urls, csv, opml, newpipe, takeout', () => {
   });
 });
 
+test('exports beyond the previous 20-page cap (2500 subscriptions over 25 pages)', async () => {
+  const makePage = (pageIdx) => {
+    const contents = [];
+    for (let i = pageIdx * 100; i < (pageIdx + 1) * 100; i++) {
+      contents.push({
+        channelRenderer: {
+          channelId: `UC${String(i).padStart(4, '0')}`,
+          title: { simpleText: `Channel ${i}` },
+        },
+      });
+    }
+    if (pageIdx < 24) {
+      contents.push({
+        continuationItemRenderer: {
+          continuationEndpoint: { continuationCommand: { token: `TOKEN${pageIdx + 1}` } },
+        },
+      });
+    }
+    return { responseContext: { visitorData: 'v' }, contents };
+  };
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(makePage(0))}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  let fetches = 0;
+  const subs = await exporter.exportSubscriptions({
+    cookies: [
+      { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+      { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+    ],
+    fetchFn: async (url, opts) => {
+      fetches++;
+      if (url === 'https://www.youtube.com/feed/channels') {
+        return { ok: true, status: 200, text: async () => html };
+      }
+      if (url.includes('/youtubei/v1/guide')) {
+        return { ok: false, status: 400, headers: { get: () => null } };
+      }
+      const pageIdx = Number(JSON.parse(opts.body).continuation.replace('TOKEN', ''));
+      return { ok: true, status: 200, json: async () => makePage(pageIdx) };
+    },
+    sleepFn: async () => {},
+  });
+  assert.equal(subs.length, 2500);
+  assert.equal(fetches, 26); // feed + guide attempt + 24 continuations
+});
+
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {
   const fs = require('fs');
   const path = require('path');

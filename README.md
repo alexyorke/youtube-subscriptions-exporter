@@ -46,7 +46,9 @@ fetching them), so the total is obtained from one extra paced request to
 the guide endpoint the web sidebar uses: its "Subscriptions" section
 contains every subscribed channel in a single response, and counting those
 entries gives a verified total before paging begins. If that request fails,
-the export simply proceeds with fetched-count progress.
+the export simply proceeds with fetched-count progress. Paging then follows
+continuations until YouTube ends the feed — there is no arbitrary page cap
+(repeated-token and zero-new-channel stall guards terminate loops instead).
 
 No page navigation or DOM scraping is required any more — the popup can be
 used from any tab.
