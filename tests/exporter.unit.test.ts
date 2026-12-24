@@ -873,8 +873,8 @@ test('isSignedOutCookies mirrors the exporter signed-in check', () => {
   assert.equal(exporter.isSignedOutCookies([{ name: 'LOGIN_INFO', value: 'x' }]), false);
   assert.equal(exporter.isSignedOutCookies([{ name: 'SAPISID', value: 'x' }]), false);
   assert.equal(exporter.isSignedOutCookies([{ name: '__Secure-3PAPISID', value: 'x' }]), false);
-  assert.equal(exporter.isSignedOutCookies([]), false);
-  assert.equal(exporter.isSignedOutCookies(null), false);
+  assert.equal(exporter.isSignedOutCookies([]), true); // fresh profile: no cookies at all
+  assert.equal(exporter.isSignedOutCookies(null), true);
 });
 
 test('exportSubscriptions honours shouldCancel between pages', async () => {

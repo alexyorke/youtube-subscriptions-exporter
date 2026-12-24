@@ -279,12 +279,14 @@ function pickCookie(cookies: CookieLike[] | null | undefined, name: string): str
   return (matches.find((c) => String(c.domain || '').includes('youtube')) || matches[0])?.value || null;
 }
 
-/* Signed-out iff the browser has youtube.com cookies but none of the
- * sign-in cookies (mirrors the check exportSubscriptions has always made). */
+/* Signed-out iff there are no sign-in cookies at all. An empty list means
+ * the browser has no youtube.com cookies (fresh/never-signed-in profile),
+ * which is definitively signed out in browser contexts; the page-path
+ * cookie merge still supplies document.cookie values before this check
+ * runs there. */
 function isSignedOutCookies(cookies: CookieLike[] | null | undefined): boolean {
   const list = cookies || [];
   return (
-    list.length > 0 &&
     !list.some((c) => c.name === 'LOGIN_INFO') &&
     !pickCookie(list, 'SAPISID') &&
     !pickCookie(list, '__Secure-3PAPISID')
