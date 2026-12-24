@@ -35,8 +35,9 @@ advertising or analytics.
 
 ## Local storage (last-export snapshot)
 
-With your permission the extension stores a minimal copy of your last
-successful export — channel IDs and titles only — in the browser's local
+With your permission the extension stores a minimal copy of the list your
+last successful export actually delivered (channel IDs and titles only,
+including any filtered or imported subset) in the browser's local
 extension storage (`chrome.storage.local`) on your device. It is used to
 show how many channels were added or removed since that export. It is
 never transmitted anywhere, is overwritten on your next successful export,

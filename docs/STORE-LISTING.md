@@ -2,35 +2,37 @@
 
 Ready-to-paste copy for manual upload to the Chrome Web Store and Microsoft
 Edge Add-ons dashboards (no publisher API). All sizes below were measured
-programmatically with PowerShell `System.Drawing`. Generated files live in
-this folder (`preview-mockup/store-assets/`); nothing outside it was created.
+programmatically with PowerShell `System.Drawing`. Generated assets live in
+`docs/screenshots/` of this repo alongside this document.
 
 ## 0. Measured asset inventory and spec violations
 
 | File | Measured size | Chrome/Edge requirement | Verdict |
 |---|---|---|---|
 | `public/icon.png` | 720×720 | Store icon: 128×128 exact | **FAIL as store-icon upload** (fine inside the package — the manifest references this one file and the browser scales it). Use generated `icon-128.png`. |
-| `preview-mockup/store-assets/icon-16.png` / `icon-32.png` / `icon-48.png` / `icon-128.png` | 16×16 / 32×32 / 48×48 / 128×128 | 128×128 for the store icon field | Generated from `public/icon.png` (aspect preserved, transparent background kept). 16/32/48 are completeness sizes for future manifest `icons` entries — not separate dashboard fields. |
+| `public/icon16.png` / `icon32.png` / `icon48.png` / `icon128.png` (packaged in build) + `docs/screenshots/icon-128.png` | 16×16 / 32×32 / 48×48 / 128×128 | 128×128 for the store icon field | Manifest now has top-level `icons` (16/32/48/128) and sized `action.default_icon` using these padded resizes of the 720px source. For the dashboard icon field upload `docs/screenshots/icon-128.png`. |
 | `docs/screenshots/popup.png` | 1280×800 | Screenshot: 1280×800 or 640×400, max 5 | PASS |
 | `docs/screenshots/popup-running.png` | 1280×800 | as above | PASS |
 | `docs/screenshots/popup-done.png` | 1280×800 | as above | PASS |
-| `docs/screenshots/popup-formats.png` | **1280×1520** | as above | **FAIL — height 1520 exceeds the 800px / 1280×800 spec. Do not upload this file; the dashboards reject it.** A distortion-free, letterboxed 1280×800 fallback was generated (`screenshot-formats-1280x800.png`, whole image scaled to fit height on the shot's own grey background `#DFE3E6`). It is noticeably smaller text than the others and has a faint seam where the flat background meets the original's gradient — acceptable as shot 4, but a native 1280×800 re-shoot (popup with the format dropdown open, cropped/scrolled to fit) or omitting this shot is better. |
+| `docs/screenshots/popup-formats.png` | 1280×800 | as above | PASS — native 1280×800 re-shoot (all 16 options legible, no letterboxing). |
 | `docs/screenshots/small-promo-tile.png` | 440×280 | Small promo tile: 440×280 exact | PASS |
-| `preview-mockup/store-assets/large-promo-tile-920x680.png` | 920×680 | Large promo tile: 920×680, optional | Generated (was missing). Recomposed at native size — the 720px icon plus live text on the small tile's `#17181A` background — because simply upscaling the 440×280 tile 2.1× looked blurry (tested and discarded). Reuse the small tile's wording/colours; nothing is distorted. |
+| `docs/screenshots/large-promo-tile.png` | 920×680 | No Chrome field of this size (Chrome: 440×280 small tile + 1400×560 marquee only) | Keep for other uses; do not upload to Chrome. For the marquee/Edge large tile use `edge-large-promo-tile-1400x560.png` (next row). |
 | `docs/social-preview.png` | 1200×630 | No Chrome/Edge field of this size (Edge marquee promo tile is 1400×560) | N/A — keep for GitHub/social link previews only. Do not upload to a marquee field. |
-| `dist/youtube-subscriptions-exporter-2.2.0.zip` | 231,665 bytes | Upload package | Contains `manifest.json` (v2.2.0, MV3), `icon.png`, `index.html`, `exporter.js`, `rules.json`, `assets/…`, and all 55 `_locales/…/messages.json`. Rebuild if source changes after this zip was made. |
+| `dist/youtube-subscriptions-exporter-2.2.0.zip` | rebuilt at packaging time | Upload package | Contains `manifest.json` (v2.2.0, MV3), `icon.png` + sized icons, `index.html`, `exporter.js`, `rules.json`, `assets/…`, and all 55 `_locales/…/messages.json`. Always rebuild (`npm run build`, re-zip `build/` contents, run `tools/verification/core/check_package.py`) immediately before uploading — never trust a stale zip. |
 
 Screenshot count if all four are used: 4 of the allowed 5. ✔
 
 ### Fix before submitting (not an asset problem)
 
-`privacy-policy.md` line 31 says the extension requests host permissions
-"for youtube.com **and google.com**". The shipped manifest requests only
-`https://*.youtube.com/*`. Update that sentence before hosting the policy —
-a reviewer comparing the two will ask about it. The policy also needs a
-public URL for the dashboard privacy-policy field (suggested:
+`privacy-policy.md` has been rewritten to match the shipped manifest
+(host scope `https://*.youtube.com/*`, cookie family + hashing, local
+storage snapshot, clipboard/download processing, dev-debug exception) —
+the earlier google.com/website-boilerplate inaccuracies are fixed.
+Remaining step: host it at a public URL for the dashboard privacy-policy
+field (suggested:
 `https://github.com/alexyorke/youtube-subscriptions-exporter/blob/main/privacy-policy.md`
 if that renders/hosts acceptably, otherwise host a copy of the file).
+See `docs/STORE-UPLOAD-RUNBOOK.md` for the full upload sequence.
 
 ---
 
@@ -69,6 +71,8 @@ Pick a format in the popup, then copy to the clipboard or download a file:
 
 Handy when you are moving to NewPipe, FreeTube, Invidious or a feed reader, making a backup of channels you follow, or just want a readable list of what you subscribe to.
 
+You can also import a list from another tool — a Google Takeout .zip, CSV, JSON, OPML or bookmarks file, or a plain URL list — and convert it locally to any format above. Importing never subscribes or unsubscribes anything. You can filter the list by name or handle before exporting, and after each successful export the popup notes how many channels were added or removed since the previous one.
+
 How it works:
 1. Sign in to youtube.com in this browser.
 2. Click the extension icon and choose a format.
@@ -85,7 +89,7 @@ Note: the export uses YouTube's own web pages and API endpoints as your signed-i
 ### Single-purpose statement (Privacy tab field)
 
 ```text
-The single purpose of this extension is to export the signed-in user's own YouTube subscription list — channel names, URLs and IDs — from youtube.com into the user's clipboard or a downloaded file, in a format of the user's choice (text, CSV, OPML, JSON, Markdown and similar import formats). It does not play or download videos, modify subscriptions, or provide any other functionality.
+The single purpose of this extension is to export the signed-in user's own YouTube subscription list — channel names, URLs and IDs — from youtube.com into the user's clipboard or a downloaded file, in a format of the user's choice (text, CSV, OPML, JSON, Markdown and similar import formats), and to convert subscription list files the user supplies locally between those same formats (read-only; it never subscribes or unsubscribes). It does not play or download videos, modify subscriptions, or provide any other functionality.
 ```
 
 ### Permission justifications (Privacy tab, one per permission)
@@ -179,16 +183,16 @@ Edge reuses the same name, summary and detailed description verbatim
 | Description | §1 Detailed description |
 | Category | **Productivity** (acceptable alternative: Utilities) |
 | Privacy policy URL | Same hosted `privacy-policy.md` URL as Chrome |
-| Store logo (128×128) | `preview-mockup/store-assets/icon-128.png` |
+| Store logo (128×128) | `docs/screenshots/icon-128.png` |
 | Screenshots (1280×800) | Same four files, same order as §3 |
 | Small promo tile (440×280) | `docs/screenshots/small-promo-tile.png` |
-| Large promo tile (920×680, optional) | `preview-mockup/store-assets/large-promo-tile-920x680.png` |
-| Marquee promo tile (1400×560, optional) | Leave empty — no compliant asset exists; `docs/social-preview.png` is 1200×630 and must not be stretched into this slot |
+| Marquee / large promo tile (1400×560, optional) | `docs/screenshots/edge-large-promo-tile-1400x560.png` |
+| Large promo tile 920×680 | Not an Edge field — leave empty (the 920×680 file in `docs/screenshots/` is for other uses) |
 
 **Notes for certification** (Edge "notes" / properties field — paste-ready):
 
 ```text
-Unofficial extension; not affiliated with YouTube or Google (stated in the listing and in the popup). Single purpose: export the signed-in user's own YouTube subscription list to clipboard/file in a chosen import format (CSV, OPML, JSON, Markdown, etc.).
+Unofficial extension; not affiliated with YouTube or Google (stated in the listing and in the popup). Single purpose: export the signed-in user's own YouTube subscription list to clipboard/file in a chosen import format (CSV, OPML, JSON, Markdown, etc.), and convert user-supplied subscription files locally between those formats (never subscribes/unsubscribes).
 
 Test steps: sign in at youtube.com in this browser, click the toolbar icon, choose a format, click Download or Copy, wait for the progress bar to finish (a temporary background youtube.com/feed/channels tab may open and close itself — this carries the same-origin export), then check the downloaded file / clipboard contents.
 
@@ -207,14 +211,14 @@ sentence) once the URL is final — do not submit it literally.
 | Dashboard field | Upload this exact file | Size |
 |---|---|---|
 | Package | `dist/youtube-subscriptions-exporter-2.2.0.zip` | MV3 zip (rebuild if source changed) |
-| Store icon | `preview-mockup/store-assets/icon-128.png` | 128×128 ✔ (do **not** upload `public/icon.png`, 720×720) |
+| Store icon | `docs/screenshots/icon-128.png` | 128×128 ✔ (do **not** upload `public/icon.png`, 720×720) |
 | Screenshot 1 | `docs/screenshots/popup.png` | 1280×800 ✔ |
 | Screenshot 2 | `docs/screenshots/popup-running.png` | 1280×800 ✔ |
 | Screenshot 3 | `docs/screenshots/popup-done.png` | 1280×800 ✔ |
-| Screenshot 4 | `preview-mockup/store-assets/screenshot-formats-1280x800.png` | 1280×800 ✔ (letterboxed fallback — see §0; never upload the 1280×1520 original) |
+| Screenshot 4 | `docs/screenshots/popup-formats.png` | 1280×800 ✔ (native re-shoot, all 16 formats) |
 | Small promo tile | `docs/screenshots/small-promo-tile.png` | 440×280 ✔ |
-| Large promo tile (optional) | `preview-mockup/store-assets/large-promo-tile-920x680.png` | 920×680 ✔ |
-| Marquee tile (optional) | — leave empty | No compliant asset; `docs/social-preview.png` (1200×630) is not this size |
+| Large promo tile | — Chrome has no 920×680 field; leave empty | (`docs/screenshots/large-promo-tile.png` exists for other uses only) |
+| Marquee tile (optional) | `docs/screenshots/edge-large-promo-tile-1400x560.png` | 1400×560 ✔ |
 
 ### Edge Add-ons
 
