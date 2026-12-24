@@ -621,6 +621,78 @@ function formatInvidiousJson(channels) {
   return JSON.stringify({ subscriptions: sortChannels(channels).map((c) => c.id) });
 }
 
+/* Run the export inside a youtube.com page (MAIN world): same-origin fetches
+ * there carry cookies/Origin/Sec-Fetch exactly like YouTube's own client,
+ * unlike popup/service-worker fetches whose POSTs can come back
+ * signed-out/empty in Edge. `chromeApi` is the extension's chrome.* API
+ * surface (tabs + scripting); cookies are passed in as a snapshot fallback
+ * and merged with fresh document.cookie values per request so the
+ * SAPISIDHASH matches the cookie actually sent. */
+async function waitForTabComplete(chromeApi, tabId) {
+  await new Promise((resolve) => {
+    const timer = setTimeout(finish, 15000);
+    function listener(id, info) {
+      if (id === tabId && info.status === 'complete') finish();
+    }
+    function finish() {
+      clearTimeout(timer);
+      chromeApi.tabs.onUpdated.removeListener(listener);
+      resolve();
+    }
+    chromeApi.tabs.onUpdated.addListener(listener);
+    chromeApi.tabs.get(tabId).then((t) => { if (t.status === 'complete') finish(); }).catch(finish);
+  });
+}
+
+async function exportInYouTubePage(chromeApi, snapshotCookies) {
+  const tabs = await chromeApi.tabs.query({ url: ['*://*.youtube.com/*'] });
+  const existing = tabs.find((t) => t.active) || tabs[0];
+  let tabId;
+  let created = false;
+  if (existing?.id != null) {
+    tabId = existing.id;
+  } else {
+    const tab = await chromeApi.tabs.create({ url: FEED_URL, active: false });
+    tabId = tab.id;
+    created = true;
+    await waitForTabComplete(chromeApi, tabId);
+  }
+  try {
+    await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
+    const results = await chromeApi.scripting.executeScript({
+      target: { tabId },
+      world: 'MAIN',
+      func: async (cookiesSnapshot) => {
+        const freshCookies = () => {
+          const byName = new Map(
+            (cookiesSnapshot || []).map((c) => [c.name, { name: c.name, value: c.value, domain: c.domain || '.youtube.com' }]),
+          );
+          for (const pair of document.cookie.split('; ')) {
+            if (!pair) continue;
+            const i = pair.indexOf('=');
+            if (i > 0) {
+              byName.set(pair.slice(0, i), { name: pair.slice(0, i), value: pair.slice(i + 1), domain: '.youtube.com' });
+            }
+          }
+          return [...byName.values()];
+        };
+        const debugEvents = [];
+        const subscriptions = await window.YouTubeSubscriptionsExporter.exportSubscriptions({
+          cookies: freshCookies,
+          onDebug: (e) => debugEvents.push(e),
+        });
+        return { subscriptions, debugEvents };
+      },
+      args: [snapshotCookies],
+    });
+    const result = results?.[0]?.result;
+    if (!result?.subscriptions) throw new Error('Page-context export returned no result');
+    return result;
+  } finally {
+    if (created) chromeApi.tabs.remove(tabId).catch(() => {});
+  }
+}
+
 const api = {
   exportSubscriptions,
   formatSubscriptionsText,
@@ -640,6 +712,7 @@ const api = {
   buildSidAuthorizationHeader,
   findTotalSubscriptions,
   countGuideSubscriptions,
+  exportInYouTubePage,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = api;

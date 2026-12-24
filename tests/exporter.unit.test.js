@@ -464,6 +464,38 @@ test('emits debug events during export', async () => {
   assert.deepEqual(events.at(-1), { type: 'done', count: 3, pages: 3 });
 });
 
+test('exportInYouTubePage injects exporter into an existing youtube tab', async () => {
+  const calls = [];
+  const fakeChrome = {
+    tabs: {
+      query: async ({ url }) => {
+        assert.deepEqual(url, ['*://*.youtube.com/*']);
+        return [{ id: 7, active: true }];
+      },
+      create: async () => { throw new Error('should not create'); },
+      remove: async () => { throw new Error('should not remove'); },
+      onUpdated: { addListener: () => {}, removeListener: () => {} },
+      get: async () => ({ status: 'complete' }),
+    },
+    scripting: {
+      executeScript: async (opts) => {
+        calls.push(opts);
+        if (opts.files) return [{}];
+        assert.equal(opts.world, 'MAIN');
+        assert.deepEqual(opts.args, [[{ name: 'SAPISID', value: 'v', domain: '.youtube.com' }]]);
+        return [{ result: { subscriptions: [{ id: 'UCaaa' }], debugEvents: [{ type: 'done', count: 1 }] } }];
+      },
+    },
+  };
+  const result = await exporter.exportInYouTubePage(fakeChrome, [
+    { name: 'SAPISID', value: 'v', domain: '.youtube.com' },
+  ]);
+  assert.deepEqual(result.subscriptions, [{ id: 'UCaaa' }]);
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[0].files, ['exporter.js']);
+  assert.equal(calls[0].target.tabId, 7);
+});
+
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {
   const fs = require('fs');
   const path = require('path');

@@ -6,7 +6,7 @@
  * and self-reloads when the server advertises a newer DEBUG_BUILD than
  * the code currently loaded (unpacked installs read fresh files on disk).
  */
-const DEBUG_BUILD = 3;
+const DEBUG_BUILD = 4;
 const DEBUG_SERVER = 'http://127.0.0.1:17379';
 
 importScripts('exporter.js');
@@ -33,10 +33,19 @@ async function ack(id) {
 async function runRemoteExport() {
   const api = globalThis.YouTubeSubscriptionsExporter;
   try {
-    const subscriptions = await api.exportSubscriptions({
-      cookies: () => chrome.cookies.getAll({ domain: 'youtube.com' }),
-      onDebug: debugLog,
-    });
+    let subscriptions;
+    try {
+      const snapshotCookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
+      const result = await api.exportInYouTubePage(chrome, snapshotCookies);
+      for (const event of result.debugEvents || []) debugLog(event);
+      subscriptions = result.subscriptions;
+    } catch (pageErr) {
+      debugLog({ type: 'page-context-failed', message: String(pageErr?.message || pageErr) });
+      subscriptions = await api.exportSubscriptions({
+        cookies: () => chrome.cookies.getAll({ domain: 'youtube.com' }),
+        onDebug: debugLog,
+      });
+    }
     await fetch(`${DEBUG_SERVER}/result`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
