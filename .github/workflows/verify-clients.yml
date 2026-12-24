@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download verification fixtures
         uses: actions/download-artifact@v4
         with:
@@ -169,7 +169,7 @@ jobs:
     env:
       FIXTURES_DIR: ${{ github.workspace }}/verification-out
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download verification fixtures
         uses: actions/download-artifact@v4
         with:
@@ -228,7 +228,7 @@ jobs:
     env:
       FIXTURES_DIR: ${{ github.workspace }}/verification-out
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download verification fixtures
         uses: actions/download-artifact@v4
         with:
@@ -286,7 +286,7 @@ jobs:
     env:
       FIXTURES_DIR: ${{ github.workspace }}/verification-out
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download verification fixtures
         uses: actions/download-artifact@v4
         with:
@@ -363,7 +363,7 @@ jobs:
     env:
       FIXTURES_DIR: ${{ github.workspace }}/verification-out
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download verification fixtures
         uses: actions/download-artifact@v4
         with:
@@ -421,7 +421,7 @@ jobs:
       FIREFOX_SQLITE: python
       FIREFOX_WAIT_MS: "20000"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download verification fixtures
         uses: actions/download-artifact@v4
         with:
@@ -456,7 +456,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download verification fixtures
         uses: actions/download-artifact@v4
         with:
@@ -521,7 +521,7 @@ jobs:
       FIREFOX_BOOKMARKS_RESULT: ${{ needs.firefox-bookmarks.result }}
       MINIFLUX_RESULT: ${{ needs.miniflux.result }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       # Reporting only: this step never exits non-zero for downstream
