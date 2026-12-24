@@ -324,8 +324,12 @@ async function exportSubscriptions({
   maxRetries = 3,
   sleepFn = defaultSleepFn,
   fetchGuideTotal = true,
+  onDebug = () => {},
 } = {}) {
   if (typeof fetchFn !== 'function') throw new Error('exportSubscriptions requires a fetchFn');
+  const debug = (event) => {
+    try { onDebug(event); } catch { /* diagnostics must never break the export */ }
+  };
   const userAgent =
     (typeof navigator !== 'undefined' && navigator.userAgent) || DEFAULT_USER_AGENT;
 
@@ -410,8 +414,10 @@ async function exportSubscriptions({
         { what: 'Fetching subscription guide (for total count)', requestDelayMs, maxRetries, sleepFn },
       );
       totalSubscriptions = countGuideSubscriptions(await guideRes.json().catch(() => null)) ?? totalSubscriptions;
-    } catch {
+      debug({ type: 'guide', total: totalSubscriptions });
+    } catch (e) {
       // Guide total is a progress nicety only; the export continues without it.
+      debug({ type: 'guide-error', message: String(e?.message || e) });
     }
   };
 
@@ -432,7 +438,15 @@ async function exportSubscriptions({
   };
 
   let page = 1;
-  addFrom(data);
+  const firstPageAdded = addFrom(data);
+  debug({
+    type: 'page1',
+    channels: firstPageAdded,
+    tokenPresent: !!findContinuationToken(data),
+    apiKeyPresent: !!apiKey,
+    visitorDataPresent: !!visitorData,
+    loggedIn: !!ytcfg.LOGGED_IN,
+  });
 
   await fetchGuideTotalCount();
   emitProgress(page);
@@ -446,7 +460,16 @@ async function exportSubscriptions({
     const payload = await fetchContinuationPage(token);
     visitorData = payload.responseContext?.visitorData || visitorData;
     page++;
+    const rawChannels = collectChannels(payload).length;
     const added = addFrom(payload);
+    debug({
+      type: 'continuation',
+      page,
+      rawChannels,
+      added,
+      total: byId.size,
+      payloadKeys: Object.keys(payload || {}),
+    });
     emitProgress(page);
     if (added === 0) break; // stall guard: server repeating a page under fresh tokens
     token = findContinuationToken(payload);
@@ -455,6 +478,7 @@ async function exportSubscriptions({
   if (!byId.size) {
     throw new Error('No subscriptions found — sign in to YouTube in this browser and try again.');
   }
+  debug({ type: 'done', count: byId.size, pages: page });
   return [...byId.values()];
 }
 

@@ -111,3 +111,25 @@ yt-dlp --cookies-from-browser firefox --cookies cookies.txt \
 YSE_COOKIES_TXT=cookies.txt YSE_ORACLE_JSONL=subscriptions.jsonl \
   node --test tests/live.integration.test.js
 ```
+
+## Local debug server (development)
+
+`tools/debug-server.mjs` is a loopback-only (127.0.0.1:17379) control/log
+server for troubleshooting the unpacked extension in a real browser:
+
+```sh
+node tools/debug-server.mjs
+```
+
+With it running, the extension's popup/service worker stream exporter
+debug events (page counts, token presence, per-page raw/added channel
+counts — never cookie values or titles) to `dist/debug-log.txt`, poll
+`tools/debug-state.json` every ~30s, auto-reload when the state's `build`
+number exceeds the loaded code's `DEBUG_BUILD`, and run a remotely
+triggered export when the state contains
+`{"action": {"id": ..., "type": "export"}}`, posting the text result to
+`dist/debug-export.txt`. Set `"action": {"id": ..., "type": "reload"}` to
+force a reload (e.g. after editing unpacked files, also bump
+`DEBUG_BUILD` in `popup.js`/`background.js` and `build` in the state file
+to the same new number). One manual reload is needed to first install
+this debug build; afterwards updates reload automatically.

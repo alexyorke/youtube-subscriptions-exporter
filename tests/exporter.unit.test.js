@@ -431,6 +431,39 @@ test('re-reads cookies before each API request (SAPISID rotation)', async () => 
   assert.equal(m[2], expected);
 });
 
+test('emits debug events during export', async () => {
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const events = [];
+  await exporter.exportSubscriptions({
+    cookies: [
+      { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+      { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+    ],
+    fetchFn: async (url) => {
+      if (url === 'https://www.youtube.com/feed/channels') {
+        return { ok: true, status: 200, text: async () => html };
+      }
+      return { ok: true, status: 200, json: async () => page2Data };
+    },
+    sleepFn: async () => {},
+    onDebug: (e) => events.push(e),
+  });
+  assert.deepEqual(events[0], {
+    type: 'page1',
+    channels: 2,
+    tokenPresent: true,
+    apiKeyPresent: true,
+    visitorDataPresent: true,
+    loggedIn: true,
+  });
+  const continuations = events.filter((e) => e.type === 'continuation');
+  assert.deepEqual(continuations.map((e) => e.rawChannels), [2, 2]);
+  assert.deepEqual(continuations.map((e) => e.added), [1, 0]);
+  assert.deepEqual(events.at(-1), { type: 'done', count: 3, pages: 3 });
+});
+
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {
   const fs = require('fs');
   const path = require('path');
@@ -439,6 +472,9 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.equal(manifest.manifest_version, 3);
   assert.ok(manifest.permissions.includes('cookies'));
   assert.ok(manifest.permissions.includes('declarativeNetRequest'));
+  assert.ok(manifest.permissions.includes('alarms'));
+  assert.equal(manifest.background.service_worker, 'background.js');
+  assert.ok(manifest.host_permissions.some((h) => h.includes('127.0.0.1:17379')));
   assert.ok(manifest.host_permissions.some((h) => h.includes('youtube.com')));
   assert.ok(fs.existsSync(path.join(extDir, manifest.action.default_popup)));
   const rulesPath = path.join(extDir, manifest.declarative_net_request.rule_resources[0].path);
@@ -446,7 +482,7 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.equal(rules[0].action.type, 'modifyHeaders');
   assert.ok(rules[0].action.requestHeaders.some((h) => h.header === 'Origin' && h.operation === 'set' && h.value === 'https://www.youtube.com'));
   assert.ok(rules[0].condition.urlFilter.includes('youtubei/v1'));
-  for (const f of ['exporter.js', 'popup.js', 'popup.html', 'icon.png', 'rules.json']) {
+  for (const f of ['exporter.js', 'popup.js', 'popup.html', 'icon.png', 'rules.json', 'background.js']) {
     assert.ok(fs.existsSync(path.join(extDir, f)), f);
   }
 });
