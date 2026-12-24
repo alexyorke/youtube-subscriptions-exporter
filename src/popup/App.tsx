@@ -1,11 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
   exportInYouTubePage,
   exportSubscriptions,
+  formatBatchTxt,
   formatFreeTubeDb,
   formatInvidiousJson,
+  formatMarkdownList,
+  formatMarkdownTable,
+  formatNetscapeBookmarks,
   formatNewPipeJson,
+  formatRichJson,
+  formatRichJsonl,
   formatSubscriptionsCsv,
+  formatSubscriptionsCsvExtended,
   formatSubscriptionsOpml,
   formatSubscriptionsText,
   formatSubscriptionsUrls,
@@ -16,29 +23,85 @@ import {
   type CookieLike,
   type ProgressPayload,
 } from '../exporter';
+import {
+  diffChannels,
+  filterChannels,
+  importChannels,
+  makeSnapshot,
+  type SnapshotChannel,
+} from '../importer';
 import { initI18n, t } from '../i18n';
+
+const SNAPSHOT_KEY = 'yse:lastExport:v1';
 
 const FORMATTERS: Record<string, (channels: Channel[]) => string> = {
   text: formatSubscriptionsText,
   urls: formatSubscriptionsUrls,
+  batch: (chs) => formatBatchTxt(chs),
   csv: formatSubscriptionsCsv,
-  opml: formatSubscriptionsOpml,
+  'csv-extended': formatSubscriptionsCsvExtended,
+  opml: (chs) => formatSubscriptionsOpml(chs),
+  'opml-noshorts': (chs) => formatSubscriptionsOpml(chs, { noShorts: true }),
   newpipe: formatNewPipeJson,
+  richjson: (chs) => formatRichJson(chs),
+  jsonl: formatRichJsonl,
+  'markdown-list': formatMarkdownList,
+  'markdown-table': formatMarkdownTable,
+  bookmarks: formatNetscapeBookmarks,
   takeout: formatTakeoutJson,
   freetube: formatFreeTubeDb,
   invidious: formatInvidiousJson,
 };
 
+/* Formats delivered as a downloaded file (downstream importers dispatch
+ * parsers by filename extension); everything else copies to the clipboard. */
+const DOWNLOAD_FILES: Record<string, { filename: string; mime: string }> = {
+  batch: { filename: 'yt-dlp-batch.txt', mime: 'text/plain;charset=utf-8' },
+  csv: { filename: 'subscriptions.csv', mime: 'text/csv;charset=utf-8' },
+  'csv-extended': { filename: 'subscriptions-extended.csv', mime: 'text/csv;charset=utf-8' },
+  opml: { filename: 'youtube-subscriptions.opml', mime: 'application/xml;charset=utf-8' },
+  'opml-noshorts': { filename: 'youtube-subscriptions-noshorts.opml', mime: 'application/xml;charset=utf-8' },
+  newpipe: { filename: 'newpipe-subscriptions.json', mime: 'application/json' },
+  richjson: { filename: 'youtube-subscriptions.json', mime: 'application/json' },
+  jsonl: { filename: 'youtube-subscriptions.jsonl', mime: 'application/json' },
+  'markdown-list': { filename: 'youtube-subscriptions.md', mime: 'text/markdown;charset=utf-8' },
+  'markdown-table': { filename: 'youtube-subscriptions.md', mime: 'text/markdown;charset=utf-8' },
+  bookmarks: { filename: 'youtube-subscriptions.html', mime: 'text/html;charset=utf-8' },
+  takeout: { filename: 'youtube-takeout-subscriptions.json', mime: 'application/json' },
+  freetube: { filename: 'freetube-subscriptions.db', mime: 'application/json' },
+  invidious: { filename: 'invidious-subscriptions.json', mime: 'application/json' },
+};
+
 const FORMAT_OPTIONS: Array<{ value: string; labelKey: string }> = [
   { value: 'text', labelKey: 'fmtText' },
   { value: 'urls', labelKey: 'fmtUrls' },
+  { value: 'batch', labelKey: 'fmtBatch' },
   { value: 'csv', labelKey: 'fmtCsv' },
+  { value: 'csv-extended', labelKey: 'fmtCsvExtended' },
   { value: 'opml', labelKey: 'fmtOpml' },
+  { value: 'opml-noshorts', labelKey: 'fmtOpmlNoShorts' },
   { value: 'newpipe', labelKey: 'fmtNewPipe' },
+  { value: 'richjson', labelKey: 'fmtRichJson' },
+  { value: 'jsonl', labelKey: 'fmtJsonl' },
+  { value: 'markdown-list', labelKey: 'fmtMarkdownList' },
+  { value: 'markdown-table', labelKey: 'fmtMarkdownTable' },
+  { value: 'bookmarks', labelKey: 'fmtBookmarks' },
   { value: 'takeout', labelKey: 'fmtTakeout' },
   { value: 'freetube', labelKey: 'fmtFreeTube' },
   { value: 'invidious', labelKey: 'fmtInvidious' },
 ];
+
+function downloadTextFile(text: string, filename: string, mime: string): void {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 async function copyToClipboard(text: string): Promise<void> {
   try {
@@ -78,6 +141,44 @@ export default function App() {
   const [plainText, setPlainText] = useState<string | null>(null);
   const cancelRequestedRef = useRef(false);
   const runningRef = useRef(false);
+  const [resultChannels, setResultChannels] = useState<Channel[] | null>(null);
+  const resultChannelsRef = useRef<Channel[] | null>(null);
+  const [filterQuery, setFilterQuery] = useState('');
+  const priorSnapshotRef = useRef<SnapshotChannel[] | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const filteredChannels = useMemo(
+    () => (resultChannels ? filterChannels(resultChannels, filterQuery) : null),
+    [resultChannels, filterQuery],
+  );
+
+  const setResult = (channels: Channel[] | null) => {
+    resultChannelsRef.current = channels;
+    setResultChannels(channels);
+  };
+
+  const diffSuffix = (list: Channel[]): string => {
+    const prior = priorSnapshotRef.current;
+    if (!prior) return '';
+    const d = diffChannels(prior, list);
+    return (
+      ' ' +
+      (d.added || d.removed
+        ? t('diffSummary', [String(d.added), String(d.removed)])
+        : t('diffNone'))
+    );
+  };
+
+  const saveSnapshot = async (list: Channel[]): Promise<void> => {
+    try {
+      const snap = makeSnapshot(list);
+      await chrome.storage?.local.set({
+        [SNAPSHOT_KEY]: { v: 1, savedAt: new Date().toISOString(), channels: snap },
+      });
+      priorSnapshotRef.current = snap;
+    } catch {
+      /* storage unavailable (preview): diff simply stays unavailable */
+    }
+  };
 
   const updateProgress = (p: ProgressPayload) => {
     if (p.totalSubscriptions != null && p.totalSubscriptions > 0) {
@@ -103,6 +204,17 @@ export default function App() {
     let cancelled = false;
     (async () => {
       try {
+        if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+          const stored = (await chrome.storage.local.get(SNAPSHOT_KEY)) as Record<string, any>;
+          const val = stored?.[SNAPSHOT_KEY];
+          if (!cancelled && val && Array.isArray(val.channels)) {
+            priorSnapshotRef.current = val.channels as SnapshotChannel[];
+          }
+        }
+      } catch {
+        /* no snapshot available; diff line is skipped */
+      }
+      try {
         if (typeof chrome === 'undefined' || !chrome.cookies?.getAll) return;
         const cookies = (await chrome.cookies.getAll({
           url: 'https://www.youtube.com/',
@@ -117,7 +229,48 @@ export default function App() {
     };
   }, []);
 
+  const deliver = async (list: Channel[]): Promise<void> => {
+    const formatName = FORMATTERS[format] ? format : 'text';
+    const text = FORMATTERS[formatName](list);
+    const download = DOWNLOAD_FILES[formatName];
+    if (download) {
+      downloadTextFile(text, download.filename, download.mime);
+    } else {
+      await copyToClipboard(text);
+    }
+    setProgress(null);
+    const count = String(list.length);
+    let message = download
+      ? list.length === 1
+        ? t('savedOne', [count, download.filename])
+        : t('savedOther', [count, download.filename])
+      : list.length === 1
+        ? t('copiedOne', [count])
+        : t('copiedOther', [count]);
+    // Downstream import ceilings worth surfacing instead of silent truncation.
+    if ((formatName === 'opml' || formatName === 'opml-noshorts') && list.length > 100) {
+      message += ' ' + t('chunkWarningOpml', ['100', count]);
+    }
+    if ((formatName === 'csv' || formatName === 'csv-extended') && list.length > 1200) {
+      message += ' ' + t('chunkWarningCsv', ['1,200', count]);
+    }
+    message += diffSuffix(list);
+    setPlainText(message);
+    await saveSnapshot(list);
+  };
+
   const runExport = async () => {
+    // Retained list (fetched earlier this popup session or imported):
+    // export the current filtered subset without refetching.
+    if (resultChannelsRef.current) {
+      setPlainText(null);
+      try {
+        await deliver(filterChannels(resultChannelsRef.current, filterQuery));
+      } catch (e) {
+        setPlainText(t('failedPrefix', [(e as { message?: string })?.message || String(e)]));
+      }
+      return;
+    }
     cancelRequestedRef.current = false;
     setSignedOut(false);
     setPlainText(null);
@@ -148,15 +301,9 @@ export default function App() {
           shouldCancel: () => cancelRequestedRef.current,
         });
       }
-      const formatName = FORMATTERS[format] ? format : 'text';
-      const text = FORMATTERS[formatName](subscriptions);
-      await copyToClipboard(text);
-      setProgress(null);
-      setPlainText(
-        subscriptions.length === 1
-          ? t('copiedOne', [String(subscriptions.length)])
-          : t('copiedOther', [String(subscriptions.length)]),
-      );
+      resultChannelsRef.current = subscriptions;
+      setResultChannels(subscriptions);
+      await deliver(filterChannels(subscriptions, filterQuery));
     } catch (e) {
       setProgress(null);
       const message = (e as { message?: string })?.message || String(e);
@@ -177,12 +324,42 @@ export default function App() {
     }
   };
 
+  const onImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setSignedOut(false);
+    setPlainText(null);
+    setProgress(null);
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const { channels } = importChannels({ filename: file.name, bytes });
+      setResult(channels);
+      setFilterQuery('');
+      setPlainText(t('importedSummary', [String(channels.length)]) + diffSuffix(channels));
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      setPlainText(
+        code === 'IMPORT_NO_CSV_IN_ZIP'
+          ? t('importErrorZip')
+          : code === 'IMPORT_EMPTY'
+            ? t('importErrorEmpty')
+            : code === 'IMPORT_UNSUPPORTED'
+              ? t('importErrorUnsupported')
+              : t('importFailed', [(err as Error)?.message || String(err)]),
+      );
+    }
+  };
+
   const handleClick = () => {
     if (runningRef.current) {
+      // Keep Cancel focusable while cancelling (idempotent): disabling the
+      // focused button would drop keyboard focus to <body>.
       cancelRequestedRef.current = true;
       setCancelling(true);
       return;
     }
+    if (signedOut) return; // aria-disabled: visible reason is in the status region
     void runExport();
   };
 
@@ -202,16 +379,57 @@ export default function App() {
           </option>
         ))}
       </select>
+      {resultChannels && filteredChannels && (
+        <div className="filter-row">
+          <label className="vh" htmlFor="filter">
+            {t('searchPlaceholder')}
+          </label>
+          <input
+            id="filter"
+            type="search"
+            placeholder={t('searchPlaceholder')}
+            value={filterQuery}
+            disabled={running}
+            onChange={(e) => setFilterQuery(e.target.value)}
+          />
+          <span className="filter-count">
+            {t('filterCount', [String(filteredChannels.length), String(resultChannels.length)])}
+          </span>
+        </div>
+      )}
       <button
         id="copy"
         type="button"
-        className={running ? 'cancel' : undefined}
-        disabled={running ? cancelling : signedOut}
+        className={running ? 'cancel' : signedOut ? 'disabled-visual' : undefined}
+        aria-disabled={!running && signedOut ? true : undefined}
+        aria-describedby={!running && signedOut ? 'status' : undefined}
         onClick={handleClick}
       >
-        {running ? t('cancelButton') : t('copyButton')}
+        {running ? t('cancelButton') : DOWNLOAD_FILES[format] ? t('downloadButton') : t('copyButton')}
       </button>
-      <div className={progress ? 'status is-progress' : 'status'} role="status" aria-live="polite">
+      <button
+        type="button"
+        className="quiet"
+        disabled={running}
+        onClick={() => fileInputRef.current?.click()}
+      >
+        {t('importButton')}
+      </button>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".zip,.csv,.json,.opml,.html,.txt"
+        hidden
+        onChange={onImportFile}
+      />
+      <div className="hint">{t('importHint')}</div>
+      <div
+        id="status"
+        className={progress ? 'status is-progress' : 'status'}
+        role="status"
+        aria-live="polite"
+        aria-atomic={false}
+      >
         {progress && (
           <>
             <div
@@ -224,7 +442,6 @@ export default function App() {
             >
               <span style={progress.determinate ? { width: `${progress.pct}%` } : undefined} />
             </div>
-            <span className="vh">{progress.srText}</span>
             <div className="row">
               <span>{cancelling ? t('cancelling') : t('copying')}</span>
               <span className="eta">{progress.etaText}</span>
@@ -239,8 +456,15 @@ export default function App() {
             </div>
           ) : plainText ? (
             <div>{plainText}</div>
+          ) : format === 'opml-noshorts' && !running ? (
+            <div className="consequence">{t('noShortsHint')}</div>
           ) : null)}
       </div>
+      {/* Screen-reader progress detail lives OUTSIDE the live region so
+          per-page updates don't re-announce the whole status block;
+          the progressbar valuenow carries the value for AT users who
+          navigate to it. */}
+      <span className="vh">{progress?.srText ?? ''}</span>
       <footer className="disclaimer">{t('disclaimer')}</footer>
     </div>
   );

@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Export incomplet : $1 abonnement(s) récupéré(s) sur $2 avant la fin du flux. Rien n’a été copié — veuillez réessayer."
+  },
+  "downloadButton": {
+    "message": "Télécharger les abonnements"
+  },
+  "savedOne": {
+    "message": "$1 abonnement enregistré dans $2."
+  },
+  "savedOther": {
+    "message": "$1 abonnements enregistrés dans $2."
+  },
+  "fmtBatch": {
+    "message": "Lot yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV étendu (compatible Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (sans Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON riche (données complètes)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Liste Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Tableau Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Signets HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Remarque : le plan gratuit de Feedly importe au maximum $1 flux, et les flux OPML n’affichent que les 15 vidéos les plus récentes par chaîne. Cet export contient $2 abonnements."
+  },
+  "chunkWarningCsv": {
+    "message": "Remarque : Invidious importe au maximum $1 lignes CSV à la fois. Cet export contient $2 abonnements."
+  },
+  "noShortsHint": {
+    "message": "Utilise les flux de playlist UULF non documentés de YouTube pour les vidéos longues uniquement. Peut cesser de fonctionner sans préavis, et Invidious refuse les flux UULF."
+  },
+  "importButton": {
+    "message": "Importer plutôt un fichier"
+  },
+  "importHint": {
+    "message": "ZIP Takeout, CSV, JSON, OPML, signets HTML ou liste simple — converti localement, rien n’est envoyé."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrer par nom ou handle…"
+  },
+  "filterCount": {
+    "message": "$1 sur $2 affichés"
+  },
+  "importedSummary": {
+    "message": "$1 chaînes importées depuis un fichier."
+  },
+  "importFailed": {
+    "message": "Échec de l’import : $1"
+  },
+  "importErrorZip": {
+    "message": "Cette archive ne contient pas de subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ce type de fichier n’est pas encore pris en charge."
+  },
+  "importErrorEmpty": {
+    "message": "Aucune chaîne n’a été trouvée dans ce fichier."
+  },
+  "diffSummary": {
+    "message": "Depuis le dernier export : +$1 ajouté(s), −$2 retiré(s)."
+  },
+  "diffNone": {
+    "message": "Aucun changement depuis le dernier export."
   }
 }

@@ -134,6 +134,49 @@ test('parseCount', () => {
   assert.equal(exporter.parseCount('no numbers'), null);
 });
 
+test('parseCount handles localized counts', () => {
+  assert.equal(exporter.parseCount('3,3 Mio. Abonnenten'), 3300000); // de decimal comma + Mio.
+  assert.equal(exporter.parseCount('147.000 Abonnenten'), 147000); // de thousands dot
+  assert.equal(exporter.parseCount('1.2万 subscribers'), 12000); // ja 10^4
+  assert.equal(exporter.parseCount('3億 subscribers'), 300000000); // ja 10^8
+  assert.equal(exporter.parseCount('1,234 subscribers'), 1234);
+  assert.equal(exporter.parseCount('12K videos'), 12000);
+});
+
+test('findTotalSubscriptions and guide counting work on localized payloads', () => {
+  const deData = JSON.parse(JSON.stringify(page1Data));
+  deData.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.expandedText =
+    { simpleText: '454 Abonnements' };
+  assert.equal(exporter.findTotalSubscriptions(deData), 454);
+
+  const jaData = JSON.parse(JSON.stringify(page1Data));
+  jaData.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.expandedText =
+    { simpleText: '454 件の登録者' };
+  assert.equal(exporter.findTotalSubscriptions(jaData), 454);
+
+  // Localized guide header ('Abonnements'): single candidate is accepted.
+  const guideDe = JSON.parse(JSON.stringify(guideData));
+  guideDe.items[0].guideSectionRenderer.items[1]
+    .guideCollapsibleSectionEntryRenderer.headerEntry.guideEntryRenderer.formattedTitle =
+    { runs: [{ text: 'Abonnements' }] };
+  assert.equal(exporter.countGuideSubscriptions(guideDe), 3);
+
+  // Multiple unnamed candidates: ambiguous -> unknown (never invent a total).
+  const guideMulti = JSON.parse(JSON.stringify(guideDe));
+  guideMulti.items[0].guideSectionRenderer.items.push({
+    guideCollapsibleSectionEntryRenderer: {
+      headerEntry: { guideEntryRenderer: { formattedTitle: { runs: [{ text: 'Playlists' }] } } },
+      sectionItems: [{
+        guideEntryRenderer: {
+          formattedTitle: { runs: [{ text: 'Someone' }] },
+          navigationEndpoint: { browseEndpoint: { browseId: 'UCzzzzzzzzzzzzzzzzzzzzzz' } },
+        },
+      }],
+    },
+  });
+  assert.equal(exporter.countGuideSubscriptions(guideMulti), null);
+});
+
 test('extractYtInitialData handles var form with braces inside strings', () => {
   const html = `<script>var ytInitialData = {"note":"} tricky {","x":1};</script>`;
   assert.deepEqual(exporter.extractYtInitialData(html), { note: '} tricky {', x: 1 });
@@ -153,7 +196,7 @@ test('exportSubscriptions pages, dedupes and normalizes channels', async () => {
     `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
   const fetchFn = async (url, opts) => {
     calls.push({ url, opts });
-    if (url === 'https://www.youtube.com/feed/channels') {
+    if (url.startsWith('https://www.youtube.com/feed/channels')) {
       return { ok: true, status: 200, text: async () => html };
     }
     return { ok: true, status: 200, json: async () => page2Data };
@@ -209,7 +252,7 @@ test('retries transient failures with backoff and honours Retry-After', async ()
   let pageAttempts = 0;
   let contAttempts = 0;
   const fetchFn = async (url) => {
-    if (url === 'https://www.youtube.com/feed/channels') {
+    if (url.startsWith('https://www.youtube.com/feed/channels')) {
       pageAttempts++;
       if (pageAttempts < 3) throw new Error('network down');
       return { ok: true, status: 200, text: async () => html };
@@ -259,7 +302,7 @@ test('guide preflight supplies total when page has none', async () => {
     ],
     fetchFn: async (url) => {
       urls.push(url);
-      if (url === 'https://www.youtube.com/feed/channels') {
+      if (url.startsWith('https://www.youtube.com/feed/channels')) {
         return { ok: true, status: 200, text: async () => html };
       }
       if (url.includes('/youtubei/v1/guide')) {
@@ -314,8 +357,8 @@ test('export formats: urls, csv, opml, newpipe, takeout', () => {
   assert.ok(opml.trimEnd().endsWith('</opml>'));
 
   const newPipe = JSON.parse(exporter.formatNewPipeJson(channels));
-  assert.equal(newPipe.app_version, '0.19.8');
-  assert.equal(newPipe.app_version_int, 953);
+  assert.equal(newPipe.app_version, '0.29.3');
+  assert.equal(newPipe.app_version_int, 1017);
   assert.deepEqual(newPipe.subscriptions[0], {
     service_id: 0,
     url: 'https://www.youtube.com/channel/UCaaa',
@@ -352,6 +395,108 @@ test('export formats: urls, csv, opml, newpipe, takeout', () => {
   });
 });
 
+test('tier1+tier2 serializers: downloads, hygiene and escaping', () => {
+  const uc = (ch: string) => `UC${ch.repeat(22)}`;
+  const mk = (id: string, title: string, extra: any = {}) => ({
+    id,
+    channel: title,
+    title,
+    channel_url: `https://www.youtube.com/channel/${id}`,
+    uploader_id: null,
+    uploader_url: null,
+    channel_follower_count: null,
+    playlist_count: null,
+    description: null,
+    thumbnails: [],
+    channel_is_verified: null,
+    ...extra,
+  });
+  const tricky: any[] = [
+    mk(uc('a'), '=SUM(A1:A2) "Quoted", Inc.', {
+      uploader_id: '@ada',
+      uploader_url: 'https://www.youtube.com/@ada',
+      channel_follower_count: 1234,
+    }),
+    mk(uc('b'), "Line1\nLine2 | pipe [bracket] & <Co> 'apos'"),
+    mk(uc('c'), '@starts-with-at', { uploader_id: '@bob', channel_follower_count: 0 }),
+  ];
+  const fixedDate = new Date('2026-01-15T12:00:00Z');
+
+  // Strict Takeout CSV: canonical header, RFC4180 quoting, formula guard on titles.
+  const csv = exporter.formatSubscriptionsCsv(tricky);
+  const csvLines = csv.split('\n');
+  assert.equal(csvLines[0], 'Channel Id,Channel Url,Channel Title');
+  assert.ok(csvLines.some((l) => l.includes(`"'=SUM(A1:A2) ""Quoted"", Inc."`)), csv);
+  assert.ok(csvLines.some((l) => l.endsWith(`,'@starts-with-at`)), csv);
+
+  // Extended CSV: BOM, extra columns, handle guarded.
+  const ext = exporter.formatSubscriptionsCsvExtended(tricky);
+  assert.ok(ext.startsWith('\uFEFFChannel Id,Channel Url,Channel Title,Handle,Subscribers\n'), ext.slice(0, 60));
+  assert.ok(ext.includes(`'@ada,1234`) || ext.includes(`'@ada",1234`), ext);
+  assert.ok(ext.includes(`'@bob,0`) || ext.includes(`'@bob",0`), ext);
+
+  // OPML 2.0: wrapper, escaping incl. apos, newline-stripped titles, UC feed URLs.
+  const opml = exporter.formatSubscriptionsOpml(tricky);
+  assert.ok(opml.includes('<opml version="2.0">'));
+  assert.ok(opml.includes('<outline text="YouTube Subscriptions" title="YouTube Subscriptions">'));
+  assert.ok(opml.includes('&apos;apos&apos;'), opml);
+  assert.ok(opml.includes(`xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=${uc('a')}"`));
+  assert.ok(!opml.includes('Line1\nLine2'));
+  assert.equal((opml.match(/<outline type="rss"/g) || []).length, 3);
+
+  // OPML no-Shorts: UULF playlist feeds (undocumented convention, slice(2)).
+  const opmlNs = exporter.formatSubscriptionsOpml(tricky, { noShorts: true });
+  assert.ok(opmlNs.includes(`playlist_id=UULF${'a'.repeat(22)}`), opmlNs);
+
+  // yt-dlp batch: dated header comment, per-channel comment + URL, titles sanitized.
+  const batch = exporter.formatBatchTxt(tricky, fixedDate);
+  const batchLines = batch.split('\n');
+  assert.equal(batchLines[0], '# Exported by YouTube Subscriptions Exporter (2026-01-15)');
+  assert.ok(batchLines.includes(`# =SUM(A1:A2) "Quoted", Inc. (@ada)`), batch);
+  const urlLines = batchLines.filter((l) => l.startsWith('https://www.youtube.com/channel/'));
+  assert.equal(urlLines.length, 3);
+  assert.ok(!batchLines.includes('Line2 | pipe [bracket] & <Co> \'apos\''));
+
+  // Rich JSON envelope + records.
+  const rich = JSON.parse(exporter.formatRichJson(tricky, fixedDate));
+  assert.equal(rich.exportedAt, '2026-01-15T12:00:00.000Z');
+  assert.equal(rich.source, 'youtube-subscriptions-exporter');
+  assert.equal(rich.count, 3);
+  const recA = rich.channels.find((r: any) => r.channelId === uc('a'));
+  assert.equal(recA.handle, '@ada');
+  assert.equal(recA.handleUrl, 'https://www.youtube.com/@ada');
+  assert.equal(recA.rssUrl, `https://www.youtube.com/feeds/videos.xml?channel_id=${uc('a')}`);
+  assert.equal(recA.rssNoShortsUrl, `https://www.youtube.com/feeds/videos.xml?playlist_id=UULF${'a'.repeat(22)}`);
+  assert.equal(recA.subscribers, 1234);
+  const recB = rich.channels.find((r: any) => r.channelId === uc('b'));
+  assert.equal(recB.handle, null);
+  assert.equal(recB.subscribers, null);
+
+  // NDJSON: one parseable object per channel.
+  const jsonl = exporter.formatRichJsonl(tricky).trimEnd().split('\n');
+  assert.equal(jsonl.length, 3);
+  for (const line of jsonl) assert.equal(JSON.parse(line).channelId.length, 24);
+
+  // Markdown list: bracket escaping, handle suffix, newline stripped.
+  const mdList = exporter.formatMarkdownList(tricky);
+  assert.ok(mdList.includes(`- [=SUM(A1:A2) "Quoted", Inc.](${`https://www.youtube.com/channel/${uc('a')}`}) — @ada`), mdList);
+  assert.ok(mdList.includes('\\[bracket\\]'), mdList);
+  assert.ok(!mdList.includes('Line1\nLine2'));
+
+  // Markdown table: header/separator, pipe escaping in cells.
+  const mdTable = exporter.formatMarkdownTable(tricky);
+  assert.ok(mdTable.startsWith('| Channel | Handle | Subscribers | RSS Feed |\n|---|---|---:|---|\n'));
+  assert.ok(mdTable.includes('\\|'), mdTable);
+
+  // Netscape bookmarks: doctype, folder, HTML escaping incl. &#39;.
+  const bookmarks = exporter.formatNetscapeBookmarks(tricky);
+  assert.ok(bookmarks.startsWith('<!DOCTYPE NETSCAPE-Bookmark-file-1>'));
+  assert.ok(bookmarks.includes('<H3>YouTube Subscriptions</H3>'));
+  assert.ok(bookmarks.includes('&#39;apos&#39;'), bookmarks);
+  assert.ok(bookmarks.includes('&amp; &lt;Co&gt;'), bookmarks);
+  assert.ok(bookmarks.includes(`HREF="https://www.youtube.com/channel/${uc('b')}"`));
+});
+
 test('exports beyond the previous 20-page cap (2500 subscriptions over 25 pages)', async () => {
   const makePage = (pageIdx) => {
     const contents = [];
@@ -383,7 +528,7 @@ test('exports beyond the previous 20-page cap (2500 subscriptions over 25 pages)
     ],
     fetchFn: async (url, opts) => {
       fetches++;
-      if (url === 'https://www.youtube.com/feed/channels') {
+      if (url.startsWith('https://www.youtube.com/feed/channels')) {
         return { ok: true, status: 200, text: async () => html };
       }
       if (url.includes('/youtubei/v1/guide')) {
@@ -416,7 +561,7 @@ test('re-reads cookies before each API request (SAPISID rotation)', async () => 
     },
     fetchFn: async (url, opts) => {
       calls.push({ url, opts });
-      if (url === 'https://www.youtube.com/feed/channels') {
+      if (url.startsWith('https://www.youtube.com/feed/channels')) {
         return { ok: true, status: 200, text: async () => html };
       }
       return { ok: true, status: 200, json: async () => page2Data };
@@ -482,6 +627,7 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.ok(!manifest.permissions.includes('alarms'));
   assert.ok(manifest.permissions.includes('scripting'));
   assert.ok(manifest.permissions.includes('tabs'));
+  assert.ok(manifest.permissions.includes('storage'));
   assert.equal(manifest.background, undefined);
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('google.com')));
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('127.0.0.1')));
@@ -553,7 +699,7 @@ test('exportSubscriptions fails loudly on a partial export (stall guard, known t
         { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
       ],
       fetchFn: async (url) => {
-        if (url === 'https://www.youtube.com/feed/channels') {
+        if (url.startsWith('https://www.youtube.com/feed/channels')) {
           return { ok: true, status: 200, text: async () => html };
         }
         return { ok: true, status: 200, json: async () => dupPage };
@@ -578,7 +724,7 @@ test('exportSubscriptions fails loudly when continuations end before the known t
         { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
       ],
       fetchFn: async (url) => {
-        assert.equal(url, 'https://www.youtube.com/feed/channels');
+        assert.ok(url.startsWith('https://www.youtube.com/feed/channels'));
         return { ok: true, status: 200, text: async () => html };
       },
       sleepFn: async () => {},
@@ -651,7 +797,7 @@ test('unreliable totals below the first page fetched count are ignored', async (
     { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
   ];
   const fetchFor = (html, guide) => async (url) => {
-    if (url === 'https://www.youtube.com/feed/channels') {
+    if (url.startsWith('https://www.youtube.com/feed/channels')) {
       return { ok: true, status: 200, text: async () => html };
     }
     if (url.includes('/youtubei/v1/guide')) {
@@ -736,7 +882,7 @@ test('exportSubscriptions honours shouldCancel between pages', async () => {
         { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
       ],
       fetchFn: async (url) => {
-        if (url === 'https://www.youtube.com/feed/channels') {
+        if (url.startsWith('https://www.youtube.com/feed/channels')) {
           return { ok: true, status: 200, text: async () => html };
         }
         continuationFetches++;
@@ -762,7 +908,7 @@ test('exportInYouTubePage forwards cancel requests to the page export', async ()
   globalThis.document = { cookie: '' };
   let continuationFetches = 0;
   globalThis.fetch = async (url) => {
-    if (url === 'https://www.youtube.com/feed/channels') {
+    if (url.startsWith('https://www.youtube.com/feed/channels')) {
       return { ok: true, status: 200, text: async () => html };
     }
     continuationFetches++;

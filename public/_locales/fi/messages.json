@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Vienti on keskeneräinen: haettiin $1/$2 tilausta ennen syötteen loppumista. Mitään ei kopioitu — yritä uudelleen."
+  },
+  "downloadButton": {
+    "message": "Lataa tilaukset"
+  },
+  "savedOne": {
+    "message": "$1 tilaus tallennettu tiedostoon $2."
+  },
+  "savedOther": {
+    "message": "$1 tilausta tallennettu tiedostoon $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp-erä (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Laajennettu CSV (Excel-yhteensopiva)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (ei Shortseja)"
+  },
+  "fmtRichJson": {
+    "message": "Monipuolinen JSON (täydet tiedot)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown-lista"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown-taulukko"
+  },
+  "fmtBookmarks": {
+    "message": "HTML-kirjanmerkit"
+  },
+  "chunkWarningOpml": {
+    "message": "Huomautus: Feedlyn ilmainen taso tuo enintään $1 syötettä, ja OPML-syötteet näyttävät vain 15 uusinta videota kanavaa kohden. Tämä vienti sisältää $2 tilausta."
+  },
+  "chunkWarningCsv": {
+    "message": "Huomautus: Invidious tuo kerralla enintään $1 CSV-riviä. Tämä vienti sisältää $2 tilausta."
+  },
+  "noShortsHint": {
+    "message": "Käyttää YouTuben dokumentoimattomia UULF-soittolistas syötteitä vain pitkiin videoihin. Saattaa lakata toimimasta ilman varoitusta, ja Invidious hylkää UULF-syötteet."
+  },
+  "importButton": {
+    "message": "Tuo tiedosto sen sijaan"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML-kirjanmerkit tai tavallinen luettelo — muunnetaan paikallisesti, mitään ei ladata palvelimelle."
+  },
+  "searchPlaceholder": {
+    "message": "Suodata nimen tai käyttäjänimen mukaan…"
+  },
+  "filterCount": {
+    "message": "$1 / $2 näytetään"
+  },
+  "importedSummary": {
+    "message": "Tuotiin $1 kanavaa tiedostosta."
+  },
+  "importFailed": {
+    "message": "Tuonti epäonnistui: $1"
+  },
+  "importErrorZip": {
+    "message": "Arkistossa ei ole subscriptions.csv-tiedostoa."
+  },
+  "importErrorUnsupported": {
+    "message": "Tätä tiedostotyyppiä ei vielä tueta."
+  },
+  "importErrorEmpty": {
+    "message": "Tiedostosta ei löytynyt kanavia."
+  },
+  "diffSummary": {
+    "message": "Edellisestä viennistä lähtien: +$1 lisätty, −$2 poistettu."
+  },
+  "diffNone": {
+    "message": "Muutoksia edellisen viennin jälkeen ei ole."
   }
 }

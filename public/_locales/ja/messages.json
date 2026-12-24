@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "エクスポートが不完全です: フィードが終了する前に $2 件中 $1 件の購読を取得しました。何もコピーされていません。もう一度お試しください。"
+  },
+  "downloadButton": {
+    "message": "購読をダウンロード"
+  },
+  "savedOne": {
+    "message": "$1 件の購読を $2 に保存しました。"
+  },
+  "savedOther": {
+    "message": "$1 件の購読を $2 に保存しました。"
+  },
+  "fmtBatch": {
+    "message": "yt-dlp バッチ (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV 拡張版 (Excel対応)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts なし)"
+  },
+  "fmtRichJson": {
+    "message": "リッチ JSON (全データ)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown リスト"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown テーブル"
+  },
+  "fmtBookmarks": {
+    "message": "HTML ブックマーク"
+  },
+  "chunkWarningOpml": {
+    "message": "注記: Feedly の無料プランは最大 $1 件のフィードをインポートでき、OPML フィードではチャンネルごとに新しい順の 15 件の動画しか表示されません。このエクスポートには $2 件の購読があります。"
+  },
+  "chunkWarningCsv": {
+    "message": "注記: Invidious は一度に最大 $1 行の CSV をインポートできます。このエクスポートには $2 件の購読があります。"
+  },
+  "noShortsHint": {
+    "message": "YouTube の文書化されていない UULF プレイリスト フィードを長い動画専用に使います。予告なく動作しなくなることがあり、Invidious は UULF フィードを拒否します。"
+  },
+  "importButton": {
+    "message": "代わりにファイルをインポート"
+  },
+  "importHint": {
+    "message": "Takeout .zip、CSV、JSON、OPML、HTML ブックマーク、またはプレーンなリスト — ローカルで変換され、アップロードされません。"
+  },
+  "searchPlaceholder": {
+    "message": "名前またはハンドルで絞り込む…"
+  },
+  "filterCount": {
+    "message": "$2 件中 $1 件を表示"
+  },
+  "importedSummary": {
+    "message": "ファイルから $1 件のチャンネルをインポートしました。"
+  },
+  "importFailed": {
+    "message": "インポートに失敗しました: $1"
+  },
+  "importErrorZip": {
+    "message": "このアーカイブには subscriptions.csv がありません。"
+  },
+  "importErrorUnsupported": {
+    "message": "このファイルの種類はまだサポートされていません。"
+  },
+  "importErrorEmpty": {
+    "message": "このファイルにはチャンネルが見つかりませんでした。"
+  },
+  "diffSummary": {
+    "message": "前回のエクスポート以降: +$1 件追加、−$2 件削除。"
+  },
+  "diffNone": {
+    "message": "前回のエクスポート以降、変更はありません。"
   }
 }

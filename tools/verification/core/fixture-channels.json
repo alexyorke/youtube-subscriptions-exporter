@@ -1,0 +1,144 @@
+[
+  {
+    "id": "UCJuliettPipeChannel0001",
+    "channel": "[Juliett] | Pipe Channel",
+    "title": "[Juliett] | Pipe Channel",
+    "channel_url": "https://www.youtube.com/channel/UCJuliettPipeChannel0001",
+    "uploader_id": null,
+    "uploader_url": null,
+    "channel_follower_count": 64,
+    "playlist_count": null,
+    "description": "Square brackets and a pipe, and no handle.",
+    "thumbnails": [],
+    "channel_is_verified": null
+  },
+  {
+    "id": "UCGolfAtChannel000000001",
+    "channel": "@Golf Channel",
+    "title": "@Golf Channel",
+    "channel_url": "https://www.youtube.com/channel/UCGolfAtChannel000000001",
+    "uploader_id": "@GolfAtChannel",
+    "uploader_url": "https://www.youtube.com/@GolfAtChannel",
+    "channel_follower_count": 12345,
+    "playlist_count": 9,
+    "description": "The title starts with an at sign.",
+    "thumbnails": [],
+    "channel_is_verified": null
+  },
+  {
+    "id": "UCHotelEqualsCooking0001",
+    "channel": "=Hotel Cooking",
+    "title": "=Hotel Cooking",
+    "channel_url": "https://www.youtube.com/channel/UCHotelEqualsCooking0001",
+    "uploader_id": "@HotelEqualsCooking",
+    "uploader_url": "https://www.youtube.com/@HotelEqualsCooking",
+    "channel_follower_count": null,
+    "playlist_count": null,
+    "description": "The title starts with an equals sign (formula-injection bait).",
+    "thumbnails": [],
+    "channel_is_verified": null
+  },
+  {
+    "id": "UCDeltaRocketDaily000001",
+    "channel": "🚀 Delta Rocket Daily 🌟",
+    "title": "🚀 Delta Rocket Daily 🌟",
+    "channel_url": "https://www.youtube.com/channel/UCDeltaRocketDaily000001",
+    "uploader_id": "@DeltaRocketDaily",
+    "uploader_url": "https://www.youtube.com/@DeltaRocketDaily",
+    "channel_follower_count": 2300000,
+    "playlist_count": 1234,
+    "description": "Space, rockets & stars 🚀",
+    "thumbnails": [
+      {
+        "url": "https://yt3.ggpht.com/ytc/AIdro_exampleDelta=s800-c-k-c0x00ffffff-no-rj",
+        "width": 800,
+        "height": 800
+      }
+    ],
+    "channel_is_verified": true
+  },
+  {
+    "id": "UCAlphaQuotedKitchen0001",
+    "channel": "Alpha, \"Quoted\" Kitchen",
+    "title": "Alpha, \"Quoted\" Kitchen",
+    "channel_url": "https://www.youtube.com/channel/UCAlphaQuotedKitchen0001",
+    "uploader_id": "@AlphaQuotedKitchen",
+    "uploader_url": "https://www.youtube.com/@AlphaQuotedKitchen",
+    "channel_follower_count": 1250000,
+    "playlist_count": 42,
+    "description": "Cooking, quotes \"and\" commas.",
+    "thumbnails": [
+      {
+        "url": "https://yt3.ggpht.com/ytc/AIdro_exampleAlpha=s800-c-k-c0x00ffffff-no-rj",
+        "width": 800,
+        "height": 800
+      }
+    ],
+    "channel_is_verified": true
+  },
+  {
+    "id": "UCBravoOBrienDiaries0001",
+    "channel": "Bravo O'Brien Diaries",
+    "title": "Bravo O'Brien Diaries",
+    "channel_url": "https://www.youtube.com/channel/UCBravoOBrienDiaries0001",
+    "uploader_id": "@BravoOBrienDiaries",
+    "uploader_url": "https://www.youtube.com/@BravoOBrienDiaries",
+    "channel_follower_count": 84300,
+    "playlist_count": 17,
+    "description": "Family vlogs — o'clock specials.",
+    "thumbnails": [],
+    "channel_is_verified": null
+  },
+  {
+    "id": "UCCharlieTomToons0000001",
+    "channel": "Charlie & Tom <Toons>",
+    "title": "Charlie & Tom <Toons>",
+    "channel_url": "https://www.youtube.com/channel/UCCharlieTomToons0000001",
+    "uploader_id": "@CharlieTomToons",
+    "uploader_url": "https://www.youtube.com/@CharlieTomToons",
+    "channel_follower_count": 52000000,
+    "playlist_count": 900,
+    "description": "Classic cartoons & <fun> for everyone.",
+    "thumbnails": [],
+    "channel_is_verified": true
+  },
+  {
+    "id": "UCEchoCJKNewsChannel0001",
+    "channel": "Echo 中文日本語ニュース",
+    "title": "Echo 中文日本語ニュース",
+    "channel_url": "https://www.youtube.com/channel/UCEchoCJKNewsChannel0001",
+    "uploader_id": "@EchoCJKNews",
+    "uploader_url": "https://www.youtube.com/@EchoCJKNews",
+    "channel_follower_count": 456789,
+    "playlist_count": 321,
+    "description": "中文与日本語のニュース。",
+    "thumbnails": [],
+    "channel_is_verified": null
+  },
+  {
+    "id": "UCFoxtrotArabicCooking01",
+    "channel": "Foxtrot قناة الطبخ العربي",
+    "title": "Foxtrot قناة الطبخ العربي",
+    "channel_url": "https://www.youtube.com/channel/UCFoxtrotArabicCooking01",
+    "uploader_id": "@FoxtrotArabicCooking",
+    "uploader_url": "https://www.youtube.com/@FoxtrotArabicCooking",
+    "channel_follower_count": 98000,
+    "playlist_count": 58,
+    "description": "وصفات طبخ عربية أصيلة.",
+    "thumbnails": [],
+    "channel_is_verified": null
+  },
+  {
+    "id": "UCIndiaMultiline00000001",
+    "channel": "India First Line\nSecond Line",
+    "title": "India First Line\nSecond Line",
+    "channel_url": "https://www.youtube.com/channel/UCIndiaMultiline00000001",
+    "uploader_id": "@IndiaMultiline",
+    "uploader_url": "https://www.youtube.com/@IndiaMultiline",
+    "channel_follower_count": 777,
+    "playlist_count": 3,
+    "description": "The title contains an embedded newline.",
+    "thumbnails": [],
+    "channel_is_verified": null
+  }
+]

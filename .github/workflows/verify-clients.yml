@@ -1,0 +1,555 @@
+name: Downstream verification (verify-clients)
+
+# Heavyweight downstream verification of every export format against real
+# clients. Unlike ci.yml (PR gate: build + stdlib OPML/batch checks), this
+# workflow runs weekly / on demand and is allowed to be slow and networked.
+#
+# Evidence note: the fixture channel IDs in
+# tools/verification/core/fixture-channels.json are SYNTHETIC (UC + 22 chars,
+# not real channels). Several upstream importers (Invidious
+# get_batch_channels(), Piped saveChannel, TubeArchivist subscribe_to)
+# silently drop channels they cannot fetch from youtube.com, so the Docker
+# jobs below are EXPECTED to fail with the current fixtures until the
+# fixtures use real, fetchable channel IDs (or the client DBs are seeded).
+# That failure is the point of this workflow: it surfaces via the `report`
+# job as a GitHub issue instead of passing silently. Do not add `|| true`.
+#
+# Harness paths below were verified to exist when this workflow was written
+# (tools/verification/clients/{invidious,piped,tubearchivist}/docker-compose.yml
+# + verify.mjs, freetube/verify.mjs, newpipe/SubscriptionImportRoundTripTest.java.txt,
+# firefox/verify.mjs). If a harness is ever removed, its job must fail loudly
+# (see the freetube-newpipe final gate step), never pass by skipping.
+
+"on":
+  schedule:
+    # Weekly, Mondays 06:00 UTC.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-clients
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------- fixtures
+  fixtures:
+    name: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build (typecheck + Vite popup + exporter bundle)
+        run: npm run build
+      - name: Generate verification fixtures from built exporter
+        run: node tools/verification/core/generate-fixtures.mjs
+      - name: Upload verification-out artifact for downstream jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+          if-no-files-found: error
+          retention-days: 7
+
+  # ------------------------------------------------------------ opml-yt-dlp
+  opml-yt-dlp:
+    name: opml-yt-dlp
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install feedparser + yt-dlp
+        run: python -m pip install feedparser yt-dlp
+      - name: OPML + batch checks (core stdlib parsers, authoritative)
+        run: |
+          python3 tools/verification/core/check_opml.py verification-out
+          python3 tools/verification/core/check_batch.py verification-out
+      # feedparser 6.x has NO OPML outline reader (verified against the
+      # 6.0.11 wheel source: no "opml"/"outline" handling at all;
+      # feedparser.parse() on an OPML file returns bozo with no entries).
+      # Asserting entry count on feedparser output would therefore fail
+      # forever for a library limitation, not a format bug. So: feedparser
+      # is run as a labelled diagnostic, and the count/title assertions
+      # use the XML outlines (the same data check_opml.py asserts above,
+      # re-asserted here from an independent inline parse).
+      - name: OPML check with feedparser (diagnostic) + outline count/titles
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          import feedparser
+
+          out = Path("verification-out")
+          fixture = json.loads(Path("tools/verification/core/fixture-channels.json").read_text(encoding="utf-8"))
+          expected_titles = {re.sub(r"[\r\n]+", " ", c["title"]) for c in fixture}
+          failures = []
+          for name in ("youtube-subscriptions.opml", "youtube-subscriptions-noshorts.opml"):
+              path = out / name
+              parsed = feedparser.parse(str(path))
+              print(f"feedparser diagnostic {name}: bozo={parsed.bozo} version={parsed.version!r} entries={len(parsed.entries)} (feedparser has no OPML reader; see workflow comment)")
+              outlines = [el for el in ET.parse(path).getroot().iter("outline") if el.get("type") == "rss"]
+              titles = {re.sub(r"[\r\n]+", " ", el.get("title") or "") for el in outlines}
+              if len(outlines) != len(fixture):
+                  failures.append(f"{name}: {len(outlines)} rss outlines, expected {len(fixture)}")
+              if titles != expected_titles:
+                  failures.append(f"{name}: titles mismatch missing={sorted(expected_titles - titles)} extra={sorted(titles - expected_titles)}")
+              if any(not (el.get("xmlUrl") or "") for el in outlines):
+                  failures.append(f"{name}: an outline has an empty xmlUrl")
+          if failures:
+              for f in failures:
+                  print(f"FAIL: {f}", file=sys.stderr)
+              sys.exit(1)
+          print(f"PASS: feedparser diagnostic run; {len(fixture)} outlines x 2 OPML files, titles match fixtures")
+          PY
+      # Tolerant by design: the first batch URL is a SYNTHETIC fixture
+      # channel that does not exist on YouTube, so yt-dlp will normally
+      # exit non-zero (404 / bot-check / network). The live call is a
+      # smoke probe of the batch-file path only, timeboxed to 180s; its
+      # exit code is logged as a warning and never fails this job. The
+      # hard assertions for this job are the OPML/batch checks above.
+      - name: yt-dlp live smoke check (first batch URL only, timeboxed, tolerant)
+        run: |
+          first_url=$(grep -v -E '^[#;\]]' verification-out/yt-dlp-batch.txt | grep -v '^[[:space:]]*$' | head -n 1 | tr -d '\r')
+          if [ -z "$first_url" ]; then
+            echo "::error::No non-comment URL found in verification-out/yt-dlp-batch.txt"
+            exit 1
+          fi
+          printf '%s\n' "$first_url" > "$RUNNER_TEMP/yt-dlp-first-url.txt"
+          echo "First non-comment batch URL: $first_url"
+          echo "Running: timeout 180 yt-dlp --batch-file <first-url> --simulate --skip-download --flat-playlist --playlist-end 1 -I 1:1"
+          status=0
+          timeout -k 10 180 yt-dlp --batch-file "$RUNNER_TEMP/yt-dlp-first-url.txt" --simulate --skip-download --flat-playlist --playlist-end 1 -I 1:1 > "$RUNNER_TEMP/yt-dlp.log" 2>&1 || status=$?
+          tail -n 50 "$RUNNER_TEMP/yt-dlp.log" || true
+          if [ "$status" -eq 0 ]; then
+            echo "yt-dlp live check: OK (exit 0)"
+          elif [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; then
+            echo "::warning::yt-dlp live check timed out (exit $status) after 180s; tolerant, not failing job (synthetic fixture URL, see comment)"
+          else
+            echo "::warning::yt-dlp live check exited $status for synthetic fixture URL $first_url; tolerant, not failing job (expected for non-existent fixture channels / network / bot-check; OPML+batch assertions above are authoritative)"
+          fi
+
+  # ---------------------------------------------------------------- invidious
+  invidious:
+    name: invidious
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FIXTURES_DIR: ${{ github.workspace }}/verification-out
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start Invidious stack (clients-agent compose file)
+        working-directory: tools/verification/clients/invidious
+        run: docker compose -f docker-compose.yml up -d
+      - name: Wait for Invidious to answer HTTP (timeout 240s)
+        working-directory: tools/verification/clients/invidious
+        run: |
+          deadline=$((SECONDS + 240))
+          ok=0
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 5 http://127.0.0.1:3000/ || true)
+            case "$code" in
+              200|301|302|303) echo "$(date -u +%T) invidious responding (HTTP $code)"; ok=1; break ;;
+            esac
+            echo "$(date -u +%T) waiting for invidious (last HTTP code: ${code:-none}) ..."
+            sleep 5
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::Invidious did not answer HTTP 200/3xx within 240s"
+            docker compose -f docker-compose.yml logs --tail=200 || true
+            exit 1
+          fi
+      - name: Run Invidious import harness (real verify.mjs)
+        run: node tools/verification/clients/invidious/verify.mjs
+      - name: Dump Invidious stack logs on failure
+        if: failure()
+        working-directory: tools/verification/clients/invidious
+        run: |
+          docker compose -f docker-compose.yml ps || true
+          docker compose -f docker-compose.yml logs --tail=200 || true
+      - name: Stop Invidious stack and wipe volumes (always)
+        if: always()
+        working-directory: tools/verification/clients/invidious
+        run: docker compose -f docker-compose.yml down -v
+
+  # --------------------------------------------------------------------- piped
+  piped:
+    name: piped
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FIXTURES_DIR: ${{ github.workspace }}/verification-out
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # working-directory matters here: the compose file bind-mounts
+      # ./config.properties, which must resolve inside the piped/ dir.
+      - name: Start Piped stack (clients-agent compose file + config.properties)
+        working-directory: tools/verification/clients/piped
+        run: docker compose -f docker-compose.yml up -d
+      - name: Wait for Piped backend to answer (timeout 240s)
+        working-directory: tools/verification/clients/piped
+        run: |
+          deadline=$((SECONDS + 240))
+          ok=0
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            # Any HTTP response (401/404 included) proves the Ktor backend
+            # is listening; verify.mjs does the real register/import checks.
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 5 http://127.0.0.1:8080/subscriptions || true)
+            if [ -n "$code" ] && [ "$code" != "000" ]; then
+              echo "$(date -u +%T) piped backend responding (HTTP $code)"
+              ok=1
+              break
+            fi
+            echo "$(date -u +%T) waiting for piped backend (last HTTP code: ${code:-none}) ..."
+            sleep 5
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::Piped backend did not answer within 240s"
+            docker compose -f docker-compose.yml logs --tail=200 || true
+            exit 1
+          fi
+      - name: Run Piped import harness (real verify.mjs; backend has no file import, harness converts fixtures to ID arrays)
+        run: node tools/verification/clients/piped/verify.mjs
+      - name: Dump Piped stack logs on failure
+        if: failure()
+        working-directory: tools/verification/clients/piped
+        run: |
+          docker compose -f docker-compose.yml ps || true
+          docker compose -f docker-compose.yml logs --tail=200 || true
+      - name: Stop Piped stack and wipe volumes (always)
+        if: always()
+        working-directory: tools/verification/clients/piped
+        run: docker compose -f docker-compose.yml down -v
+
+  # ------------------------------------------------------------ tubearchivist
+  tubearchivist:
+    name: tubearchivist
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FIXTURES_DIR: ${{ github.workspace }}/verification-out
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start TubeArchivist stack (clients-agent compose file; long ES startup expected)
+        working-directory: tools/verification/clients/tubearchivist
+        run: docker compose -f docker-compose.yml up -d
+      - name: Wait for TubeArchivist health endpoint (timeout 600s)
+        working-directory: tools/verification/clients/tubearchivist
+        run: |
+          deadline=$((SECONDS + 600))
+          ok=0
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 10 http://127.0.0.1:8000/api/health/ || true)
+            if [ "$code" = "200" ]; then
+              echo "$(date -u +%T) tubearchivist healthy (HTTP 200)"
+              ok=1
+              break
+            fi
+            echo "$(date -u +%T) waiting for tubearchivist health (last HTTP code: ${code:-none}) ..."
+            sleep 10
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::TubeArchivist /api/health/ did not return 200 within 600s"
+            docker compose -f docker-compose.yml ps || true
+            docker compose -f docker-compose.yml logs --tail=200 || true
+            exit 1
+          fi
+      - name: Run TubeArchivist import harness (real verify.mjs; it also waits/polls internally)
+        run: node tools/verification/clients/tubearchivist/verify.mjs
+      - name: Dump TubeArchivist stack logs on failure
+        if: failure()
+        working-directory: tools/verification/clients/tubearchivist
+        run: |
+          docker compose -f docker-compose.yml ps || true
+          docker compose -f docker-compose.yml logs --tail=200 || true
+      - name: Stop TubeArchivist stack and wipe volumes (always)
+        if: always()
+        working-directory: tools/verification/clients/tubearchivist
+        run: docker compose -f docker-compose.yml down -v
+
+  # ------------------------------------------------------- freetube-newpipe
+  # Both harnesses are REAL files present at integration time, so this job
+  # runs them instead of placeholder TODO steps:
+  #  - FreeTube: tools/verification/clients/freetube/verify.mjs extracts the
+  #    real DataSettings.vue import functions from a shallow FreeTube clone
+  #    (FREETUBE_DIR) and runs them; jsdom (for OPML DOMParser) comes from
+  #    that directory's package.json. Upstream drift => harness exit 2.
+  #  - NewPipe: tools/verification/clients/newpipe/SubscriptionImportRoundTripTest.java.txt
+  #    is a template (.java.txt, not compilable here); it is copied into a
+  #    shallow NewPipeExtractor clone at the path its header documents and
+  #    run via Gradle. VERIFICATION_FIXTURES env is the portable way to
+  #    pass the fixture dir (the test reads the env var as fallback);
+  #    -Dverification.fixtures is also passed as its header documents.
+  #  The two harness steps use continue-on-error + a final gate step so a
+  #  FreeTube failure does not skip NewPipe (and vice versa), while the job
+  #  still fails if either harness failed. No silent passes.
+  freetube-newpipe:
+    name: freetube-newpipe
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FIXTURES_DIR: ${{ github.workspace }}/verification-out
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: FreeTube parser harness (real verify.mjs against shallow FreeTube clone)
+        id: freetube
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/FreeTubeApp/FreeTube.git "$RUNNER_TEMP/FreeTube"
+          npm install --prefix tools/verification/clients/freetube --no-audit --no-fund
+          FREETUBE_DIR="$RUNNER_TEMP/FreeTube" node tools/verification/clients/freetube/verify.mjs
+      - name: NewPipeExtractor round-trip test (real Gradle test from .java.txt template)
+        id: newpipe
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/TeamNewPipe/NewPipeExtractor.git "$RUNNER_TEMP/NewPipeExtractor"
+          cp tools/verification/clients/newpipe/SubscriptionImportRoundTripTest.java.txt "$RUNNER_TEMP/NewPipeExtractor/extractor/src/test/java/org/schabi/newpipe/extractor/services/youtube/SubscriptionImportRoundTripTest.java"
+          cd "$RUNNER_TEMP/NewPipeExtractor"
+          VERIFICATION_FIXTURES="$FIXTURES_DIR" ./gradlew --no-daemon :extractor:test --tests "*SubscriptionImportRoundTripTest*" -Dverification.fixtures="$FIXTURES_DIR"
+      - name: Fail job if either FreeTube or NewPipe harness failed
+        if: always()
+        run: |
+          status=0
+          if [ "${{ steps.freetube.outcome }}" != "success" ]; then
+            echo "::error::FreeTube harness outcome=${{ steps.freetube.outcome }} (failing visibly; no placeholder pass)"
+            status=1
+          fi
+          if [ "${{ steps.newpipe.outcome }}" != "success" ]; then
+            echo "::error::NewPipe harness outcome=${{ steps.newpipe.outcome }} (failing visibly; no placeholder pass)"
+            status=1
+          fi
+          exit "$status"
+
+  # -------------------------------------------------------- firefox-bookmarks
+  # Real harness present: tools/verification/clients/firefox/verify.mjs
+  # launches headless Firefox on a fresh profile with the Netscape-bookmark
+  # prefs and asserts places.sqlite. No placeholder needed.
+  # FIREFOX_SQLITE=python uses the stdlib sqlite3 fallback the harness
+  # documents, avoiding dependence on experimental node:sqlite builds.
+  firefox-bookmarks:
+    name: firefox-bookmarks
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FIXTURES_DIR: ${{ github.workspace }}/verification-out
+      FIREFOX_SQLITE: python
+      FIREFOX_WAIT_MS: "20000"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ensure a usable Firefox binary (PATH, else official Mozilla tarball)
+        run: |
+          if command -v firefox >/dev/null 2>&1 && firefox --version >/dev/null 2>&1; then
+            echo "Found firefox on PATH: $(firefox --version)"
+            exit 0
+          fi
+          echo "::notice::No usable firefox on PATH; downloading official Mozilla linux64 tarball"
+          mkdir -p "$RUNNER_TEMP/firefox-install"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/firefox-download.tar" "https://download.mozilla.org/?product=firefox-latest-ssl&os=linux64&lang=en-US"
+          tar -xf "$RUNNER_TEMP/firefox-download.tar" -C "$RUNNER_TEMP/firefox-install"
+          echo "$RUNNER_TEMP/firefox-install/firefox" >> "$GITHUB_PATH"
+          echo "FIREFOX_BIN=$RUNNER_TEMP/firefox-install/firefox/firefox" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/firefox-install/firefox/firefox" --version
+      - name: Run Firefox bookmark-import harness (real verify.mjs)
+        run: node tools/verification/clients/firefox/verify.mjs
+
+  # ------------------------------------------------------------------ miniflux
+  miniflux:
+    name: miniflux
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start Miniflux stack (clients/miniflux compose; throwaway spike creds)
+        working-directory: tools/verification/clients/miniflux
+        run: docker compose -f docker-compose.yml up -d
+      - name: Wait for Miniflux healthcheck (timeout 240s)
+        run: |
+          deadline=$((SECONDS + 240))
+          ok=0
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 5 http://127.0.0.1:18085/healthcheck || true)
+            if [ "$code" = "200" ]; then
+              echo "$(date -u +%T) miniflux healthy (HTTP 200)"
+              ok=1
+              break
+            fi
+            echo "$(date -u +%T) waiting for miniflux (last HTTP code: ${code:-none}) ..."
+            sleep 5
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::Miniflux /healthcheck did not return 200 within 240s"
+            exit 1
+          fi
+      - name: Run Miniflux OPML import harness (real test_miniflux.py; synthetic IDs are fine — Miniflux imports feeds without fetching them)
+        run: python3 tools/verification/clients/miniflux/test_miniflux.py --opml verification-out/youtube-subscriptions.opml
+      - name: Dump Miniflux stack logs on failure
+        if: failure()
+        working-directory: tools/verification/clients/miniflux
+        run: |
+          docker compose -f docker-compose.yml ps || true
+          docker compose -f docker-compose.yml logs --tail=200 || true
+      - name: Stop Miniflux stack and wipe volumes (always)
+        if: always()
+        working-directory: tools/verification/clients/miniflux
+        run: docker compose -f docker-compose.yml down -v
+
+  # ------------------------------------------------------------------- report
+  report:
+    name: report
+    needs: [fixtures, opml-yt-dlp, invidious, piped, tubearchivist, freetube-newpipe, firefox-bookmarks, miniflux]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      FIXTURES_RESULT: ${{ needs.fixtures.result }}
+      OPML_YTDLP_RESULT: ${{ needs.opml-yt-dlp.result }}
+      INVIDIOUS_RESULT: ${{ needs.invidious.result }}
+      PIPED_RESULT: ${{ needs.piped.result }}
+      TUBARCHIVIST_RESULT: ${{ needs.tubearchivist.result }}
+      FREETUBE_NEWPIPE_RESULT: ${{ needs.freetube-newpipe.result }}
+      FIREFOX_BOOKMARKS_RESULT: ${{ needs.firefox-bookmarks.result }}
+      MINIFLUX_RESULT: ${{ needs.miniflux.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Reporting only: this step never exits non-zero for downstream
+      # failures (those already fail their own jobs). gh errors are
+      # downgraded to warnings for the same reason. `failure` results
+      # trigger the issue; `skipped`/`cancelled` are also treated as
+      # not-passed because a skipped downstream job normally means the
+      # fixtures job itself failed upstream.
+      - name: Create or comment downstream-verification issue on any failure
+        run: |
+          date_utc=$(date -u +%F)
+          title="[downstream-verification] Failures on $date_utc"
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          {
+            echo "## Downstream verification failures — $date_utc"
+            echo ""
+            echo "Run: $run_url (attempt ${{ github.run_attempt }})"
+            echo "Commit: ${{ github.sha }} · Trigger: ${{ github.event_name }}"
+            echo ""
+            echo "One or more downstream-verification jobs did not succeed. Synthetic fixture channel IDs are not fetchable from YouTube, so client jobs that fetch channel metadata upstream (Invidious/Piped/TubeArchivist) are expected to fail until fixtures use real channel IDs — see the comment in .github/workflows/verify-clients.yml."
+            echo ""
+            echo "| Job | Result |"
+            echo "| --- | --- |"
+            echo "| fixtures | $FIXTURES_RESULT |"
+            echo "| opml-yt-dlp | $OPML_YTDLP_RESULT |"
+            echo "| invidious | $INVIDIOUS_RESULT |"
+            echo "| piped | $PIPED_RESULT |"
+            echo "| tubearchivist | $TUBARCHIVIST_RESULT |"
+            echo "| freetube-newpipe | $FREETUBE_NEWPIPE_RESULT |"
+            echo "| firefox-bookmarks | $FIREFOX_BOOKMARKS_RESULT |"
+            echo "| miniflux | $MINIFLUX_RESULT |"
+          } > "$RUNNER_TEMP/issue-body.md"
+          not_success=""
+          for pair in "fixtures=$FIXTURES_RESULT" "opml-yt-dlp=$OPML_YTDLP_RESULT" "invidious=$INVIDIOUS_RESULT" "piped=$PIPED_RESULT" "tubearchivist=$TUBARCHIVIST_RESULT" "freetube-newpipe=$FREETUBE_NEWPIPE_RESULT" "firefox-bookmarks=$FIREFOX_BOOKMARKS_RESULT" "miniflux=$MINIFLUX_RESULT"; do
+            result="${pair#*=}"
+            if [ "$result" != "success" ]; then
+              not_success="$not_success $pair"
+            fi
+          done
+          if [ -z "$not_success" ]; then
+            echo "All downstream-verification jobs succeeded; no issue to file."
+            exit 0
+          fi
+          echo "::notice::Jobs that did not succeed:$not_success"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --limit 20 --jq "[.[] | select(.title == \"$title\")] | first | .number // empty" 2>/dev/null || true)
+          if [ -z "$existing" ]; then
+            existing=$(gh issue list --state open --limit 100 --json number,title --jq "[.[] | select(.title == \"$title\")] | first | .number // empty" 2>/dev/null || true)
+          fi
+          if [ -n "$existing" ]; then
+            echo "Open issue #$existing already tracks $title; commenting."
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/issue-body.md" || echo "::warning::Failed to comment on issue #$existing (reporting only; not failing workflow)"
+          else
+            echo "No open issue for $title yet; creating one."
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue-body.md" || echo "::warning::Failed to create issue for $title (reporting only; not failing workflow)"
+          fi
+          exit 0

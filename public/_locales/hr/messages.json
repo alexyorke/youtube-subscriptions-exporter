@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Izvoz je nepotpun: preuzeto je $1 od $2 pretplata prije završetka feeda. Ništa nije kopirano — pokušaj ponovno."
+  },
+  "downloadButton": {
+    "message": "Preuzmi pretplate"
+  },
+  "savedOne": {
+    "message": "$1 pretplata spremljena u $2."
+  },
+  "savedOther": {
+    "message": "$1 pretplata spremljeno u $2."
+  },
+  "fmtBatch": {
+    "message": "Paket yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Prošireni CSV (siguran za Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (bez Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Bogati JSON (potpuni podaci)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown popis"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown tablica"
+  },
+  "fmtBookmarks": {
+    "message": "HTML knjižne oznake"
+  },
+  "chunkWarningOpml": {
+    "message": "Napomena: besplatni paket Feedlyja uvozi najviše $1 izvora, a OPML izvori prikazuju samo 15 najnovijih videa po kanalu. Ovaj izvoz sadrži $2 pretplata."
+  },
+  "chunkWarningCsv": {
+    "message": "Napomena: Invidious odjednom uvozi najviše $1 CSV redaka. Ovaj izvoz sadrži $2 pretplata."
+  },
+  "noShortsHint": {
+    "message": "Koristi nedokumentirane UULF feedove popisa za reprodukciju usluge YouTube samo za duge videozapise. Mogu prestati raditi bez upozorenja, a Invidious odbija UULF feedove."
+  },
+  "importButton": {
+    "message": "Uvezite datoteku umjesto toga"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML knjižne oznake ili običan popis — pretvara se lokalno, ništa se ne učitava."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrirajte prema nazivu ili korisničkom imenu…"
+  },
+  "filterCount": {
+    "message": "Prikazano $1 od $2"
+  },
+  "importedSummary": {
+    "message": "Iz datoteke je uvezeno $1 kanala."
+  },
+  "importFailed": {
+    "message": "Uvoz nije uspio: $1"
+  },
+  "importErrorZip": {
+    "message": "Ova arhiva ne sadrži subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ova vrsta datoteke još nije podržana."
+  },
+  "importErrorEmpty": {
+    "message": "U ovoj datoteci nisu pronađeni kanali."
+  },
+  "diffSummary": {
+    "message": "Od posljednjeg izvoza: +$1 dodano, −$2 uklonjeno."
+  },
+  "diffNone": {
+    "message": "Nema promjena od posljednjeg izvoza."
   }
 }

@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Eksporten er ufullstendig: hentet $1 av $2 abonnementer før feeden tok slutt. Ingenting ble kopiert — prøv igjen."
+  },
+  "downloadButton": {
+    "message": "Last ned abonnementer"
+  },
+  "savedOne": {
+    "message": "$1 abonnement lagret i $2."
+  },
+  "savedOther": {
+    "message": "$1 abonnementer lagret i $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp-batch (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Utvidet CSV (Excel-sikker)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (uten Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Fullstendig JSON (alle data)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown-liste"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown-tabell"
+  },
+  "fmtBookmarks": {
+    "message": "HTML-bokmerker"
+  },
+  "chunkWarningOpml": {
+    "message": "Merk: Feedlys gratisabonnement importerer maksimalt $1 feeds, og OPML-feeds viser bare de 15 nyeste videoene per kanal. Denne eksporten inneholder $2 abonnementer."
+  },
+  "chunkWarningCsv": {
+    "message": "Merk: Invidious importerer maksimalt $1 CSV-rader om gangen. Denne eksporten inneholder $2 abonnementer."
+  },
+  "noShortsHint": {
+    "message": "Bruker YouTubes udokumenterte UULF-spillelistefeeds kun for lange videoer. Kan slutte å fungere uten varsel, og Invidious avviser UULF-feeds."
+  },
+  "importButton": {
+    "message": "Importer en fil i stedet"
+  },
+  "importHint": {
+    "message": "Takeout-.zip, CSV, JSON, OPML, HTML-bokmerker eller en vanlig liste — konverteres lokalt, ingenting lastes opp."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrer etter navn eller handle…"
+  },
+  "filterCount": {
+    "message": "$1 av $2 vises"
+  },
+  "importedSummary": {
+    "message": "Importerte $1 kanaler fra en fil."
+  },
+  "importFailed": {
+    "message": "Import mislyktes: $1"
+  },
+  "importErrorZip": {
+    "message": "Det arkivet inneholder ingen subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Den filtypen støttes ikke ennå."
+  },
+  "importErrorEmpty": {
+    "message": "Ingen kanaler ble funnet i den filen."
+  },
+  "diffSummary": {
+    "message": "Siden siste eksport: +$1 lagt til, −$2 fjernet."
+  },
+  "diffNone": {
+    "message": "Ingen endringer siden siste eksport."
   }
 }

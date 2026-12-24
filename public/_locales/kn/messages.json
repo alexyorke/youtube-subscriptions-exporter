@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "ರಫ್ತು ಅಪೂರ್ಣವಾಗಿದೆ: ಫೀಡ್ ಮುಗಿಯುವ ಮೊದಲು $2 ರಲ್ಲಿ $1 ಚಂದಾದಾರಿಕೆಗಳನ್ನು ಪಡೆಯಲಾಗಿದೆ. ಏನನ್ನೂ ನಕಲಿಸಲಾಗಿಲ್ಲ — ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "downloadButton": {
+    "message": "ಚಂದಾದಾರಿಕೆಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "savedOne": {
+    "message": "$1 ಚಂದಾದಾರಿಕೆಯನ್ನು $2 ಗೆ ಉಳಿಸಲಾಗಿದೆ."
+  },
+  "savedOther": {
+    "message": "$1 ಚಂದಾದಾರಿಕೆಗಳನ್ನು $2 ಗೆ ಉಳಿಸಲಾಗಿದೆ."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp ಬ್ಯಾಚ್ (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV ವಿಸ್ತರಿತ (Excel-ಸುರಕ್ಷಿತ)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts ಇಲ್ಲದೆ)"
+  },
+  "fmtRichJson": {
+    "message": "ಸಮೃದ್ಧ JSON (ಪೂರ್ಣ ಡೇಟಾ)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown ಪಟ್ಟಿ"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown ಕೋಷ್ಟಕ"
+  },
+  "fmtBookmarks": {
+    "message": "HTML ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು"
+  },
+  "chunkWarningOpml": {
+    "message": "ಗಮನಿಸಿ: Feedly ನ ಉಚಿತ ಯೋಜನೆಯು ಗರಿಷ್ಠ $1 ಫೀಡ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಿಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು OPML ಫೀಡ್‌ಗಳು ಪ್ರತಿ ಚಾನೆಲ್‌ಗೆ ಹೊಸದಾದ 15 ವಿಡಿಯೋಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತವೆ. ಈ ರಫ್ತಿನಲ್ಲಿ $2 ಚಂದಾದಾರಿಕೆಗಳಿವೆ."
+  },
+  "chunkWarningCsv": {
+    "message": "ಗಮನಿಸಿ: Invidious ಒಂದೇ ಬಾರಿಗೆ ಗರಿಷ್ಠ $1 CSV ಸಾಲುಗಳನ್ನು ಆಮದು ಮಾಡಿಕೊಳ್ಳುತ್ತದೆ. ಈ ರಫ್ತಿನಲ್ಲಿ $2 ಚಂದಾದಾರಿಕೆಗಳಿವೆ."
+  },
+  "noShortsHint": {
+    "message": "ದೀರ್ಘ ವಿಡಿಯೋಗಳಿಗಾಗಿ ಮಾತ್ರ YouTube ನ ದಾಖಲಿಸದ UULF ಪ್ಲೇಪಟ್ಟಿ ಫೀಡ್‌ಗಳನ್ನು ಬಳಸುತ್ತದೆ. ಇದು ಸೂಚನೆಯಿಲ್ಲದೆ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಬಹುದು, ಮತ್ತು Invidious UULF ಫೀಡ್‌ಗಳನ್ನು ತಿರಸ್ಕರಿಸುತ್ತದೆ."
+  },
+  "importButton": {
+    "message": "ಬದಲಾಗಿ ಫೈಲ್ ಆಮದು ಮಾಡಿ"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು ಅಥವಾ ಸರಳ ಪಟ್ಟಿ — ಸ್ಥಳೀಯವಾಗಿ ಪರಿವರ್ತಿಸಲಾಗುತ್ತದೆ, ಯಾವುದನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ."
+  },
+  "searchPlaceholder": {
+    "message": "ಹೆಸರು ಅಥವಾ ಹ್ಯಾಂಡಲ್‌ನಿಂದ ಫಿಲ್ಟರ್ ಮಾಡಿ…"
+  },
+  "filterCount": {
+    "message": "$2 ರಲ್ಲಿ $1 ತೋರಿಸಲಾಗಿದೆ"
+  },
+  "importedSummary": {
+    "message": "ಫೈಲ್‌ನಿಂದ $1 ಚಾನೆಲ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ."
+  },
+  "importFailed": {
+    "message": "ಆಮದು ವಿಫಲವಾಗಿದೆ: $1"
+  },
+  "importErrorZip": {
+    "message": "ಈ ಆರ್ಕೈವ್‌ನಲ್ಲಿ subscriptions.csv ಇಲ್ಲ."
+  },
+  "importErrorUnsupported": {
+    "message": "ಈ ಫೈಲ್ ಪ್ರಕಾರವನ್ನು ಇನ್ನೂ ಬೆಂಬಲಿಸಲಾಗುವುದಿಲ್ಲ."
+  },
+  "importErrorEmpty": {
+    "message": "ಈ ಫೈಲ್‌ನಲ್ಲಿ ಯಾವುದೇ ಚಾನಲ್ ಕಂಡುಬಂದಿಲ್ಲ."
+  },
+  "diffSummary": {
+    "message": "ಕೊನೆಯ ರಫ್ತಿನ ನಂತರ: +$1 ಸೇರಿಸಲಾಗಿದೆ, −$2 ತೆಗೆದುಹಾಕಲಾಗಿದೆ."
+  },
+  "diffNone": {
+    "message": "ಕೊನೆಯ ರಫ್ತಿನ ನಂತರ ಯಾವುದೇ ಬದಲಾವಣೆಗಳಿಲ್ಲ."
   }
 }

@@ -19,10 +19,29 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install dependencies
         run: npm ci
       - name: Build (typecheck + Vite popup + exporter bundle)
         run: npm run build
+      - name: Assert normal build contains no debug rig
+        run: test ! -e build/debug-sw.js
+      - name: Generate downstream-verification fixtures from built exporter
+        run: node tools/verification/core/generate-fixtures.mjs
+      - name: Parse fixtures with independent parsers (OPML XML + yt-dlp batch rules)
+        run: |
+          python3 tools/verification/core/check_opml.py verification-out
+          python3 tools/verification/core/check_batch.py verification-out
+      - name: Upload verification fixtures on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verification-out-${{ github.sha }}
+          path: verification-out
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:

@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Экспорт неполный: получено $1 из $2 подписок до окончания ленты. Ничего не скопировано — попробуйте ещё раз."
+  },
+  "downloadButton": {
+    "message": "Скачать подписки"
+  },
+  "savedOne": {
+    "message": "$1 подписка сохранена в $2."
+  },
+  "savedOther": {
+    "message": "$1 подписок сохранено в $2."
+  },
+  "fmtBatch": {
+    "message": "Пакет yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Расширенный CSV (безопасно для Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (без Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Богатый JSON (все данные)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Список Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Таблица Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Закладки HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Примечание: бесплатный план Feedly импортирует не более $1 лент, а ленты OPML показывают только 15 новейших видео для каждого канала. В этом экспорте $2 подписок."
+  },
+  "chunkWarningCsv": {
+    "message": "Примечание: Invidious импортирует не более $1 строк CSV за раз. В этом экспорте $2 подписок."
+  },
+  "noShortsHint": {
+    "message": "Использует недокументированные ленты плейлистов UULF YouTube только для длинных видео. Они могут перестать работать без предупреждения, а Invidious отклоняет ленты UULF."
+  },
+  "importButton": {
+    "message": "Импортировать файл вместо этого"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, закладки HTML или обычный список — преобразуется локально, ничего не загружается."
+  },
+  "searchPlaceholder": {
+    "message": "Фильтр по имени или идентификатору…"
+  },
+  "filterCount": {
+    "message": "Показано $1 из $2"
+  },
+  "importedSummary": {
+    "message": "Импортировано $1 каналов из файла."
+  },
+  "importFailed": {
+    "message": "Импорт не удался: $1"
+  },
+  "importErrorZip": {
+    "message": "В этом архиве нет файла subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Этот тип файла пока не поддерживается."
+  },
+  "importErrorEmpty": {
+    "message": "В этом файле не найдено каналов."
+  },
+  "diffSummary": {
+    "message": "С последнего экспорта: добавлено +$1, удалено −$2."
+  },
+  "diffNone": {
+    "message": "С последнего экспорта изменений нет."
   }
 }

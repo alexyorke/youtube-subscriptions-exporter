@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Export incomplete: fetched $1 of $2 subscriptions before the feed ended. Nothing was copied — please retry."
+  },
+  "downloadButton": {
+    "message": "Download subscriptions"
+  },
+  "savedOne": {
+    "message": "Saved $1 subscription to $2."
+  },
+  "savedOther": {
+    "message": "Saved $1 subscriptions to $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp batch (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV extended (Excel-safe)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (no Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Rich JSON (full data)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown list"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown table"
+  },
+  "fmtBookmarks": {
+    "message": "HTML bookmarks"
+  },
+  "chunkWarningOpml": {
+    "message": "Note: Feedly's free plan imports at most $1 feeds, and OPML feeds only show the 15 newest videos per channel. This export has $2 subscriptions."
+  },
+  "chunkWarningCsv": {
+    "message": "Note: Invidious imports at most $1 CSV rows at a time. This export has $2 subscriptions."
+  },
+  "noShortsHint": {
+    "message": "Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds."
+  },
+  "importButton": {
+    "message": "Import a file instead"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML bookmarks or a plain list — converted locally, nothing is uploaded."
+  },
+  "searchPlaceholder": {
+    "message": "Filter by name or handle…"
+  },
+  "filterCount": {
+    "message": "$1 of $2 shown"
+  },
+  "importedSummary": {
+    "message": "Imported $1 channels from a file."
+  },
+  "importFailed": {
+    "message": "Import failed: $1"
+  },
+  "importErrorZip": {
+    "message": "That archive has no subscriptions.csv in it."
+  },
+  "importErrorUnsupported": {
+    "message": "That file type isn't supported yet."
+  },
+  "importErrorEmpty": {
+    "message": "No channels were found in that file."
+  },
+  "diffSummary": {
+    "message": "Since last export: +$1 added, −$2 removed."
+  },
+  "diffNone": {
+    "message": "No changes since the last export."
   }
 }

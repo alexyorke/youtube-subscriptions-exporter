@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Exportación incompleta: se obtuvieron $1 de $2 suscripciones antes de que terminara el feed. No se copió nada: inténtalo de nuevo."
+  },
+  "downloadButton": {
+    "message": "Descargar suscripciones"
+  },
+  "savedOne": {
+    "message": "$1 suscripción guardada en $2."
+  },
+  "savedOther": {
+    "message": "$1 suscripciones guardadas en $2."
+  },
+  "fmtBatch": {
+    "message": "Lote de yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV extendido (compatible con Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (sin Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON enriquecido (datos completos)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Lista Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Tabla Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Marcadores HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Nota: el plan gratuito de Feedly importa como máximo $1 fuentes, y las fuentes OPML solo muestran los 15 vídeos más recientes por canal. Esta exportación tiene $2 suscripciones."
+  },
+  "chunkWarningCsv": {
+    "message": "Nota: Invidious importa como máximo $1 filas CSV a la vez. Esta exportación tiene $2 suscripciones."
+  },
+  "noShortsHint": {
+    "message": "Usa las fuentes de listas UULF no documentadas de YouTube solo para vídeos largos. Pueden dejar de funcionar sin previo aviso, e Invidious rechaza las fuentes UULF."
+  },
+  "importButton": {
+    "message": "Importar un archivo en su lugar"
+  },
+  "importHint": {
+    "message": "ZIP de Takeout, CSV, JSON, OPML, marcadores HTML o una lista sencilla: se convierte localmente, no se sube nada."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrar por nombre o usuario…"
+  },
+  "filterCount": {
+    "message": "$1 de $2 mostradas"
+  },
+  "importedSummary": {
+    "message": "Se importaron $1 canales desde un archivo."
+  },
+  "importFailed": {
+    "message": "Error al importar: $1"
+  },
+  "importErrorZip": {
+    "message": "Ese archivo no contiene subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Ese tipo de archivo aún no es compatible."
+  },
+  "importErrorEmpty": {
+    "message": "No se encontraron canales en ese archivo."
+  },
+  "diffSummary": {
+    "message": "Desde la última exportación: +$1 añadidos, −$2 eliminados."
+  },
+  "diffNone": {
+    "message": "Sin cambios desde la última exportación."
   }
 }

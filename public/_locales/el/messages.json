@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Η εξαγωγή είναι ελλιπής: λήφθηκαν $1 από $2 συνδρομές πριν από το τέλος της ροής. Δεν αντιγράφηκε τίποτα — δοκιμάστε ξανά."
+  },
+  "downloadButton": {
+    "message": "Λήψη συνδρομών"
+  },
+  "savedOne": {
+    "message": "Αποθηκεύτηκε $1 συνδρομή στο $2."
+  },
+  "savedOther": {
+    "message": "Αποθηκεύτηκαν $1 συνδρομές στο $2."
+  },
+  "fmtBatch": {
+    "message": "Δέσμη yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Επεκτεταμένο CSV (ασφαλές για Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (χωρίς Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Πλούσιο JSON (πλήρη δεδομένα)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Λίστα Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Πίνακας Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Σελιδοδείκτες HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Σημείωση: Το δωρεάν πρόγραμμα του Feedly εισάγει το πολύ $1 ροές και οι ροές OPML εμφανίζουν μόνο τα 15 πιο πρόσφατα βίντεο ανά κανάλι. Αυτή η εξαγωγή περιέχει $2 συνδρομές."
+  },
+  "chunkWarningCsv": {
+    "message": "Σημείωση: Το Invidious εισάγει το πολύ $1 γραμμές CSV κάθε φορά. Αυτή η εξαγωγή περιέχει $2 συνδρομές."
+  },
+  "noShortsHint": {
+    "message": "Χρησιμοποιεί τις μη τεκμηριωμένες ροές λιστών αναπαραγωγής UULF του YouTube μόνο για βίντεο μεγάλου μήκους. Μπορεί να σταματήσει να λειτουργεί χωρίς προειδοποίηση και το Invidious απορρίπτει ροές UULF."
+  },
+  "importButton": {
+    "message": "Εισαγάγετε ένα αρχείο αντί αυτού"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, σελιδοδείκτες HTML ή μια απλή λίστα — μετατρέπονται τοπικά, τίποτα δεν ανεβαίνει."
+  },
+  "searchPlaceholder": {
+    "message": "Φιλτράρισμα κατά όνομα ή λαβή…"
+  },
+  "filterCount": {
+    "message": "Εμφανίζονται $1 από $2"
+  },
+  "importedSummary": {
+    "message": "Εισήχθησαν $1 κανάλια από ένα αρχείο."
+  },
+  "importFailed": {
+    "message": "Η εισαγωγή απέτυχε: $1"
+  },
+  "importErrorZip": {
+    "message": "Αυτό το αρχείο δεν περιέχει subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Αυτός ο τύπος αρχείου δεν υποστηρίζεται ακόμη."
+  },
+  "importErrorEmpty": {
+    "message": "Δεν βρέθηκαν κανάλια σε αυτό το αρχείο."
+  },
+  "diffSummary": {
+    "message": "Από την τελευταία εξαγωγή: +$1 προστέθηκαν, −$2 αφαιρέθηκαν."
+  },
+  "diffNone": {
+    "message": "Δεν υπάρχουν αλλαγές από την τελευταία εξαγωγή."
   }
 }

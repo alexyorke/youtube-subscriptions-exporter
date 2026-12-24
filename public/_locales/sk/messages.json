@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Export je neúplný: pred koncom feedu sa načítalo $1 z $2 odberov. Nič sa neskopírovalo — skúste to prosím znova."
+  },
+  "downloadButton": {
+    "message": "Stiahnuť odbery"
+  },
+  "savedOne": {
+    "message": "Do súboru $2 sa uložil $1 odber."
+  },
+  "savedOther": {
+    "message": "Do súboru $2 sa uložilo $1 odberov."
+  },
+  "fmtBatch": {
+    "message": "Dávka yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Rozšírený CSV (bezpečný pre Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (bez Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Bohatý JSON (úplné údaje)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Zoznam Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Tabuľka Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Záložky HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Poznámka: bezplatný plán Feedly importuje najviac $1 feedov a feedy OPML zobrazujú iba 15 najnovších videí na kanál. Tento export obsahuje $2 odberov."
+  },
+  "chunkWarningCsv": {
+    "message": "Poznámka: Invidious importuje naraz najviac $1 riadkov CSV. Tento export obsahuje $2 odberov."
+  },
+  "noShortsHint": {
+    "message": "Používa nedokumentované feedy playlistov UULF služby YouTube iba pre dlhé videá. Môžu bez upozornenia prestat fungovať a Invidious feedy UULF odmieta."
+  },
+  "importButton": {
+    "message": "Importovať namiesto toho súbor"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, záložky HTML alebo obyčajný zoznam — prevedie sa lokálne, nič sa nenahráva."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrovať podľa názvu alebo používateľského mena…"
+  },
+  "filterCount": {
+    "message": "Zobrazené $1 z $2"
+  },
+  "importedSummary": {
+    "message": "Zo súboru bolo importovaných $1 kanálov."
+  },
+  "importFailed": {
+    "message": "Import zlyhal: $1"
+  },
+  "importErrorZip": {
+    "message": "Tento archív neobsahuje subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Tento typ súboru zatiaľ nie je podporovaný."
+  },
+  "importErrorEmpty": {
+    "message": "V tomto súbore sa nenašli žiadne kanály."
+  },
+  "diffSummary": {
+    "message": "Od posledného exportu: +$1 pridaných, −$2 odstránených."
+  },
+  "diffNone": {
+    "message": "Od posledného exportu žiadne zmeny."
   }
 }

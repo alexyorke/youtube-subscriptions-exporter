@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Eksport tidak lengkap: $1 daripada $2 langganan diambil sebelum suapan berakhir. Tiada apa-apa disalin — sila cuba lagi."
+  },
+  "downloadButton": {
+    "message": "Muat turun langganan"
+  },
+  "savedOne": {
+    "message": "Berjaya menyimpan $1 langganan ke $2."
+  },
+  "savedOther": {
+    "message": "Berjaya menyimpan $1 langganan ke $2."
+  },
+  "fmtBatch": {
+    "message": "Batch yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV diperluas (selamat untuk Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (tanpa Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON kaya (data penuh)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Senarai Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Jadual Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Penanda halaman HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Nota: Pelan percuma Feedly mengimport maksimum $1 feed, dan feed OPML hanya memaparkan 15 video terbaharu bagi setiap saluran. Eksport ini mempunyai $2 langganan."
+  },
+  "chunkWarningCsv": {
+    "message": "Nota: Invidious mengimport maksimum $1 baris CSV pada satu-satu masa. Eksport ini mempunyai $2 langganan."
+  },
+  "noShortsHint": {
+    "message": "Menggunakan suapan senarai main UULF YouTube yang tidak didokumenkan hanya untuk video panjang. Ia boleh berhenti berfungsi tanpa notis, dan Invidious menolak suapan UULF."
+  },
+  "importButton": {
+    "message": "Import fail sebaliknya"
+  },
+  "importHint": {
+    "message": "Fail .zip Takeout, CSV, JSON, OPML, penanda halaman HTML atau senarai biasa — ditukar secara setempat, tiada apa-apa yang dimuat naik."
+  },
+  "searchPlaceholder": {
+    "message": "Tapis mengikut nama atau handle…"
+  },
+  "filterCount": {
+    "message": "$1 daripada $2 dipaparkan"
+  },
+  "importedSummary": {
+    "message": "Berjaya mengimport $1 saluran daripada fail."
+  },
+  "importFailed": {
+    "message": "Import gagal: $1"
+  },
+  "importErrorZip": {
+    "message": "Arkib itu tiada subscriptions.csv di dalamnya."
+  },
+  "importErrorUnsupported": {
+    "message": "Jenis fail itu belum disokong."
+  },
+  "importErrorEmpty": {
+    "message": "Tiada saluran ditemui dalam fail itu."
+  },
+  "diffSummary": {
+    "message": "Sejak eksport terakhir: +$1 ditambah, −$2 dialih keluar."
+  },
+  "diffNone": {
+    "message": "Tiada perubahan sejak eksport terakhir."
   }
 }

@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Export incomplet: s-au preluat $1 din $2 abonamente înainte de încheierea fluxului. Nu s-a copiat nimic — încearcă din nou."
+  },
+  "downloadButton": {
+    "message": "Descarcă abonamentele"
+  },
+  "savedOne": {
+    "message": "$1 abonament salvat în $2."
+  },
+  "savedOther": {
+    "message": "$1 abonamente salvate în $2."
+  },
+  "fmtBatch": {
+    "message": "Lot yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV extins (sigur pentru Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (fără Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON complet (date întregi)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Listă Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Tabel Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Semne de carte HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Notă: planul gratuit Feedly importă cel mult $1 fluxuri, iar fluxurile OPML arată doar cele mai recente 15 videoclipuri pe canal. Acest export conține $2 abonamente."
+  },
+  "chunkWarningCsv": {
+    "message": "Notă: Invidious importă cel mult $1 rânduri CSV odată. Acest export conține $2 abonamente."
+  },
+  "noShortsHint": {
+    "message": "Folosește fluxurile de playlist UULF nedocumentate ale YouTube doar pentru videoclipuri lungi. Pot înceta să funcționeze fără notificare, iar Invidious respinge fluxurile UULF."
+  },
+  "importButton": {
+    "message": "Importă un fișier în schimb"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, marcaje HTML sau o listă simplă — convertite local, nimic nu este încărcat."
+  },
+  "searchPlaceholder": {
+    "message": "Filtrează după nume sau identificator…"
+  },
+  "filterCount": {
+    "message": "Se afișează $1 din $2"
+  },
+  "importedSummary": {
+    "message": "S-au importat $1 canale dintr-un fișier."
+  },
+  "importFailed": {
+    "message": "Importarea a eșuat: $1"
+  },
+  "importErrorZip": {
+    "message": "Această arhivă nu conține subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Acest tip de fișier nu este acceptat încă."
+  },
+  "importErrorEmpty": {
+    "message": "Nu s-au găsit canale în acest fișier."
+  },
+  "diffSummary": {
+    "message": "De la ultima exportare: +$1 adăugate, −$2 eliminate."
+  },
+  "diffNone": {
+    "message": "Nicio modificare de la ultimul export."
   }
 }

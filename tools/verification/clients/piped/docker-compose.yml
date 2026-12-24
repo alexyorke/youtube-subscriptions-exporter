@@ -1,0 +1,52 @@
+# Client-verification stack for Piped-Backend (import harness only).
+#
+# Upstream researched: TeamPiped/Piped-Backend HEAD 6d0ad06 (2026-05-30).
+# Image 1337kavin/piped:latest and postgres:17-alpine mirror the upstream
+# docker-compose.yml. There is NO redis in Piped-Backend (no service,
+# dependency or config key anywhere in src/).
+#
+# Start:  docker compose -f docker-compose.yml up -d
+# Stop:   docker compose -f docker-compose.yml down -v
+# Port:   host ${PIPED_PORT:-8080} (repo default 8080; override if taken)
+#
+# Config comes from ./config.properties (mounted), as upstream requires —
+# there are no DB_HOST/DB_* env vars. Hibernate keys in config.properties
+# OVERWRITE any HIBERNATE__* env values (Constants.java:185-188), so the DB
+# credentials below must stay in sync with config.properties by hand.
+services:
+  piped:
+    image: 1337kavin/piped:latest
+    restart: "no"
+    ports:
+      - "127.0.0.1:${PIPED_PORT:-8080}:8080"
+    environment:
+      # Named config keys are env-first (Constants.java:177-180). Keep
+      # registration on and the breached-password (haveibeenpwned) check off
+      # so tests are deterministic and work offline; also set in
+      # config.properties for belt+braces.
+      COMPROMISED_PASSWORD_CHECK: "false"
+      DISABLE_REGISTRATION: "false"
+    volumes:
+      - ./config.properties:/app/config.properties:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    restart: "no"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U piped -d piped"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    environment:
+      POSTGRES_DB: piped
+      POSTGRES_USER: piped
+      POSTGRES_PASSWORD: ${PIPED_DB_PASSWORD:-piped-test-password}
+    volumes:
+      - piped-db-data:/var/lib/postgresql/data
+
+volumes:
+  piped-db-data:

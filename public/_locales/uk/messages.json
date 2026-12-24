@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Експорт неповний: отримано $1 із $2 підписок, перш ніж стрічка завершилася. Нічого не скопійовано — спробуйте ще раз."
+  },
+  "downloadButton": {
+    "message": "Завантажити підписки"
+  },
+  "savedOne": {
+    "message": "$1 підписку збережено у $2."
+  },
+  "savedOther": {
+    "message": "$1 підписок збережено у $2."
+  },
+  "fmtBatch": {
+    "message": "Пакет yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Розширений CSV (безпечний для Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (без Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Багатий JSON (повні дані)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Список Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Таблиця Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Закладки HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Примітка: безкоштовний план Feedly імпортує щонайбільше $1 стрічок, а стрічки OPML показують лише 15 найновіших відео для кожного каналу. Цей експорт містить $2 підписок."
+  },
+  "chunkWarningCsv": {
+    "message": "Примітка: Invidious імпортує щонайбільше $1 рядків CSV за раз. Цей експорт містить $2 підписок."
+  },
+  "noShortsHint": {
+    "message": "Використовує недокументовані стрічки плейлистів UULF YouTube лише для довгих відео. Вони можуть перестати працювати без попередження, а Invidious відхиляє стрічки UULF."
+  },
+  "importButton": {
+    "message": "Натомість імпортувати файл"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, закладки HTML або звичайний список — перетворюється локально, нічого не завантажується."
+  },
+  "searchPlaceholder": {
+    "message": "Фільтр за назвою або ідентифікатором…"
+  },
+  "filterCount": {
+    "message": "Показано $1 із $2"
+  },
+  "importedSummary": {
+    "message": "Імпортовано $1 каналів із файлу."
+  },
+  "importFailed": {
+    "message": "Імпорт не вдався: $1"
+  },
+  "importErrorZip": {
+    "message": "У цьому архіві немає subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Цей тип файлу ще не підтримується."
+  },
+  "importErrorEmpty": {
+    "message": "У цьому файлі не знайдено каналів."
+  },
+  "diffSummary": {
+    "message": "Із часу останнього експорту: додано +$1, видалено −$2."
+  },
+  "diffNone": {
+    "message": "Із часу останнього експорту змін немає."
   }
 }

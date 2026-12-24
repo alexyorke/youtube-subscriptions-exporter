@@ -85,5 +85,80 @@
   },
   "incomplete": {
     "message": "Eksportas neišsamus: prieš baigiantis srautui gauta $1 iš $2 prenumeratų. Nieko nenukopijuota — bandykite dar kartą."
+  },
+  "downloadButton": {
+    "message": "Atsisiųsti prenumeratas"
+  },
+  "savedOne": {
+    "message": "$1 prenumerata išsaugota faile $2."
+  },
+  "savedOther": {
+    "message": "$1 prenumeratos išsaugotos faile $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp paketas (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Išplėstas CSV (saugus Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (be Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Išsamus JSON (visi duomenys)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown sąrašas"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown lentelė"
+  },
+  "fmtBookmarks": {
+    "message": "HTML žymės"
+  },
+  "chunkWarningOpml": {
+    "message": "Pastaba: nemokamas Feedly planas importuoja ne daugiau kaip $1 kanalų srautus, o OPML srautai rodo tik 15 naujausių vaizdo įrašų kiekviename kanale. Šiame eksportavime yra $2 prenumeratos."
+  },
+  "chunkWarningCsv": {
+    "message": "Pastaba: Invidious vienu metu importuoja ne daugiau kaip $1 CSV eilučių. Šiame eksportavime yra $2 prenumeratos."
+  },
+  "noShortsHint": {
+    "message": "Naudoja nedokumentuotus YouTube UULF grojaraščių srautus tik ilgiems vaizdo įrašams. Jie gali nustoti veikti be įspėjimo, o Invidious atmeta UULF srautus."
+  },
+  "importButton": {
+    "message": "Vietoj to importuokite failą"
+  },
+  "importHint": {
+    "message": "Takeout .zip, CSV, JSON, OPML, HTML žymės arba paprastas sąrašas — konvertuojama vietoje, niekas neįkeliama."
+  },
+  "searchPlaceholder": {
+    "message": "Filtruoti pagal pavadinimą arba vardą…"
+  },
+  "filterCount": {
+    "message": "Rodoma $1 iš $2"
+  },
+  "importedSummary": {
+    "message": "Importuota $1 kanalų iš failo."
+  },
+  "importFailed": {
+    "message": "Importuoti nepavyko: $1"
+  },
+  "importErrorZip": {
+    "message": "Šiame archyve nėra subscriptions.csv."
+  },
+  "importErrorUnsupported": {
+    "message": "Šis failo tipas dar nepalaikomas."
+  },
+  "importErrorEmpty": {
+    "message": "Šiame faile kanalų nerasta."
+  },
+  "diffSummary": {
+    "message": "Nuo paskutinio eksportavimo: pridėta +$1, pašalinta −$2."
+  },
+  "diffNone": {
+    "message": "Nuo paskutinio eksportavimo pakeitimų nėra."
   }
 }
