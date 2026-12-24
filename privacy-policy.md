@@ -26,6 +26,12 @@
 <li>Develop new products, services, features, and functionality</li>
 </ul>
 
+<h2>Extension Cookies Permission</h2>
+
+<p>The extension requests the browser <code>cookies</code> permission and host permissions for youtube.com and google.com. When you click export, it reads cookies for youtube.com (specifically to check that you are signed in and to obtain the <code>SAPISID</code> cookie) using the browser's cookies API. These values are used only to authorize requests that the extension itself makes directly to youtube.com/youtubei on your behalf, from your own device and browser profile. Cookie values are not collected by the developer, not transmitted to the developer or any third party, not stored beyond the in-memory export operation, and not used for advertising or analytics.</p>
+
+<p>Your subscription list is processed locally in the extension popup and copied to your clipboard only when you click export. It is not transmitted anywhere.</p>
+
 <h2>Log Files</h2>
 
 <p>YouTube Subscriptions Exporter follows a standard procedure of using log files. The log files are created by Google. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services' analytics. The information collected by log files include internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site, tracking users' movement on the website, and gathering demographic information.</p>

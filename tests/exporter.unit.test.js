@@ -1,0 +1,511 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const exporter = require('../youtube-subscriptions-exporter/exporter.js');
+
+const channel = (id, title, extra = {}) => ({
+  channelId: id,
+  title: { simpleText: title },
+  thumbnail: { thumbnails: [{ url: `https://yt3.example/${id}.jpg`, width: 88, height: 88 }] },
+  ...extra,
+});
+
+const page1Data = {
+  responseContext: { visitorData: 'visitor123' },
+  contents: {
+    twoColumnBrowseResultsRenderer: {
+      tabs: [{
+        tabRenderer: {
+          selected: true,
+          expandedText: { simpleText: '3 subscriptions' },
+          content: {
+            sectionListRenderer: {
+              contents: [
+                {
+                  itemSectionRenderer: {
+                    contents: [
+                      {
+                        channelRenderer: channel('UCaaa', 'Alpha Channel', {
+                          title: { runs: [{ text: 'Alpha Channel' }] },
+                          subscriberCountText: { simpleText: '3.3M subscribers' },
+                          videoCountText: { simpleText: '123 videos' },
+                          descriptionSnippet: { runs: [{ text: 'About alpha' }] },
+                          navigationEndpoint: { browseEndpoint: { canonicalBaseUrl: '/@AlphaChannel' } },
+                        }),
+                      },
+                      { channelRenderer: channel('UCbbb', 'beta') },
+                    ],
+                  },
+                },
+                { continuationItemRenderer: { continuationEndpoint: { continuationCommand: { token: 'TOKEN1' } } } },
+              ],
+            },
+          },
+        },
+      }],
+    },
+  },
+};
+
+const page2Data = {
+  responseContext: { visitorData: 'visitor456' },
+  onResponseReceivedActions: [{
+    appendContinuationItemsAction: {
+      continuationItems: [
+        {
+          itemSectionRenderer: {
+            contents: [
+              { channelRenderer: channel('UCaaa', 'Alpha Channel') },
+              { channelRenderer: channel('UCccc', 'Gamma') },
+            ],
+          },
+        },
+        { continuationItemRenderer: { continuationEndpoint: { continuationCommand: { token: 'TOKEN2' } } } },
+      ],
+    },
+  }],
+};
+
+const guideData = {
+  items: [{
+    guideSectionRenderer: {
+      items: [
+        {
+          guideEntryRenderer: {
+            formattedTitle: { runs: [{ text: 'Home' }] },
+            navigationEndpoint: { browseEndpoint: { browseId: 'FEwhat_to_watch' } },
+          },
+        },
+        {
+          guideCollapsibleSectionEntryRenderer: {
+            headerEntry: {
+              guideEntryRenderer: { formattedTitle: { runs: [{ text: 'Subscriptions' }] } },
+            },
+            sectionItems: [
+              {
+                guideEntryRenderer: {
+                  formattedTitle: { runs: [{ text: 'Alpha Channel' }] },
+                  navigationEndpoint: { browseEndpoint: { browseId: 'UCaaa' } },
+                },
+              },
+              {
+                guideCollapsibleEntryRenderer: {
+                  expandableItems: [
+                    {
+                      guideEntryRenderer: {
+                        formattedTitle: { runs: [{ text: 'beta' }] },
+                        navigationEndpoint: { browseEndpoint: { browseId: 'UCbbb' } },
+                      },
+                    },
+                    {
+                      guideEntryRenderer: {
+                        formattedTitle: { runs: [{ text: 'Gamma' }] },
+                        navigationEndpoint: { commandMetadata: { webCommandMetadata: { url: '/channel/UCccc' } } },
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+  }],
+};
+
+const ytcfg = {
+  INNERTUBE_API_KEY: 'test-key',
+  INNERTUBE_CLIENT_VERSION: '2.20260101.00.00',
+  INNERTUBE_CONTEXT: { client: { clientName: 'WEB', clientVersion: '2.20260101.00.00', visitorData: 'visitor123' } },
+  VISITOR_DATA: 'visitor123',
+  LOGGED_IN: true,
+};
+
+test('parseCount', () => {
+  assert.equal(exporter.parseCount('3.3M subscribers'), 3300000);
+  assert.equal(exporter.parseCount('1,234 subscribers'), 1234);
+  assert.equal(exporter.parseCount('12K videos'), 12000);
+  assert.equal(exporter.parseCount(null), null);
+  assert.equal(exporter.parseCount('no numbers'), null);
+});
+
+test('extractYtInitialData handles var form with braces inside strings', () => {
+  const html = `<script>var ytInitialData = {"note":"} tricky {","x":1};</script>`;
+  assert.deepEqual(exporter.extractYtInitialData(html), { note: '} tricky {', x: 1 });
+});
+
+test('extractYtcfg skips non-config ytcfg.set calls', () => {
+  const html =
+    `<script>ytcfg.set(function(){ return {not: "json"}; });</script>` +
+    `<script>ytcfg.set({"INNERTUBE_API_KEY":"k","INNERTUBE_CONTEXT":{"client":{}}});</script>`;
+  assert.equal(exporter.extractYtcfg(html).INNERTUBE_API_KEY, 'k');
+});
+
+test('exportSubscriptions pages, dedupes and normalizes channels', async () => {
+  const calls = [];
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const fetchFn = async (url, opts) => {
+    calls.push({ url, opts });
+    if (url === 'https://www.youtube.com/feed/channels') {
+      return { ok: true, status: 200, text: async () => html };
+    }
+    return { ok: true, status: 200, json: async () => page2Data };
+  };
+  const cookies = [
+    { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+    { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+  ];
+  const progress = [];
+  const delays = [];
+  const subs = await exporter.exportSubscriptions({
+    cookies,
+    fetchFn,
+    sleepFn: async (ms) => { delays.push(ms); },
+    onProgress: (p) => progress.push(p),
+  });
+
+  assert.deepEqual(subs.map((s) => s.id), ['UCaaa', 'UCbbb', 'UCccc']);
+  assert.equal(subs[0].channel_follower_count, 3300000);
+  assert.equal(subs[0].playlist_count, 123);
+  assert.equal(subs[0].uploader_id, '@AlphaChannel');
+  assert.equal(subs[0].uploader_url, 'https://www.youtube.com/@AlphaChannel');
+  assert.equal(subs[0].channel_url, 'https://www.youtube.com/channel/UCaaa');
+  assert.equal(subs[0].thumbnails[0].url, 'https://yt3.example/UCaaa.jpg');
+  assert.equal(subs[1].channel_follower_count, null);
+
+  // Tab metadata already supplied the total, so no guide pre-flight request was made.
+  assert.match(calls[1].url, /youtubei\/v1\/browse\?key=test-key/);
+  assert.equal(JSON.parse(calls[1].opts.body).continuation, 'TOKEN1');
+  assert.equal(JSON.parse(calls[1].opts.body).context.client.visitorData, 'visitor123');
+  assert.match(calls[1].opts.headers.Authorization, /^SAPISIDHASH \d+_[0-9a-f]{40}$/);
+  assert.deepEqual(progress.map((p) => p.fetched), [2, 3, 3]);
+  assert.deepEqual(progress.map((p) => p.totalSubscriptions), [3, 3, 3]);
+  assert.equal(progress[2].etaMs, 0);
+  assert.equal(exporter.findTotalSubscriptions(page1Data), 3);
+  assert.deepEqual(delays, [750, 750]);
+
+  assert.equal(
+    exporter.formatSubscriptionsText(subs),
+    [
+      'Alpha Channel\thttps://www.youtube.com/channel/UCaaa',
+      'beta\thttps://www.youtube.com/channel/UCbbb',
+      'Gamma\thttps://www.youtube.com/channel/UCccc',
+    ].join('\n'),
+  );
+});
+
+test('retries transient failures with backoff and honours Retry-After', async () => {
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const delays = [];
+  let pageAttempts = 0;
+  let contAttempts = 0;
+  const fetchFn = async (url) => {
+    if (url === 'https://www.youtube.com/feed/channels') {
+      pageAttempts++;
+      if (pageAttempts < 3) throw new Error('network down');
+      return { ok: true, status: 200, text: async () => html };
+    }
+    contAttempts++;
+    if (contAttempts === 1) {
+      return {
+        ok: false,
+        status: 429,
+        headers: { get: (n) => (n.toLowerCase() === 'retry-after' ? '2' : null) },
+      };
+    }
+    return { ok: true, status: 200, json: async () => page2Data };
+  };
+  const subs = await exporter.exportSubscriptions({
+    cookies: [
+      { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+      { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+    ],
+    fetchFn,
+    sleepFn: async (ms) => { delays.push(ms); },
+  });
+  assert.deepEqual(subs.map((s) => s.id), ['UCaaa', 'UCbbb', 'UCccc']);
+  assert.equal(pageAttempts, 3);
+  assert.equal(contAttempts, 3);
+  // page retries: 750, 1500 · pacing before continuation: 750 · 429 Retry-After: 2000 · pacing: 750
+  // (tab metadata supplies the total here, so no guide pre-flight request/delay occurs)
+  assert.deepEqual(delays, [750, 1500, 750, 2000, 750]);
+});
+
+test('guide preflight supplies total when page has none', async () => {
+  const dataNoTotal = JSON.parse(JSON.stringify(page1Data));
+  delete dataNoTotal.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.expandedText;
+  assert.equal(exporter.findTotalSubscriptions(dataNoTotal), null);
+  assert.equal(exporter.countGuideSubscriptions(guideData), 3);
+
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(dataNoTotal)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const urls = [];
+  const delays = [];
+  const progress = [];
+  const subs = await exporter.exportSubscriptions({
+    cookies: [
+      { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+      { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+    ],
+    fetchFn: async (url) => {
+      urls.push(url);
+      if (url === 'https://www.youtube.com/feed/channels') {
+        return { ok: true, status: 200, text: async () => html };
+      }
+      if (url.includes('/youtubei/v1/guide')) {
+        return { ok: true, status: 200, json: async () => guideData };
+      }
+      return { ok: true, status: 200, json: async () => page2Data };
+    },
+    sleepFn: async (ms) => { delays.push(ms); },
+    onProgress: (p) => progress.push(p),
+  });
+
+  assert.deepEqual(subs.map((s) => s.id), ['UCaaa', 'UCbbb', 'UCccc']);
+  assert.deepEqual(progress.map((p) => p.totalSubscriptions), [3, 3, 3]);
+  assert.deepEqual(delays, [750, 750, 750]);
+  assert.match(urls[1], /\/youtubei\/v1\/guide\?key=test-key/);
+});
+
+test('export formats: urls, csv, opml, newpipe, takeout', () => {
+  const channels = [
+    {
+      id: 'UCccc',
+      title: 'Gamma, "Quoted" & <Co>',
+      channel: 'Gamma, "Quoted" & <Co>',
+      channel_url: 'https://www.youtube.com/channel/UCccc',
+      description: 'gamma desc',
+      thumbnails: [{ url: 'https://img.example/g.jpg' }],
+    },
+    {
+      id: 'UCaaa',
+      title: 'Alpha Channel',
+      channel: 'Alpha Channel',
+      channel_url: 'https://www.youtube.com/channel/UCaaa',
+      description: 'About alpha',
+      thumbnails: [{ url: 'https://img.example/a.jpg', width: 88, height: 88 }],
+    },
+  ];
+
+  assert.equal(
+    exporter.formatSubscriptionsUrls(channels),
+    'https://www.youtube.com/channel/UCaaa\nhttps://www.youtube.com/channel/UCccc',
+  );
+
+  const csvLines = exporter.formatSubscriptionsCsv(channels).split('\n');
+  assert.equal(csvLines[0], 'Channel Id,Channel Url,Channel Title');
+  assert.equal(csvLines[1], 'UCaaa,https://www.youtube.com/channel/UCaaa,Alpha Channel');
+  assert.equal(csvLines[2], 'UCccc,https://www.youtube.com/channel/UCccc,"Gamma, ""Quoted"" & <Co>"');
+
+  const opml = exporter.formatSubscriptionsOpml(channels);
+  assert.match(opml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assert.match(opml, /<outline type="rss" text="Alpha Channel" title="Alpha Channel" xmlUrl="https:\/\/www\.youtube\.com\/feeds\/videos\.xml\?channel_id=UCaaa" htmlUrl="https:\/\/www\.youtube\.com\/channel\/UCaaa" \/>/);
+  assert.ok(opml.includes('Gamma, &quot;Quoted&quot; &amp; &lt;Co&gt;'));
+  assert.ok(opml.trimEnd().endsWith('</opml>'));
+
+  const newPipe = JSON.parse(exporter.formatNewPipeJson(channels));
+  assert.equal(newPipe.app_version, '0.19.8');
+  assert.equal(newPipe.app_version_int, 953);
+  assert.deepEqual(newPipe.subscriptions[0], {
+    service_id: 0,
+    url: 'https://www.youtube.com/channel/UCaaa',
+    name: 'Alpha Channel',
+  });
+  assert.equal(newPipe.subscriptions.length, 2);
+
+  const takeout = JSON.parse(exporter.formatTakeoutJson(channels));
+  assert.equal(takeout.length, 2);
+  assert.equal(takeout[0].kind, 'youtube#subscription');
+  assert.equal(takeout[0].snippet.channelId, 'UCaaa');
+  assert.equal(takeout[0].snippet.resourceId.channelId, 'UCaaa');
+  assert.equal(takeout[0].snippet.resourceId.kind, 'youtube#channel');
+  assert.equal(takeout[0].snippet.title, 'Alpha Channel');
+  assert.equal(takeout[0].snippet.description, 'About alpha');
+  assert.equal(takeout[0].snippet.thumbnails.default.url, 'https://img.example/a.jpg');
+  assert.equal(takeout[0].snippet.thumbnails.high.url, 'https://img.example/a.jpg');
+
+  const freeTubeText = exporter.formatFreeTubeDb(channels);
+  assert.ok(freeTubeText.endsWith('\n'));
+  const freeTubeProfile = JSON.parse(freeTubeText.split('\n')[0]);
+  assert.deepEqual(Object.keys(freeTubeProfile), ['_id', 'name', 'bgColor', 'textColor', 'subscriptions']);
+  assert.equal(freeTubeProfile._id, 'allChannels');
+  assert.equal(freeTubeProfile.name, 'All Channels');
+  assert.deepEqual(freeTubeProfile.subscriptions[0], {
+    id: 'UCaaa',
+    name: 'Alpha Channel',
+    thumbnail: 'https://img.example/a.jpg',
+  });
+  assert.equal(freeTubeProfile.subscriptions.length, 2);
+
+  assert.deepEqual(JSON.parse(exporter.formatInvidiousJson(channels)), {
+    subscriptions: ['UCaaa', 'UCccc'],
+  });
+});
+
+test('exports beyond the previous 20-page cap (2500 subscriptions over 25 pages)', async () => {
+  const makePage = (pageIdx) => {
+    const contents = [];
+    for (let i = pageIdx * 100; i < (pageIdx + 1) * 100; i++) {
+      contents.push({
+        channelRenderer: {
+          channelId: `UC${String(i).padStart(4, '0')}`,
+          title: { simpleText: `Channel ${i}` },
+        },
+      });
+    }
+    if (pageIdx < 24) {
+      contents.push({
+        continuationItemRenderer: {
+          continuationEndpoint: { continuationCommand: { token: `TOKEN${pageIdx + 1}` } },
+        },
+      });
+    }
+    return { responseContext: { visitorData: 'v' }, contents };
+  };
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(makePage(0))}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  let fetches = 0;
+  const subs = await exporter.exportSubscriptions({
+    cookies: [
+      { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+      { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+    ],
+    fetchFn: async (url, opts) => {
+      fetches++;
+      if (url === 'https://www.youtube.com/feed/channels') {
+        return { ok: true, status: 200, text: async () => html };
+      }
+      if (url.includes('/youtubei/v1/guide')) {
+        return { ok: false, status: 400, headers: { get: () => null } };
+      }
+      const pageIdx = Number(JSON.parse(opts.body).continuation.replace('TOKEN', ''));
+      return { ok: true, status: 200, json: async () => makePage(pageIdx) };
+    },
+    sleepFn: async () => {},
+  });
+  assert.equal(subs.length, 2500);
+  assert.equal(fetches, 26); // feed + guide attempt + 24 continuations
+});
+
+test('re-reads cookies before each API request (SAPISID rotation)', async () => {
+  const { createHash } = require('node:crypto');
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const sapisidValues = ['first-value', 'second-value'];
+  let cookieReads = 0;
+  const calls = [];
+  await exporter.exportSubscriptions({
+    cookies: async () => {
+      const value = sapisidValues[Math.min(cookieReads, sapisidValues.length - 1)];
+      cookieReads++;
+      return [
+        { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+        { name: 'SAPISID', value, domain: '.youtube.com' },
+      ];
+    },
+    fetchFn: async (url, opts) => {
+      calls.push({ url, opts });
+      if (url === 'https://www.youtube.com/feed/channels') {
+        return { ok: true, status: 200, text: async () => html };
+      }
+      return { ok: true, status: 200, json: async () => page2Data };
+    },
+    sleepFn: async () => {},
+  });
+  // Tab metadata supplies the total, so no guide request: reads are the
+  // initial signed-in check plus one fresh read per continuation fetch
+  // (TOKEN1, then the repeated TOKEN2 page that trips the stall guard).
+  assert.equal(cookieReads, 3);
+  const auth = calls[1].opts.headers.Authorization;
+  const m = auth.match(/^SAPISIDHASH (\d+)_([0-9a-f]{40})$/);
+  assert.ok(m, `unexpected Authorization header: ${auth}`);
+  const expected = createHash('sha1').update(`${m[1]} second-value https://www.youtube.com`).digest('hex');
+  assert.equal(m[2], expected);
+});
+
+test('exportInYouTubePage injects exporter into an existing youtube tab', async () => {
+  const calls = [];
+  const fakeChrome = {
+    tabs: {
+      query: async ({ url }) => {
+        assert.deepEqual(url, ['*://*.youtube.com/*']);
+        return [{ id: 7, active: true }];
+      },
+      create: async () => { throw new Error('should not create'); },
+      remove: async () => { throw new Error('should not remove'); },
+      onUpdated: { addListener: () => {}, removeListener: () => {} },
+      get: async () => ({ status: 'complete' }),
+    },
+    scripting: {
+      executeScript: async (opts) => {
+        calls.push(opts);
+        if (opts.files) return [{}];
+        if (!opts.args) return [{ result: null }]; // progress poll
+        assert.equal(opts.world, 'MAIN');
+        assert.deepEqual(opts.args, [[{ name: 'SAPISID', value: 'v', domain: '.youtube.com' }]]);
+        return [{ result: [{ id: 'UCaaa' }] }];
+      },
+    },
+  };
+  const result = await exporter.exportInYouTubePage(fakeChrome, [
+    { name: 'SAPISID', value: 'v', domain: '.youtube.com' },
+  ]);
+  assert.deepEqual(result, [{ id: 'UCaaa' }]);
+  const mainCalls = calls.filter((c) => c.files || c.args);
+  assert.equal(mainCalls.length, 2);
+  assert.deepEqual(mainCalls[0].files, ['exporter.js']);
+  assert.equal(mainCalls[0].target.tabId, 7);
+});
+
+test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const extDir = path.join(__dirname, '..', 'youtube-subscriptions-exporter');
+  const manifest = JSON.parse(fs.readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.manifest_version, 3);
+  assert.ok(manifest.permissions.includes('cookies'));
+  assert.match(manifest.name, /Unofficial\)$/);
+  assert.ok(!manifest.name.startsWith('YouTube'));
+  assert.equal(manifest.action.default_title, manifest.name);
+  assert.ok(!manifest.host_permissions.some((h) => h.includes('google.com')));
+  assert.ok(manifest.name.length <= 45);
+  assert.match(manifest.description, /Unofficial\.$/);
+  const popupHtml = fs.readFileSync(path.join(extDir, 'popup.html'), 'utf8');
+  assert.ok(popupHtml.includes('Not affiliated with'));
+  assert.ok(popupHtml.includes('(Unofficial)</h1>'));
+  assert.ok(manifest.permissions.includes('declarativeNetRequest'));
+  assert.ok(!manifest.permissions.includes('alarms'));
+  assert.ok(manifest.permissions.includes('scripting'));
+  assert.ok(manifest.permissions.includes('tabs'));
+  assert.equal(manifest.background, undefined);
+  assert.ok(!manifest.host_permissions.some((h) => h.includes('127.0.0.1')));
+  assert.ok(!fs.existsSync(path.join(extDir, 'background.js')));
+  assert.ok(manifest.host_permissions.some((h) => h.includes('youtube.com')));
+  assert.ok(fs.existsSync(path.join(extDir, manifest.action.default_popup)));
+  const rulesPath = path.join(extDir, manifest.declarative_net_request.rule_resources[0].path);
+  const rules = JSON.parse(fs.readFileSync(rulesPath, 'utf8'));
+  assert.equal(rules[0].action.type, 'modifyHeaders');
+  assert.ok(rules[0].action.requestHeaders.some((h) => h.header === 'Origin' && h.operation === 'set' && h.value === 'https://www.youtube.com'));
+  assert.ok(rules[0].condition.urlFilter.includes('youtubei/v1'));
+  for (const f of ['exporter.js', 'popup.js', 'popup.html', 'icon.png', 'rules.json']) {
+    assert.ok(fs.existsSync(path.join(extDir, f)), f);
+  }
+});
+
+test('exportSubscriptions rejects signed-out cookies', async () => {
+  await assert.rejects(
+    exporter.exportSubscriptions({
+      cookies: [{ name: 'VISITOR_INFO1_LIVE', value: 'x', domain: '.youtube.com' }],
+      fetchFn: async () => { throw new Error('should not fetch'); },
+    }),
+    /Not signed in/,
+  );
+});

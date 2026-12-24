@@ -1,0 +1,724 @@
+'use strict';
+/*
+ * YouTube subscriptions exporter — clean port of yt-dlp's `feed/channels` logic
+ * (yt_dlp/extractor/youtube/_tab.py `YoutubeTabIE` + `_extract_channel_renderer`),
+ * simplified for this one job. Deliberately drops yt-dlp's multi-client matrices,
+ * PO-token policies and delegated-session handling.
+ *
+ * How it works:
+ *  1. GET https://www.youtube.com/feed/channels (browser sends the user's cookies
+ *     with `credentials: 'include'`; in tests the caller injects them instead).
+ *  2. Parse the embedded `ytInitialData` JSON (and `ytcfg` for the API key/context).
+ *  3. Walk the JSON for `channelRenderer` objects -> one subscription each.
+ *  4. Follow `continuationItemRenderer` tokens against the InnerTube `browse`
+ *     endpoint (SAPISIDHASH auth from the SAPISID cookie, as yt-dlp does in
+ *     `_base.py` `_get_sid_authorization_header`), de-duping by channel ID.
+ *  One extra paced request to the InnerTube `guide` endpoint (the sidebar
+ *  payload) yields a verified subscription total up front for ETA progress;
+ *  it is best-effort only and never blocks the export.
+ *
+ * Environment-agnostic: load as a classic script in the popup (exposes
+ * `globalThis.YouTubeSubscriptionsExporter`) or `require()` it in Node tests.
+ * Cookie retrieval is the caller's job (`chrome.cookies.getAll` in the popup),
+ * which keeps this core testable without a browser.
+ */
+
+// Bare block scope: this file is also injected into youtube.com pages
+// (MAIN world) where it may be evaluated repeatedly in the same realm;
+// block-scoped declarations avoid "already declared" errors on re-injection.
+{
+const FEED_URL = 'https://www.youtube.com/feed/channels';
+const API_URL = 'https://www.youtube.com/youtubei/v1/browse';
+const GUIDE_URL = 'https://www.youtube.com/youtubei/v1/guide';
+const ORIGIN = 'https://www.youtube.com';
+// Fallback only, mirroring yt-dlp's web-client default (_base.py INNERTUBE_CLIENTS.web);
+// normally the page's own ytcfg provides the current client version.
+const DEFAULT_CLIENT_VERSION = '2.20260708.00.00';
+const DEFAULT_USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
+  '(KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+
+/* ---------------- pure helpers ---------------- */
+
+function textOf(node) {
+  if (!node || typeof node !== 'object') return null;
+  if (typeof node.simpleText === 'string') return node.simpleText;
+  if (Array.isArray(node.runs)) {
+    const text = node.runs.map((r) => r.text || '').join('');
+    return text === '' ? null : text;
+  }
+  return null;
+}
+
+function parseCount(text) {
+  if (!text) return null;
+  const m = String(text).replace(/,/g, '').match(/([\d.]+)\s*([KMB])?/i);
+  if (!m) return null;
+  const mult = { k: 1e3, m: 1e6, b: 1e9 }[(m[2] || '').toLowerCase()] || 1;
+  return Math.round(parseFloat(m[1]) * mult);
+}
+
+function handleFromUrl(url) {
+  if (!url) return null;
+  const m = String(url).match(/\/(@[\w.\-]+)(?:[/?#]|$)/);
+  return m ? m[1] : null;
+}
+
+function channelTitle(channel) {
+  return channel.title || channel.channel || '';
+}
+
+function extractChannel(renderer) {
+  const channelId = renderer && renderer.channelId;
+  if (typeof channelId !== 'string' || !channelId) return null;
+  const title = textOf(renderer.title) || '';
+  const navUrl =
+    renderer.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl ||
+    renderer.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url ||
+    null;
+  const handle =
+    handleFromUrl(navUrl) || handleFromUrl(renderer.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url) ||
+    (textOf(renderer.subscriberCountText) || '').match(/^@[\w.\-]+/)?.[0] ||
+    null;
+  const subscriberText = textOf(renderer.subscriberCountText);
+  const videoText = textOf(renderer.videoCountText);
+  const badges = renderer.ownerBadges || renderer.badges || [];
+  return {
+    id: channelId,
+    channel: title,
+    title,
+    channel_url: `${ORIGIN}/channel/${channelId}`,
+    uploader_id: handle,
+    uploader_url: handle ? `${ORIGIN}/${handle}` : null,
+    channel_follower_count: parseCount(subscriberText) ?? parseCount(videoText),
+    playlist_count: subscriberText ? parseCount(videoText) : null,
+    description: textOf(renderer.descriptionSnippet),
+    thumbnails: (renderer.thumbnail?.thumbnails || [])
+      .filter((t) => t && t.url)
+      .map((t) => ({ url: t.url, width: t.width || null, height: t.height || null })),
+    channel_is_verified: Array.isArray(badges) && /verified/i.test(JSON.stringify(badges)) ? true : null,
+  };
+}
+
+function walk(node, seen, visit) {
+  if (!node || typeof node !== 'object' || seen.has(node)) return;
+  seen.add(node);
+  visit(node);
+  for (const child of Array.isArray(node) ? node : Object.values(node)) walk(child, seen, visit);
+}
+
+function collectChannels(payload) {
+  const channels = [];
+  walk(payload, new Set(), (node) => {
+    if (node.channelRenderer) {
+      const channel = extractChannel(node.channelRenderer);
+      if (channel) channels.push(channel);
+    }
+  });
+  return channels;
+}
+
+function findContinuationToken(node, seen = new Set()) {
+  if (!node || typeof node !== 'object' || seen.has(node)) return null;
+  seen.add(node);
+  const token = node.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
+  if (typeof token === 'string' && token) return token;
+  for (const child of Array.isArray(node) ? node : Object.values(node)) {
+    const found = findContinuationToken(child, seen);
+    if (found) return found;
+  }
+  return null;
+}
+
+/* Balanced-brace JSON extraction (string/escape aware) — more robust than a
+ * single regex over a multi-KB script blob. */
+function balancedJsonFrom(text, fromIndex) {
+  const start = text.indexOf('{', fromIndex);
+  if (start < 0) return null;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) {
+      try { return JSON.parse(text.slice(start, i + 1)); } catch { return null; }
+    }
+  }
+  return null;
+}
+
+function extractYtInitialData(html) {
+  if (!html) return null;
+  const dedicated = html.match(/<script\b[^>]*\bid=["']yt-initial-data["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (dedicated) {
+    try { return JSON.parse(dedicated[1].trim()); } catch { /* fall through */ }
+  }
+  const marker = html.search(/(?:window\s*\[\s*["']ytInitialData["']\s*\]|ytInitialData)\s*=/);
+  return marker >= 0 ? balancedJsonFrom(html, marker) : null;
+}
+
+function extractYtcfg(html) {
+  if (!html) return {};
+  // Pages contain several `ytcfg.set(...)` calls; only one is the config object.
+  // Try each candidate (plus `ytConfigData = {...}`) and keep the first that parses
+  // and actually carries Innertube config keys.
+  const markers = [
+    ...html.matchAll(/ytcfg\.set\s*\(\s*/g),
+    ...html.matchAll(/ytConfigData\s*=\s*/g),
+  ].map((m) => m.index);
+  let fallback = {};
+  for (const idx of markers) {
+    const obj = balancedJsonFrom(html, idx);
+    if (!obj) continue;
+    if (obj.INNERTUBE_API_KEY || obj.INNERTUBE_CONTEXT) return obj;
+    if (!Object.keys(fallback).length) fallback = obj;
+  }
+  if (Object.keys(fallback).length) return fallback;
+  const key = html.match(/"INNERTUBE_API_KEY"\s*:\s*"([^"]+)"/)?.[1];
+  return key ? { INNERTUBE_API_KEY: key } : {};
+}
+
+/* ---------------- InnerTube auth (SAPISIDHASH) ---------------- */
+
+function pickCookie(cookies, name) {
+  const matches = (cookies || []).filter((c) => c.name === name && c.value);
+  return (matches.find((c) => String(c.domain || '').includes('youtube')) || matches[0])?.value || null;
+}
+
+async function sha1Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function buildSidAuthorizationHeader(cookies) {
+  const threePSapisid = pickCookie(cookies, '__Secure-3PAPISID');
+  const sidValues = [
+    ['SAPISIDHASH', pickCookie(cookies, 'SAPISID') || threePSapisid],
+    ['SAPISID1PHASH', pickCookie(cookies, '__Secure-1PAPISID')],
+    ['SAPISID3PHASH', threePSapisid],
+  ].filter(([, v]) => v);
+  if (!sidValues.length) return null;
+  const ts = String(Math.round(Date.now() / 1000));
+  const parts = [];
+  for (const [scheme, sid] of sidValues) {
+    parts.push(`${scheme} ${ts}_${await sha1Hex(`${ts} ${sid} ${ORIGIN}`)}`);
+  }
+  return parts.join(' ');
+}
+
+function buildContext(ytcfg, visitorData) {
+  const raw = ytcfg && typeof ytcfg === 'object' ? ytcfg.INNERTUBE_CONTEXT : null;
+  const ctx = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : { client: {} };
+  ctx.client = { clientName: 'WEB', ...(ctx.client || {}) };
+  ctx.client.clientVersion ||= ytcfg?.INNERTUBE_CLIENT_VERSION || DEFAULT_CLIENT_VERSION;
+  if (visitorData) ctx.client.visitorData = visitorData;
+  Object.assign(ctx.client, { hl: 'en', timeZone: 'UTC', utcOffsetMinutes: 0 });
+  return ctx;
+}
+
+/* ---------------- main export ---------------- */
+
+const RETRYABLE_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
+const defaultSleepFn = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function parseRetryAfterMs(headers) {
+  try {
+    const value = headers?.get?.('retry-after');
+    if (!value) return null;
+    const seconds = Number(value);
+    if (Number.isFinite(seconds)) return Math.min(Math.max(seconds, 0) * 1000, 30000);
+    const date = Date.parse(value);
+    return Number.isFinite(date) ? Math.min(Math.max(date - Date.now(), 0), 30000) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchWithRetries(fetchFn, url, options, { what, requestDelayMs, maxRetries, sleepFn }) {
+  let lastError = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    if (attempt > 0) {
+      await sleepFn(lastError.retryAfterMs ?? Math.min(requestDelayMs * 2 ** (attempt - 1), 30000));
+    }
+    let res;
+    try {
+      res = await fetchFn(url, options);
+    } catch (e) {
+      lastError = e;
+      if (attempt === maxRetries) throw e;
+      continue;
+    }
+    if (res.ok) return res;
+    const err = new Error(`${what} failed: HTTP ${res.status}`);
+    err.status = res.status;
+    err.retryAfterMs = parseRetryAfterMs(res.headers);
+    if (!RETRYABLE_STATUSES.has(res.status) || attempt === maxRetries) throw err;
+    lastError = err;
+  }
+  throw lastError;
+}
+
+function findTotalSubscriptions(data) {
+  const tabs = data?.contents?.twoColumnBrowseResultsRenderer?.tabs || [];
+  for (const tab of tabs) {
+    const r = tab.tabRenderer || tab.expandableTabRenderer;
+    if (!r || !r.selected) continue;
+    for (const key of ['expandedText', 'expandedTitle', 'title']) {
+      const m = (textOf(r[key]) || '').match(/([\d][\d,]*)\s*(?:subscriptions|channels)\b/i);
+      if (m) return parseInt(m[1].replace(/,/g, ''), 10);
+    }
+  }
+  return null;
+}
+
+function channelIdFromGuideEntry(entry) {
+  const ep = entry?.navigationEndpoint || entry?.endpoint || {};
+  const bid = ep.browseEndpoint?.browseId;
+  if (typeof bid === 'string' && bid.startsWith('UC')) return bid;
+  const m = String(ep.commandMetadata?.webCommandMetadata?.url || '').match(/\/channel\/(UC[\w-]+)/);
+  return m ? m[1] : null;
+}
+
+/* The guide (`POST /youtubei/v1/guide`, the same call the web sidebar makes)
+ * contains every subscription in one response: a "Subscriptions" collapsible
+ * whose sectionItems are the first few channels plus a collapsible entry
+ * holding the rest in `expandableItems`. Counting those unique channel IDs
+ * gives a verified total before paging — YouTube exposes no numeric total
+ * field on feed/channels or in continuation tokens. */
+function countGuideSubscriptions(guide) {
+  if (!guide || typeof guide !== 'object') return null;
+  const candidates = [];
+  walk(guide, new Set(), (node) => {
+    const col = node.guideCollapsibleSectionEntryRenderer;
+    if (!col || !Array.isArray(col.sectionItems)) return;
+    const ids = new Set();
+    for (const item of col.sectionItems) {
+      const direct = channelIdFromGuideEntry(item.guideEntryRenderer);
+      if (direct) {
+        ids.add(direct);
+        continue;
+      }
+      for (const ex of item.guideCollapsibleEntryRenderer?.expandableItems || []) {
+        const cid = channelIdFromGuideEntry(ex.guideEntryRenderer);
+        if (cid) ids.add(cid);
+      }
+    }
+    if (!ids.size) return;
+    const header = col.headerEntry?.guideEntryRenderer;
+    const title = (textOf(header?.formattedTitle) || textOf(header?.title) || '').trim().toLowerCase();
+    candidates.push({ title, count: ids.size });
+  });
+  const named = candidates.find((c) => c.title === 'subscriptions');
+  if (named) return named.count;
+  return candidates.length ? Math.max(...candidates.map((c) => c.count)) : null;
+}
+
+async function exportSubscriptions({
+  cookies = [],
+  fetchFn = fetch,
+  onProgress = () => {},
+  maxPages = null, // null = follow continuations until the feed ends; token/stall guards below terminate loops
+  requestDelayMs = 750,
+  maxRetries = 3,
+  sleepFn = defaultSleepFn,
+  fetchGuideTotal = true,
+} = {}) {
+  if (typeof fetchFn !== 'function') throw new Error('exportSubscriptions requires a fetchFn');
+  const userAgent =
+    (typeof navigator !== 'undefined' && navigator.userAgent) || DEFAULT_USER_AGENT;
+
+  // Cookies may be a snapshot array or an async getter. A getter is re-read
+  // before every API request (see buildApiHeaders) because YouTube rotates
+  // SAPISID-family cookies on responses; a stale snapshot hash no longer
+  // matches the cookie the browser actually sends, and continuations then
+  // come back as empty 200 responses.
+  const resolveCookies = typeof cookies === 'function' ? cookies : async () => cookies;
+  const initialCookies = (await resolveCookies()) || [];
+  const hasLoginInfo = initialCookies.some((c) => c.name === 'LOGIN_INFO');
+  if (initialCookies.length && !hasLoginInfo && !pickCookie(initialCookies, 'SAPISID') && !pickCookie(initialCookies, '__Secure-3PAPISID')) {
+    throw new Error('Not signed in to YouTube in this browser (no LOGIN_INFO/SAPISID cookie). Sign in at youtube.com and try again.');
+  }
+
+  const startTime = Date.now();
+  const pageRes = await fetchWithRetries(
+    fetchFn,
+    FEED_URL,
+    { credentials: 'include', headers: { 'User-Agent': userAgent, 'Accept-Language': 'en-US,en;q=0.9' } },
+    { what: `Fetching ${FEED_URL}`, requestDelayMs, maxRetries, sleepFn },
+  );
+  const html = await pageRes.text();
+  const data = extractYtInitialData(html);
+  if (!data) throw new Error('Could not find ytInitialData in the YouTube response (incomplete or signed-out page).');
+
+  const ytcfg = extractYtcfg(html);
+  const apiKey = ytcfg.INNERTUBE_API_KEY;
+  if (!apiKey) throw new Error('Could not find INNERTUBE_API_KEY in the YouTube page config.');
+  let visitorData =
+    ytcfg.VISITOR_DATA || ytcfg.INNERTUBE_CONTEXT?.client?.visitorData || data.responseContext?.visitorData || null;
+
+  let totalSubscriptions = findTotalSubscriptions(data);
+  const byId = new Map();
+  const addFrom = (payload) => {
+    let added = 0;
+    for (const ch of collectChannels(payload)) {
+      if (!byId.has(ch.id)) { byId.set(ch.id, ch); added++; }
+    }
+    return added;
+  };
+
+  const emitProgress = (pageNum) => {
+    const fetched = byId.size;
+    const elapsedMs = Date.now() - startTime;
+    const etaMs =
+      totalSubscriptions != null && fetched > 0
+        ? Math.round((Math.max(totalSubscriptions - fetched, 0) / fetched) * elapsedMs)
+        : null;
+    onProgress({ page: pageNum, fetched, totalSubscriptions, elapsedMs, etaMs });
+  };
+
+  const buildApiHeaders = async (context) => {
+    const headers = {
+      'Content-Type': 'application/json',
+      'User-Agent': userAgent,
+      'X-YouTube-Client-Name': '1',
+      'X-YouTube-Client-Version': context.client.clientVersion,
+      'X-Origin': ORIGIN,
+      ...(visitorData ? { 'X-Goog-Visitor-Id': visitorData } : {}),
+      ...(ytcfg.LOGGED_IN ? { 'X-Youtube-Bootstrap-Logged-In': 'true' } : {}),
+    };
+    const auth = await buildSidAuthorizationHeader((await resolveCookies()) || []);
+    if (auth) headers.Authorization = auth;
+    return headers;
+  };
+
+  const fetchGuideTotalCount = async () => {
+    if (!fetchGuideTotal || totalSubscriptions != null) return;
+    try {
+      if (requestDelayMs > 0) await sleepFn(requestDelayMs);
+      const context = buildContext(ytcfg, visitorData);
+      const guideRes = await fetchWithRetries(
+        fetchFn,
+        `${GUIDE_URL}?key=${encodeURIComponent(apiKey)}&prettyPrint=false`,
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: await buildApiHeaders(context),
+          body: JSON.stringify({ context }),
+        },
+        { what: 'Fetching subscription guide (for total count)', requestDelayMs, maxRetries, sleepFn },
+      );
+      totalSubscriptions = countGuideSubscriptions(await guideRes.json().catch(() => null)) ?? totalSubscriptions;
+    } catch {
+      // Guide total is a progress nicety only; the export continues without it.
+    }
+  };
+
+  const fetchContinuationPage = async (token) => {
+    const context = buildContext(ytcfg, visitorData);
+    const res = await fetchWithRetries(
+      fetchFn,
+      `${API_URL}?key=${encodeURIComponent(apiKey)}&prettyPrint=false`,
+      {
+        method: 'POST',
+        credentials: 'include',
+        headers: await buildApiHeaders(context),
+        body: JSON.stringify({ context, continuation: token }),
+      },
+      { what: `Continuation request (page ${page + 1})`, requestDelayMs, maxRetries, sleepFn },
+    );
+    return res.json();
+  };
+
+  let page = 1;
+  addFrom(data);
+
+  await fetchGuideTotalCount();
+  emitProgress(page);
+  let token = findContinuationToken(data);
+  const seenTokens = new Set();
+
+  while (token && (maxPages == null || page < maxPages)) {
+    if (seenTokens.has(token)) break;
+    seenTokens.add(token);
+    if (requestDelayMs > 0) await sleepFn(requestDelayMs);
+    const payload = await fetchContinuationPage(token);
+    visitorData = payload.responseContext?.visitorData || visitorData;
+    page++;
+    const added = addFrom(payload);
+    emitProgress(page);
+    if (added === 0) break; // stall guard: server repeating a page under fresh tokens
+    token = findContinuationToken(payload);
+  }
+
+  if (!byId.size) {
+    throw new Error('No subscriptions found — sign in to YouTube in this browser and try again.');
+  }
+  return [...byId.values()];
+}
+
+/* ---------------- export formatters (all title-sorted) ---------------- */
+
+function sortChannels(channels) {
+  return [...channels].sort((a, b) =>
+    channelTitle(a).localeCompare(channelTitle(b), undefined, { sensitivity: 'base' }),
+  );
+}
+
+function formatSubscriptionsText(channels) {
+  return sortChannels(channels)
+    .map((c) => `${channelTitle(c)}\t${c.channel_url}`)
+    .join('\n');
+}
+
+function formatSubscriptionsUrls(channels) {
+  return sortChannels(channels)
+    .map((c) => c.channel_url)
+    .join('\n');
+}
+
+function csvCell(value) {
+  const s = String(value ?? '');
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/* Google Takeout subscriptions.csv layout: header row plus
+ * `Channel Id,Channel Url,Channel Title` per row (importable by
+ * NewPipe/FreeTube and spreadsheets). */
+function formatSubscriptionsCsv(channels) {
+  const rows = sortChannels(channels).map((c) =>
+    [c.id, c.channel_url, channelTitle(c)].map(csvCell).join(','),
+  );
+  return ['Channel Id,Channel Url,Channel Title', ...rows].join('\n');
+}
+
+function xmlEscapeAttr(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* OPML for RSS readers: one rss outline per channel, feed URL derived
+ * from the channel ID. */
+function formatSubscriptionsOpml(channels) {
+  const outlines = sortChannels(channels).map((c) => {
+    const title = xmlEscapeAttr(channelTitle(c));
+    const feed = `${ORIGIN}/feeds/videos.xml?channel_id=${xmlEscapeAttr(c.id)}`;
+    return `<outline type="rss" text="${title}" title="${title}" xmlUrl="${feed}" htmlUrl="${xmlEscapeAttr(c.channel_url)}" />`;
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<opml version="1.0">',
+    '<head><title>YouTube Subscriptions</title></head>',
+    '<body>',
+    '<outline text="YouTube" title="YouTube">',
+    ...outlines,
+    '</outline>',
+    '</body>',
+    '</opml>',
+  ].join('\n');
+}
+
+/* NewPipe/FreeTube "previous export" JSON schema, matching the format
+ * this repo's newpipe-export branch already produced. */
+function formatNewPipeJson(channels) {
+  return JSON.stringify({
+    app_version: '0.19.8',
+    app_version_int: 953,
+    subscriptions: sortChannels(channels).map((c) => ({
+      service_id: 0,
+      url: c.channel_url,
+      name: channelTitle(c),
+    })),
+  });
+}
+
+function thumbnailUrl(channel, index) {
+  const thumbs = channel.thumbnails || [];
+  if (!thumbs.length) return '';
+  return thumbs[index < 0 ? thumbs.length - 1 : Math.min(index, thumbs.length - 1)]?.url || '';
+}
+
+/* Google Takeout / YouTube Data API-like subscription resources,
+ * following this repo's newpipe-export branch template (with
+ * snippet.channelId populated, unlike the branch template). */
+function formatTakeoutJson(channels) {
+  return JSON.stringify(
+    sortChannels(channels).map((c) => ({
+      kind: 'youtube#subscription',
+      etag: '',
+      id: '',
+      contentDetails: { activityType: 'all', newItemCount: 0, totalItemCount: 0 },
+      snippet: {
+        channelId: c.id,
+        title: channelTitle(c),
+        description: c.description || '',
+        publishedAt: '',
+        thumbnails: {
+          default: { url: thumbnailUrl(c, 0) },
+          medium: { url: thumbnailUrl(c, -1) },
+          high: { url: thumbnailUrl(c, -1) },
+        },
+        resourceId: { kind: 'youtube#channel', channelId: c.id },
+      },
+    })),
+  );
+}
+
+/* FreeTube subscriptions export (.db): a single-line NeDB profile record
+ * (plus the trailing newline FreeTube's importer expects), holding every
+ * channel as {id, name, thumbnail} in the "All Channels" profile. Colours
+ * are fixed to FreeTube's own example profile values. */
+function formatFreeTubeDb(channels) {
+  const profile = {
+    _id: 'allChannels',
+    name: 'All Channels',
+    bgColor: '#BD93F9',
+    textColor: '#000000',
+    subscriptions: sortChannels(channels).map((c) => ({
+      id: c.id,
+      name: channelTitle(c),
+      thumbnail: thumbnailUrl(c, -1),
+    })),
+  };
+  return JSON.stringify(profile) + '\n';
+}
+
+/* Invidious subscription_manager.json shape (subscriptions subset):
+ * a bare array of channel IDs, which Invidious's importer reads directly. */
+function formatInvidiousJson(channels) {
+  return JSON.stringify({ subscriptions: sortChannels(channels).map((c) => c.id) });
+}
+
+/* Run the export inside a youtube.com page (MAIN world): same-origin fetches
+ * there carry cookies/Origin/Sec-Fetch exactly like YouTube's own client,
+ * unlike popup/service-worker fetches whose POSTs can come back
+ * signed-out/empty in Edge. `chromeApi` is the extension's chrome.* API
+ * surface (tabs + scripting); cookies are passed in as a snapshot fallback
+ * and merged with fresh document.cookie values per request so the
+ * SAPISIDHASH matches the cookie actually sent. */
+async function waitForTabComplete(chromeApi, tabId) {
+  await new Promise((resolve) => {
+    const timer = setTimeout(finish, 15000);
+    function listener(id, info) {
+      if (id === tabId && info.status === 'complete') finish();
+    }
+    function finish() {
+      clearTimeout(timer);
+      chromeApi.tabs.onUpdated.removeListener(listener);
+      resolve();
+    }
+    chromeApi.tabs.onUpdated.addListener(listener);
+    chromeApi.tabs.get(tabId).then((t) => { if (t.status === 'complete') finish(); }).catch(finish);
+  });
+}
+
+async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () => {}) {
+  const tabs = await chromeApi.tabs.query({ url: ['*://*.youtube.com/*'] });
+  const existing = tabs.find((t) => t.active) || tabs[0];
+  let tabId;
+  let created = false;
+  if (existing?.id != null) {
+    tabId = existing.id;
+  } else {
+    const tab = await chromeApi.tabs.create({ url: FEED_URL, active: false });
+    tabId = tab.id;
+    created = true;
+    await waitForTabComplete(chromeApi, tabId);
+  }
+  try {
+    await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
+    let settled = false;
+    const exportPromise = chromeApi.scripting.executeScript({
+      target: { tabId },
+      world: 'MAIN',
+      func: async (cookiesSnapshot) => {
+        const freshCookies = () => {
+          const byName = new Map(
+            (cookiesSnapshot || []).map((c) => [c.name, { name: c.name, value: c.value, domain: c.domain || '.youtube.com' }]),
+          );
+          for (const pair of document.cookie.split('; ')) {
+            if (!pair) continue;
+            const i = pair.indexOf('=');
+            if (i > 0) {
+              byName.set(pair.slice(0, i), { name: pair.slice(0, i), value: pair.slice(i + 1), domain: '.youtube.com' });
+            }
+          }
+          return [...byName.values()];
+        };
+        window.__yseProgress = null;
+        return window.YouTubeSubscriptionsExporter.exportSubscriptions({
+          cookies: freshCookies,
+          onProgress: (p) => { window.__yseProgress = p; },
+        });
+      },
+      args: [snapshotCookies],
+    });
+    // Poll progress published by the in-page export (page callbacks cannot
+    // reach this context directly) and forward new pages to onProgress.
+    const pollProgress = (async () => {
+      let lastPage = 0;
+      while (!settled) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        if (settled) break;
+        try {
+          const polled = await chromeApi.scripting.executeScript({
+            target: { tabId },
+            world: 'MAIN',
+            func: () => window.__yseProgress || null,
+          });
+          const p = polled?.[0]?.result;
+          if (p && p.page !== lastPage) {
+            lastPage = p.page;
+            onProgress(p);
+          }
+        } catch { /* tab navigating/closed: keep polling until the export settles */ }
+      }
+    })();
+    let results;
+    try {
+      results = await exportPromise;
+    } finally {
+      settled = true;
+      await pollProgress.catch(() => {});
+    }
+    const subscriptions = results?.[0]?.result;
+    if (!Array.isArray(subscriptions)) throw new Error('Page-context export returned no result');
+    return subscriptions;
+  } finally {
+    if (created) chromeApi.tabs.remove(tabId).catch(() => {});
+  }
+}
+
+const api = {
+  exportSubscriptions,
+  formatSubscriptionsText,
+  formatSubscriptionsUrls,
+  formatSubscriptionsCsv,
+  formatSubscriptionsOpml,
+  formatNewPipeJson,
+  formatTakeoutJson,
+  formatFreeTubeDb,
+  formatInvidiousJson,
+  extractYtInitialData,
+  extractYtcfg,
+  collectChannels,
+  findContinuationToken,
+  parseCount,
+  buildContext,
+  buildSidAuthorizationHeader,
+  findTotalSubscriptions,
+  countGuideSubscriptions,
+  exportInYouTubePage,
+};
+
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+if (typeof globalThis !== 'undefined') globalThis.YouTubeSubscriptionsExporter = api;
+} // bare block (see top of file)

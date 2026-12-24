@@ -1,0 +1,8 @@
+# Packaged extension artifacts (regenerated locally; the .pem is the
+# CRX signing private key and must never be committed)
+dist/
+*.pem
+*.crx
+*.zip
+# Edge/Chrome-generated declarativeNetRequest indexed ruleset cache
+youtube-subscriptions-exporter/_metadata/

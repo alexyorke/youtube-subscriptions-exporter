@@ -1,13 +1,30 @@
 {
-  "name": "YouTube Subscriptions Exporter",
-  "version": "1.0.5",
+  "name": "Subs Exporter for YouTube (Unofficial)",
+  "version": "2.1.3",
+  "description": "Export your YouTube channel subscriptions with links and channel URLs. Unofficial.",
+  "manifest_version": 3,
   "permissions": [
-      "https://www.youtube.com/*", "https://youtube.com/*", "clipboardRead", "clipboardWrite"
+    "cookies",
+    "clipboardWrite",
+    "declarativeNetRequest",
+    "scripting",
+    "tabs"
   ],
-  "browser_action": {
-      "default_title": "YouTube Subscriptions Exporter",
-      "default_icon": "icon.png",
-      "default_popup": "popup.html"
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
   },
-  "manifest_version": 2
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "action": {
+    "default_title": "Subs Exporter for YouTube (Unofficial)",
+    "default_icon": "icon.png",
+    "default_popup": "popup.html"
+  }
 }
