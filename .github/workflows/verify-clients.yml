@@ -747,24 +747,28 @@ jobs:
               @Test("Takeout CSV imports all fixture channel IDs")
               func csv() throws {
                   let r = try SubscriptionImportExport.parseAuto(fixtureData("subscriptions.csv"))
+                  let expected = try expectedIDs()
                   #expect(r.format == "CSV")
-                  #expect(r.channels.map(\.channelID) == expectedIDs())
+                  #expect(r.channels.map { $0.channelID } == expected)
               }
               @Test("Extended CSV imports all fixture channel IDs")
               func csvExtended() throws {
                   let r = try SubscriptionImportExport.parseAuto(fixtureData("subscriptions-extended.csv"))
-                  #expect(r.channels.map(\.channelID) == expectedIDs())
+                  let expected = try expectedIDs()
+                  #expect(r.channels.map { $0.channelID } == expected)
               }
               @Test("OPML (with wrapper outline) imports all fixture channel IDs")
               func opml() throws {
                   let r = try SubscriptionImportExport.parseAuto(fixtureData("youtube-subscriptions.opml"))
+                  let expected = try expectedIDs()
                   #expect(r.format == "OPML")
-                  #expect(r.channels.map(\.channelID) == expectedIDs())
+                  #expect(r.channels.map { $0.channelID } == expected)
               }
               @Test("Noshorts OPML (playlist_id=UULF) is rejected")
               func opmlNoshortsRejected() throws {
+                  let data = try fixtureData("youtube-subscriptions-noshorts.opml")
                   #expect(throws: (any Error).self) {
-                      try SubscriptionImportExport.parseOPML(fixtureData("youtube-subscriptions-noshorts.opml"))
+                      try SubscriptionImportExport.parseOPML(data)
                   }
               }
           }
