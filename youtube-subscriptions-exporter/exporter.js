@@ -544,6 +544,31 @@ function formatTakeoutJson(channels) {
   );
 }
 
+/* FreeTube subscriptions export (.db): a single-line NeDB profile record
+ * (plus the trailing newline FreeTube's importer expects), holding every
+ * channel as {id, name, thumbnail} in the "All Channels" profile. Colours
+ * are fixed to FreeTube's own example profile values. */
+function formatFreeTubeDb(channels) {
+  const profile = {
+    _id: 'allChannels',
+    name: 'All Channels',
+    bgColor: '#BD93F9',
+    textColor: '#000000',
+    subscriptions: sortChannels(channels).map((c) => ({
+      id: c.id,
+      name: c.title || c.channel || '',
+      thumbnail: thumbnailUrl(c, -1),
+    })),
+  };
+  return JSON.stringify(profile) + '\n';
+}
+
+/* Invidious subscription_manager.json shape (subscriptions subset):
+ * a bare array of channel IDs, which Invidious's importer reads directly. */
+function formatInvidiousJson(channels) {
+  return JSON.stringify({ subscriptions: sortChannels(channels).map((c) => c.id) });
+}
+
 const api = {
   exportSubscriptions,
   formatSubscriptionsText,
@@ -552,6 +577,8 @@ const api = {
   formatSubscriptionsOpml,
   formatNewPipeJson,
   formatTakeoutJson,
+  formatFreeTubeDb,
+  formatInvidiousJson,
   extractYtInitialData,
   extractYtcfg,
   collectChannels,

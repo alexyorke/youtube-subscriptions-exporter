@@ -329,6 +329,23 @@ test('export formats: urls, csv, opml, newpipe, takeout', () => {
   assert.equal(takeout[0].snippet.description, 'About alpha');
   assert.equal(takeout[0].snippet.thumbnails.default.url, 'https://img.example/a.jpg');
   assert.equal(takeout[0].snippet.thumbnails.high.url, 'https://img.example/a.jpg');
+
+  const freeTubeText = exporter.formatFreeTubeDb(channels);
+  assert.ok(freeTubeText.endsWith('\n'));
+  const freeTubeProfile = JSON.parse(freeTubeText.split('\n')[0]);
+  assert.deepEqual(Object.keys(freeTubeProfile), ['_id', 'name', 'bgColor', 'textColor', 'subscriptions']);
+  assert.equal(freeTubeProfile._id, 'allChannels');
+  assert.equal(freeTubeProfile.name, 'All Channels');
+  assert.deepEqual(freeTubeProfile.subscriptions[0], {
+    id: 'UCaaa',
+    name: 'Alpha Channel',
+    thumbnail: 'https://img.example/a.jpg',
+  });
+  assert.equal(freeTubeProfile.subscriptions.length, 2);
+
+  assert.deepEqual(JSON.parse(exporter.formatInvidiousJson(channels)), {
+    subscriptions: ['UCaaa', 'UCccc'],
+  });
 });
 
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {

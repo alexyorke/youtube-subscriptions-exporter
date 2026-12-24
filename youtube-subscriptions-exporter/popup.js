@@ -22,6 +22,8 @@ const FORMATTERS = {
     opml: 'formatSubscriptionsOpml',
     newpipe: 'formatNewPipeJson',
     takeout: 'formatTakeoutJson',
+    freetube: 'formatFreeTubeDb',
+    invidious: 'formatInvidiousJson',
 };
 
 async function runExport(statusEl, copyEl, formatEl) {

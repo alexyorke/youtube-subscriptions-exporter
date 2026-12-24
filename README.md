@@ -67,6 +67,10 @@ The popup dropdown offers:
   also accepted by FreeTube/Invidious-style importers.
 - **Takeout JSON (API-like)** — YouTube Data API subscription resources
   (`kind: youtube#subscription`, `snippet.resourceId.channelId`, …).
+- **FreeTube (.db)** — FreeTube "All Channels" profile record
+  (`{id, name, thumbnail}` per channel) for FreeTube/Piped import.
+- **Invidious JSON** — `{"subscriptions": ["UC…", …]}` channel-ID list
+  for Invidious `subscription_manager` import.
 
 ## Permissions
 
