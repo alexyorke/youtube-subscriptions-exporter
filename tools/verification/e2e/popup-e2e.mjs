@@ -138,11 +138,18 @@ function resolveBrowser() {
 // entry whose path resolves to BUILD_DIR. Fallback: every Secure Preferences id,
 // best-scored first, verified by probe-navigating a throwaway page.
 function readSecurePrefs(profileDir) {
-  const prefsPath = path.join(profileDir, 'Default', 'Secure Preferences');
-  try {
-    if (!fs.existsSync(prefsPath)) return {};
-    return JSON.parse(fs.readFileSync(prefsPath, 'utf8'))?.extensions?.settings || {};
-  } catch { return {}; } // partially written; caller polls again
+  // Newer Chrome moved extension state from "Secure Preferences" to
+  // "Preferences" (extensions.settings) — read both and merge, secure first.
+  const merged = {};
+  for (const name of ['Preferences', 'Secure Preferences']) {
+    const prefsPath = path.join(profileDir, 'Default', name);
+    try {
+      if (!fs.existsSync(prefsPath)) continue;
+      const settings = JSON.parse(fs.readFileSync(prefsPath, 'utf8'))?.extensions?.settings || {};
+      for (const [id, s] of Object.entries(settings)) merged[id] = s;
+    } catch { /* partially written; caller polls again */ }
+  }
+  return merged;
 }
 function scorePrefsEntries(settings, manifestVersion) {
   const norm = (p) => {
@@ -270,6 +277,9 @@ try {
     '--disable-default-apps',
     '--window-size=480,900',
     `--load-extension=${BUILD_DIR}`,
+    // Chrome >=137 headless: --load-extension alone may not register the
+    // extension; the except-flag pairing is the documented requirement.
+    `--disable-extensions-except=${BUILD_DIR}`,
     `--download-default-directory=${downloadsDir}`,
   ];
   if (process.platform === 'linux' || process.env.CI === 'true') {

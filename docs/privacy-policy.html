@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Subs Exporter for YouTube (Unofficial)</title>
+<meta name="description" content="Privacy Policy for Subs Exporter for YouTube (Unofficial), an unofficial browser extension. Not affiliated with, endorsed by, or sponsored by YouTube or Google.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #555555;
+    --border: #dddddd;
+    --code-bg: #f0f0f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161616;
+      --fg: #e8e8e8;
+      --muted: #aaaaaa;
+      --border: #333333;
+      --code-bg: #262626;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin: 2.25rem 0 0.75rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  p { margin: 0.75rem 0; }
+  ul { margin: 0.75rem 0; padding-left: 1.5rem; }
+  li { margin: 0.4rem 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 0.875em;
+    background: var(--code-bg);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+  a { color: inherit; text-underline-offset: 2px; }
+  .last-updated { color: var(--muted); margin-top: 0; }
+  .disclaimer {
+    color: var(--muted);
+    border-left: 3px solid var(--border);
+    padding-left: 1rem;
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy — Subs Exporter for YouTube (Unofficial)</h1>
+<p class="last-updated">Last updated: 2026-12-23</p>
+<p class="disclaimer">Subs Exporter for YouTube (Unofficial) is an unofficial browser extension.<br>
+Not affiliated with, endorsed by, or sponsored by YouTube or Google.<br>
+YouTube is a trademark of Google LLC.</p>
+
+<h2>What the extension does</h2>
+<p>When you click the export button, the extension fetches your YouTube
+subscription list from youtube.com using your own browser session, formats
+it in the format you selected, and either copies it to your clipboard or
+downloads it as a file — whichever the chosen format uses. All processing
+happens locally, on your device, in the extension popup and in a
+youtube.com page context (a tab of your own browser session, also on your
+device). The subscription list is never transmitted to the developer or to
+any third party.</p>
+
+<h2>Cookies</h2>
+<p>The extension requests the <code>cookies</code> permission and host permissions for
+youtube.com and its subdomains (<code>*.youtube.com</code> — the subdomain scope is
+required for the cookies API to return <code>.youtube.com</code> cookies at all).
+When you click export, it reads the cookies needed to (a) check that you
+are signed in and (b) obtain the <code>SAPISID</code>-family cookies
+(<code>SAPISID</code>, <code>__Secure-1PAPISID</code>, <code>__Secure-3PAPISID</code>, and the presence of
+<code>LOGIN_INFO</code>). Cookie values are used only to derive a SAPISIDHASH
+authorization header (a SHA-1 hash of timestamp, cookie value and origin)
+for requests the extension itself makes to youtube.com/youtubei on your
+behalf, from your own device and browser profile. Cookie values are not
+collected by the developer, not transmitted to the developer or any third
+party, not stored beyond the in-memory export operation, and not used for
+advertising or analytics.</p>
+
+<h2>Local storage (last-export snapshot)</h2>
+<p>With your permission the extension stores a minimal copy of the list your
+last successful export actually delivered (channel IDs and titles only,
+including any filtered or imported subset) in the browser&rsquo;s local
+extension storage (<code>chrome.storage.local</code>) on your device. It is used to
+show how many channels were added or removed since that export. It is
+never transmitted anywhere, is overwritten on your next successful export,
+and is removed when you uninstall the extension or clear its storage.
+Imported files (Takeout archives, CSV/JSON/OPML/bookmark files or lists)
+are likewise processed only in memory on your device.</p>
+
+<h2>Other permissions</h2>
+<ul>
+<li><code>scripting</code> and <code>tabs</code> — to run the export inside a (loaded)
+www.youtube.com tab of your browser session and poll its progress.</li>
+<li><code>clipboardWrite</code> — to copy the exported list when you choose a
+clipboard format.</li>
+<li><code>declarativeNetRequest</code> — to set <code>Origin</code>/<code>Referer</code> headers on the
+extension&rsquo;s own youtubei requests to the values YouTube&rsquo;s web client
+sends; without them YouTube rejects the authenticated continuation
+requests.</li>
+</ul>
+
+<h2>What is not collected</h2>
+<p>The released extension has no accounts, no analytics, no advertising, no
+trackers and no remote servers. Beyond the last-export snapshot described
+above, it persists nothing: no other <code>chrome.storage</code>/<code>localStorage</code> use,
+no log files, and no network requests other than to youtube.com (and, in
+the optional developer debug build only, to a debug server on your own
+machine at <code>127.0.0.1</code>, which logs cookie <em>names</em>, progress and counts —
+never cookie values or subscription lists — to a local file).</p>
+
+<h2>Your choices</h2>
+<p>Uninstalling the extension removes it and any in-memory data immediately.
+Because no user data is collected or stored by the developer, there is
+nothing held on a server to access, correct, export or delete. Questions
+about this policy can be raised at
+<a href="https://github.com/alexyorke/youtube-subscriptions-exporter/issues">https://github.com/alexyorke/youtube-subscriptions-exporter/issues</a>.</p>
+</main>
+</body>
+</html>
