@@ -19,8 +19,12 @@ import vm from 'node:vm';
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptDir, '..', '..', '..');
 const exporterPath = join(repoRoot, 'build', 'exporter.js');
-const fixturePath = join(scriptDir, 'fixture-channels.json');
-const outDir = join(repoRoot, 'verification-out');
+// LIVE_FIXTURES=1 switches to live-channels.json (real public channels for
+// clients that must fetch channel metadata to retain an import) and writes
+// to verification-out-live/ instead.
+const liveMode = process.env.LIVE_FIXTURES === '1';
+const fixturePath = join(scriptDir, liveMode ? 'live-channels.json' : 'fixture-channels.json');
+const outDir = join(repoRoot, liveMode ? 'verification-out-live' : 'verification-out');
 
 // Fixed date => deterministic yt-dlp-batch.txt header and rich JSON envelope.
 const FIXED_DATE = new Date('2026-01-15T12:00:00.000Z');

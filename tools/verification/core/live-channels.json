@@ -1,0 +1,41 @@
+[
+  {
+    "id": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+    "channel": "Linus Tech Tips",
+    "title": "Linus Tech Tips",
+    "channel_url": "https://www.youtube.com/channel/UCXuqSBlHAE6Xw-yeJA0Tunw",
+    "uploader_id": "@LinusTechTips",
+    "uploader_url": "https://www.youtube.com/@LinusTechTips",
+    "channel_follower_count": null,
+    "playlist_count": null,
+    "description": null,
+    "thumbnails": [],
+    "channel_is_verified": null
+  },
+  {
+    "id": "UC_x5XG1OV2P6uZZ5FSM9Ttw",
+    "channel": "Google for Developers",
+    "title": "Google for Developers",
+    "channel_url": "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw",
+    "uploader_id": "@GoogleForDevelopers",
+    "uploader_url": "https://www.youtube.com/@GoogleForDevelopers",
+    "channel_follower_count": null,
+    "playlist_count": null,
+    "description": null,
+    "thumbnails": [],
+    "channel_is_verified": null
+  },
+  {
+    "id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+    "channel": "Veritasium",
+    "title": "Veritasium",
+    "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+    "uploader_id": "@veritasium",
+    "uploader_url": "https://www.youtube.com/@veritasium",
+    "channel_follower_count": null,
+    "playlist_count": null,
+    "description": null,
+    "thumbnails": [],
+    "channel_is_verified": null
+  }
+]

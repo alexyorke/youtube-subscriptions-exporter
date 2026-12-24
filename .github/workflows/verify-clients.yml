@@ -58,6 +58,17 @@ jobs:
           path: verification-out
           if-no-files-found: error
           retention-days: 7
+      - name: Generate LIVE fixtures (real public channels for metadata-fetching clients)
+        env:
+          LIVE_FIXTURES: "1"
+        run: node tools/verification/core/generate-fixtures.mjs
+      - name: Upload live verification fixtures artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-out-live
+          path: verification-out-live
+          if-no-files-found: error
+          retention-days: 7
 
   # ------------------------------------------------------------ opml-yt-dlp
   opml-yt-dlp:
@@ -122,32 +133,32 @@ jobs:
               sys.exit(1)
           print(f"PASS: feedparser diagnostic run; {len(fixture)} outlines x 2 OPML files, titles match fixtures")
           PY
-      # Tolerant by design: the first batch URL is a SYNTHETIC fixture
-      # channel that does not exist on YouTube, so yt-dlp will normally
-      # exit non-zero (404 / bot-check / network). The live call is a
-      # smoke probe of the batch-file path only, timeboxed to 180s; its
-      # exit code is logged as a warning and never fails this job. The
-      # hard assertions for this job are the OPML/batch checks above.
-      - name: yt-dlp live smoke check (first batch URL only, timeboxed, tolerant)
+      # Live probe with a REAL public channel (live-channels.json first
+      # entry): synthetic fixture IDs cannot resolve on YouTube, so they
+      # prove nothing here. Two attempts; a YouTube bot-wall response is
+      # treated as an environment skip (warning), anything else fails.
+      - name: yt-dlp live check (first REAL channel URL, retried, bot-wall tolerant)
         run: |
-          first_url=$(grep -v -E '^[#;\]]' verification-out/yt-dlp-batch.txt | grep -v '^[[:space:]]*$' | head -n 1 | tr -d '\r')
-          if [ -z "$first_url" ]; then
-            echo "::error::No non-comment URL found in verification-out/yt-dlp-batch.txt"
-            exit 1
-          fi
+          first_url=$(python3 -c "import json; print(json.load(open('tools/verification/core/live-channels.json'))[0]['channel_url'])")
           printf '%s\n' "$first_url" > "$RUNNER_TEMP/yt-dlp-first-url.txt"
-          echo "First non-comment batch URL: $first_url"
-          echo "Running: timeout 180 yt-dlp --batch-file <first-url> --simulate --skip-download --flat-playlist --playlist-end 1 -I 1:1"
-          status=0
-          timeout -k 10 180 yt-dlp --batch-file "$RUNNER_TEMP/yt-dlp-first-url.txt" --simulate --skip-download --flat-playlist --playlist-end 1 -I 1:1 > "$RUNNER_TEMP/yt-dlp.log" 2>&1 || status=$?
-          tail -n 50 "$RUNNER_TEMP/yt-dlp.log" || true
-          if [ "$status" -eq 0 ]; then
-            echo "yt-dlp live check: OK (exit 0)"
-          elif [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; then
-            echo "::warning::yt-dlp live check timed out (exit $status) after 180s; tolerant, not failing job (synthetic fixture URL, see comment)"
-          else
-            echo "::warning::yt-dlp live check exited $status for synthetic fixture URL $first_url; tolerant, not failing job (expected for non-existent fixture channels / network / bot-check; OPML+batch assertions above are authoritative)"
-          fi
+          echo "Live batch URL: $first_url"
+          for attempt in 1 2; do
+            echo "Attempt $attempt: timeout 180 yt-dlp --batch-file <first-url> --simulate --skip-download --flat-playlist --playlist-end 1 -I 1:1"
+            if timeout -k 10 180 yt-dlp --batch-file "$RUNNER_TEMP/yt-dlp-first-url.txt" --simulate --skip-download --flat-playlist --playlist-end 1 -I 1:1 > "$RUNNER_TEMP/yt-dlp.log" 2>&1; then
+              echo "yt-dlp live check: OK"
+              tail -n 20 "$RUNNER_TEMP/yt-dlp.log" || true
+              exit 0
+            fi
+            tail -n 30 "$RUNNER_TEMP/yt-dlp.log" || true
+            if grep -qi "Sign in to confirm" "$RUNNER_TEMP/yt-dlp.log"; then
+              echo "::warning::YouTube bot-wall on runner IP; treating live probe as skipped (batch parsing itself is asserted by check_batch.py)"
+              exit 0
+            fi
+            echo "::warning::yt-dlp attempt $attempt failed; retrying once after 20s"
+            sleep 20
+          done
+          echo "::error::yt-dlp live check failed after 2 attempts for real URL $first_url"
+          exit 1
 
   # ---------------------------------------------------------------- invidious
   invidious:
@@ -188,7 +199,14 @@ jobs:
             docker compose -f docker-compose.yml logs --tail=200 || true
             exit 1
           fi
-      - name: Run Invidious import harness (real verify.mjs)
+      - name: Download LIVE verification fixtures (real channels: Invidious drops unresolvable IDs)
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out-live
+          path: verification-out-live
+      - name: Run Invidious import harness (real verify.mjs, live fixtures)
+        env:
+          FIXTURES_DIR: ${{ github.workspace }}/verification-out-live
         run: node tools/verification/clients/invidious/verify.mjs
       - name: Dump Invidious stack logs on failure
         if: failure()
@@ -301,7 +319,14 @@ jobs:
             docker compose -f docker-compose.yml logs --tail=200 || true
             exit 1
           fi
-      - name: Run TubeArchivist import harness (real verify.mjs; it also waits/polls internally)
+      - name: Download LIVE verification fixtures (real channels: TubeArchivist fetches live metadata)
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out-live
+          path: verification-out-live
+      - name: Run TubeArchivist import harness (real verify.mjs, live fixtures; it also waits/polls internally)
+        env:
+          FIXTURES_DIR: ${{ github.workspace }}/verification-out-live
         run: node tools/verification/clients/tubearchivist/verify.mjs
       - name: Dump TubeArchivist stack logs on failure
         if: failure()
