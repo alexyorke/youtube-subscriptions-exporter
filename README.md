@@ -123,6 +123,14 @@ localized into all 55 Chrome locales under `public/_locales/`; any missing
 string falls back to English. Store listing text/screenshots still need
 separate per-language dashboard entries.
 
+For live debugging in a real browser, `npm run build:debug` additionally
+embeds a loopback-only debug service worker (`debug/debug-sw.js`,
+controlled via `tools/debug-server.mjs` on `127.0.0.1:17379`, started with
+`npm run debug:server`); it can trigger a remote export and streams
+progress to `dist/debug-log.txt`. Normal and release builds never include
+it — the switch is the `VITE_DEBUG_RIG` env flag in `.env.debug`, applied
+by the manifest-copy plugin in `vite.config.ts`.
+
 ## Tests
 
 ```sh
