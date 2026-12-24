@@ -506,6 +506,61 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   }
 });
 
+test('exportSubscriptions fails loudly on a partial export (stall guard, known total)', async () => {
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  // Continuation returns only an already-seen channel (added === 0 stall),
+  // while the tab metadata total (3) has not been reached (fetched = 2).
+  const dupPage = {
+    responseContext: { visitorData: 'visitor456' },
+    contents: [{
+      itemSectionRenderer: {
+        contents: [{ channelRenderer: channel('UCaaa', 'Alpha Channel') }],
+      },
+    }],
+  };
+  await assert.rejects(
+    exporter.exportSubscriptions({
+      cookies: [
+        { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+        { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+      ],
+      fetchFn: async (url) => {
+        if (url === 'https://www.youtube.com/feed/channels') {
+          return { ok: true, status: 200, text: async () => html };
+        }
+        return { ok: true, status: 200, json: async () => dupPage };
+      },
+      sleepFn: async () => {},
+    }),
+    /Export incomplete: fetched 2 of 3/,
+  );
+});
+
+test('exportSubscriptions fails loudly when continuations end before the known total', async () => {
+  const dataNoContinuation = JSON.parse(JSON.stringify(page1Data));
+  dataNoContinuation.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.content
+    .sectionListRenderer.contents.pop(); // drop continuationItemRenderer
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(dataNoContinuation)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  await assert.rejects(
+    exporter.exportSubscriptions({
+      cookies: [
+        { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+        { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+      ],
+      fetchFn: async (url) => {
+        assert.equal(url, 'https://www.youtube.com/feed/channels');
+        return { ok: true, status: 200, text: async () => html };
+      },
+      sleepFn: async () => {},
+    }),
+    /Export incomplete: fetched 2 of 3/,
+  );
+});
+
 test('isSignedOutCookies mirrors the exporter signed-in check', () => {
   assert.equal(exporter.isSignedOutCookies([{ name: 'VISITOR_INFO1_LIVE', value: 'x' }]), true);
   assert.equal(exporter.isSignedOutCookies([{ name: 'LOGIN_INFO', value: 'x' }]), false);
