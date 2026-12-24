@@ -116,7 +116,7 @@ async function runExport(ui, format) {
 
     try {
         const api = exporterApi();
-        const snapshotCookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
+        const snapshotCookies = await chrome.cookies.getAll({ url: 'https://www.youtube.com/' });
         let subscriptions;
         try {
             subscriptions = await api.exportInYouTubePage(
@@ -130,7 +130,7 @@ async function runExport(ui, format) {
             if (cancelRequested || isCancelledError(pageErr)) throw pageErr;
             console.warn('Page-context export failed, falling back to direct fetch:', pageErr);
             subscriptions = await api.exportSubscriptions({
-                cookies: () => chrome.cookies.getAll({ domain: 'youtube.com' }),
+                cookies: () => chrome.cookies.getAll({ url: 'https://www.youtube.com/' }),
                 onProgress: (p) => updateProgress(ui, p),
                 shouldCancel: () => cancelRequested,
             });
@@ -155,7 +155,7 @@ async function runExport(ui, format) {
 async function checkSignedIn(ui) {
     try {
         if (!globalThis.chrome?.cookies?.getAll) return;
-        const cookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
+        const cookies = await chrome.cookies.getAll({ url: 'https://www.youtube.com/' });
         if (exporterApi().isSignedOutCookies(cookies)) showSignedOut(ui);
     } catch { /* on any doubt, leave Copy enabled; the export itself re-checks */ }
 }

@@ -440,7 +440,11 @@ async function exportSubscriptions({
         },
         { what: 'Fetching subscription guide (for total count)', requestDelayMs, maxRetries, sleepFn, shouldCancel },
       );
-      totalSubscriptions = countGuideSubscriptions(await guideRes.json().catch(() => null)) ?? totalSubscriptions;
+      const counted = countGuideSubscriptions(await guideRes.json().catch(() => null));
+      // A count below what page 1 already fetched is a miscount (e.g. a
+      // signed-out-style guide response); ignore it rather than letting a
+      // bogus small total mask a partial export.
+      if (counted != null && counted >= byId.size) totalSubscriptions = counted;
     } catch (e) {
       if (e && e.code === 'EXPORT_CANCELLED') throw e;
       // Guide total is a progress nicety only; the export continues without it.
@@ -465,6 +469,7 @@ async function exportSubscriptions({
 
   let page = 1;
   addFrom(data);
+  if (totalSubscriptions != null && totalSubscriptions < byId.size) totalSubscriptions = null;
 
   await fetchGuideTotalCount();
   emitProgress(page);
@@ -661,7 +666,16 @@ async function waitForTabComplete(chromeApi, tabId) {
 
 async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () => {}, { shouldCancel = () => false } = {}) {
   const tabs = await chromeApi.tabs.query({ url: ['*://*.youtube.com/*'] });
-  const existing = tabs.find((t) => t.active) || tabs[0];
+  // Only www.youtube.com is in host_permissions, so script injection into
+  // other subdomains (music., m.) is refused by the browser. Prefer an
+  // existing www tab; if there is none, fall through to creating one below.
+  const wwwTabs = tabs.filter((t) => {
+    try { return new URL(t.url).hostname === 'www.youtube.com'; } catch { return false; }
+  });
+  // Discarded tabs (status 'unloaded') refuse injection with a misleading
+  // host-permission error; skip them in favour of a loaded www tab.
+  const usableTabs = wwwTabs.filter((t) => t.status !== 'unloaded');
+  const existing = usableTabs.find((t) => t.active) || usableTabs[0];
   let tabId;
   let created = false;
   if (existing?.id != null) {
@@ -673,7 +687,18 @@ async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () =
     await waitForTabComplete(chromeApi, tabId);
   }
   try {
-    await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
+    try {
+      await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
+    } catch (injectErr) {
+      if (created) throw injectErr;
+      // The chosen tab may have been discarded or navigated since it was
+      // picked; retry once in a fresh www tab instead of failing outright.
+      const tab = await chromeApi.tabs.create({ url: FEED_URL, active: false });
+      tabId = tab.id;
+      created = true;
+      await waitForTabComplete(chromeApi, tabId);
+      await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
+    }
     let settled = false;
     const exportPromise = chromeApi.scripting.executeScript({
       target: { tabId },
