@@ -23,16 +23,21 @@ import {
   type CookieLike,
   type ProgressPayload,
 } from '../exporter';
-import {
-  diffChannels,
-  filterChannels,
-  importChannels,
-  makeSnapshot,
-  type SnapshotChannel,
-} from '../importer';
+import type { SnapshotChannel } from '../importer';
 import { initI18n, t } from '../i18n';
 
 const SNAPSHOT_KEY = 'yse:lastExport:v1';
+
+/* The importer (and its fflate unzip dependency) is only needed for an
+ * occasional file import / post-export diff, so it is loaded lazily via
+ * dynamic import instead of statically — a static runtime import of any
+ * importer helper would pull the whole module into the initial chunk. */
+type ImporterModule = typeof import('../importer');
+let importerPromise: Promise<ImporterModule> | null = null;
+function loadImporter(): Promise<ImporterModule> {
+  importerPromise ??= import('../importer');
+  return importerPromise;
+}
 
 const FORMATTERS: Record<string, (channels: Channel[]) => string> = {
   text: formatSubscriptionsText,
@@ -146,9 +151,15 @@ export default function App() {
   const [filterQuery, setFilterQuery] = useState('');
   const priorSnapshotRef = useRef<SnapshotChannel[] | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [loadedImporter, setLoadedImporter] = useState<ImporterModule | null>(null);
+  const ensureImporter = async (): Promise<ImporterModule> => {
+    const mod = await loadImporter();
+    setLoadedImporter(mod);
+    return mod;
+  };
   const filteredChannels = useMemo(
-    () => (resultChannels ? filterChannels(resultChannels, filterQuery) : null),
-    [resultChannels, filterQuery],
+    () => (resultChannels && loadedImporter ? loadedImporter.filterChannels(resultChannels, filterQuery) : null),
+    [resultChannels, filterQuery, loadedImporter],
   );
 
   const setResult = (channels: Channel[] | null) => {
@@ -156,9 +167,10 @@ export default function App() {
     setResultChannels(channels);
   };
 
-  const diffSuffix = (list: Channel[]): string => {
+  const diffSuffix = async (list: Channel[]): Promise<string> => {
     const prior = priorSnapshotRef.current;
     if (!prior) return '';
+    const { diffChannels } = await loadImporter();
     const d = diffChannels(prior, list);
     return (
       ' ' +
@@ -170,6 +182,7 @@ export default function App() {
 
   const saveSnapshot = async (list: Channel[]): Promise<void> => {
     try {
+      const { makeSnapshot } = await loadImporter();
       const snap = makeSnapshot(list);
       await chrome.storage?.local.set({
         [SNAPSHOT_KEY]: { v: 1, savedAt: new Date().toISOString(), channels: snap },
@@ -254,7 +267,7 @@ export default function App() {
     if ((formatName === 'csv' || formatName === 'csv-extended') && list.length > 1200) {
       message += ' ' + t('chunkWarningCsv', ['1,200', count]);
     }
-    message += diffSuffix(list);
+    message += await diffSuffix(list);
     setPlainText(message);
     await saveSnapshot(list);
   };
@@ -265,7 +278,7 @@ export default function App() {
     if (resultChannelsRef.current) {
       setPlainText(null);
       try {
-        await deliver(filterChannels(resultChannelsRef.current, filterQuery));
+        await deliver((await ensureImporter()).filterChannels(resultChannelsRef.current, filterQuery));
       } catch (e) {
         setPlainText(t('failedPrefix', [(e as { message?: string })?.message || String(e)]));
       }
@@ -301,9 +314,10 @@ export default function App() {
           shouldCancel: () => cancelRequestedRef.current,
         });
       }
+      const mod = await ensureImporter();
       resultChannelsRef.current = subscriptions;
       setResultChannels(subscriptions);
-      await deliver(filterChannels(subscriptions, filterQuery));
+      await deliver(mod.filterChannels(subscriptions, filterQuery));
     } catch (e) {
       setProgress(null);
       const message = (e as { message?: string })?.message || String(e);
@@ -333,10 +347,13 @@ export default function App() {
     setProgress(null);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const { channels } = importChannels({ filename: file.name, bytes });
+      const mod = await import('../importer');
+      importerPromise = Promise.resolve(mod);
+      setLoadedImporter(mod);
+      const { channels } = mod.importChannels({ filename: file.name, bytes });
       setResult(channels);
       setFilterQuery('');
-      setPlainText(t('importedSummary', [String(channels.length)]) + diffSuffix(channels));
+      setPlainText(t('importedSummary', [String(channels.length)]) + (await diffSuffix(channels)));
     } catch (err) {
       const code = (err as { code?: string })?.code;
       setPlainText(
