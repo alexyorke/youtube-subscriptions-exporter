@@ -1,14 +1,3 @@
-const DEBUG_BUILD = 5;
-const DEBUG_SERVER = 'http://127.0.0.1:17379';
-
-function debugLog(event) {
-    fetch(`${DEBUG_SERVER}/log`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(event),
-    }).catch(() => {});
-}
-
 async function copyToClipboard(text) {
     try {
         await navigator.clipboard.writeText(text);
@@ -45,14 +34,10 @@ async function runExport(statusEl, copyEl, format) {
         const snapshotCookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
         let subscriptions;
         try {
-            const result = await exporterApi.exportInYouTubePage(chrome, snapshotCookies);
-            for (const event of result.debugEvents || []) debugLog(event);
-            subscriptions = result.subscriptions;
+            subscriptions = await exporterApi.exportInYouTubePage(chrome, snapshotCookies);
         } catch (pageErr) {
-            debugLog({ type: 'page-context-failed', message: String(pageErr?.message || pageErr) });
             subscriptions = await exporterApi.exportSubscriptions({
                 cookies: () => chrome.cookies.getAll({ domain: 'youtube.com' }),
-                onDebug: debugLog,
                 onProgress: ({ page, fetched, totalSubscriptions, etaMs }) => {
                     statusEl.textContent =
                         totalSubscriptions != null
@@ -67,7 +52,6 @@ async function runExport(statusEl, copyEl, format) {
         await copyToClipboard(text);
         statusEl.textContent = `Copied ${subscriptions.length} subscriptions (${formatName}) to the clipboard.`;
     } catch (e) {
-        debugLog({ type: 'error', message: String(e?.message || e) });
         statusEl.textContent = `Failed: ${e.message}`;
     } finally {
         copyEl.disabled = false;
@@ -77,14 +61,5 @@ async function runExport(statusEl, copyEl, format) {
 document.addEventListener('DOMContentLoaded', function () {
     const copyEl = document.getElementById('copy');
     const statusEl = document.getElementById('status');
-    // Auto-reload into newer unpacked code when the debug server advertises it.
-    fetch(`${DEBUG_SERVER}/state`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((state) => {
-            if (state && typeof state.build === 'number' && state.build !== DEBUG_BUILD) {
-                chrome.runtime.reload();
-            }
-        })
-        .catch(() => {});
     copyEl.addEventListener('click', () => runExport(statusEl, copyEl, document.getElementById('format')?.value));
 });

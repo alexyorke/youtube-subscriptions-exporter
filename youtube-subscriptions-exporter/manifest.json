@@ -1,13 +1,12 @@
 {
   "name": "YouTube Subscriptions Exporter",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "Export your YouTube channel subscriptions with links and channel URLs",
   "manifest_version": 3,
   "permissions": [
     "cookies",
     "clipboardWrite",
     "declarativeNetRequest",
-    "alarms",
     "scripting",
     "tabs"
   ],
@@ -22,12 +21,8 @@
   },
   "host_permissions": [
     "https://www.youtube.com/*",
-    "https://*.google.com/*",
-    "http://127.0.0.1:17379/*"
+    "https://*.google.com/*"
   ],
-  "background": {
-    "service_worker": "background.js"
-  },
   "action": {
     "default_title": "YouTube Subscriptions Exporter",
     "default_icon": "icon.png",
