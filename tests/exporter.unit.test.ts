@@ -623,6 +623,12 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.equal(manifest.action.default_title, '__MSG_appName__');
   assert.equal(manifest.action.default_popup, 'index.html');
   assert.equal(manifest.icons['128'], 'icon128.png');
+  // Firefox/AMO readiness (Chrome ignores browser_specific_settings).
+  assert.equal(manifest.browser_specific_settings.gecko.id, 'subs-exporter-for-youtube@alexyorke.github.io');
+  assert.deepEqual(
+    manifest.browser_specific_settings.gecko.data_collection_permissions.required.sort(),
+    ['authenticationInfo', 'websiteContent'],
+  );
   assert.equal(manifest.action.default_icon['48'], 'icon48.png');
   assert.ok(manifest.permissions.includes('cookies'));
   assert.ok(manifest.permissions.includes('declarativeNetRequest'));
