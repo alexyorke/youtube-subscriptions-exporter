@@ -5,6 +5,7 @@ name: CI
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,6 +23,13 @@ jobs:
         run: npm ci
       - name: Build (typecheck + Vite popup + exporter bundle)
         run: npm run build
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-build-${{ github.sha }}
+          path: build/
+          if-no-files-found: error
+          retention-days: 7
       - name: Unit tests (live test skips without cookies env)
         run: npm test
 
