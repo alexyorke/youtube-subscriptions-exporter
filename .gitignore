@@ -4,3 +4,5 @@ dist/
 *.pem
 *.crx
 *.zip
+# Edge/Chrome-generated declarativeNetRequest indexed ruleset cache
+youtube-subscriptions-exporter/_metadata/
