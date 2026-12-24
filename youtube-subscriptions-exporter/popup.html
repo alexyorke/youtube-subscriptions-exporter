@@ -13,18 +13,25 @@
             body {
                 width: 400px;
             }
+
+            #status {
+                margin-top: 10px;
+                min-height: 1.2em;
+            }
         </style>
         <title>YouTube Subscriptions Exporter</title>
+        <script src="exporter.js"></script>
         <script src="popup.js"></script>
     </head>
     <body>
         <h4>YouTube Subscriptions Exporter</h4>
         <ol>
-            <li>Go to youtube.com</li>
+            <li>Make sure you're signed in to youtube.com in this browser</li>
             <li>
                 <div class="bold pointer" id="copy">Click here to copy subscriptions to clipboard</div>
             </li>
-            <li>Wait until a popup says it was successfully copied</li>
+            <li>Wait until this popup says they were successfully copied</li>
         </ol>
+        <div id="status"></div>
     </body>
 </html>

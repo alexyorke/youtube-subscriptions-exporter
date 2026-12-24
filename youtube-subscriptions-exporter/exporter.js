@@ -1,0 +1,311 @@
+'use strict';
+/*
+ * YouTube subscriptions exporter — clean port of yt-dlp's `feed/channels` logic
+ * (yt_dlp/extractor/youtube/_tab.py `YoutubeTabIE` + `_extract_channel_renderer`),
+ * simplified for this one job. Deliberately drops yt-dlp's multi-client matrices,
+ * PO-token policies and delegated-session handling.
+ *
+ * How it works:
+ *  1. GET https://www.youtube.com/feed/channels (browser sends the user's cookies
+ *     with `credentials: 'include'`; in tests the caller injects them instead).
+ *  2. Parse the embedded `ytInitialData` JSON (and `ytcfg` for the API key/context).
+ *  3. Walk the JSON for `channelRenderer` objects -> one subscription each.
+ *  4. Follow `continuationItemRenderer` tokens against the InnerTube `browse`
+ *     endpoint (SAPISIDHASH auth from the SAPISID cookie, as yt-dlp does in
+ *     `_base.py` `_get_sid_authorization_header`), de-duping by channel ID.
+ *
+ * Environment-agnostic: load as a classic script in the popup (exposes
+ * `globalThis.YouTubeSubscriptionsExporter`) or `require()` it in Node tests.
+ * Cookie retrieval is the caller's job (`chrome.cookies.getAll` in the popup),
+ * which keeps this core testable without a browser.
+ */
+
+const FEED_URL = 'https://www.youtube.com/feed/channels';
+const API_URL = 'https://www.youtube.com/youtubei/v1/browse';
+const ORIGIN = 'https://www.youtube.com';
+// Fallback only, mirroring yt-dlp's web-client default (_base.py INNERTUBE_CLIENTS.web);
+// normally the page's own ytcfg provides the current client version.
+const DEFAULT_CLIENT_VERSION = '2.20260708.00.00';
+const DEFAULT_USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
+  '(KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+
+/* ---------------- pure helpers ---------------- */
+
+function textOf(node) {
+  if (!node || typeof node !== 'object') return null;
+  if (typeof node.simpleText === 'string') return node.simpleText;
+  if (Array.isArray(node.runs)) {
+    const text = node.runs.map((r) => r.text || '').join('');
+    return text === '' ? null : text;
+  }
+  return null;
+}
+
+function parseCount(text) {
+  if (!text) return null;
+  const m = String(text).replace(/,/g, '').match(/([\d.]+)\s*([KMB])?/i);
+  if (!m) return null;
+  const mult = { k: 1e3, m: 1e6, b: 1e9 }[(m[2] || '').toLowerCase()] || 1;
+  return Math.round(parseFloat(m[1]) * mult);
+}
+
+function handleFromUrl(url) {
+  if (!url) return null;
+  const m = String(url).match(/\/(@[\w.\-]+)(?:[/?#]|$)/);
+  return m ? m[1] : null;
+}
+
+function extractChannel(renderer) {
+  const channelId = renderer && renderer.channelId;
+  if (typeof channelId !== 'string' || !channelId) return null;
+  const title = textOf(renderer.title) || '';
+  const navUrl =
+    renderer.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl ||
+    renderer.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url ||
+    null;
+  const handle =
+    handleFromUrl(navUrl) || handleFromUrl(renderer.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url) ||
+    (textOf(renderer.subscriberCountText) || '').match(/^@[\w.\-]+/)?.[0] ||
+    null;
+  const subscriberText = textOf(renderer.subscriberCountText);
+  const videoText = textOf(renderer.videoCountText);
+  const badges = renderer.ownerBadges || renderer.badges || [];
+  return {
+    id: channelId,
+    channel: title,
+    title,
+    channel_url: `https://www.youtube.com/channel/${channelId}`,
+    uploader_id: handle,
+    uploader_url: handle ? `https://www.youtube.com/${handle}` : null,
+    channel_follower_count: parseCount(subscriberText) ?? parseCount(videoText),
+    playlist_count: subscriberText ? parseCount(videoText) : null,
+    description: textOf(renderer.descriptionSnippet),
+    thumbnails: (renderer.thumbnail?.thumbnails || [])
+      .filter((t) => t && t.url)
+      .map((t) => ({ url: t.url, width: t.width || null, height: t.height || null })),
+    channel_is_verified: Array.isArray(badges) && /verified/i.test(JSON.stringify(badges)) ? true : null,
+  };
+}
+
+function walk(node, seen, visit) {
+  if (!node || typeof node !== 'object' || seen.has(node)) return;
+  seen.add(node);
+  visit(node);
+  for (const child of Array.isArray(node) ? node : Object.values(node)) walk(child, seen, visit);
+}
+
+function collectChannels(payload) {
+  const channels = [];
+  walk(payload, new Set(), (node) => {
+    if (node.channelRenderer) {
+      const channel = extractChannel(node.channelRenderer);
+      if (channel) channels.push(channel);
+    }
+  });
+  return channels;
+}
+
+function findContinuationToken(node, seen = new Set()) {
+  if (!node || typeof node !== 'object' || seen.has(node)) return null;
+  seen.add(node);
+  const token = node.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
+  if (typeof token === 'string' && token) return token;
+  for (const child of Array.isArray(node) ? node : Object.values(node)) {
+    const found = findContinuationToken(child, seen);
+    if (found) return found;
+  }
+  return null;
+}
+
+/* Balanced-brace JSON extraction (string/escape aware) — more robust than a
+ * single regex over a multi-KB script blob. */
+function balancedJsonFrom(text, fromIndex) {
+  const start = text.indexOf('{', fromIndex);
+  if (start < 0) return null;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) {
+      try { return JSON.parse(text.slice(start, i + 1)); } catch { return null; }
+    }
+  }
+  return null;
+}
+
+function extractYtInitialData(html) {
+  if (!html) return null;
+  const dedicated = html.match(/<script\b[^>]*\bid=["']yt-initial-data["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (dedicated) {
+    try { return JSON.parse(dedicated[1].trim()); } catch { /* fall through */ }
+  }
+  const marker = html.search(/(?:window\s*\[\s*["']ytInitialData["']\s*\]|ytInitialData)\s*=/);
+  return marker >= 0 ? balancedJsonFrom(html, marker) : null;
+}
+
+function extractYtcfg(html) {
+  if (!html) return {};
+  // Pages contain several `ytcfg.set(...)` calls; only one is the config object.
+  // Try each candidate (plus `ytConfigData = {...}`) and keep the first that parses
+  // and actually carries Innertube config keys.
+  const markers = [
+    ...html.matchAll(/ytcfg\.set\s*\(\s*/g),
+    ...html.matchAll(/ytConfigData\s*=\s*/g),
+  ].map((m) => m.index);
+  let fallback = {};
+  for (const idx of markers) {
+    const obj = balancedJsonFrom(html, idx);
+    if (!obj) continue;
+    if (obj.INNERTUBE_API_KEY || obj.INNERTUBE_CONTEXT) return obj;
+    if (!Object.keys(fallback).length) fallback = obj;
+  }
+  if (Object.keys(fallback).length) return fallback;
+  const key = html.match(/"INNERTUBE_API_KEY"\s*:\s*"([^"]+)"/)?.[1];
+  return key ? { INNERTUBE_API_KEY: key } : {};
+}
+
+/* ---------------- InnerTube auth (SAPISIDHASH) ---------------- */
+
+function pickCookie(cookies, name) {
+  const matches = (cookies || []).filter((c) => c.name === name && c.value);
+  return (matches.find((c) => String(c.domain || '').includes('youtube')) || matches[0])?.value || null;
+}
+
+async function sha1Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function buildSidAuthorizationHeader(cookies) {
+  const sidValues = [
+    ['SAPISIDHASH', pickCookie(cookies, 'SAPISID') || pickCookie(cookies, '__Secure-3PAPISID')],
+    ['SAPISID1PHASH', pickCookie(cookies, '__Secure-1PAPISID')],
+    ['SAPISID3PHASH', pickCookie(cookies, '__Secure-3PAPISID')],
+  ].filter(([, v]) => v);
+  if (!sidValues.length) return null;
+  const ts = String(Math.round(Date.now() / 1000));
+  const parts = [];
+  for (const [scheme, sid] of sidValues) {
+    parts.push(`${scheme} ${ts}_${await sha1Hex(`${ts} ${sid} ${ORIGIN}`)}`);
+  }
+  return parts.join(' ');
+}
+
+function buildContext(ytcfg, visitorData) {
+  const raw = ytcfg && typeof ytcfg === 'object' ? ytcfg.INNERTUBE_CONTEXT : null;
+  const ctx = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : { client: {} };
+  ctx.client = { clientName: 'WEB', ...(ctx.client || {}) };
+  ctx.client.clientVersion ||= ytcfg?.INNERTUBE_CLIENT_VERSION || DEFAULT_CLIENT_VERSION;
+  if (visitorData) ctx.client.visitorData = visitorData;
+  Object.assign(ctx.client, { hl: 'en', timeZone: 'UTC', utcOffsetMinutes: 0 });
+  return ctx;
+}
+
+/* ---------------- main export ---------------- */
+
+async function exportSubscriptions({ cookies = [], fetchFn = fetch, onProgress = () => {}, maxPages = 20 } = {}) {
+  if (typeof fetchFn !== 'function') throw new Error('exportSubscriptions requires a fetchFn');
+  const userAgent =
+    (typeof navigator !== 'undefined' && navigator.userAgent) || DEFAULT_USER_AGENT;
+
+  const hasLoginInfo = (cookies || []).some((c) => c.name === 'LOGIN_INFO');
+  if (cookies.length && !hasLoginInfo && !pickCookie(cookies, 'SAPISID') && !pickCookie(cookies, '__Secure-3PAPISID')) {
+    throw new Error('Not signed in to YouTube in this browser (no LOGIN_INFO/SAPISID cookie). Sign in at youtube.com and try again.');
+  }
+
+  const pageRes = await fetchFn(FEED_URL, {
+    credentials: 'include',
+    headers: { 'User-Agent': userAgent, 'Accept-Language': 'en-US,en;q=0.9' },
+  });
+  if (!pageRes.ok) throw new Error(`Failed to fetch ${FEED_URL}: HTTP ${pageRes.status}`);
+  const html = await pageRes.text();
+  const data = extractYtInitialData(html);
+  if (!data) throw new Error('Could not find ytInitialData in the YouTube response (incomplete or signed-out page).');
+
+  const ytcfg = extractYtcfg(html);
+  const apiKey = ytcfg.INNERTUBE_API_KEY;
+  if (!apiKey) throw new Error('Could not find INNERTUBE_API_KEY in the YouTube page config.');
+  let visitorData =
+    ytcfg.VISITOR_DATA || ytcfg.INNERTUBE_CONTEXT?.client?.visitorData || data.responseContext?.visitorData || null;
+
+  const byId = new Map();
+  const addFrom = (payload) => {
+    let added = 0;
+    for (const ch of collectChannels(payload)) {
+      if (!byId.has(ch.id)) { byId.set(ch.id, ch); added++; }
+    }
+    return added;
+  };
+
+  let page = 1;
+  addFrom(data);
+  onProgress({ page, total: byId.size });
+  let token = findContinuationToken(data);
+  const seenTokens = new Set();
+
+  while (token && page < maxPages) {
+    if (seenTokens.has(token)) break;
+    seenTokens.add(token);
+    const context = buildContext(ytcfg, visitorData);
+    const headers = {
+      'Content-Type': 'application/json',
+      'User-Agent': userAgent,
+      'X-YouTube-Client-Name': '1',
+      'X-YouTube-Client-Version': context.client.clientVersion,
+      'X-Origin': ORIGIN,
+      ...(visitorData ? { 'X-Goog-Visitor-Id': visitorData } : {}),
+      ...(ytcfg.LOGGED_IN ? { 'X-Youtube-Bootstrap-Logged-In': 'true' } : {}),
+    };
+    const auth = await buildSidAuthorizationHeader(cookies);
+    if (auth) headers.Authorization = auth;
+
+    const res = await fetchFn(`${API_URL}?key=${encodeURIComponent(apiKey)}&prettyPrint=false`, {
+      method: 'POST',
+      credentials: 'include',
+      headers,
+      body: JSON.stringify({ context, continuation: token }),
+    });
+    if (!res.ok) throw new Error(`Continuation request failed on page ${page + 1}: HTTP ${res.status}`);
+    const payload = await res.json();
+    visitorData = payload.responseContext?.visitorData || visitorData;
+    page++;
+    addFrom(payload);
+    onProgress({ page, total: byId.size });
+    token = findContinuationToken(payload);
+  }
+
+  if (!byId.size) {
+    throw new Error('No subscriptions found — sign in to YouTube in this browser and try again.');
+  }
+  return [...byId.values()];
+}
+
+function formatSubscriptionsText(channels) {
+  return [...channels]
+    .sort((a, b) => (a.title || a.channel || '').localeCompare(b.title || b.channel || '', undefined, { sensitivity: 'base' }))
+    .map((c) => `${c.title || c.channel}\t${c.channel_url}`)
+    .join('\n');
+}
+
+const api = {
+  exportSubscriptions,
+  formatSubscriptionsText,
+  extractYtInitialData,
+  extractYtcfg,
+  collectChannels,
+  findContinuationToken,
+  parseCount,
+  buildContext,
+  buildSidAuthorizationHeader,
+};
+
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+if (typeof globalThis !== 'undefined') globalThis.YouTubeSubscriptionsExporter = api;

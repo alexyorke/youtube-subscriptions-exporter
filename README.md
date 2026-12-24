@@ -1,19 +1,69 @@
 # youtube-subscriptions-exporter
 
-Export your YouTube channel subscriptions to a spreadsheet-like text file. Tested on Chrome 90.0.4430.93 on Windows 10 on normal, virtual MidDPI and HighDPI screens as of May 1st, 2021.
+Export your YouTube channel subscriptions to a spreadsheet-like text file
+(one `channel title<TAB>channel URL` per line, sorted by title).
 
 ## How to use
 
 ### From Chrome's Extension Webstore
 
 Available on the [Chrome Extension Webstore](https://chrome.google.com/webstore/detail/youtube-subscriptions-exp/dhpojdmnffaocepmljcdcongdmkjblan)
+(note: the store listing may lag this repo's MV3 rewrite).
 
 ### From source
 
 - Clone this repo.
+- Load the `youtube-subscriptions-exporter` sub-folder as an unpacked
+  extension (`chrome://extensions` or `edge://extensions` → Developer mode →
+  Load unpacked).
+- Make sure you're signed in to youtube.com in that browser.
+- Click the extension's icon, then "Click here to copy subscriptions to
+  clipboard", and wait for the popup to report how many were copied.
 
-- Zip the youtube-subscriptions-exporter sub-folder and rename it to "youtube-subscriptions-exporter.crx".
+## How it works
 
-- Load the packed extension in Chrome's Extensions.
+Since v2.0.0 the exporter uses the same approach as yt-dlp's
+`youtube.com/feed/channels` extraction, in clean-room simplified form:
 
-- Click on the extension's icon and follow the on-screen directions.
+1. Fetch `https://www.youtube.com/feed/channels` from the popup with the
+   browser's cookies (`credentials: 'include'`).
+2. Parse the embedded `ytInitialData` JSON and walk it for
+   `channelRenderer` entries (channel ID, title, handle, follower count,
+   thumbnails).
+3. Follow `continuationItemRenderer` tokens against the InnerTube `browse`
+   API (`youtubei/v1/browse`), authorizing with a SAPISIDHASH derived from
+   the `SAPISID` cookie read via `chrome.cookies`.
+4. De-duplicate by channel ID, sort by title, copy to the clipboard.
+
+No page navigation or DOM scraping is required any more — the popup can be
+used from any tab.
+
+## Permissions
+
+- `cookies` — read the `SAPISID`/`LOGIN_INFO` cookies for youtube.com so
+  continuation requests can be authorized. Cookie values never leave your
+  device except as headers on requests this extension itself makes to
+  youtube.com; they are not stored, logged, or transmitted anywhere else.
+  See `privacy-policy.md`.
+- `host_permissions` for youtube.com / google.com — required by the
+  cookies API and for fetching youtube.com.
+- `clipboardWrite` — copy the exported list in the popup.
+
+## Tests
+
+```sh
+node --test tests/exporter.unit.test.js
+```
+
+Live integration test (optional, needs a Netscape `cookies.txt` exported
+from a browser that's signed in to YouTube — never commit this file):
+
+```sh
+# IMPORTANT: keep --flat-playlist, otherwise yt-dlp resolves the first
+# channel into a video and its PO-token provider may launch a real browser.
+yt-dlp --cookies-from-browser firefox --cookies cookies.txt \
+  --flat-playlist --simulate --playlist-end 1 https://www.youtube.com/feed/channels
+
+YSE_COOKIES_TXT=cookies.txt YSE_ORACLE_JSONL=subscriptions.jsonl \
+  node --test tests/live.integration.test.js
+```

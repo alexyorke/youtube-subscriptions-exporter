@@ -1,10 +1,43 @@
-function click(e) {
-    chrome.tabs.executeScript(null, {
-        file: "youtube-subscriptions-exporter.js"
-    });
-    window.close();
+async function copyToClipboard(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return;
+    } catch (e) {
+        // Fallback for contexts where the async Clipboard API is unavailable.
+    }
+    const input = document.createElement('textarea');
+    input.style.position = 'fixed';
+    input.style.opacity = 0;
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('Copy');
+    document.body.removeChild(input);
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('copy').addEventListener('click', click);
+async function runExport(statusEl, copyEl) {
+    copyEl.style.pointerEvents = 'none';
+    try {
+        statusEl.textContent = 'Fetching subscriptions from YouTube…';
+        const cookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
+        const subscriptions = await globalThis.YouTubeSubscriptionsExporter.exportSubscriptions({
+            cookies,
+            onProgress: ({ page, total }) => {
+                statusEl.textContent = `Fetching… page ${page}: ${total} subscriptions`;
+            },
+        });
+        const text = globalThis.YouTubeSubscriptionsExporter.formatSubscriptionsText(subscriptions);
+        await copyToClipboard(text);
+        statusEl.textContent = `Copied ${subscriptions.length} subscriptions to the clipboard.`;
+    } catch (e) {
+        statusEl.textContent = `Failed: ${e.message}`;
+    } finally {
+        copyEl.style.pointerEvents = '';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const copyEl = document.getElementById('copy');
+    const statusEl = document.getElementById('status');
+    copyEl.addEventListener('click', () => runExport(statusEl, copyEl));
 });
