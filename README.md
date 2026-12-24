@@ -1,17 +1,24 @@
 # youtube-subscriptions-exporter
 
-Export your YouTube channel subscriptions to a spreadsheet-like text file
-(one `channel title<TAB>channel URL` per line, sorted by title).
+[![CI](https://github.com/alexyorke/youtube-subscriptions-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/alexyorke/youtube-subscriptions-exporter/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/alexyorke/youtube-subscriptions-exporter)](https://github.com/alexyorke/youtube-subscriptions-exporter/releases)
+[![License: MIT](https://img.shields.io/github/license/alexyorke/youtube-subscriptions-exporter)](LICENSE)
+
+Export your YouTube subscriptions to your clipboard as text, CSV, OPML,
+JSON and more — formats importable by NewPipe, FreeTube, Invidious and
+RSS readers. Free, no ads, for Chrome and Microsoft Edge (Manifest V3).
 
 Subs Exporter for YouTube (Unofficial) is an unofficial extension.
 Not affiliated with, endorsed by, or sponsored by YouTube or Google.
 YouTube is a trademark of Google LLC.
 
+![Extension popup](docs/screenshots/popup.png)
+
 ## How to use
 
 ### From Chrome's Extension Webstore
 
-Available on the [Chrome Extension Webstore](https://chrome.google.com/webstore/detail/youtube-subscriptions-exp/dhpojdmnffaocepmljcdcongdmkjblan)
+Available on the [Chrome Extension Webstore](https://chromewebstore.google.com/detail/youtube-subscriptions-exp/dhpojdmnffaocepmljcdcongdmkjblan)
 (note: the store listing may lag this repo's MV3 rewrite).
 
 ### From source
