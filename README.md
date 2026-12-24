@@ -3,7 +3,7 @@
 Export your YouTube channel subscriptions to a spreadsheet-like text file
 (one `channel title<TAB>channel URL` per line, sorted by title).
 
-Channel Subscriptions Exporter (Unofficial) is an unofficial extension.
+Subs Exporter for YouTube (Unofficial) is an unofficial extension.
 Not affiliated with, endorsed by, or sponsored by YouTube or Google.
 YouTube is a trademark of Google LLC.
 
