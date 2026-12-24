@@ -249,10 +249,13 @@ export default function App() {
 
   const handleClick = () => {
     if (runningRef.current) {
+      // Keep Cancel focusable while cancelling (idempotent): disabling the
+      // focused button would drop keyboard focus to <body>.
       cancelRequestedRef.current = true;
       setCancelling(true);
       return;
     }
+    if (signedOut) return; // aria-disabled: visible reason is in the status region
     void runExport();
   };
 
@@ -275,13 +278,20 @@ export default function App() {
       <button
         id="copy"
         type="button"
-        className={running ? 'cancel' : undefined}
-        disabled={running ? cancelling : signedOut}
+        className={running ? 'cancel' : signedOut ? 'disabled-visual' : undefined}
+        aria-disabled={!running && signedOut ? true : undefined}
+        aria-describedby={!running && signedOut ? 'status' : undefined}
         onClick={handleClick}
       >
         {running ? t('cancelButton') : DOWNLOAD_FILES[format] ? t('downloadButton') : t('copyButton')}
       </button>
-      <div className={progress ? 'status is-progress' : 'status'} role="status" aria-live="polite">
+      <div
+        id="status"
+        className={progress ? 'status is-progress' : 'status'}
+        role="status"
+        aria-live="polite"
+        aria-atomic={false}
+      >
         {progress && (
           <>
             <div
@@ -294,7 +304,6 @@ export default function App() {
             >
               <span style={progress.determinate ? { width: `${progress.pct}%` } : undefined} />
             </div>
-            <span className="vh">{progress.srText}</span>
             <div className="row">
               <span>{cancelling ? t('cancelling') : t('copying')}</span>
               <span className="eta">{progress.etaText}</span>
@@ -313,6 +322,11 @@ export default function App() {
             <div className="consequence">{t('noShortsHint')}</div>
           ) : null)}
       </div>
+      {/* Screen-reader progress detail lives OUTSIDE the live region so
+          per-page updates don't re-announce the whole status block;
+          the progressbar valuenow carries the value for AT users who
+          navigate to it. */}
+      <span className="vh">{progress?.srText ?? ''}</span>
       <footer className="disclaimer">{t('disclaimer')}</footer>
     </div>
   );

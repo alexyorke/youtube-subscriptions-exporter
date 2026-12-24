@@ -137,6 +137,18 @@ button:disabled {
   cursor: default;
 }
 
+/* Signed-out state uses aria-disabled (focusable, discoverable) instead of
+   the disabled attribute, so keyboard/screen-reader users can still land
+   on the button and hear the reason via aria-describedby. */
+button.disabled-visual {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button.disabled-visual:hover:not(:disabled) {
+  background: var(--accent);
+}
+
 select:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--focus);
