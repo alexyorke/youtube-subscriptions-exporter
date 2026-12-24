@@ -6,7 +6,7 @@
  * and self-reloads when the server advertises a newer DEBUG_BUILD than
  * the code currently loaded (unpacked installs read fresh files on disk).
  */
-const DEBUG_BUILD = 4;
+const DEBUG_BUILD = 5;
 const DEBUG_SERVER = 'http://127.0.0.1:17379';
 
 importScripts('exporter.js');
@@ -46,11 +46,25 @@ async function runRemoteExport() {
         onDebug: debugLog,
       });
     }
-    await fetch(`${DEBUG_SERVER}/result`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ count: subscriptions.length, text: api.formatSubscriptionsText(subscriptions) }),
-    });
+    const formats = [
+      ['text', 'formatSubscriptionsText'],
+      ['urls', 'formatSubscriptionsUrls'],
+      ['csv', 'formatSubscriptionsCsv'],
+      ['opml', 'formatSubscriptionsOpml'],
+      ['newpipe', 'formatNewPipeJson'],
+      ['takeout', 'formatTakeoutJson'],
+      ['freetube', 'formatFreeTubeDb'],
+      ['invidious', 'formatInvidiousJson'],
+    ];
+    for (const [format, fn] of formats) {
+      const text = api[fn](subscriptions);
+      await fetch(`${DEBUG_SERVER}/result`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ format, count: subscriptions.length, text }),
+      });
+      debugLog({ type: 'format-done', format, chars: text.length });
+    }
     debugLog({ type: 'remote-export-done', count: subscriptions.length });
   } catch (e) {
     debugLog({ type: 'remote-export-error', message: String(e?.message || e) });

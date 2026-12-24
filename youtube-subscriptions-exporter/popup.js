@@ -1,4 +1,4 @@
-const DEBUG_BUILD = 4;
+const DEBUG_BUILD = 5;
 const DEBUG_SERVER = 'http://127.0.0.1:17379';
 
 function debugLog(event) {

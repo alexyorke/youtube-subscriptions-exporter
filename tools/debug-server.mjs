@@ -69,8 +69,11 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(204).end();
     } else if (req.method === 'POST' && req.url === '/result') {
       const body = JSON.parse((await readBody(req)) || '{}');
-      fs.writeFileSync(resultFile, String(body.text ?? ''));
-      logLine({ type: 'result-received', count: body.count ?? null, file: resultFile });
+      const extByFormat = { text: 'txt', urls: 'txt', csv: 'csv', opml: 'opml', newpipe: 'json', takeout: 'json', freetube: 'db', invidious: 'json' };
+      const format = Object.hasOwn(extByFormat, body.format) ? body.format : 'text';
+      const file = format === 'text' ? resultFile : path.join(distDir, `debug-export-${format}.${extByFormat[format]}`);
+      fs.writeFileSync(file, String(body.text ?? ''));
+      logLine({ type: 'result-received', format, count: body.count ?? null, file });
       res.writeHead(204).end();
     } else if (req.method === 'POST' && req.url === '/ack') {
       const body = JSON.parse((await readBody(req)) || '{}');
