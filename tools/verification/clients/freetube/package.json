@@ -1,0 +1,9 @@
+{
+  "name": "freetube-import-verification",
+  "private": true,
+  "type": "module",
+  "description": "Extracts FreeTube's DataSettings.vue subscription import functions and runs them against generated fixtures. jsdom is needed only for the OPML (DOMParser) check.",
+  "dependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

@@ -1,0 +1,63 @@
+# Client-verification stack for Invidious (import harness only; not for production).
+#
+# Upstream researched: iv-org/invidious HEAD 1ee5530 (2026-12-14), shallow clone.
+# - Official stable image: quay.io/invidious/invidious:latest
+#   (.github/workflows/build-stable-container.yml). Nightly: :master.
+# - This repo's own docker-compose.yml is dev-only (builds locally,
+#   postgres:14 at line 45); the images/config keys below follow it and
+#   config/config.example.yml.
+#
+# Start:  docker compose -f docker-compose.yml up -d
+# Stop:   docker compose -f docker-compose.yml down -v
+# Env overrides: INVIDIOUS_PORT, INVIDIOUS_HMAC_KEY (must differ from
+# "CHANGE_ME!!" or startup aborts, src/invidious/config.cr:298-301),
+# INVIDIOUS_DB_PASSWORD.
+services:
+  invidious:
+    image: quay.io/invidious/invidious:latest
+    restart: "no"
+    ports:
+      - "127.0.0.1:${INVIDIOUS_PORT:-3000}:3000"
+    environment:
+      # Inline YAML config (src/invidious/config.cr:237-254). Keys are nested
+      # under `db:` (config.example.yml:18-23), NOT db_user/db_pass.
+      # check_tables: true auto-creates tables on first boot, so mounting
+      # config/sql/*.sql + docker/init-invidious-db.sh (the repo dev-compose
+      # approach) is not needed.
+      # captcha_enabled: false -> registration (implicit POST /login, see
+      # verify.mjs) needs no captcha answer/token (src/invidious/routes/login.cr:92-113).
+      INVIDIOUS_CONFIG: |
+        db:
+          user: invidious
+          password: ${INVIDIOUS_DB_PASSWORD:-invidious-test-password}
+          host: invidious-db
+          port: 5432
+          dbname: invidious
+        check_tables: true
+        hmac_key: "${INVIDIOUS_HMAC_KEY:-verification-hmac-key-change-me-0123456789abcdef}"
+        captcha_enabled: false
+        registration_enabled: true
+        domain: "127.0.0.1"
+        external_port: ${INVIDIOUS_PORT:-3000}
+    depends_on:
+      - invidious-db
+
+  invidious-db:
+    # Repo dev-compose pins postgres:14 (docker-compose.yml:45). Newer majors
+    # are expected to work but were not tested here.
+    image: docker.io/library/postgres:14
+    restart: "no"
+    environment:
+      POSTGRES_DB: invidious
+      POSTGRES_USER: invidious
+      POSTGRES_PASSWORD: ${INVIDIOUS_DB_PASSWORD:-invidious-test-password}
+    volumes:
+      - invidious-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invidious -d invidious"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  invidious-db-data:

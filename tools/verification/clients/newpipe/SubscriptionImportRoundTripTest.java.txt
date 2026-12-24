@@ -1,0 +1,157 @@
+/*
+ * Subscription-import round-trip verification test for NewPipeExtractor.
+ * NOT compiled in this repo - this file is a template (.java.txt) to copy in.
+ *
+ * Upstream researched against:
+ * - TeamNewPipe/NewPipeExtractor HEAD def4573 (2026-12-22, dev branch).
+ *   YoutubeSubscriptionExtractor.java: fromInputStream(stream, contentType)
+ *   switches ONLY on: "json"/"application/json" (Takeout snippet-array JSON),
+ *   "csv"/"text/csv"/"text/comma-separated-values", "zip"/"application/zip".
+ *   Anything else -> InvalidSourceException("Unsupported content type").
+ * - TeamNewPipe/NewPipe app HEAD 8e15d04 (tag v0.29.3, 2026-11-10).
+ *   SubscriptionImportWorker.kt:211-223 getInputStreamContentType() returns
+ *   the file MIME type, falling back to the file-name extension when the
+ *   MIME is null/empty/application/octet-stream. So on-device a .csv file
+ *   arrives as "csv" (or "text/csv"), a .json as "json"/"application/json",
+ *   an .opml as "opml" (unsupported -> import fails - see below).
+ *
+ * PLACEMENT + RUN:
+ *   cp SubscriptionImportRoundTripTest.java.txt \
+ *     <NewPipeExtractor>/extractor/src/test/java/org/schabi/newpipe/extractor/services/youtube/
+ *   cd <NewPipeExtractor>
+ *   ./gradlew :extractor:test --tests "*SubscriptionImportRoundTripTest*" \
+ *       -Dverification.fixtures=<abs path to verification-out>
+ *   (or set env VERIFICATION_FIXTURES instead of -Dverification.fixtures)
+ *
+ * REQUIRED FINDINGS encoded here (deliberate, do not "fix" silently):
+ * - subscriptions.csv: SUPPORTED via contentType "csv". Parser is a naive
+ *   line.split(",") taking url=col2/title=col3 (YoutubeSubscriptionExtractor
+ *   .fromCsvInputStream), so titles containing commas truncate but IDs are
+ *   unaffected. subscriptions-extended.csv is tested the same way.
+ * - youtube-takeout-subscriptions.json: SUPPORTED only if it is the Google
+ *   Takeout shape: a top-level JSON ARRAY of {snippet:{resourceId:
+ *   {channelId}, title}} with 24-char UC ids (fromJsonInputStream).
+ * - youtube-subscriptions.opml: NOT SUPPORTED by the extractor (no "opml"
+ *   case; upstream's own test lists OPML as invalid input). The test below
+ *   asserts InvalidSourceException so the gap is visible in CI, not hidden.
+ * - newpipe-subscriptions.json ({app_version,...,subscriptions:[{service_id,
+ *   url,name}]}): NOT parsed by the extractor (an object, not the Takeout
+ *   array). In the Android app this shape is handled by a SEPARATE code path
+ *   (ImportExportJsonHelper/SubscriptionData, "PreviousExportMode"), which
+ *   is not part of NewPipeExtractor and cannot be tested here. The test
+ *   asserts the extractor rejects it, documenting the boundary.
+ *
+ * Expected IDs are derived at runtime from verification-out/subscriptions.csv
+ * column 1, so no count is hard-coded.
+ */
+package org.schabi.newpipe.extractor.services.youtube;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.schabi.newpipe.extractor.InitNewPipeTest;
+import org.schabi.newpipe.extractor.ServiceList;
+import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeSubscriptionExtractor;
+import org.schabi.newpipe.extractor.subscription.SubscriptionExtractor;
+import org.schabi.newpipe.extractor.subscription.SubscriptionItem;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+class SubscriptionImportRoundTripTest {
+
+    private static YoutubeSubscriptionExtractor extractor;
+    private static Path fixturesDir;
+    private static Set<String> expectedIds;
+
+    @BeforeAll
+    static void setup() throws IOException {
+        InitNewPipeTest.initEmpty();
+        extractor = new YoutubeSubscriptionExtractor(ServiceList.YouTube);
+
+        String dir = System.getProperty("verification.fixtures");
+        if (dir == null || dir.isEmpty()) {
+            dir = System.getenv("VERIFICATION_FIXTURES");
+        }
+        if (dir == null || dir.isEmpty()) {
+            throw new IllegalStateException(
+                    "Set -Dverification.fixtures=<verification-out> or env VERIFICATION_FIXTURES");
+        }
+        fixturesDir = Path.of(dir);
+
+        // Expected IDs: column 1 of subscriptions.csv, header skipped.
+        final List<String> lines = Files.readAllLines(fixturesDir.resolve("subscriptions.csv"),
+                StandardCharsets.UTF_8);
+        expectedIds = lines.stream()
+                .skip(1)
+                .filter(l -> !l.isBlank())
+                .map(l -> l.split(",", 2)[0].trim().replaceAll("^\"|\"$", ""))
+                .collect(Collectors.toSet());
+        assertTrue(!expectedIds.isEmpty(), "no expected ids derived from subscriptions.csv");
+    }
+
+    private static Set<String> idsOf(final List<SubscriptionItem> items) {
+        // SubscriptionItem.url is https://www.youtube.com/channel/<UC...>
+        return items.stream()
+                .map(item -> item.url().substring(item.url().lastIndexOf('/') + 1))
+                .collect(Collectors.toSet());
+    }
+
+    private static List<SubscriptionItem> parse(final String file, final String contentType)
+            throws Exception {
+        try (var in = new FileInputStream(fixturesDir.resolve(file).toFile())) {
+            return extractor.fromInputStream(in, contentType);
+        }
+    }
+
+    @Test
+    void takeoutCsvViaContentTypeCsv() throws Exception {
+        assertEquals(expectedIds, idsOf(parse("subscriptions.csv", "csv")));
+    }
+
+    @Test
+    void takeoutCsvViaMimeContentType() throws Exception {
+        assertEquals(expectedIds, idsOf(parse("subscriptions.csv", "text/csv")));
+    }
+
+    @Test
+    void extendedCsvViaContentTypeCsv() throws Exception {
+        // Extended CSV may add columns / quoted titles with commas. The
+        // extractor's naive split() keeps col2 (URL) intact, so IDs must
+        // still match the plain CSV set if both files carry the same subs.
+        assertEquals(expectedIds, idsOf(parse("subscriptions-extended.csv", "csv")));
+    }
+
+    @Test
+    void takeoutJsonViaContentTypeJson() throws Exception {
+        // Requires the Takeout snippet-array shape (see header). If the
+        // fixture generator emits a different JSON shape this fails with
+        // InvalidSourceException - that is a fixture/upstream mismatch to
+        // investigate, not a parser regression to paper over.
+        assertEquals(expectedIds, idsOf(parse("youtube-takeout-subscriptions.json", "json")));
+    }
+
+    @Test
+    void opmlIsCurrentlyUnsupported() throws Exception {
+        // DOCUMENTED GAP: extractor has no "opml" contentType case.
+        assertThrows(SubscriptionExtractor.InvalidSourceException.class,
+                () -> parse("youtube-subscriptions.opml", "opml"));
+    }
+
+    @Test
+    void newPipeJsonIsCurrentlyUnsupportedByExtractor() throws Exception {
+        // DOCUMENTED GAP: NewPipe-app JSON objects belong to the app's
+        // PreviousExportMode path, not to YoutubeSubscriptionExtractor.
+        assertThrows(SubscriptionExtractor.InvalidSourceException.class,
+                () -> parse("newpipe-subscriptions.json", "json"));
+    }
+}

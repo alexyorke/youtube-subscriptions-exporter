@@ -1,0 +1,77 @@
+# Client-verification stack for TubeArchivist (import harness only).
+#
+# Upstream researched: tubearchivist/tubearchivist HEAD 5b74bdc (2026-12-19).
+# Mirrors the official docker-compose.yml in that repo root (3 services,
+# same images/env names) with test passwords via env and a published host
+# port override. Only the app port is published; ES/redis stay internal.
+#
+# Start:  docker compose -f docker-compose.yml up -d
+# Stop:   docker compose -f docker-compose.yml down -v
+# Env:    TA_USERNAME, TA_PASSWORD, ELASTIC_PASSWORD (ES password must match
+#         in both places), TUBARCHIVIST_PORT (default 8000).
+#
+# The superuser is auto-created ONCE on first boot from TA_USERNAME/
+# TA_PASSWORD (backend/common ta_envcheck._create_superuser); changing the
+# env vars later does NOT rotate the account - wipe the `cache` volume.
+# TA_PASSWORD also seeds Django SECRET_KEY, so it likewise invalidates
+# sessions/tokens if changed.
+services:
+  tubearchivist:
+    image: bbilly1/tubearchivist
+    restart: "no"
+    ports:
+      - "127.0.0.1:${TUBARCHIVIST_PORT:-8000}:8000"
+    volumes:
+      - ta-media:/youtube
+      - ta-cache:/cache
+    environment:
+      - ES_URL=http://archivist-es:9200
+      - REDIS_CON=redis://archivist-redis:6379
+      - TA_HOST=http://127.0.0.1:${TUBARCHIVIST_PORT:-8000}
+      - TA_USERNAME=${TA_USERNAME:-tauser}
+      - TA_PASSWORD=${TA_PASSWORD:-ta-test-password}
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:-ta-test-password}
+      - TZ=UTC
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health/"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+    depends_on:
+      - archivist-es
+      - archivist-redis
+
+  archivist-redis:
+    image: redis
+    restart: "no"
+    expose:
+      - "6379"
+    volumes:
+      - ta-redis:/data
+    depends_on:
+      - archivist-es
+
+  archivist-es:
+    image: bbilly1/tubearchivist-es # amd64 only, per upstream compose comment
+    restart: "no"
+    environment:
+      - "ELASTIC_PASSWORD=${ELASTIC_PASSWORD:-ta-test-password}"
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+      - "xpack.security.enabled=true"
+      - "discovery.type=single-node"
+      - "path.repo=/usr/share/elasticsearch/data/snapshot"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - ta-es:/usr/share/elasticsearch/data
+    expose:
+      - "9200"
+
+volumes:
+  ta-media:
+  ta-cache:
+  ta-redis:
+  ta-es:

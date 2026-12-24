@@ -1,0 +1,40 @@
+# Miniflux spike for preview-mockup/rss-spike — throwaway local test only.
+# Project name is pinned so `docker compose -p yse-rss-spike ...` (and plain
+# `docker compose ...` in this folder) always targets the same stack.
+name: yse-rss-spike
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: miniflux
+      POSTGRES_USER: miniflux
+      # Spike-only credential for the throwaway local DB. Do not reuse.
+      POSTGRES_PASSWORD: spike-db-password-123
+    ports:
+      - "55433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U miniflux -d miniflux"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  miniflux:
+    image: miniflux/miniflux:latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://miniflux:spike-db-password-123@db/miniflux?sslmode=disable
+      RUN_MIGRATIONS: "1"
+      CREATE_ADMIN: "1"
+      ADMIN_USERNAME: spikeadmin
+      # Spike-only admin password for the throwaway instance.
+      ADMIN_PASSWORD: spike-admin-password-123
+    ports:
+      - "18085:8080"
+    healthcheck:
+      test: ["CMD", "/usr/bin/miniflux", "-healthcheck", "auto"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
