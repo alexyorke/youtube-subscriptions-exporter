@@ -473,6 +473,8 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.ok(manifest.permissions.includes('cookies'));
   assert.ok(manifest.permissions.includes('declarativeNetRequest'));
   assert.ok(manifest.permissions.includes('alarms'));
+  assert.ok(manifest.permissions.includes('scripting'));
+  assert.ok(manifest.permissions.includes('tabs'));
   assert.equal(manifest.background.service_worker, 'background.js');
   assert.ok(manifest.host_permissions.some((h) => h.includes('127.0.0.1:17379')));
   assert.ok(manifest.host_permissions.some((h) => h.includes('youtube.com')));

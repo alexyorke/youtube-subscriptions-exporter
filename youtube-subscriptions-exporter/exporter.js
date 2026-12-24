@@ -23,6 +23,10 @@
  * which keeps this core testable without a browser.
  */
 
+// Bare block scope: this file is also injected into youtube.com pages
+// (MAIN world) where it may be evaluated repeatedly in the same realm;
+// block-scoped declarations avoid "already declared" errors on re-injection.
+{
 const FEED_URL = 'https://www.youtube.com/feed/channels';
 const API_URL = 'https://www.youtube.com/youtubei/v1/browse';
 const GUIDE_URL = 'https://www.youtube.com/youtubei/v1/guide';
@@ -640,3 +644,4 @@ const api = {
 
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof globalThis !== 'undefined') globalThis.YouTubeSubscriptionsExporter = api;
+} // bare block (see top of file)

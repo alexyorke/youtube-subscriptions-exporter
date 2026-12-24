@@ -6,7 +6,7 @@
  * and self-reloads when the server advertises a newer DEBUG_BUILD than
  * the code currently loaded (unpacked installs read fresh files on disk).
  */
-const DEBUG_BUILD = 2;
+const DEBUG_BUILD = 3;
 const DEBUG_SERVER = 'http://127.0.0.1:17379';
 
 importScripts('exporter.js');
