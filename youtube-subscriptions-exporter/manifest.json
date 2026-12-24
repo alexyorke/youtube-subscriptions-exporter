@@ -20,7 +20,7 @@
     ]
   },
   "host_permissions": [
-    "https://www.youtube.com/*"
+    "https://*.youtube.com/*"
   ],
   "action": {
     "default_title": "Subs Exporter for YouTube (Unofficial)",

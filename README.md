@@ -102,8 +102,9 @@ The popup dropdown offers:
   device except as headers on requests this extension itself makes to
   youtube.com; they are not stored, logged, or transmitted anywhere else.
   See `privacy-policy.md`.
-- `host_permissions` for youtube.com only — required by the
-  cookies API, the page-context export, and for fetching youtube.com.
+- `host_permissions` for youtube.com and its subdomains — the cookies API
+  only returns `.youtube.com` cookies (e.g. `SAPISID`) under a subdomain
+  pattern; script injection itself is restricted to www.youtube.com tabs.
 - `clipboardWrite` — copy the exported list in the popup.
 - `declarativeNetRequest` — set `Origin`/`Referer` on this extension's own
   `youtubei/v1/*` requests to the YouTube page values. Extension pages

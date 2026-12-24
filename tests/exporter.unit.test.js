@@ -437,7 +437,7 @@ test('exportInYouTubePage injects exporter into an existing youtube tab', async 
     tabs: {
       query: async ({ url }) => {
         assert.deepEqual(url, ['*://*.youtube.com/*']);
-        return [{ id: 7, active: true }];
+        return [{ id: 7, active: true, url: 'https://www.youtube.com/feed/subscriptions' }];
       },
       create: async () => { throw new Error('should not create'); },
       remove: async () => { throw new Error('should not remove'); },
@@ -561,6 +561,133 @@ test('exportSubscriptions fails loudly when continuations end before the known t
   );
 });
 
+test('exportInYouTubePage prefers a www.youtube.com tab over other subdomains', async () => {
+  const targets = [];
+  const fakeChrome = {
+    tabs: {
+      query: async () => [
+        { id: 8, active: true, url: 'https://music.youtube.com/' },
+        { id: 9, active: false, url: 'https://www.youtube.com/watch?v=x' },
+      ],
+      create: async () => { throw new Error('should not create'); },
+      remove: async () => { throw new Error('should not remove'); },
+      onUpdated: { addListener: () => {}, removeListener: () => {} },
+      get: async () => ({ status: 'complete' }),
+    },
+    scripting: {
+      executeScript: async (opts) => {
+        targets.push(opts.target.tabId);
+        if (opts.files) return [{}];
+        if (!opts.args) return [{ result: null }];
+        return [{ result: [{ id: 'UCaaa' }] }];
+      },
+    },
+  };
+  const result = await exporter.exportInYouTubePage(fakeChrome, [
+    { name: 'SAPISID', value: 'v', domain: '.youtube.com' },
+  ]);
+  assert.deepEqual(result, [{ id: 'UCaaa' }]);
+  assert.ok(targets.length > 0 && targets.every((id) => id === 9), `expected only tab 9, got ${targets}`);
+});
+
+test('exportInYouTubePage skips discarded (unloaded) www tabs', async () => {
+  const targets = [];
+  const fakeChrome = {
+    tabs: {
+      query: async () => [
+        { id: 8, active: true, status: 'unloaded', url: 'https://www.youtube.com/feed/subscriptions' },
+        { id: 9, active: false, status: 'complete', url: 'https://www.youtube.com/watch?v=x' },
+      ],
+      create: async () => { throw new Error('should not create'); },
+      remove: async () => { throw new Error('should not remove'); },
+      onUpdated: { addListener: () => {}, removeListener: () => {} },
+      get: async () => ({ status: 'complete' }),
+    },
+    scripting: {
+      executeScript: async (opts) => {
+        targets.push(opts.target.tabId);
+        if (opts.files) return [{}];
+        if (!opts.args) return [{ result: null }];
+        return [{ result: [{ id: 'UCaaa' }] }];
+      },
+    },
+  };
+  const result = await exporter.exportInYouTubePage(fakeChrome, [
+    { name: 'SAPISID', value: 'v', domain: '.youtube.com' },
+  ]);
+  assert.deepEqual(result, [{ id: 'UCaaa' }]);
+  assert.ok(targets.length > 0 && targets.every((id) => id === 9), `expected only tab 9, got ${targets}`);
+});
+
+test('unreliable totals below the first page fetched count are ignored', async () => {
+  const cookies = [
+    { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+    { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+  ];
+  const fetchFor = (html, guide) => async (url) => {
+    if (url === 'https://www.youtube.com/feed/channels') {
+      return { ok: true, status: 200, text: async () => html };
+    }
+    if (url.includes('/youtubei/v1/guide')) {
+      return { ok: true, status: 200, json: async () => guide };
+    }
+    return { ok: true, status: 200, json: async () => page2Data };
+  };
+
+  // (a) Feed tab metadata claims 1 subscription but page 1 fetched 2: the
+  // bogus total is discarded and the guide count (3) takes over.
+  const dataBogusFeedTotal = JSON.parse(JSON.stringify(page1Data));
+  dataBogusFeedTotal.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.expandedText =
+    { simpleText: '1 subscriptions' };
+  const htmlA =
+    `<script id="yt-initial-data">${JSON.stringify(dataBogusFeedTotal)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const progressA = [];
+  const subsA = await exporter.exportSubscriptions({
+    cookies,
+    fetchFn: fetchFor(htmlA, guideData),
+    sleepFn: async () => {},
+    onProgress: (p) => progressA.push(p),
+  });
+  assert.equal(subsA.length, 3);
+  assert.deepEqual(progressA.map((p) => p.totalSubscriptions), [3, 3, 3]);
+
+  // (b) Guide counts only 1 (below page 1's fetched 2): ignored, total stays
+  // unknown, and the complete continuation walk still succeeds.
+  const dataNoTotal = JSON.parse(JSON.stringify(page1Data));
+  delete dataNoTotal.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.expandedText;
+  const guideBogus = {
+    items: [{
+      guideSectionRenderer: {
+        items: [{
+          guideCollapsibleSectionEntryRenderer: {
+            headerEntry: { guideEntryRenderer: { formattedTitle: { runs: [{ text: 'Subscriptions' }] } } },
+            sectionItems: [{
+              guideEntryRenderer: {
+                formattedTitle: { runs: [{ text: 'Alpha Channel' }] },
+                navigationEndpoint: { browseEndpoint: { browseId: 'UCaaa' } },
+              },
+            }],
+          },
+        }],
+      },
+    }],
+  };
+  assert.equal(exporter.countGuideSubscriptions(guideBogus), 1);
+  const htmlB =
+    `<script id="yt-initial-data">${JSON.stringify(dataNoTotal)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const progressB = [];
+  const subsB = await exporter.exportSubscriptions({
+    cookies,
+    fetchFn: fetchFor(htmlB, guideBogus),
+    sleepFn: async () => {},
+    onProgress: (p) => progressB.push(p),
+  });
+  assert.equal(subsB.length, 3);
+  assert.deepEqual(progressB.map((p) => p.totalSubscriptions), [null, null, null]);
+});
+
 test('isSignedOutCookies mirrors the exporter signed-in check', () => {
   assert.equal(exporter.isSignedOutCookies([{ name: 'VISITOR_INFO1_LIVE', value: 'x' }]), true);
   assert.equal(exporter.isSignedOutCookies([{ name: 'LOGIN_INFO', value: 'x' }]), false);
@@ -619,7 +746,7 @@ test('exportInYouTubePage forwards cancel requests to the page export', async ()
   const cancelTimer = setTimeout(() => { cancelRequested = true; }, 300);
   const fakeChrome = {
     tabs: {
-      query: async () => [{ id: 7, active: true }],
+      query: async () => [{ id: 7, active: true, url: 'https://www.youtube.com/feed/channels' }],
       create: async () => { throw new Error('should not create'); },
       remove: async () => { throw new Error('should not remove'); },
       onUpdated: { addListener: () => {}, removeListener: () => {} },
