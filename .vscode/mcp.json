@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "conjure": {
+      "type": "http",
+      "url": "https://api.conjure.design/mcp"
+    }
+  }
+}
