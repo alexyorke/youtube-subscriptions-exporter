@@ -128,6 +128,7 @@ async function runExport(ui, format) {
         } catch (pageErr) {
             // A user-requested cancel must not fall back to a fresh export.
             if (cancelRequested || isCancelledError(pageErr)) throw pageErr;
+            console.warn('Page-context export failed, falling back to direct fetch:', pageErr);
             subscriptions = await api.exportSubscriptions({
                 cookies: () => chrome.cookies.getAll({ domain: 'youtube.com' }),
                 onProgress: (p) => updateProgress(ui, p),

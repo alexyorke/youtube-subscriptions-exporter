@@ -489,6 +489,15 @@ async function exportSubscriptions({
   if (!byId.size) {
     throw new Error('No subscriptions found — sign in to YouTube in this browser and try again.');
   }
+  // Never silently return a partial list: if a verified total is known and
+  // paging stopped short of it (stall guard, missing continuation, or an
+  // empty page from a signed-out-style response), fail loudly instead of
+  // copying first-page-only content over the user's clipboard.
+  if (totalSubscriptions != null && byId.size < totalSubscriptions) {
+    throw new Error(
+      `Export incomplete: fetched ${byId.size} of ${totalSubscriptions} subscriptions before the feed ended. Nothing was copied — please retry.`,
+    );
+  }
   return [...byId.values()];
 }
 
