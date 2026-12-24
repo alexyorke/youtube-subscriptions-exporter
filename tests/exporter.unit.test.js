@@ -480,7 +480,13 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.match(manifest.description, /Unofficial\.$/);
   const popupHtml = fs.readFileSync(path.join(extDir, 'popup.html'), 'utf8');
   assert.ok(popupHtml.includes('Not affiliated with'));
-  assert.ok(popupHtml.includes('(Unofficial)</h1>'));
+  assert.ok(popupHtml.includes('Export subscriptions</h1>'));
+  assert.ok(popupHtml.includes('id="bar"'));
+  assert.ok(popupHtml.includes('role="progressbar"'));
+  const popupJs = fs.readFileSync(path.join(extDir, 'popup.js'), 'utf8');
+  assert.ok(popupJs.includes("classList.add('cancel')"));
+  assert.ok(popupJs.includes('isSignedOutCookies'));
+  assert.ok(popupJs.includes('shouldCancel'));
   assert.ok(manifest.permissions.includes('declarativeNetRequest'));
   assert.ok(!manifest.permissions.includes('alarms'));
   assert.ok(manifest.permissions.includes('scripting'));
@@ -498,6 +504,97 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   for (const f of ['exporter.js', 'popup.js', 'popup.html', 'icon.png', 'rules.json']) {
     assert.ok(fs.existsSync(path.join(extDir, f)), f);
   }
+});
+
+test('isSignedOutCookies mirrors the exporter signed-in check', () => {
+  assert.equal(exporter.isSignedOutCookies([{ name: 'VISITOR_INFO1_LIVE', value: 'x' }]), true);
+  assert.equal(exporter.isSignedOutCookies([{ name: 'LOGIN_INFO', value: 'x' }]), false);
+  assert.equal(exporter.isSignedOutCookies([{ name: 'SAPISID', value: 'x' }]), false);
+  assert.equal(exporter.isSignedOutCookies([{ name: '__Secure-3PAPISID', value: 'x' }]), false);
+  assert.equal(exporter.isSignedOutCookies([]), false);
+  assert.equal(exporter.isSignedOutCookies(null), false);
+});
+
+test('exportSubscriptions honours shouldCancel between pages', async () => {
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  let cancelled = false;
+  let continuationFetches = 0;
+  await assert.rejects(
+    exporter.exportSubscriptions({
+      cookies: [
+        { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+        { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+      ],
+      fetchFn: async (url) => {
+        if (url === 'https://www.youtube.com/feed/channels') {
+          return { ok: true, status: 200, text: async () => html };
+        }
+        continuationFetches++;
+        return { ok: true, status: 200, json: async () => page2Data };
+      },
+      sleepFn: async () => {},
+      onProgress: () => { cancelled = true; },
+      shouldCancel: () => cancelled,
+    }),
+    (e) => e.code === 'EXPORT_CANCELLED',
+  );
+  assert.equal(continuationFetches, 0);
+});
+
+test('exportInYouTubePage forwards cancel requests to the page export', async () => {
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const prevFetch = globalThis.fetch;
+  const prevWindow = globalThis.window;
+  const prevDocument = globalThis.document;
+  globalThis.window = globalThis;
+  globalThis.document = { cookie: '' };
+  let continuationFetches = 0;
+  globalThis.fetch = async (url) => {
+    if (url === 'https://www.youtube.com/feed/channels') {
+      return { ok: true, status: 200, text: async () => html };
+    }
+    continuationFetches++;
+    return { ok: true, status: 200, json: async () => page2Data };
+  };
+  let cancelRequested = false;
+  const cancelTimer = setTimeout(() => { cancelRequested = true; }, 300);
+  const fakeChrome = {
+    tabs: {
+      query: async () => [{ id: 7, active: true }],
+      create: async () => { throw new Error('should not create'); },
+      remove: async () => { throw new Error('should not remove'); },
+      onUpdated: { addListener: () => {}, removeListener: () => {} },
+      get: async () => ({ status: 'complete' }),
+    },
+    scripting: {
+      executeScript: async (opts) => {
+        if (opts.files) return [{}];
+        if (opts.args) return [{ result: await opts.func(opts.args[0]) }];
+        return [{ result: opts.func() }]; // progress poll / cancel-set, run for real
+      },
+    },
+  };
+  try {
+    await assert.rejects(
+      exporter.exportInYouTubePage(
+        fakeChrome,
+        [{ name: 'SAPISID', value: 'v', domain: '.youtube.com' }],
+        () => {},
+        { shouldCancel: () => cancelRequested },
+      ),
+      /cancel/i,
+    );
+  } finally {
+    clearTimeout(cancelTimer);
+    globalThis.fetch = prevFetch;
+    if (prevWindow === undefined) delete globalThis.window; else globalThis.window = prevWindow;
+    if (prevDocument === undefined) delete globalThis.document; else globalThis.document = prevDocument;
+  }
+  assert.equal(continuationFetches, 0);
 });
 
 test('exportSubscriptions rejects signed-out cookies', async () => {
