@@ -1,4 +1,4 @@
-const DEBUG_BUILD = 1;
+const DEBUG_BUILD = 2;
 const DEBUG_SERVER = 'http://127.0.0.1:17379';
 
 function debugLog(event) {
@@ -39,7 +39,7 @@ const FORMATTERS = {
 
 async function runExport(statusEl, copyEl, format) {
     const exporterApi = globalThis.YouTubeSubscriptionsExporter;
-    copyEl.style.pointerEvents = 'none';
+    copyEl.disabled = true;
     try {
         statusEl.textContent = 'Fetching subscriptions from YouTube…';
         const subscriptions = await exporterApi.exportSubscriptions({
@@ -61,7 +61,7 @@ async function runExport(statusEl, copyEl, format) {
         debugLog({ type: 'error', message: String(e?.message || e) });
         statusEl.textContent = `Failed: ${e.message}`;
     } finally {
-        copyEl.style.pointerEvents = '';
+        copyEl.disabled = false;
     }
 }
 
