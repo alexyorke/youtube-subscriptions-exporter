@@ -81,6 +81,10 @@ jobs:
           cd build
           zip -r "../youtube-subscriptions-exporter-${RELEASE_TAG}.zip" .
           unzip -l "../youtube-subscriptions-exporter-${RELEASE_TAG}.zip"
+      - name: Verify package contents (manifest, locales, no debug artifacts)
+        env:
+          RELEASE_TAG: ${{ steps.release-tag.outputs.tag }}
+        run: python3 tools/verification/core/check_package.py "youtube-subscriptions-exporter-${RELEASE_TAG}.zip"
       - name: Upload zip artifact
         uses: actions/upload-artifact@v7
         with:
