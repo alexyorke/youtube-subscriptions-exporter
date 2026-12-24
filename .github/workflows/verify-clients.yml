@@ -287,9 +287,10 @@ jobs:
         with:
           name: verification-out-live
           path: verification-out-live
-      - name: Run Invidious import harness (real verify.mjs, live fixtures)
+      - name: Run Invidious import harness (real verify.mjs, live fixtures, DB-seeded channels)
         env:
           FIXTURES_DIR: ${{ github.workspace }}/verification-out-live
+          SEED_CHANNELS: "1"
         run: node tools/verification/clients/invidious/verify.mjs
       - name: Dump Invidious stack logs on failure
         if: failure()
