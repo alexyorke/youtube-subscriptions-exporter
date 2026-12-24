@@ -472,6 +472,11 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   const manifest = JSON.parse(fs.readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
   assert.equal(manifest.manifest_version, 3);
   assert.ok(manifest.permissions.includes('cookies'));
+  assert.match(manifest.name, /Unofficial\)$/);
+  assert.match(manifest.description, /Unofficial\.$/);
+  const popupHtml = fs.readFileSync(path.join(extDir, 'popup.html'), 'utf8');
+  assert.ok(popupHtml.includes('Not affiliated with'));
+  assert.ok(popupHtml.includes('(Unofficial)</h1>'));
   assert.ok(manifest.permissions.includes('declarativeNetRequest'));
   assert.ok(!manifest.permissions.includes('alarms'));
   assert.ok(manifest.permissions.includes('scripting'));

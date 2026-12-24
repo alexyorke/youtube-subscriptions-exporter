@@ -132,13 +132,20 @@
                 line-height: 1.45;
                 overflow-wrap: break-word;
             }
+
+            .disclaimer {
+                margin-top: 10px;
+                font-size: 13px;
+                line-height: 1.4;
+                color: var(--border);
+            }
         </style>
         <title>YouTube Subscriptions Exporter</title>
         <script src="exporter.js"></script>
         <script src="popup.js"></script>
     </head>
     <body>
-        <h1>YouTube Subscriptions Exporter</h1>
+        <h1>YouTube Subscriptions Exporter (Unofficial)</h1>
         <ol class="steps">
             <li>Make sure you're signed in to youtube.com in this browser</li>
             <li>
@@ -158,5 +165,6 @@
             <li>Wait until this popup says they were successfully copied</li>
         </ol>
         <div id="status" role="status" aria-live="polite"></div>
+        <footer class="disclaimer">Unofficial extension. Not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.</footer>
     </body>
 </html>

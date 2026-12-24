@@ -1,7 +1,7 @@
 {
-  "name": "YouTube Subscriptions Exporter",
-  "version": "2.0.9",
-  "description": "Export your YouTube channel subscriptions with links and channel URLs",
+  "name": "YouTube Subscriptions Exporter (Unofficial)",
+  "version": "2.1.0",
+  "description": "Export your YouTube channel subscriptions with links and channel URLs. Unofficial.",
   "manifest_version": 3,
   "permissions": [
     "cookies",
