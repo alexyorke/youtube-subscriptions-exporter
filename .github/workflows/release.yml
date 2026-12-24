@@ -65,6 +65,7 @@ jobs:
         run: |
           python3 tools/verification/core/check_opml.py verification-out
           python3 tools/verification/core/check_batch.py verification-out
+          python3 tools/verification/core/check_rich.py verification-out
       - name: Upload verification fixtures on failure
         if: failure()
         uses: actions/upload-artifact@v7

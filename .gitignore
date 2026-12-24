@@ -13,3 +13,4 @@ build/
 
 # Downstream verification fixture outputs (regenerated)
 verification-out/
+verification-out-live/
