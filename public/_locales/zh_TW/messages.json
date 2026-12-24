@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "匯出不完整：在訂閱來源結束前僅取得 $2 個中的 $1 個訂閱。未複製任何內容——請重試。"
+  },
+  "downloadButton": {
+    "message": "下載訂閱"
+  },
+  "savedOne": {
+    "message": "已將 $1 個訂閱儲存到 $2。"
+  },
+  "savedOther": {
+    "message": "已將 $1 個訂閱儲存到 $2。"
+  },
+  "fmtBatch": {
+    "message": "yt-dlp 批次 (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV 擴充版 (Excel 安全)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (無 Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "詳細 JSON (完整資料)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown 清單"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown 表格"
+  },
+  "fmtBookmarks": {
+    "message": "HTML 書籤"
+  },
+  "chunkWarningOpml": {
+    "message": "注意：Feedly 免費版最多可匯入 $1 個訂閱源，OPML 訂閱源也僅會顯示每個頻道最新的 15 部影片。此次匯出包含 $2 個訂閱。"
+  },
+  "chunkWarningCsv": {
+    "message": "注意：Invidious 一次最多可匯入 $1 行 CSV。此次匯出包含 $2 個訂閱。"
+  },
+  "noShortsHint": {
+    "message": "僅使用 YouTube 未公開的 UULF 播放清單訂閱源來取得長影片。它可能會無預告地失效，且 Invidious 會拒絕 UULF 訂閱源。"
   }
 }

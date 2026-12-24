@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Exporten är ofullständig: $1 av $2 prenumerationer hämtades innan flödet slutade. Inget kopierades — försök igen."
+  },
+  "downloadButton": {
+    "message": "Ladda ned prenumerationer"
+  },
+  "savedOne": {
+    "message": "$1 prenumeration sparad i $2."
+  },
+  "savedOther": {
+    "message": "$1 prenumerationer sparade i $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp-batch (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Utökad CSV (Excel-säker)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (utan Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Fullständig JSON (alla data)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown-lista"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown-tabell"
+  },
+  "fmtBookmarks": {
+    "message": "HTML-bokmärken"
+  },
+  "chunkWarningOpml": {
+    "message": "Obs: Feedlys gratisabonnemang importerar högst $1 flöden, och OPML-flöden visar bara de 15 senaste videorna per kanal. Den här exporten innehåller $2 prenumerationer."
+  },
+  "chunkWarningCsv": {
+    "message": "Obs: Invidious importerar högst $1 CSV-rader åt gången. Den här exporten innehåller $2 prenumerationer."
+  },
+  "noShortsHint": {
+    "message": "Använder YouTubes odokumenterade UULF-spellisteflöden endast för långa videor. Kan sluta fungera utan förvarning, och Invidious avvisar UULF-flöden."
   }
 }

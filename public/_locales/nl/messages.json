@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Export onvolledig: $1 van $2 abonnementen opgehaald voordat de feed eindigde. Er is niets gekopieerd — probeer het opnieuw."
+  },
+  "downloadButton": {
+    "message": "Abonnementen downloaden"
+  },
+  "savedOne": {
+    "message": "$1 abonnement opgeslagen in $2."
+  },
+  "savedOther": {
+    "message": "$1 abonnementen opgeslagen in $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp-batch (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Uitgebreide CSV (Excel-veilig)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (zonder Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Uitgebreide JSON (volledige gegevens)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown-lijst"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown-tabel"
+  },
+  "fmtBookmarks": {
+    "message": "HTML-bladwijzers"
+  },
+  "chunkWarningOpml": {
+    "message": "Let op: het gratis Feedly-abonnement importeert maximaal $1 feeds, en OPML-feeds tonen alleen de 15 nieuwste video's per kanaal. Deze export bevat $2 abonnementen."
+  },
+  "chunkWarningCsv": {
+    "message": "Let op: Invidious importeert maximaal $1 CSV-rijen tegelijk. Deze export bevat $2 abonnementen."
+  },
+  "noShortsHint": {
+    "message": "Gebruikt YouTube's ongedocumenteerde UULF-playlistfeeds alleen voor lange video's. Kan zonder waarschuwing stoppen met werken, en Invidious weigert UULF-feeds."
   }
 }

@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "הייצוא אינו שלם: נאספו $1 מתוך $2 מנויים לפני שהפיד הסתיים. לא הועתק דבר — נסה שוב."
+  },
+  "downloadButton": {
+    "message": "הורד מנויים"
+  },
+  "savedOne": {
+    "message": "$1 מנוי נשמר ב-$2."
+  },
+  "savedOther": {
+    "message": "$1 מנויים נשמרו ב-$2."
+  },
+  "fmtBatch": {
+    "message": "אצוות yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV מורחב (תואם Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (ללא Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON עשיר (כל הנתונים)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "רשימת Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "טבלת Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "סימניות HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "שים לב: התוכנית החינמית של Feedly מייבאת לכל היותר $1 פידים, ופידי OPML מציגים רק את 15 הסרטונים החדשים ביותר לכל ערוץ. בייצוא זה יש $2 מנויים."
+  },
+  "chunkWarningCsv": {
+    "message": "שים לב: Invidious מייבאת לכל היותר $1 שורות CSV בכל פעם. בייצוא זה יש $2 מנויים."
+  },
+  "noShortsHint": {
+    "message": "משתמש בפידי הפלייליסטים UULF הלא מתועדים של YouTube עבור סרטונים ארוכים בלבד. הפידים עלולים להפסיק לעבוד ללא הודעה מוקדמת, ו-Invidious דוחה פידי UULF."
   }
 }

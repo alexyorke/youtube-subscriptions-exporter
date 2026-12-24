@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "내보내기가 불완전합니다. 피드가 끝나기 전에 전체 $2개 중 $1개를 가져왔습니다. 아무것도 복사되지 않았습니다. 다시 시도해 주세요."
+  },
+  "downloadButton": {
+    "message": "구독 다운로드"
+  },
+  "savedOne": {
+    "message": "구독 $1개를 $2에 저장했습니다."
+  },
+  "savedOther": {
+    "message": "구독 $1개를 $2에 저장했습니다."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp 배치 (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV 확장 (Excel 안전)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts 제외)"
+  },
+  "fmtRichJson": {
+    "message": "리치 JSON (전체 데이터)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown 목록"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown 표"
+  },
+  "fmtBookmarks": {
+    "message": "HTML 북마크"
+  },
+  "chunkWarningOpml": {
+    "message": "참고: Feedly 무료 플랜은 최대 $1개의 피드를 가져올 수 있으며, OPML 피드는 채널당 가장 최근 동영상 15개만 표시합니다. 이 내보내기에는 구독이 $2개 있습니다."
+  },
+  "chunkWarningCsv": {
+    "message": "참고: Invidious는 한 번에 CSV 행을 최대 $1개까지 가져옵니다. 이 내보내기에는 구독이 $2개 있습니다."
+  },
+  "noShortsHint": {
+    "message": "긴 동영상 전용으로 YouTube의 문서화되지 않은 UULF 재생목록 피드를 사용합니다. 예고 없이 작동이 중단될 수 있으며, Invidious는 UULF 피드를 거부합니다."
   }
 }

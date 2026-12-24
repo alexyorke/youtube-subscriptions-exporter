@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "การส่งออกไม่สมบูรณ์: ดึงข้อมูลการสมัครสมาชิก $1 จาก $2 รายการก่อนที่ฟีดจะสิ้นสุด ไม่ได้คัดลอกสิ่งใด — โปรดลองอีกครั้ง"
+  },
+  "downloadButton": {
+    "message": "ดาวน์โหลดช่องที่ติดตาม"
+  },
+  "savedOne": {
+    "message": "บันทึกการติดตาม $1 รายการไปยัง $2 แล้ว"
+  },
+  "savedOther": {
+    "message": "บันทึกการติดตาม $1 รายการไปยัง $2 แล้ว"
+  },
+  "fmtBatch": {
+    "message": "Batch ของ yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV แบบขยาย (ปลอดภัยสำหรับ Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (ไม่มี Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON แบบละเอียด (ข้อมูลครบถ้วน)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "รายการ Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "ตาราง Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "บุ๊กมาร์ก HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "หมายเหตุ: แผนฟรีของ Feedly นำเข้าได้สูงสุด $1 ฟีด และฟีด OPML จะแสดงเฉพาะ 15 วิดีโอล่าสุดต่อช่องเท่านั้น การส่งออกนี้มี $2 การติดตาม"
+  },
+  "chunkWarningCsv": {
+    "message": "หมายเหตุ: Invidious นำเข้าแถว CSV ได้สูงสุด $1 แถวในแต่ละครั้ง การส่งออกนี้มี $2 การติดตาม"
+  },
+  "noShortsHint": {
+    "message": "ใช้ฟีดเพลย์ลิสต์ UULF ของ YouTube ที่ไม่มีเอกสารประกอบสำหรับวิดีโอยาวเท่านั้น ฟีดนี้อาจหยุดทำงานโดยไม่มีการแจ้งเตือน และ Invidious จะปฏิเสธฟีด UULF"
   }
 }

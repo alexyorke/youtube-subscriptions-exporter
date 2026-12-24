@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Извоз је непотпун: преузето је $1 од $2 претплата пре него што се фид завршио. Ништа није копирано — покушај поново."
+  },
+  "downloadButton": {
+    "message": "Преузми претплате"
+  },
+  "savedOne": {
+    "message": "$1 претплата је сачувана у $2."
+  },
+  "savedOther": {
+    "message": "$1 претплата је сачувано у $2."
+  },
+  "fmtBatch": {
+    "message": "Пакет yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Проширени CSV (безбедан за Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (без Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Богати JSON (потпуни подаци)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown листа"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown табела"
+  },
+  "fmtBookmarks": {
+    "message": "HTML обележивачи"
+  },
+  "chunkWarningOpml": {
+    "message": "Напомена: бесплатни план Feedly-ја увози највише $1 извора, а OPML извори приказују само 15 најновијих видео-снимака по каналу. Овај извоз садржи $2 претплата."
+  },
+  "chunkWarningCsv": {
+    "message": "Напомена: Invidious одједном увози највише $1 CSV редова. Овај извоз садржи $2 претплата."
+  },
+  "noShortsHint": {
+    "message": "Користи недокументоване UULF фидове плејлиста услуге YouTube само за дугачке снимке. Могу престати да раде без упозорења, а Invidious одбија UULF фидове."
   }
 }

@@ -595,14 +595,53 @@ function csvCell(value: unknown): string {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+/* Spreadsheet formula-injection guard (CWE-1236): a cell beginning with
+ * =, +, -, @, tab or CR can be executed as a formula by Excel/Sheets.
+ * Neutralize with a leading apostrophe, which spreadsheet apps display
+ * invisibly but treat as text. Channel titles are untrusted strings. */
+function guardFormulaCell(value: string): string {
+  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+}
+
 /* Google Takeout subscriptions.csv layout: header row plus
  * `Channel Id,Channel Url,Channel Title` per row (importable by
- * NewPipe/FreeTube and spreadsheets). */
+ * NewPipe/FreeTube and spreadsheets). Importers read the channel ID
+ * positionally from column 0, so the canonical English header is kept in
+ * every locale. Title cells are formula-guarded; IDs/URLs cannot start
+ * with a formula trigger. */
 function formatSubscriptionsCsv(channels: Channel[]): string {
   const rows = sortChannels(channels).map((c) =>
-    [c.id, c.channel_url, channelTitle(c)].map(csvCell).join(','),
+    [c.id, c.channel_url, guardFormulaCell(stripNewlines(channelTitle(c)))].map(csvCell).join(','),
   );
   return ['Channel Id,Channel Url,Channel Title', ...rows].join('\n');
+}
+
+/* Extended analytics CSV for spreadsheets: same leading columns as strict
+ * Takeout CSV plus Handle/Subscribers, prefixed with a UTF-8 BOM so Excel
+ * detects the encoding. Title and handle cells are formula-guarded. */
+function formatSubscriptionsCsvExtended(channels: Channel[]): string {
+  const rows = sortChannels(channels).map((c) =>
+    [
+      c.id,
+      c.channel_url,
+      guardFormulaCell(stripNewlines(channelTitle(c))),
+      guardFormulaCell(c.uploader_id || ''),
+      c.channel_follower_count ?? '',
+    ].map(csvCell).join(','),
+  );
+  return ['\uFEFFChannel Id,Channel Url,Channel Title,Handle,Subscribers', ...rows].join('\n');
+}
+
+function rssUrlForChannelId(channelId: string, noShorts = false): string {
+  // UULF<rest> is YouTube's undocumented long-form-only playlist feed
+  // (the channel_id=UC<rest> rewritten as playlist_id=UULF<rest>).
+  return noShorts
+    ? `${ORIGIN}/feeds/videos.xml?playlist_id=UULF${channelId.slice(2)}`
+    : `${ORIGIN}/feeds/videos.xml?channel_id=${channelId}`;
+}
+
+function stripNewlines(text: string): string {
+  return text.replace(/[\r\n]+/g, ' ');
 }
 
 function xmlEscapeAttr(value: unknown): string {
@@ -610,23 +649,29 @@ function xmlEscapeAttr(value: unknown): string {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
-/* OPML for RSS readers: one rss outline per channel, feed URL derived
- * from the channel ID. */
-function formatSubscriptionsOpml(channels: Channel[]): string {
+/* OPML 2.0 for RSS readers and feed-importing clients: every feed outline
+ * carries text + title + type="rss" + xmlUrl + htmlUrl, wrapped in one
+ * top-level folder (single-level aggregators still import everything).
+ * Titles are newline-stripped before escaping — raw newlines inside
+ * attribute values have caused parser vulnerabilities downstream. With
+ * noShorts, the feed URL uses the undocumented UULF long-form playlist
+ * convention instead of the standard channel_id feed. */
+function formatSubscriptionsOpml(channels: Channel[], options: { noShorts?: boolean } = {}): string {
   const outlines = sortChannels(channels).map((c) => {
-    const title = xmlEscapeAttr(channelTitle(c));
-    const feed = `${ORIGIN}/feeds/videos.xml?channel_id=${xmlEscapeAttr(c.id)}`;
-    return `<outline type="rss" text="${title}" title="${title}" xmlUrl="${feed}" htmlUrl="${xmlEscapeAttr(c.channel_url)}" />`;
+    const title = xmlEscapeAttr(stripNewlines(channelTitle(c)));
+    const feed = rssUrlForChannelId(c.id, options.noShorts === true);
+    return `<outline type="rss" text="${title}" title="${title}" xmlUrl="${xmlEscapeAttr(feed)}" htmlUrl="${xmlEscapeAttr(c.channel_url)}" />`;
   });
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<opml version="1.0">',
+    '<opml version="2.0">',
     '<head><title>YouTube Subscriptions</title></head>',
     '<body>',
-    '<outline text="YouTube" title="YouTube">',
+    '<outline text="YouTube Subscriptions" title="YouTube Subscriptions">',
     ...outlines,
     '</outline>',
     '</body>',
@@ -638,8 +683,8 @@ function formatSubscriptionsOpml(channels: Channel[]): string {
  * this repo's newpipe-export branch already produced. */
 function formatNewPipeJson(channels: Channel[]): string {
   return JSON.stringify({
-    app_version: '0.19.8',
-    app_version_int: 953,
+    app_version: '0.29.3',
+    app_version_int: 1017,
     subscriptions: sortChannels(channels).map((c) => ({
       service_id: 0,
       url: c.channel_url,
@@ -703,6 +748,121 @@ function formatFreeTubeDb(channels: Channel[]): string {
  * a bare array of channel IDs, which Invidious's importer reads directly. */
 function formatInvidiousJson(channels: Channel[]): string {
   return JSON.stringify({ subscriptions: sortChannels(channels).map((c) => c.id) });
+}
+
+/* yt-dlp --batch-file format: one canonical channel URL per line, each
+ * preceded by a `# Title (@handle)` comment so the file doubles as a
+ * human-auditable archive manifest. Lines starting with #, ; or ] are
+ * comments to yt-dlp, so titles are newline-stripped. */
+function formatBatchTxt(channels: Channel[], exportedAt: Date = new Date()): string {
+  const date = exportedAt.toISOString().slice(0, 10);
+  const lines = [`# Exported by YouTube Subscriptions Exporter (${date})`];
+  for (const c of sortChannels(channels)) {
+    const handle = c.uploader_id ? ` (@${c.uploader_id.replace(/^@/, '')})` : '';
+    lines.push(`# ${stripNewlines(channelTitle(c))}${handle}`, c.channel_url);
+  }
+  return lines.join('\n') + '\n';
+}
+
+function richChannelRecord(c: Channel): Record<string, unknown> {
+  return {
+    channelId: c.id,
+    title: channelTitle(c),
+    handle: c.uploader_id,
+    channelUrl: c.channel_url,
+    handleUrl: c.uploader_url,
+    rssUrl: rssUrlForChannelId(c.id),
+    rssNoShortsUrl: rssUrlForChannelId(c.id, true),
+    subscribers: c.channel_follower_count,
+  };
+}
+
+/* Rich structured JSON: lossless snapshot (envelope with export metadata
+ * plus every scraped attribute) for jq/Python/diff workflows. */
+function formatRichJson(channels: Channel[], exportedAt: Date = new Date()): string {
+  const sorted = sortChannels(channels);
+  return JSON.stringify(
+    {
+      exportedAt: exportedAt.toISOString(),
+      source: 'youtube-subscriptions-exporter',
+      count: sorted.length,
+      channels: sorted.map(richChannelRecord),
+    },
+    null,
+    2,
+  );
+}
+
+/* NDJSON twin of the rich JSON records, one object per line for
+ * line-oriented Unix tooling (grep/jq). */
+function formatRichJsonl(channels: Channel[]): string {
+  const lines = sortChannels(channels).map((c) => JSON.stringify(richChannelRecord(c)));
+  return lines.length ? lines.join('\n') + '\n' : '';
+}
+
+function escapeMarkdownLinkText(text: string): string {
+  return stripNewlines(text)
+    .replace(/\\/g, '\\\\')
+    .replace(/\[/g, '\\[')
+    .replace(/\]/g, '\\]')
+    .replace(/</g, '\\<')
+    .replace(/>/g, '\\>');
+}
+
+function escapeMarkdownCell(text: string): string {
+  return escapeMarkdownLinkText(text).replace(/\|/g, '\\|');
+}
+
+/* Markdown bulleted list for notes/PKM vaults and documentation. */
+function formatMarkdownList(channels: Channel[]): string {
+  const lines = sortChannels(channels).map((c) => {
+    const handle = c.uploader_id ? ` — ${c.uploader_id}` : '';
+    return `- [${escapeMarkdownLinkText(channelTitle(c))}](${c.channel_url})${handle}`;
+  });
+  return lines.join('\n') + (lines.length ? '\n' : '');
+}
+
+/* Markdown table variant (Channel / Handle / Subscribers / RSS Feed). */
+function formatMarkdownTable(channels: Channel[]): string {
+  const lines = [
+    '| Channel | Handle | Subscribers | RSS Feed |',
+    '|---|---|---:|---|',
+    ...sortChannels(channels).map(
+      (c) =>
+        `| [${escapeMarkdownCell(channelTitle(c))}](${c.channel_url}) | ${escapeMarkdownCell(c.uploader_id || '')} | ${c.channel_follower_count ?? ''} | ${rssUrlForChannelId(c.id)} |`,
+    ),
+  ];
+  return lines.join('\n') + '\n';
+}
+
+function escapeHtml(text: string): string {
+  return stripNewlines(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* Netscape HTML bookmark file (the format Chrome/Firefox/Safari/Edge
+ * import natively): all channels in one "YouTube Subscriptions" folder. */
+function formatNetscapeBookmarks(channels: Channel[]): string {
+  const items = sortChannels(channels).map(
+    (c) => `    <DT><A HREF="${escapeHtml(c.channel_url)}">${escapeHtml(channelTitle(c))}</A>`,
+  );
+  return [
+    '<!DOCTYPE NETSCAPE-Bookmark-file-1>',
+    '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',
+    '<TITLE>YouTube Subscriptions</TITLE>',
+    '<H1>YouTube Subscriptions</H1>',
+    '<DL><p>',
+    '    <DT><H3>YouTube Subscriptions</H3>',
+    '    <DL><p>',
+    ...items,
+    '    </DL><p>',
+    '</DL><p>',
+    '',
+  ].join('\n');
 }
 
 /* Run the export inside a youtube.com page (MAIN world): same-origin fetches
@@ -852,6 +1012,13 @@ const api = {
   formatTakeoutJson,
   formatFreeTubeDb,
   formatInvidiousJson,
+  formatBatchTxt,
+  formatRichJson,
+  formatRichJsonl,
+  formatMarkdownList,
+  formatMarkdownTable,
+  formatNetscapeBookmarks,
+  formatSubscriptionsCsvExtended,
   extractYtInitialData,
   extractYtcfg,
   collectChannels,
@@ -877,10 +1044,17 @@ export {
   extractYtcfg,
   findContinuationToken,
   findTotalSubscriptions,
+  formatBatchTxt,
   formatFreeTubeDb,
   formatInvidiousJson,
+  formatMarkdownList,
+  formatMarkdownTable,
+  formatNetscapeBookmarks,
   formatNewPipeJson,
+  formatRichJson,
+  formatRichJsonl,
   formatSubscriptionsCsv,
+  formatSubscriptionsCsvExtended,
   formatSubscriptionsOpml,
   formatSubscriptionsText,
   formatSubscriptionsUrls,

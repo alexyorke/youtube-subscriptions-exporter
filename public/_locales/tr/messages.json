@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Dışa aktarma eksik: akış bitmeden önce $2 abonelikten $1 tanesi alındı. Hiçbir şey kopyalanmadı — lütfen tekrar deneyin."
+  },
+  "downloadButton": {
+    "message": "Abonelikleri indir"
+  },
+  "savedOne": {
+    "message": "$1 abonelik $2 dosyasına kaydedildi."
+  },
+  "savedOther": {
+    "message": "$1 abonelik $2 dosyasına kaydedildi."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp toplu (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Genişletilmiş CSV (Excel güvenli)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts olmadan)"
+  },
+  "fmtRichJson": {
+    "message": "Zengin JSON (tam veri)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown listesi"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown tablosu"
+  },
+  "fmtBookmarks": {
+    "message": "HTML yer işaretleri"
+  },
+  "chunkWarningOpml": {
+    "message": "Not: Feedly ücretsiz planı en fazla $1 besleme içe aktarır ve OPML beslemeleri kanal başına yalnızca en yeni 15 videoyu gösterir. Bu dışa aktarma $2 abonelik içerir."
+  },
+  "chunkWarningCsv": {
+    "message": "Not: Invidious aynı anda en fazla $1 CSV satırı içe aktarır. Bu dışa aktarma $2 abonelik içerir."
+  },
+  "noShortsHint": {
+    "message": "Yalnızca uzun biçimli videolar için YouTube belgelenmemiş UULF oynatma listesi beslemelerini kullanır. Bildirim olmadan çalışmayı durdurabilir ve Invidious UULF beslemelerini reddeder."
   }
 }

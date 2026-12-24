@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "निर्यात अपूर्ण आहे: फीड संपण्यापूर्वी $2 पैकी $1 सदस्यता मिळाल्या. काहीही कॉपी झाले नाही — कृपया पुन्हा प्रयत्न करा."
+  },
+  "downloadButton": {
+    "message": "सदस्यता डाउनलोड करा"
+  },
+  "savedOne": {
+    "message": "$1 सदस्यता $2 मध्ये जतन केली."
+  },
+  "savedOther": {
+    "message": "$1 सदस्यता $2 मध्ये जतन केल्या."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp बॅच (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV विस्तारित (Excel-सुरक्षित)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts शिवाय)"
+  },
+  "fmtRichJson": {
+    "message": "समृद्ध JSON (संपूर्ण डेटा)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown यादी"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown तक्ता"
+  },
+  "fmtBookmarks": {
+    "message": "HTML बुकमार्क"
+  },
+  "chunkWarningOpml": {
+    "message": "टीप: Feedly ची विनामूल्य योजना कमाल $1 फीड आयात करते, आणि OPML फीड प्रत्येक चॅनेलचे केवळ 15 नवीनतम व्हिडिओ दाखवतात. या निर्यातीत $2 सदस्यता आहेत."
+  },
+  "chunkWarningCsv": {
+    "message": "टीप: Invidious एकावेळी कमाल $1 CSV ओळी आयात करते. या निर्यातीत $2 सदस्यता आहेत."
+  },
+  "noShortsHint": {
+    "message": "केवळ लांब व्हिडिओंसाठी YouTube च्या दस्तऐवज नसलेल्या UULF प्लेलिस्ट फीडचा वापर करते. ते सूचना न देता काम करणे थांबवू शकते, आणि Invidious UULF फीड नाकारते."
   }
 }

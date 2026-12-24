@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "التصدير غير مكتمل: تم جلب $1 من $2 اشتراك قبل انتهاء الخلاصة. لم يتم نسخ أي شيء — يرجى المحاولة مرة أخرى."
+  },
+  "downloadButton": {
+    "message": "تنزيل الاشتراكات"
+  },
+  "savedOne": {
+    "message": "تم حفظ $1 اشتراك في $2."
+  },
+  "savedOther": {
+    "message": "تم حفظ $1 من الاشتراكات في $2."
+  },
+  "fmtBatch": {
+    "message": "دفعة yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV موسع (آمن في Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (بدون Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON غني (بيانات كاملة)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "قائمة Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "جدول Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "إشارات مرجعية HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "ملاحظة: تستورد الخطة المجانية في Feedly $1 تغذية كحد أقصى، ولا تعرض تغذيات OPML سوى أحدث 15 مقطع فيديو لكل قناة. يحتوي هذا التصدير على $2 من الاشتراكات."
+  },
+  "chunkWarningCsv": {
+    "message": "ملاحظة: يستورد Invidious $1 صف CSV كحد أقصى في المرة الواحدة. يحتوي هذا التصدير على $2 من الاشتراكات."
+  },
+  "noShortsHint": {
+    "message": "يستخدم تغذيات قوائم تشغيل UULF غير الموثقة في YouTube لمقاطع الفيديو الطويلة فقط. قد يتوقف عن العمل دون إشعار، ويرفض Invidious تغذيات UULF."
   }
 }

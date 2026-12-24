@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Eksporten er ufullstendig: hentet $1 av $2 abonnementer før feeden tok slutt. Ingenting ble kopiert — prøv igjen."
+  },
+  "downloadButton": {
+    "message": "Last ned abonnementer"
+  },
+  "savedOne": {
+    "message": "$1 abonnement lagret i $2."
+  },
+  "savedOther": {
+    "message": "$1 abonnementer lagret i $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp-batch (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Utvidet CSV (Excel-sikker)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (uten Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Fullstendig JSON (alle data)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown-liste"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown-tabell"
+  },
+  "fmtBookmarks": {
+    "message": "HTML-bokmerker"
+  },
+  "chunkWarningOpml": {
+    "message": "Merk: Feedlys gratisabonnement importerer maksimalt $1 feeds, og OPML-feeds viser bare de 15 nyeste videoene per kanal. Denne eksporten inneholder $2 abonnementer."
+  },
+  "chunkWarningCsv": {
+    "message": "Merk: Invidious importerer maksimalt $1 CSV-rader om gangen. Denne eksporten inneholder $2 abonnementer."
+  },
+  "noShortsHint": {
+    "message": "Bruker YouTubes udokumenterte UULF-spillelistefeeds kun for lange videoer. Kan slutte å fungere uten varsel, og Invidious avviser UULF-feeds."
   }
 }

@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Експортирането е непълно: изтеглени са $1 от $2 абонамента, преди фийдът да приключи. Нищо не е копирано — моля, опитайте отново."
+  },
+  "downloadButton": {
+    "message": "Изтегляне на абонаменти"
+  },
+  "savedOne": {
+    "message": "$1 абонамент е записан в $2."
+  },
+  "savedOther": {
+    "message": "$1 абонамента са записани в $2."
+  },
+  "fmtBatch": {
+    "message": "Пакет yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Разширен CSV (безопасен за Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (без Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Богат JSON (пълни данни)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Списък Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Таблица Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "HTML отметки"
+  },
+  "chunkWarningOpml": {
+    "message": "Забележка: безплатният план на Feedly импортира най-много $1 емисии, а OPML емисиите показват само 15-те най-нови видеоклипа на канал. Този експорт съдържа $2 абонамента."
+  },
+  "chunkWarningCsv": {
+    "message": "Забележка: Invidious импортира най-много $1 реда наведнъж. Този експорт съдържа $2 абонамента."
+  },
+  "noShortsHint": {
+    "message": "Използва недокументираните плейлист емисии UULF на YouTube само за дълги видеоклипове. Може да спрат да работят без предизвестие, а Invidious отхвърля UULF емисиите."
   }
 }

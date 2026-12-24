@@ -23,6 +23,12 @@ jobs:
         run: npm ci
       - name: Build (typecheck + Vite popup + exporter bundle)
         run: npm run build
+      - name: Generate downstream-verification fixtures from built exporter
+        run: node tools/verification/core/generate-fixtures.mjs
+      - name: Parse fixtures with independent parsers (OPML XML + yt-dlp batch rules)
+        run: |
+          python3 tools/verification/core/check_opml.py verification-out
+          python3 tools/verification/core/check_batch.py verification-out
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:

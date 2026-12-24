@@ -2,10 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import {
   exportInYouTubePage,
   exportSubscriptions,
+  formatBatchTxt,
   formatFreeTubeDb,
   formatInvidiousJson,
+  formatMarkdownList,
+  formatMarkdownTable,
+  formatNetscapeBookmarks,
   formatNewPipeJson,
+  formatRichJson,
+  formatRichJsonl,
   formatSubscriptionsCsv,
+  formatSubscriptionsCsvExtended,
   formatSubscriptionsOpml,
   formatSubscriptionsText,
   formatSubscriptionsUrls,
@@ -21,24 +28,71 @@ import { initI18n, t } from '../i18n';
 const FORMATTERS: Record<string, (channels: Channel[]) => string> = {
   text: formatSubscriptionsText,
   urls: formatSubscriptionsUrls,
+  batch: (chs) => formatBatchTxt(chs),
   csv: formatSubscriptionsCsv,
-  opml: formatSubscriptionsOpml,
+  'csv-extended': formatSubscriptionsCsvExtended,
+  opml: (chs) => formatSubscriptionsOpml(chs),
+  'opml-noshorts': (chs) => formatSubscriptionsOpml(chs, { noShorts: true }),
   newpipe: formatNewPipeJson,
+  richjson: (chs) => formatRichJson(chs),
+  jsonl: formatRichJsonl,
+  'markdown-list': formatMarkdownList,
+  'markdown-table': formatMarkdownTable,
+  bookmarks: formatNetscapeBookmarks,
   takeout: formatTakeoutJson,
   freetube: formatFreeTubeDb,
   invidious: formatInvidiousJson,
 };
 
+/* Formats delivered as a downloaded file (downstream importers dispatch
+ * parsers by filename extension); everything else copies to the clipboard. */
+const DOWNLOAD_FILES: Record<string, { filename: string; mime: string }> = {
+  batch: { filename: 'yt-dlp-batch.txt', mime: 'text/plain;charset=utf-8' },
+  csv: { filename: 'subscriptions.csv', mime: 'text/csv;charset=utf-8' },
+  'csv-extended': { filename: 'subscriptions-extended.csv', mime: 'text/csv;charset=utf-8' },
+  opml: { filename: 'youtube-subscriptions.opml', mime: 'application/xml;charset=utf-8' },
+  'opml-noshorts': { filename: 'youtube-subscriptions-noshorts.opml', mime: 'application/xml;charset=utf-8' },
+  newpipe: { filename: 'newpipe-subscriptions.json', mime: 'application/json' },
+  richjson: { filename: 'youtube-subscriptions.json', mime: 'application/json' },
+  jsonl: { filename: 'youtube-subscriptions.jsonl', mime: 'application/json' },
+  'markdown-list': { filename: 'youtube-subscriptions.md', mime: 'text/markdown;charset=utf-8' },
+  'markdown-table': { filename: 'youtube-subscriptions.md', mime: 'text/markdown;charset=utf-8' },
+  bookmarks: { filename: 'youtube-subscriptions.html', mime: 'text/html;charset=utf-8' },
+  takeout: { filename: 'youtube-takeout-subscriptions.json', mime: 'application/json' },
+  freetube: { filename: 'freetube-subscriptions.db', mime: 'application/json' },
+  invidious: { filename: 'invidious-subscriptions.json', mime: 'application/json' },
+};
+
 const FORMAT_OPTIONS: Array<{ value: string; labelKey: string }> = [
   { value: 'text', labelKey: 'fmtText' },
   { value: 'urls', labelKey: 'fmtUrls' },
+  { value: 'batch', labelKey: 'fmtBatch' },
   { value: 'csv', labelKey: 'fmtCsv' },
+  { value: 'csv-extended', labelKey: 'fmtCsvExtended' },
   { value: 'opml', labelKey: 'fmtOpml' },
+  { value: 'opml-noshorts', labelKey: 'fmtOpmlNoShorts' },
   { value: 'newpipe', labelKey: 'fmtNewPipe' },
+  { value: 'richjson', labelKey: 'fmtRichJson' },
+  { value: 'jsonl', labelKey: 'fmtJsonl' },
+  { value: 'markdown-list', labelKey: 'fmtMarkdownList' },
+  { value: 'markdown-table', labelKey: 'fmtMarkdownTable' },
+  { value: 'bookmarks', labelKey: 'fmtBookmarks' },
   { value: 'takeout', labelKey: 'fmtTakeout' },
   { value: 'freetube', labelKey: 'fmtFreeTube' },
   { value: 'invidious', labelKey: 'fmtInvidious' },
 ];
+
+function downloadTextFile(text: string, filename: string, mime: string): void {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 async function copyToClipboard(text: string): Promise<void> {
   try {
@@ -150,13 +204,29 @@ export default function App() {
       }
       const formatName = FORMATTERS[format] ? format : 'text';
       const text = FORMATTERS[formatName](subscriptions);
-      await copyToClipboard(text);
+      const download = DOWNLOAD_FILES[formatName];
+      if (download) {
+        downloadTextFile(text, download.filename, download.mime);
+      } else {
+        await copyToClipboard(text);
+      }
       setProgress(null);
-      setPlainText(
-        subscriptions.length === 1
-          ? t('copiedOne', [String(subscriptions.length)])
-          : t('copiedOther', [String(subscriptions.length)]),
-      );
+      const count = String(subscriptions.length);
+      let message = download
+        ? subscriptions.length === 1
+          ? t('savedOne', [count, download.filename])
+          : t('savedOther', [count, download.filename])
+        : subscriptions.length === 1
+          ? t('copiedOne', [count])
+          : t('copiedOther', [count]);
+      // Downstream import ceilings worth surfacing instead of silent truncation.
+      if ((formatName === 'opml' || formatName === 'opml-noshorts') && subscriptions.length > 100) {
+        message += ' ' + t('chunkWarningOpml', ['100', count]);
+      }
+      if ((formatName === 'csv' || formatName === 'csv-extended') && subscriptions.length > 1200) {
+        message += ' ' + t('chunkWarningCsv', ['1,200', count]);
+      }
+      setPlainText(message);
     } catch (e) {
       setProgress(null);
       const message = (e as { message?: string })?.message || String(e);
@@ -209,7 +279,7 @@ export default function App() {
         disabled={running ? cancelling : signedOut}
         onClick={handleClick}
       >
-        {running ? t('cancelButton') : t('copyButton')}
+        {running ? t('cancelButton') : DOWNLOAD_FILES[format] ? t('downloadButton') : t('copyButton')}
       </button>
       <div className={progress ? 'status is-progress' : 'status'} role="status" aria-live="polite">
         {progress && (
@@ -239,6 +309,8 @@ export default function App() {
             </div>
           ) : plainText ? (
             <div>{plainText}</div>
+          ) : format === 'opml-noshorts' && !running ? (
+            <div className="consequence">{t('noShortsHint')}</div>
           ) : null)}
       </div>
       <footer className="disclaimer">{t('disclaimer')}</footer>

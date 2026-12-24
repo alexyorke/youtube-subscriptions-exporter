@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "এক্সপোর্ট অসম্পূর্ণ: ফিড শেষ হওয়ার আগে $2টির মধ্যে $1টি সাবস্ক্রিপশন পাওয়া গেছে। কিছুই কপি হয়নি — আবার চেষ্টা করুন।"
+  },
+  "downloadButton": {
+    "message": "সাবস্ক্রিপশন ডাউনলোড করুন"
+  },
+  "savedOne": {
+    "message": "$1টি সাবস্ক্রিপশন $2-তে সংরক্ষণ করা হয়েছে।"
+  },
+  "savedOther": {
+    "message": "$1টি সাবস্ক্রিপশন $2-তে সংরক্ষণ করা হয়েছে।"
+  },
+  "fmtBatch": {
+    "message": "yt-dlp ব্যাচ (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV সম্প্রসারিত (Excel-নিরাপদ)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts ছাড়া)"
+  },
+  "fmtRichJson": {
+    "message": "সমৃদ্ধ JSON (সম্পূর্ণ ডেটা)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown তালিকা"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown টেবিল"
+  },
+  "fmtBookmarks": {
+    "message": "HTML বুকমার্ক"
+  },
+  "chunkWarningOpml": {
+    "message": "দ্রষ্টব্য: Feedly-এর ফ্রি প্ল্যান সর্বোচ্চ $1টি ফিড ইমপোর্ট করে, এবং OPML ফিড প্রতি চ্যানেলে শুধু নতুনতম 15টি ভিডিও দেখায়। এই এক্সপোর্টে $2টি সাবস্ক্রিপশন রয়েছে।"
+  },
+  "chunkWarningCsv": {
+    "message": "দ্রষ্টব্য: Invidious একবারে সর্বোচ্চ $1টি CSV সারি ইমপোর্ট করে। এই এক্সপোর্টে $2টি সাবস্ক্রিপশন রয়েছে।"
+  },
+  "noShortsHint": {
+    "message": "শুধু লম্বা ভিডিওর জন্য YouTube-এর অনথিভুক্ত UULF প্লেলিস্ট ফিড ব্যবহার করে। এটি কোনো পূর্ব সতর্কতা ছাড়াই কাজ করা বন্ধ করতে পারে, এবং Invidious UULF ফিড প্রত্যাখ্যান করে।"
   }
 }

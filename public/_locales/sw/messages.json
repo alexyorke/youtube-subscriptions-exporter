@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Uhamishaji haukukamilika: usajili $1 kati ya $2 ulipatikana kabla mkondo kuisha. Hakuna kilichonalikwa — tafadhali jaribu tena."
+  },
+  "downloadButton": {
+    "message": "Pakua usajili"
+  },
+  "savedOne": {
+    "message": "Umehifadhi usajili $1 katika $2."
+  },
+  "savedOther": {
+    "message": "Umehifadhi usajili $1 katika $2."
+  },
+  "fmtBatch": {
+    "message": "Batch ya yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV iliyopanuliwa (salama kwa Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (bila Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON iliyoboreshwa (data kamili)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Orodha ya Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Jedwali la Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Alama za HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Kumbuka: Mpango wa bure wa Feedly huingiza hadi $1 feed, na feed za OPML huonyesha video 15 mpya zaidi pekee kwa kila chaneli. Uhamisho huu una usajili $2."
+  },
+  "chunkWarningCsv": {
+    "message": "Kumbuka: Invidious huingiza hadi $1 safu za CSV kwa wakati mmoja. Uhamisho huu una usajili $2."
+  },
+  "noShortsHint": {
+    "message": "Hutumia feed za orodha ya kucheza za UULF zisizoandikwa za YouTube kwa video ndefu pekee. Inaweza kuacha kufanya kazi bila ilani, na Invidious hukataa feed za UULF."
   }
 }

@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Export unvollständig: $1 von $2 Abonnements abgerufen, bevor der Feed endete. Nichts wurde kopiert — bitte erneut versuchen."
+  },
+  "downloadButton": {
+    "message": "Abonnements herunterladen"
+  },
+  "savedOne": {
+    "message": "$1 Abo in $2 gespeichert."
+  },
+  "savedOther": {
+    "message": "$1 Abonnements in $2 gespeichert."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp-Batch (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV erweitert (Excel-sicher)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (ohne Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Reichhaltiges JSON (vollständige Daten)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown-Liste"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown-Tabelle"
+  },
+  "fmtBookmarks": {
+    "message": "HTML-Lesezeichen"
+  },
+  "chunkWarningOpml": {
+    "message": "Hinweis: Feedlys kostenloser Tarif importiert höchstens $1 Feeds, und OPML-Feeds zeigen nur die 15 neuesten Videos pro Kanal. Dieser Export enthält $2 Abonnements."
+  },
+  "chunkWarningCsv": {
+    "message": "Hinweis: Invidious importiert höchstens $1 CSV-Zeilen auf einmal. Dieser Export enthält $2 Abonnements."
+  },
+  "noShortsHint": {
+    "message": "Verwendet YouTubes undokumentierte UULF-Playlist-Feeds nur für lange Videos. Kann ohne Vorwarnung aufhören zu funktionieren, und Invidious lehnt UULF-Feeds ab."
   }
 }

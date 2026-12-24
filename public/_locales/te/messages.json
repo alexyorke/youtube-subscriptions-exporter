@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "ఎగుమతి అసంపూర్ణం: ఫీడ్ ముగిసే ముందు $2 లో $1 సబ్‌స్క్రిప్షన్‌లు పొందబడ్డాయి. ఏదీ కాపీ చేయబడలేదు — దయచేసి మళ్లీ ప్రయత్నించండి."
+  },
+  "downloadButton": {
+    "message": "సబ్‌స్క్రిప్షన్‌లను డౌన్‌లోడ్ చేయండి"
+  },
+  "savedOne": {
+    "message": "$1 సబ్‌స్క్రిప్షన్ $2 లో సేవ్ చేయబడింది."
+  },
+  "savedOther": {
+    "message": "$1 సబ్‌స్క్రిప్షన్‌లు $2 లో సేవ్ చేయబడ్డాయి."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp బ్యాచ్ (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV విస్తరించినది (Excel-సురక్షితం)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts లేకుండా)"
+  },
+  "fmtRichJson": {
+    "message": "సంపన్నమైన JSON (పూర్తి డేటా)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown జాబితా"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown పట్టిక"
+  },
+  "fmtBookmarks": {
+    "message": "HTML బుక్‌మార్క్‌లు"
+  },
+  "chunkWarningOpml": {
+    "message": "గమనిక: Feedly యొక్క ఉచిత ప్లాన్ గరిష్ఠంగా $1 ఫీడ్‌లను దిగుమతి చేస్తుంది, మరియు OPML ఫీడ్‌లు ప్రతి ఛానెల్‌కు అత్యంత కొత్త 15 వీడియోలను మాత్రమే చూపిస్తాయి. ఈ ఎగుమతిలో $2 సబ్‌స్క్రిప్షన్‌లు ఉన్నాయి."
+  },
+  "chunkWarningCsv": {
+    "message": "గమనిక: Invidious ఒకేసారి గరిష్ఠంగా $1 CSV వరుసలను దిగుమతి చేస్తుంది. ఈ ఎగుమతిలో $2 సబ్‌స్క్రిప్షన్‌లు ఉన్నాయి."
+  },
+  "noShortsHint": {
+    "message": "దీర్ఘ వీడియోల కోసం మాత్రమే YouTube యొక్క నమోదు చేయని UULF ప్లేలిస్ట్ ఫీడ్‌లను ఉపయోగిస్తుంది. ఇది నోటీసు లేకుండా పని చేయడం ఆపవచ్చు, మరియు Invidious UULF ఫీడ్‌లను తిరస్కరిస్తుంది."
   }
 }

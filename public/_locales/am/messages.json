@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "ወደ ውጪ መላኩ ያልተሟላ ነው፡ ከ $2 ደንበኝነቶች ውስጥ $1 እስኪገኝ ድረስ መግቢያው አልቋል። ምንም አልተቀደመም — እባክዎ እንደገና ይሞክሩ።"
+  },
+  "downloadButton": {
+    "message": "ምዝገባዎችን ያውርዱ"
+  },
+  "savedOne": {
+    "message": "$1 ምዝገባ ተቀምጧል ወደ $2."
+  },
+  "savedOther": {
+    "message": "$1 ምዝገባዎች ተቀምጠዋል ወደ $2."
+  },
+  "fmtBatch": {
+    "message": "የ yt-dlp ባች (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "የተስፋፋ CSV (ለ Excel አስተማማኝ)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (ያለ Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "ዝርዝር JSON (ሙሉ መረጃ)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "የ Markdown ዝርዝር"
+  },
+  "fmtMarkdownTable": {
+    "message": "የ Markdown ሠንጠረዥ"
+  },
+  "fmtBookmarks": {
+    "message": "የ HTML ምልክቶች"
+  },
+  "chunkWarningOpml": {
+    "message": "ማስታወሻ፡ የ Feedly ነፃ ዕቅድ እስከ $1 feed ብቻ ያስገባል፣ የ OPML feedዎች ደግሞ በአንድ ቻናል ላይ አዳዲስ 15 ቪዲዮዎችን ብቻ ያሳያሉ። ይህ ኤክስፖርት $2 ምዝገባዎች አሉት።"
+  },
+  "chunkWarningCsv": {
+    "message": "ማስታወሻ፡ Invidious በአንድ ጊዜ እስከ $1 የ CSV ረድፎችን ብቻ ያስገባል። ይህ ኤክስፖርት $2 ምዝገባዎች አሉት።"
+  },
+  "noShortsHint": {
+    "message": "ይፋዊ ያልሆነ የ YouTube የ UULF የፕሌይሊስት feedዎችን ለረጅም ቪዲዮዎች ብቻ ይጠቀማል። ያለማስጠንቅቂያ መሥራቱ ሊቆም ይችላል፣ Invidious ደግሞ የ UULF feedዎችን ውድቅ ያደርጋል።"
   }
 }

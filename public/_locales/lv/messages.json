@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Eksports ir nepilnīgs: pirms plūsmas beigām tika izgūti $1 no $2 abonementiem. Nekas netika nokopēts — mēģiniet vēlreiz."
+  },
+  "downloadButton": {
+    "message": "Lejupielādēt abonementus"
+  },
+  "savedOne": {
+    "message": "$1 abonements saglabāts failā $2."
+  },
+  "savedOther": {
+    "message": "$1 abonamenti saglabāti failā $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp sērija (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Paplašināts CSV (drošs Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (bez Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Bagātīgs JSON (visi dati)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown saraksts"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown tabula"
+  },
+  "fmtBookmarks": {
+    "message": "HTML grāmatzīmes"
+  },
+  "chunkWarningOpml": {
+    "message": "Piezīme: Feedly bezmaksas plāns importē ne vairāk kā $1 plūsmas, un OPML plūsmas rāda tikai 15 jaunākos videoklipus katram kanālam. Šajā eksportā ir $2 abonementi."
+  },
+  "chunkWarningCsv": {
+    "message": "Piezīme: Invidious vienā reizē importē ne vairāk kā $1 CSV rindas. Šajā eksportā ir $2 abonementi."
+  },
+  "noShortsHint": {
+    "message": "Tiek izmantotas YouTube nedokumentētās UULF atskaņošanas sarakstu plūsmas tikai garformāta videoklipiem. Tās var pārtraukt darboties bez brīdinājuma, un Invidious noraida UULF plūsmas."
   }
 }

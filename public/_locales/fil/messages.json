@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Hindi kumpleto ang pag-export: $1 sa $2 subscription ang nakuha bago natapos ang feed. Walang kinopya — pakisubukang muli."
+  },
+  "downloadButton": {
+    "message": "I-download ang mga subscription"
+  },
+  "savedOne": {
+    "message": "Na-save ang $1 subscription sa $2."
+  },
+  "savedOther": {
+    "message": "Na-save ang $1 mga subscription sa $2."
+  },
+  "fmtBatch": {
+    "message": "Batch ng yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Pinalawak na CSV (ligtas sa Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (walang Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "Rich JSON (buong data)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Listahan ng Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Talahanayan ng Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Mga bookmark ng HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Tandaan: Ang libreng plano ng Feedly ay nag-i-import ng hanggang $1 na feed, at ipinapakita lang ng mga OPML feed ang 15 pinakabagong video bawat channel. Ang export na ito ay may $2 na subscription."
+  },
+  "chunkWarningCsv": {
+    "message": "Tandaan: Ang Invidious ay nag-i-import ng hanggang $1 na hilera ng CSV sa bawat pagkakataon. Ang export na ito ay may $2 na subscription."
+  },
+  "noShortsHint": {
+    "message": "Gumagamit ng hindi dokumentadong UULF playlist feed ng YouTube para lang sa mahahabang video. Maaari itong tumigil sa paggana nang walang abiso, at tinatanggihan ng Invidious ang mga UULF feed."
   }
 }

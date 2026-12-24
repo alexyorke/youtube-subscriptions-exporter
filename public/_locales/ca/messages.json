@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Exportació incompleta: s’han obtingut $1 de $2 subscripcions abans que acabés el feed. No s’ha copiat res — torna-ho a provar."
+  },
+  "downloadButton": {
+    "message": "Baixa les subscripcions"
+  },
+  "savedOne": {
+    "message": "S’ha desat $1 subscripció a $2."
+  },
+  "savedOther": {
+    "message": "S’han desat $1 subscripcions a $2."
+  },
+  "fmtBatch": {
+    "message": "Lot de yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV estès (compatible amb Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (sense Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON complet (dades completes)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Llista Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Taula Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Adreces d’interès HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Nota: el pla gratuït de Feedly importa com a màxim $1 fonts, i les fonts OPML només mostren els 15 vídeos més recents per canal. Aquesta exportació té $2 subscripcions."
+  },
+  "chunkWarningCsv": {
+    "message": "Nota: Invidious importa com a molt $1 files CSV alhora. Aquesta exportació té $2 subscripcions."
+  },
+  "noShortsHint": {
+    "message": "Fa servir els feeds de llista de reproducció UULF no documentats de YouTube només per a vídeos llargs. Poden deixar de funcionar sense avís, i Invidious rebutja els feeds UULF."
   }
 }

@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Az exportálás hiányos: a hírfolyam vége előtt $1 / $2 előfizetés lett lekérve. Semmi sem másolódott — próbáld újra."
+  },
+  "downloadButton": {
+    "message": "Előfizetések letöltése"
+  },
+  "savedOne": {
+    "message": "$1 előfizetés mentve ide: $2."
+  },
+  "savedOther": {
+    "message": "$1 előfizetés mentve ide: $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp köteg (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Kiterjesztett CSV (Excel-biztos)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts nélkül)"
+  },
+  "fmtRichJson": {
+    "message": "Részletes JSON (teljes adatok)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown-lista"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown-táblázat"
+  },
+  "fmtBookmarks": {
+    "message": "HTML-könyvjelzők"
+  },
+  "chunkWarningOpml": {
+    "message": "Megjegyzés: a Feedly ingyenes csomagja legfeljebb $1 feedet importál, az OPML-feedek pedig csak a 15 legújabb videót mutatják csatornánként. Ez az export $2 előfizetést tartalmaz."
+  },
+  "chunkWarningCsv": {
+    "message": "Megjegyzés: az Invidious egyszerre legfeljebb $1 CSV-sort importál. Ez az export $2 előfizetést tartalmaz."
+  },
+  "noShortsHint": {
+    "message": "A YouTube nem dokumentált UULF-lejátszási-lista feedjeit használja csak hosszú videókhoz. Figyelmeztetés nélkül leállhat, az Invidious pedig elutasítja a UULF-feedeket."
   }
 }

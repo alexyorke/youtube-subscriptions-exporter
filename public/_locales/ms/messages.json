@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Eksport tidak lengkap: $1 daripada $2 langganan diambil sebelum suapan berakhir. Tiada apa-apa disalin — sila cuba lagi."
+  },
+  "downloadButton": {
+    "message": "Muat turun langganan"
+  },
+  "savedOne": {
+    "message": "Berjaya menyimpan $1 langganan ke $2."
+  },
+  "savedOther": {
+    "message": "Berjaya menyimpan $1 langganan ke $2."
+  },
+  "fmtBatch": {
+    "message": "Batch yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV diperluas (selamat untuk Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (tanpa Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON kaya (data penuh)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Senarai Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Jadual Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Penanda halaman HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Nota: Pelan percuma Feedly mengimport maksimum $1 feed, dan feed OPML hanya memaparkan 15 video terbaharu bagi setiap saluran. Eksport ini mempunyai $2 langganan."
+  },
+  "chunkWarningCsv": {
+    "message": "Nota: Invidious mengimport maksimum $1 baris CSV pada satu-satu masa. Eksport ini mempunyai $2 langganan."
+  },
+  "noShortsHint": {
+    "message": "Menggunakan suapan senarai main UULF YouTube yang tidak didokumenkan hanya untuk video panjang. Ia boleh berhenti berfungsi tanpa notis, dan Invidious menolak suapan UULF."
   }
 }

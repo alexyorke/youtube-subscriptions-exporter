@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Export incomplet : $1 abonnement(s) récupéré(s) sur $2 avant la fin du flux. Rien n’a été copié — veuillez réessayer."
+  },
+  "downloadButton": {
+    "message": "Télécharger les abonnements"
+  },
+  "savedOne": {
+    "message": "$1 abonnement enregistré dans $2."
+  },
+  "savedOther": {
+    "message": "$1 abonnements enregistrés dans $2."
+  },
+  "fmtBatch": {
+    "message": "Lot yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV étendu (compatible Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (sans Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON riche (données complètes)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Liste Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Tableau Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Signets HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Remarque : le plan gratuit de Feedly importe au maximum $1 flux, et les flux OPML n’affichent que les 15 vidéos les plus récentes par chaîne. Cet export contient $2 abonnements."
+  },
+  "chunkWarningCsv": {
+    "message": "Remarque : Invidious importe au maximum $1 lignes CSV à la fois. Cet export contient $2 abonnements."
+  },
+  "noShortsHint": {
+    "message": "Utilise les flux de playlist UULF non documentés de YouTube pour les vidéos longues uniquement. Peut cesser de fonctionner sans préavis, et Invidious refuse les flux UULF."
   }
 }

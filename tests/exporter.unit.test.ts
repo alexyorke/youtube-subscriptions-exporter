@@ -314,8 +314,8 @@ test('export formats: urls, csv, opml, newpipe, takeout', () => {
   assert.ok(opml.trimEnd().endsWith('</opml>'));
 
   const newPipe = JSON.parse(exporter.formatNewPipeJson(channels));
-  assert.equal(newPipe.app_version, '0.19.8');
-  assert.equal(newPipe.app_version_int, 953);
+  assert.equal(newPipe.app_version, '0.29.3');
+  assert.equal(newPipe.app_version_int, 1017);
   assert.deepEqual(newPipe.subscriptions[0], {
     service_id: 0,
     url: 'https://www.youtube.com/channel/UCaaa',
@@ -350,6 +350,108 @@ test('export formats: urls, csv, opml, newpipe, takeout', () => {
   assert.deepEqual(JSON.parse(exporter.formatInvidiousJson(channels)), {
     subscriptions: ['UCaaa', 'UCccc'],
   });
+});
+
+test('tier1+tier2 serializers: downloads, hygiene and escaping', () => {
+  const uc = (ch: string) => `UC${ch.repeat(22)}`;
+  const mk = (id: string, title: string, extra: any = {}) => ({
+    id,
+    channel: title,
+    title,
+    channel_url: `https://www.youtube.com/channel/${id}`,
+    uploader_id: null,
+    uploader_url: null,
+    channel_follower_count: null,
+    playlist_count: null,
+    description: null,
+    thumbnails: [],
+    channel_is_verified: null,
+    ...extra,
+  });
+  const tricky: any[] = [
+    mk(uc('a'), '=SUM(A1:A2) "Quoted", Inc.', {
+      uploader_id: '@ada',
+      uploader_url: 'https://www.youtube.com/@ada',
+      channel_follower_count: 1234,
+    }),
+    mk(uc('b'), "Line1\nLine2 | pipe [bracket] & <Co> 'apos'"),
+    mk(uc('c'), '@starts-with-at', { uploader_id: '@bob', channel_follower_count: 0 }),
+  ];
+  const fixedDate = new Date('2026-01-15T12:00:00Z');
+
+  // Strict Takeout CSV: canonical header, RFC4180 quoting, formula guard on titles.
+  const csv = exporter.formatSubscriptionsCsv(tricky);
+  const csvLines = csv.split('\n');
+  assert.equal(csvLines[0], 'Channel Id,Channel Url,Channel Title');
+  assert.ok(csvLines.some((l) => l.includes(`"'=SUM(A1:A2) ""Quoted"", Inc."`)), csv);
+  assert.ok(csvLines.some((l) => l.endsWith(`,'@starts-with-at`)), csv);
+
+  // Extended CSV: BOM, extra columns, handle guarded.
+  const ext = exporter.formatSubscriptionsCsvExtended(tricky);
+  assert.ok(ext.startsWith('\uFEFFChannel Id,Channel Url,Channel Title,Handle,Subscribers\n'), ext.slice(0, 60));
+  assert.ok(ext.includes(`'@ada,1234`) || ext.includes(`'@ada",1234`), ext);
+  assert.ok(ext.includes(`'@bob,0`) || ext.includes(`'@bob",0`), ext);
+
+  // OPML 2.0: wrapper, escaping incl. apos, newline-stripped titles, UC feed URLs.
+  const opml = exporter.formatSubscriptionsOpml(tricky);
+  assert.ok(opml.includes('<opml version="2.0">'));
+  assert.ok(opml.includes('<outline text="YouTube Subscriptions" title="YouTube Subscriptions">'));
+  assert.ok(opml.includes('&apos;apos&apos;'), opml);
+  assert.ok(opml.includes(`xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=${uc('a')}"`));
+  assert.ok(!opml.includes('Line1\nLine2'));
+  assert.equal((opml.match(/<outline type="rss"/g) || []).length, 3);
+
+  // OPML no-Shorts: UULF playlist feeds (undocumented convention, slice(2)).
+  const opmlNs = exporter.formatSubscriptionsOpml(tricky, { noShorts: true });
+  assert.ok(opmlNs.includes(`playlist_id=UULF${'a'.repeat(22)}`), opmlNs);
+
+  // yt-dlp batch: dated header comment, per-channel comment + URL, titles sanitized.
+  const batch = exporter.formatBatchTxt(tricky, fixedDate);
+  const batchLines = batch.split('\n');
+  assert.equal(batchLines[0], '# Exported by YouTube Subscriptions Exporter (2026-01-15)');
+  assert.ok(batchLines.includes(`# =SUM(A1:A2) "Quoted", Inc. (@ada)`), batch);
+  const urlLines = batchLines.filter((l) => l.startsWith('https://www.youtube.com/channel/'));
+  assert.equal(urlLines.length, 3);
+  assert.ok(!batchLines.includes('Line2 | pipe [bracket] & <Co> \'apos\''));
+
+  // Rich JSON envelope + records.
+  const rich = JSON.parse(exporter.formatRichJson(tricky, fixedDate));
+  assert.equal(rich.exportedAt, '2026-01-15T12:00:00.000Z');
+  assert.equal(rich.source, 'youtube-subscriptions-exporter');
+  assert.equal(rich.count, 3);
+  const recA = rich.channels.find((r: any) => r.channelId === uc('a'));
+  assert.equal(recA.handle, '@ada');
+  assert.equal(recA.handleUrl, 'https://www.youtube.com/@ada');
+  assert.equal(recA.rssUrl, `https://www.youtube.com/feeds/videos.xml?channel_id=${uc('a')}`);
+  assert.equal(recA.rssNoShortsUrl, `https://www.youtube.com/feeds/videos.xml?playlist_id=UULF${'a'.repeat(22)}`);
+  assert.equal(recA.subscribers, 1234);
+  const recB = rich.channels.find((r: any) => r.channelId === uc('b'));
+  assert.equal(recB.handle, null);
+  assert.equal(recB.subscribers, null);
+
+  // NDJSON: one parseable object per channel.
+  const jsonl = exporter.formatRichJsonl(tricky).trimEnd().split('\n');
+  assert.equal(jsonl.length, 3);
+  for (const line of jsonl) assert.equal(JSON.parse(line).channelId.length, 24);
+
+  // Markdown list: bracket escaping, handle suffix, newline stripped.
+  const mdList = exporter.formatMarkdownList(tricky);
+  assert.ok(mdList.includes(`- [=SUM(A1:A2) "Quoted", Inc.](${`https://www.youtube.com/channel/${uc('a')}`}) — @ada`), mdList);
+  assert.ok(mdList.includes('\\[bracket\\]'), mdList);
+  assert.ok(!mdList.includes('Line1\nLine2'));
+
+  // Markdown table: header/separator, pipe escaping in cells.
+  const mdTable = exporter.formatMarkdownTable(tricky);
+  assert.ok(mdTable.startsWith('| Channel | Handle | Subscribers | RSS Feed |\n|---|---|---:|---|\n'));
+  assert.ok(mdTable.includes('\\|'), mdTable);
+
+  // Netscape bookmarks: doctype, folder, HTML escaping incl. &#39;.
+  const bookmarks = exporter.formatNetscapeBookmarks(tricky);
+  assert.ok(bookmarks.startsWith('<!DOCTYPE NETSCAPE-Bookmark-file-1>'));
+  assert.ok(bookmarks.includes('<H3>YouTube Subscriptions</H3>'));
+  assert.ok(bookmarks.includes('&#39;apos&#39;'), bookmarks);
+  assert.ok(bookmarks.includes('&amp; &lt;Co&gt;'), bookmarks);
+  assert.ok(bookmarks.includes(`HREF="https://www.youtube.com/channel/${uc('b')}"`));
 });
 
 test('exports beyond the previous 20-page cap (2500 subscriptions over 25 pages)', async () => {

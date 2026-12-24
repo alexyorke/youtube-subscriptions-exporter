@@ -10,3 +10,6 @@ youtube-subscriptions-exporter/_metadata/
 # Vite/React build toolchain
 node_modules/
 build/
+
+# Downstream verification fixture outputs (regenerated)
+verification-out/

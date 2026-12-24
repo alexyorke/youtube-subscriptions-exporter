@@ -35,6 +35,22 @@ export const EN_FALLBACK: Record<string, string> = {
   fmtInvidious: 'Invidious JSON',
   incomplete:
     'Export incomplete: fetched $1 of $2 subscriptions before the feed ended. Nothing was copied — please retry.',
+  downloadButton: 'Download subscriptions',
+  savedOne: 'Saved $1 subscription to $2.',
+  savedOther: 'Saved $1 subscriptions to $2.',
+  fmtBatch: 'yt-dlp batch (.txt)',
+  fmtCsvExtended: 'CSV extended (Excel-safe)',
+  fmtOpmlNoShorts: 'OPML (no Shorts)',
+  fmtRichJson: 'Rich JSON (full data)',
+  fmtJsonl: 'NDJSON (.jsonl)',
+  fmtMarkdownList: 'Markdown list',
+  fmtMarkdownTable: 'Markdown table',
+  fmtBookmarks: 'HTML bookmarks',
+  chunkWarningOpml:
+    "Note: Feedly's free plan imports at most $1 feeds, and OPML feeds only show the 15 newest videos per channel. This export has $2 subscriptions.",
+  chunkWarningCsv: 'Note: Invidious imports at most $1 CSV rows at a time. This export has $2 subscriptions.',
+  noShortsHint:
+    "Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds.",
 };
 
 export function t(key: string, subs?: string | string[]): string {

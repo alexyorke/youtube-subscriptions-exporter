@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Eksport on mittetäielik: enne voo lõppemist toodi $1 / $2 tellimust. Midagi ei kopeeritud — proovige uuesti."
+  },
+  "downloadButton": {
+    "message": "Laadi alla tellimused"
+  },
+  "savedOne": {
+    "message": "$1 tellimus on salvestatud faili $2."
+  },
+  "savedOther": {
+    "message": "$1 tellimust on salvestatud faili $2."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp pakett (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "Laiendatud CSV (Excel-turvaline)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (ilma Shortsita)"
+  },
+  "fmtRichJson": {
+    "message": "Rikas JSON (täielikud andmed)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdowni loend"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdowni tabel"
+  },
+  "fmtBookmarks": {
+    "message": "HTML-i järjehoidjad"
+  },
+  "chunkWarningOpml": {
+    "message": "Märkus: Feedly tasuta pakett impordib kõige rohkem $1 voogu ja OPML-vood näitavad kanali kohta ainult 15 uusimat videot. See eksport sisaldab $2 tellimust."
+  },
+  "chunkWarningCsv": {
+    "message": "Märkus: Invidious impordib korraga kõige rohkem $1 CSV-rida. See eksport sisaldab $2 tellimust."
+  },
+  "noShortsHint": {
+    "message": "Kasutab YouTube'i dokumenteerimata UULF esitusloendi vooge ainult pikkade videote jaoks. See võib ilma hoiatuseta töötamise lõpetada ja Invidious lükkab UULF-vood tagasi."
   }
 }

@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Ekspor tidak lengkap: $1 dari $2 langganan diambil sebelum feed berakhir. Tidak ada yang disalin — silakan coba lagi."
+  },
+  "downloadButton": {
+    "message": "Unduh langganan"
+  },
+  "savedOne": {
+    "message": "Berhasil menyimpan $1 langganan ke $2."
+  },
+  "savedOther": {
+    "message": "Berhasil menyimpan $1 langganan ke $2."
+  },
+  "fmtBatch": {
+    "message": "Batch yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV diperluas (aman untuk Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (tanpa Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON kaya (data lengkap)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Daftar Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Tabel Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Markah HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Catatan: Paket gratis Feedly mengimpor maksimal $1 feed, dan feed OPML hanya menampilkan 15 video terbaru per saluran. Ekspor ini berisi $2 langganan."
+  },
+  "chunkWarningCsv": {
+    "message": "Catatan: Invidious mengimpor maksimal $1 baris CSV sekaligus. Ekspor ini berisi $2 langganan."
+  },
+  "noShortsHint": {
+    "message": "Menggunakan feed playlist UULF YouTube yang tidak terdokumentasi hanya untuk video panjang. Feed ini dapat berhenti bekerja tanpa pemberitahuan, dan Invidious menolak feed UULF."
   }
 }

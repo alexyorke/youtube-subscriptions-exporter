@@ -73,24 +73,46 @@ export itself runs in a youtube.com page context.
 
 ## Export formats
 
-The popup dropdown offers:
+The popup dropdown offers (clipboard formats copy in place; file formats
+download with their canonical filename so downstream importers that select
+parsers by extension work without renaming):
 
 - **Text** — `title<TAB>channel URL` per line (the original clipboard format).
 - **URLs only** — one channel URL per line.
+- **yt-dlp batch (.txt)** — `# Title (@handle)` comment above each channel
+  URL, ready for `yt-dlp --batch-file` and TubeArchivist batch subscribe.
 - **CSV (Google Takeout)** — `Channel Id,Channel Url,Channel Title` rows,
   matching Takeout's `subscriptions.csv` (importable by NewPipe/FreeTube
-  as a YouTube subscription list, and by spreadsheets).
-- **OPML (RSS readers)** — one `rss` outline per channel with
+  as a YouTube subscription list, and by spreadsheets). Titles are quoted
+  per RFC 4180 and formula-guarded; headers stay canonical English in every
+  locale (importers read the channel ID positionally).
+- **CSV extended (Excel-safe)** — adds `Handle`/`Subscribers` columns with a
+  UTF-8 BOM so Excel detects the encoding.
+- **OPML (RSS readers)** — OPML 2.0, one `rss` outline per channel with
   `feeds/videos.xml?channel_id=…` feed URLs for import into a feed reader.
-- **NewPipe JSON** — the “previous export” schema
+- **OPML (no Shorts)** — same, but with undocumented UULF long-form-only
+  playlist feeds; can stop working without notice and Invidious rejects
+  UULF feeds (the popup warns about both).
+- **NewPipe JSON** — the current NewPipe export schema
   (`{app_version, app_version_int, subscriptions:[{service_id,url,name}]}`),
-  also accepted by FreeTube/Invidious-style importers.
+  also accepted by FreeTube/Invidious-style importers. (Some older Piped
+  builds reject the top-level version keys — use CSV/OPML there.)
+- **Rich JSON (full data)** — lossless snapshot with `exportedAt`, count and
+  per-channel handle/subscriber/RSS fields for jq/Python/diff workflows.
+- **NDJSON (.jsonl)** — the rich records, one JSON object per line.
+- **Markdown list / Markdown table** — clickable channel lists for notes,
+  PKM vaults and published lists.
+- **HTML bookmarks** — Netscape bookmark file importing natively into
+  Chrome/Firefox/Safari/Edge bookmark managers.
 - **Takeout JSON (API-like)** — YouTube Data API subscription resources
   (`kind: youtube#subscription`, `snippet.resourceId.channelId`, …).
 - **FreeTube (.db)** — FreeTube "All Channels" profile record
   (`{id, name, thumbnail}` per channel) for FreeTube/Piped import.
 - **Invidious JSON** — `{"subscriptions": ["UC…", …]}` channel-ID list
   for Invidious `subscription_manager` import.
+
+The popup warns in place when a downstream ceiling applies (Feedly free
+OPML imports, Invidious CSV row limit) instead of silently truncating.
 
 ## Permissions
 

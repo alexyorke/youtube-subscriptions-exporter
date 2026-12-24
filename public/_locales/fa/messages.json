@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "صدور ناقص است: پیش از پایان خوراک، $1 از $2 اشتراک دریافت شد. چیزی کپی نشد — لطفاً دوباره تلاش کنید."
+  },
+  "downloadButton": {
+    "message": "دانلود اشتراک‌ها"
+  },
+  "savedOne": {
+    "message": "$1 اشتراک در $2 ذخیره شد."
+  },
+  "savedOther": {
+    "message": "$1 اشتراک در $2 ذخیره شد."
+  },
+  "fmtBatch": {
+    "message": "دسته yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV گسترش‌یافته (ایمن برای Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (بدون Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON غنی (داده کامل)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "فهرست Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "جدول Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "نشانک‌های HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "توجه: طرح رایگان Feedly حداکثر $1 خوراک را وارد می‌کند و خوراک‌های OPML برای هر کانال فقط 15 جدیدترین ویدیو را نشان می‌دهند. این خروجی $2 اشتراک دارد."
+  },
+  "chunkWarningCsv": {
+    "message": "توجه: Invidious هر بار حداکثر $1 ردیف CSV را وارد می‌کند. این خروجی $2 اشتراک دارد."
+  },
+  "noShortsHint": {
+    "message": "از خوراک‌های فهرست پخش UULF مستندنشدهٔ YouTube فقط برای ویدیوهای بلند استفاده می‌کند. ممکن است بدون اطلاع از کار بیفتد و Invidious خوراک‌های UULF را رد می‌کند."
   }
 }

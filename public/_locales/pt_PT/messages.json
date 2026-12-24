@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "Exportação incompleta: obtidas $1 de $2 subscricões antes do fim do feed. Nada foi copiado — tente novamente."
+  },
+  "downloadButton": {
+    "message": "Transferir subscricões"
+  },
+  "savedOne": {
+    "message": "$1 subscricão guardada em $2."
+  },
+  "savedOther": {
+    "message": "$1 subscricões guardadas em $2."
+  },
+  "fmtBatch": {
+    "message": "Lote do yt-dlp (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV alargado (compatível com Excel)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (sem Shorts)"
+  },
+  "fmtRichJson": {
+    "message": "JSON completo (dados integrais)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Lista Markdown"
+  },
+  "fmtMarkdownTable": {
+    "message": "Tabela Markdown"
+  },
+  "fmtBookmarks": {
+    "message": "Marcadores HTML"
+  },
+  "chunkWarningOpml": {
+    "message": "Nota: o plano gratuito do Feedly importa no máximo $1 feeds, e os feeds OPML mostram apenas os 15 vídeos mais recentes por canal. Esta exportação tem $2 subscricões."
+  },
+  "chunkWarningCsv": {
+    "message": "Nota: o Invidious importa no máximo $1 linhas CSV de cada vez. Esta exportação tem $2 subscricões."
+  },
+  "noShortsHint": {
+    "message": "Usa os feeds de playlist UULF não documentados do YouTube apenas para vídeos longos. Podem deixar de funcionar sem aviso, e o Invidious rejeita feeds UULF."
   }
 }

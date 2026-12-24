@@ -85,5 +85,47 @@
   },
   "incomplete": {
     "message": "નિકાસ અધૂરી છે: ફીડ પૂરો થાય તે પહેલાં $2 માંથી $1 સબ્સ્ક્રિપ્શન મળ્યા. કંઈ કૉપિ થયું નથી — કૃપા કરી ફરી પ્રયાસ કરો."
+  },
+  "downloadButton": {
+    "message": "સબ્સ્ક્રિપ્શન ડાઉનલોડ કરો"
+  },
+  "savedOne": {
+    "message": "$1 સબ્સ્ક્રિપ્શન $2 માં સાચવાયું."
+  },
+  "savedOther": {
+    "message": "$1 સબ્સ્ક્રિપ્શન $2 માં સાચવાયાં."
+  },
+  "fmtBatch": {
+    "message": "yt-dlp બॅચ (.txt)"
+  },
+  "fmtCsvExtended": {
+    "message": "CSV વિસ્તૃત (Excel-સુરક્ષિત)"
+  },
+  "fmtOpmlNoShorts": {
+    "message": "OPML (Shorts વગર)"
+  },
+  "fmtRichJson": {
+    "message": "સમૃદ્ધ JSON (સંપૂર્ણ ડેટા)"
+  },
+  "fmtJsonl": {
+    "message": "NDJSON (.jsonl)"
+  },
+  "fmtMarkdownList": {
+    "message": "Markdown સૂચિ"
+  },
+  "fmtMarkdownTable": {
+    "message": "Markdown કોષ્ટક"
+  },
+  "fmtBookmarks": {
+    "message": "HTML બુકમાર્ક"
+  },
+  "chunkWarningOpml": {
+    "message": "નોંધ: Feedly ની મફત યોજના વધુમાં વધુ $1 ફીડ આયાત કરે છે, અને OPML ફીડ દરેક ચૅનલના ફક્ત 15 સૌથી નવા વિડિયો બતાવે છે. આ નિકાસમાં $2 સબ્સ્ક્રિપ્શન છે."
+  },
+  "chunkWarningCsv": {
+    "message": "નોંધ: Invidious એકસાથે વધુમાં વધુ $1 CSV પંક્તિઓ આયાત કરે છે. આ નિકાસમાં $2 સબ્સ્ક્રિપ્શન છે."
+  },
+  "noShortsHint": {
+    "message": "ફક્ત લાંબા વિડિયો માટે YouTube ના અદસ્તાવેજીકૃત UULF પ્લેલિસ્ટ ફીડ વાપરે છે. તે સૂચના વિના કામ કરવાનું બંધ કરી શકે છે, અને Invidious UULF ફીડ નકારે છે."
   }
 }
