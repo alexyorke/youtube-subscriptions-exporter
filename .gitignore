@@ -1,0 +1,6 @@
+# Packaged extension artifacts (regenerated locally; the .pem is the
+# CRX signing private key and must never be committed)
+dist/
+*.pem
+*.crx
+*.zip
