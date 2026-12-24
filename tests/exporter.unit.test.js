@@ -473,6 +473,7 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.equal(manifest.manifest_version, 3);
   assert.ok(manifest.permissions.includes('cookies'));
   assert.match(manifest.name, /Unofficial\)$/);
+  assert.ok(!manifest.name.startsWith('YouTube'));
   assert.match(manifest.description, /Unofficial\.$/);
   const popupHtml = fs.readFileSync(path.join(extDir, 'popup.html'), 'utf8');
   assert.ok(popupHtml.includes('Not affiliated with'));
