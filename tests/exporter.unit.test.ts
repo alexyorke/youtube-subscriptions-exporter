@@ -134,6 +134,49 @@ test('parseCount', () => {
   assert.equal(exporter.parseCount('no numbers'), null);
 });
 
+test('parseCount handles localized counts', () => {
+  assert.equal(exporter.parseCount('3,3 Mio. Abonnenten'), 3300000); // de decimal comma + Mio.
+  assert.equal(exporter.parseCount('147.000 Abonnenten'), 147000); // de thousands dot
+  assert.equal(exporter.parseCount('1.2万 subscribers'), 12000); // ja 10^4
+  assert.equal(exporter.parseCount('3億 subscribers'), 300000000); // ja 10^8
+  assert.equal(exporter.parseCount('1,234 subscribers'), 1234);
+  assert.equal(exporter.parseCount('12K videos'), 12000);
+});
+
+test('findTotalSubscriptions and guide counting work on localized payloads', () => {
+  const deData = JSON.parse(JSON.stringify(page1Data));
+  deData.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.expandedText =
+    { simpleText: '454 Abonnements' };
+  assert.equal(exporter.findTotalSubscriptions(deData), 454);
+
+  const jaData = JSON.parse(JSON.stringify(page1Data));
+  jaData.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.expandedText =
+    { simpleText: '454 件の登録者' };
+  assert.equal(exporter.findTotalSubscriptions(jaData), 454);
+
+  // Localized guide header ('Abonnements'): single candidate is accepted.
+  const guideDe = JSON.parse(JSON.stringify(guideData));
+  guideDe.items[0].guideSectionRenderer.items[1]
+    .guideCollapsibleSectionEntryRenderer.headerEntry.guideEntryRenderer.formattedTitle =
+    { runs: [{ text: 'Abonnements' }] };
+  assert.equal(exporter.countGuideSubscriptions(guideDe), 3);
+
+  // Multiple unnamed candidates: ambiguous -> unknown (never invent a total).
+  const guideMulti = JSON.parse(JSON.stringify(guideDe));
+  guideMulti.items[0].guideSectionRenderer.items.push({
+    guideCollapsibleSectionEntryRenderer: {
+      headerEntry: { guideEntryRenderer: { formattedTitle: { runs: [{ text: 'Playlists' }] } } },
+      sectionItems: [{
+        guideEntryRenderer: {
+          formattedTitle: { runs: [{ text: 'Someone' }] },
+          navigationEndpoint: { browseEndpoint: { browseId: 'UCzzzzzzzzzzzzzzzzzzzzzz' } },
+        },
+      }],
+    },
+  });
+  assert.equal(exporter.countGuideSubscriptions(guideMulti), null);
+});
+
 test('extractYtInitialData handles var form with braces inside strings', () => {
   const html = `<script>var ytInitialData = {"note":"} tricky {","x":1};</script>`;
   assert.deepEqual(exporter.extractYtInitialData(html), { note: '} tricky {', x: 1 });
@@ -153,7 +196,7 @@ test('exportSubscriptions pages, dedupes and normalizes channels', async () => {
     `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
   const fetchFn = async (url, opts) => {
     calls.push({ url, opts });
-    if (url === 'https://www.youtube.com/feed/channels') {
+    if (url.startsWith('https://www.youtube.com/feed/channels')) {
       return { ok: true, status: 200, text: async () => html };
     }
     return { ok: true, status: 200, json: async () => page2Data };
@@ -209,7 +252,7 @@ test('retries transient failures with backoff and honours Retry-After', async ()
   let pageAttempts = 0;
   let contAttempts = 0;
   const fetchFn = async (url) => {
-    if (url === 'https://www.youtube.com/feed/channels') {
+    if (url.startsWith('https://www.youtube.com/feed/channels')) {
       pageAttempts++;
       if (pageAttempts < 3) throw new Error('network down');
       return { ok: true, status: 200, text: async () => html };
@@ -259,7 +302,7 @@ test('guide preflight supplies total when page has none', async () => {
     ],
     fetchFn: async (url) => {
       urls.push(url);
-      if (url === 'https://www.youtube.com/feed/channels') {
+      if (url.startsWith('https://www.youtube.com/feed/channels')) {
         return { ok: true, status: 200, text: async () => html };
       }
       if (url.includes('/youtubei/v1/guide')) {
@@ -485,7 +528,7 @@ test('exports beyond the previous 20-page cap (2500 subscriptions over 25 pages)
     ],
     fetchFn: async (url, opts) => {
       fetches++;
-      if (url === 'https://www.youtube.com/feed/channels') {
+      if (url.startsWith('https://www.youtube.com/feed/channels')) {
         return { ok: true, status: 200, text: async () => html };
       }
       if (url.includes('/youtubei/v1/guide')) {
@@ -518,7 +561,7 @@ test('re-reads cookies before each API request (SAPISID rotation)', async () => 
     },
     fetchFn: async (url, opts) => {
       calls.push({ url, opts });
-      if (url === 'https://www.youtube.com/feed/channels') {
+      if (url.startsWith('https://www.youtube.com/feed/channels')) {
         return { ok: true, status: 200, text: async () => html };
       }
       return { ok: true, status: 200, json: async () => page2Data };
@@ -655,7 +698,7 @@ test('exportSubscriptions fails loudly on a partial export (stall guard, known t
         { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
       ],
       fetchFn: async (url) => {
-        if (url === 'https://www.youtube.com/feed/channels') {
+        if (url.startsWith('https://www.youtube.com/feed/channels')) {
           return { ok: true, status: 200, text: async () => html };
         }
         return { ok: true, status: 200, json: async () => dupPage };
@@ -680,7 +723,7 @@ test('exportSubscriptions fails loudly when continuations end before the known t
         { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
       ],
       fetchFn: async (url) => {
-        assert.equal(url, 'https://www.youtube.com/feed/channels');
+        assert.ok(url.startsWith('https://www.youtube.com/feed/channels'));
         return { ok: true, status: 200, text: async () => html };
       },
       sleepFn: async () => {},
@@ -753,7 +796,7 @@ test('unreliable totals below the first page fetched count are ignored', async (
     { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
   ];
   const fetchFor = (html, guide) => async (url) => {
-    if (url === 'https://www.youtube.com/feed/channels') {
+    if (url.startsWith('https://www.youtube.com/feed/channels')) {
       return { ok: true, status: 200, text: async () => html };
     }
     if (url.includes('/youtubei/v1/guide')) {
@@ -838,7 +881,7 @@ test('exportSubscriptions honours shouldCancel between pages', async () => {
         { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
       ],
       fetchFn: async (url) => {
-        if (url === 'https://www.youtube.com/feed/channels') {
+        if (url.startsWith('https://www.youtube.com/feed/channels')) {
           return { ok: true, status: 200, text: async () => html };
         }
         continuationFetches++;
@@ -864,7 +907,7 @@ test('exportInYouTubePage forwards cancel requests to the page export', async ()
   globalThis.document = { cookie: '' };
   let continuationFetches = 0;
   globalThis.fetch = async (url) => {
-    if (url === 'https://www.youtube.com/feed/channels') {
+    if (url.startsWith('https://www.youtube.com/feed/channels')) {
       return { ok: true, status: 200, text: async () => html };
     }
     continuationFetches++;

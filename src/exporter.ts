@@ -105,12 +105,45 @@ function textOf(node: any): string | null {
   return null;
 }
 
+/* Locale-aware count parsing for subscriber/video counts, which YouTube
+ * localizes ("3,3 Mio." in German, "147.000 Abonnenten", 1.2万 in Japanese).
+ * Metadata only — channel IDs/titles are unaffected. */
+function parseLocalizedNumber(numStr: string, hasSuffixMult: boolean): number {
+  let s = numStr.trim();
+  const lastDot = s.lastIndexOf('.');
+  const lastComma = s.lastIndexOf(',');
+  if (lastDot >= 0 && lastComma >= 0) {
+    const dec = Math.max(lastDot, lastComma);
+    s = s.slice(0, dec).replace(/[.,]/g, '') + '.' + s.slice(dec + 1);
+  } else if (lastComma >= 0) {
+    const parts = s.split(',');
+    if (parts.length > 2 || (parts[1].length === 3 && !hasSuffixMult)) s = s.replace(/,/g, '');
+    else s = s.replace(',', '.');
+  } else if (lastDot >= 0) {
+    const parts = s.split('.');
+    if (parts.length > 2 || (parts[1].length === 3 && !hasSuffixMult && parts[0].length <= 3)) {
+      s = s.replace(/\./g, '');
+    }
+  }
+  return parseFloat(s);
+}
+
 function parseCount(text: unknown): number | null {
   if (!text) return null;
-  const m = String(text).replace(/,/g, '').match(/([\d.]+)\s*([KMB])?/i);
+  const m = String(text).replace(/\u00a0/g, ' ').match(/([\d][\d.,]*)\s*(.*)/);
   if (!m) return null;
-  const mult = { k: 1e3, m: 1e6, b: 1e9 }[(m[2] || '').toLowerCase()] || 1;
-  return Math.round(parseFloat(m[1]) * mult);
+  const suffix = (m[2] || '').toLowerCase();
+  let mult = 1;
+  if (/億|亿|억/.test(suffix)) mult = 1e8;
+  else if (/billion|mrd|milliard/.test(suffix)) mult = 1e9;
+  else if (/百万|million|mio|millones|milhões|miljoen|مليون/.test(suffix)) mult = 1e6;
+  else if (/万|만/.test(suffix)) mult = 1e4;
+  else if (/千|천|ألف|thousand|tausend/.test(suffix)) mult = 1e3;
+  else if (/^[k]/.test(suffix)) mult = 1e3;
+  else if (/^[m]/.test(suffix)) mult = 1e6;
+  else if (/^[b]/.test(suffix)) mult = 1e9;
+  const value = parseLocalizedNumber(m[1], mult > 1);
+  return Number.isFinite(value) ? Math.round(value * mult) : null;
 }
 
 function handleFromUrl(url: unknown): string | null {
@@ -354,12 +387,28 @@ async function fetchWithRetries(fetchFn: FetchFn, url: string, options: Record<s
 
 function findTotalSubscriptions(data: any): number | null {
   const tabs = data?.contents?.twoColumnBrowseResultsRenderer?.tabs || [];
+  const selected: any[] = [];
   for (const tab of tabs) {
     const r = tab.tabRenderer || tab.expandableTabRenderer;
-    if (!r || !r.selected) continue;
+    if (r && r.selected) selected.push(r);
+  }
+  // Pass 1: English wording (the feed is also fetched with hl=en).
+  for (const r of selected) {
     for (const key of ['expandedText', 'expandedTitle', 'title']) {
       const m = (textOf(r[key]) || '').match(/([\d][\d,]*)\s*(?:subscriptions|channels)\b/i);
       if (m) return parseInt(m[1].replace(/,/g, ''), 10);
+    }
+  }
+  // Pass 2: locale-agnostic — first localized number on the selected
+  // subscriptions tab (e.g. "454 Abonnements", "454 件の登録者").
+  for (const r of selected) {
+    for (const key of ['expandedText', 'expandedTitle', 'title']) {
+      const text = textOf(r[key]) || '';
+      const m = text.match(/([\d][\d.,]*)/);
+      if (m) {
+        const value = parseLocalizedNumber(m[1], false);
+        if (Number.isFinite(value) && value > 0) return Math.round(value);
+      }
     }
   }
   return null;
@@ -404,7 +453,11 @@ function countGuideSubscriptions(guide: any): number | null {
   });
   const named = candidates.find((c) => c.title === 'subscriptions');
   if (named) return named.count;
-  return candidates.length ? Math.max(...candidates.map((c) => c.count)) : null;
+  // Localized guide headers won't match 'subscriptions'. Accept the count
+  // only when exactly one collapsible holds channel IDs (unambiguous);
+  // with several candidates a max-count guess can invent a bogus total
+  // that later masks a partial export — return unknown instead.
+  return candidates.length === 1 ? candidates[0].count : null;
 }
 
 async function exportSubscriptions({
@@ -438,7 +491,9 @@ async function exportSubscriptions({
   const startTime = Date.now();
   const pageRes = await fetchWithRetries(
     fetchFn,
-    FEED_URL,
+    // hl=en keeps tab/guide chrome in English regardless of account locale,
+    // so total parsing stays deterministic (fallbacks handle the rest).
+    `${FEED_URL}?hl=en`,
     { credentials: 'include', headers: { 'User-Agent': userAgent, 'Accept-Language': 'en-US,en;q=0.9' } },
     { what: `Fetching ${FEED_URL}`, requestDelayMs, maxRetries, sleepFn, shouldCancel },
   );
