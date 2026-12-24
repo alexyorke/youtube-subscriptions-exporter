@@ -22,8 +22,12 @@ async function runExport(statusEl, copyEl) {
         const cookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
         const subscriptions = await globalThis.YouTubeSubscriptionsExporter.exportSubscriptions({
             cookies,
-            onProgress: ({ page, total }) => {
-                statusEl.textContent = `Fetching… page ${page}: ${total} subscriptions`;
+            onProgress: ({ page, fetched, totalSubscriptions, etaMs }) => {
+                statusEl.textContent =
+                    totalSubscriptions != null
+                        ? `Fetching… page ${page}: ${fetched} / ${totalSubscriptions} subscriptions ` +
+                          `(${Math.round((fetched / totalSubscriptions) * 100)}% · ETA ~${Math.ceil(etaMs / 1000)}s)`
+                        : `Fetching… page ${page}: ${fetched} subscriptions`;
             },
         });
         const text = globalThis.YouTubeSubscriptionsExporter.formatSubscriptionsText(subscriptions);

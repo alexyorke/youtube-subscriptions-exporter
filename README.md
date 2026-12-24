@@ -35,6 +35,14 @@ Since v2.0.0 the exporter uses the same approach as yt-dlp's
    the `SAPISID` cookie read via `chrome.cookies`.
 4. De-duplicate by channel ID, sort by title, copy to the clipboard.
 
+Requests are paced 750ms apart (yt-dlp's `--preset sleep` value for
+`--sleep-requests`); transient failures (network errors, 408/429/5xx) are
+retried up to 3 times with exponential backoff, honouring `Retry-After`.
+The popup shows the fetched count per page. YouTube does not expose a
+subscription total on this page (yt-dlp counts entries only after fetching
+them), so a percentage/ETA is shown only if a total is present in the
+selected tab's metadata.
+
 No page navigation or DOM scraping is required any more — the popup can be
 used from any tab.
 

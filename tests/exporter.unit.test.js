@@ -17,6 +17,7 @@ const page1Data = {
       tabs: [{
         tabRenderer: {
           selected: true,
+          expandedText: { simpleText: '3 subscriptions' },
           content: {
             sectionListRenderer: {
               contents: [
@@ -110,9 +111,11 @@ test('exportSubscriptions pages, dedupes and normalizes channels', async () => {
     { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
   ];
   const progress = [];
+  const delays = [];
   const subs = await exporter.exportSubscriptions({
     cookies,
     fetchFn,
+    sleepFn: async (ms) => { delays.push(ms); },
     onProgress: (p) => progress.push(p),
   });
 
@@ -129,7 +132,11 @@ test('exportSubscriptions pages, dedupes and normalizes channels', async () => {
   assert.equal(JSON.parse(calls[1].opts.body).continuation, 'TOKEN1');
   assert.equal(JSON.parse(calls[1].opts.body).context.client.visitorData, 'visitor123');
   assert.match(calls[1].opts.headers.Authorization, /^SAPISIDHASH \d+_[0-9a-f]{40}$/);
-  assert.deepEqual(progress.map((p) => p.total), [2, 3, 3]);
+  assert.deepEqual(progress.map((p) => p.fetched), [2, 3, 3]);
+  assert.deepEqual(progress.map((p) => p.totalSubscriptions), [3, 3, 3]);
+  assert.equal(progress[2].etaMs, 0);
+  assert.equal(exporter.findTotalSubscriptions(page1Data), 3);
+  assert.deepEqual(delays, [750, 750]);
 
   assert.equal(
     exporter.formatSubscriptionsText(subs),
@@ -139,6 +146,44 @@ test('exportSubscriptions pages, dedupes and normalizes channels', async () => {
       'Gamma\thttps://www.youtube.com/channel/UCccc',
     ].join('\n'),
   );
+});
+
+test('retries transient failures with backoff and honours Retry-After', async () => {
+  const html =
+    `<script id="yt-initial-data">${JSON.stringify(page1Data)}</script>` +
+    `<script>ytcfg.set(${JSON.stringify(ytcfg)});</script>`;
+  const delays = [];
+  let pageAttempts = 0;
+  let contAttempts = 0;
+  const fetchFn = async (url) => {
+    if (url === 'https://www.youtube.com/feed/channels') {
+      pageAttempts++;
+      if (pageAttempts < 3) throw new Error('network down');
+      return { ok: true, status: 200, text: async () => html };
+    }
+    contAttempts++;
+    if (contAttempts === 1) {
+      return {
+        ok: false,
+        status: 429,
+        headers: { get: (n) => (n.toLowerCase() === 'retry-after' ? '2' : null) },
+      };
+    }
+    return { ok: true, status: 200, json: async () => page2Data };
+  };
+  const subs = await exporter.exportSubscriptions({
+    cookies: [
+      { name: 'LOGIN_INFO', value: 'login', domain: '.youtube.com' },
+      { name: 'SAPISID', value: 'sapisid-value', domain: '.youtube.com' },
+    ],
+    fetchFn,
+    sleepFn: async (ms) => { delays.push(ms); },
+  });
+  assert.deepEqual(subs.map((s) => s.id), ['UCaaa', 'UCbbb', 'UCccc']);
+  assert.equal(pageAttempts, 3);
+  assert.equal(contAttempts, 3);
+  // page retries: 750, 1500 · pacing before continuation: 750 · 429 Retry-After: 2000 · pacing: 750
+  assert.deepEqual(delays, [750, 1500, 750, 2000, 750]);
 });
 
 test('manifest is MV3 with cookies/host permissions and referenced files exist', () => {

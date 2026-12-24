@@ -68,9 +68,11 @@ test('live feed/channels export matches yt-dlp oracle', { skip, timeout: 180000 
   const subs = await exporter.exportSubscriptions({
     cookies: youtubeCookies,
     fetchFn,
-    onProgress: ({ page, total }) => {
+    onProgress: ({ page, fetched, totalSubscriptions, etaMs }) => {
       const elapsed = ((Date.now() - start) / 1000).toFixed(1);
-      t.diagnostic(`${new Date().toISOString()} | page ${page} | ${total} unique channels | elapsed ${elapsed}s`);
+      const totalDisplay = totalSubscriptions != null ? `${fetched}/${totalSubscriptions}` : `${fetched}`;
+      const etaDisplay = etaMs != null ? ` | ETA ${Math.ceil(etaMs / 1000)}s` : '';
+      t.diagnostic(`${new Date().toISOString()} | page ${page} | ${totalDisplay} unique channels | elapsed ${elapsed}s${etaDisplay}`);
     },
   });
 

@@ -211,7 +211,68 @@ function buildContext(ytcfg, visitorData) {
 
 /* ---------------- main export ---------------- */
 
-async function exportSubscriptions({ cookies = [], fetchFn = fetch, onProgress = () => {}, maxPages = 20 } = {}) {
+const RETRYABLE_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
+const defaultSleepFn = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function parseRetryAfterMs(headers) {
+  try {
+    const value = headers?.get?.('retry-after');
+    if (!value) return null;
+    const seconds = Number(value);
+    if (Number.isFinite(seconds)) return Math.min(Math.max(seconds, 0) * 1000, 30000);
+    const date = Date.parse(value);
+    return Number.isFinite(date) ? Math.min(Math.max(date - Date.now(), 0), 30000) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchWithRetries(fetchFn, url, options, { what, requestDelayMs, maxRetries, sleepFn }) {
+  let lastError = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    if (attempt > 0) {
+      await sleepFn(lastError.retryAfterMs ?? Math.min(requestDelayMs * 2 ** (attempt - 1), 30000));
+    }
+    let res;
+    try {
+      res = await fetchFn(url, options);
+    } catch (e) {
+      lastError = e;
+      if (attempt === maxRetries) throw e;
+      continue;
+    }
+    if (res.ok) return res;
+    const err = new Error(`${what} failed: HTTP ${res.status}`);
+    err.status = res.status;
+    err.retryAfterMs = parseRetryAfterMs(res.headers);
+    if (!RETRYABLE_STATUSES.has(res.status) || attempt === maxRetries) throw err;
+    lastError = err;
+  }
+  throw lastError;
+}
+
+function findTotalSubscriptions(data) {
+  const tabs = data?.contents?.twoColumnBrowseResultsRenderer?.tabs || [];
+  for (const tab of tabs) {
+    const r = tab.tabRenderer || tab.expandableTabRenderer;
+    if (!r || !r.selected) continue;
+    for (const key of ['expandedText', 'expandedTitle', 'title']) {
+      const m = (textOf(r[key]) || '').match(/([\d][\d,]*)\s*(?:subscriptions|channels)\b/i);
+      if (m) return parseInt(m[1].replace(/,/g, ''), 10);
+    }
+  }
+  return null;
+}
+
+async function exportSubscriptions({
+  cookies = [],
+  fetchFn = fetch,
+  onProgress = () => {},
+  maxPages = 20,
+  requestDelayMs = 750,
+  maxRetries = 3,
+  sleepFn = defaultSleepFn,
+} = {}) {
   if (typeof fetchFn !== 'function') throw new Error('exportSubscriptions requires a fetchFn');
   const userAgent =
     (typeof navigator !== 'undefined' && navigator.userAgent) || DEFAULT_USER_AGENT;
@@ -221,11 +282,13 @@ async function exportSubscriptions({ cookies = [], fetchFn = fetch, onProgress =
     throw new Error('Not signed in to YouTube in this browser (no LOGIN_INFO/SAPISID cookie). Sign in at youtube.com and try again.');
   }
 
-  const pageRes = await fetchFn(FEED_URL, {
-    credentials: 'include',
-    headers: { 'User-Agent': userAgent, 'Accept-Language': 'en-US,en;q=0.9' },
-  });
-  if (!pageRes.ok) throw new Error(`Failed to fetch ${FEED_URL}: HTTP ${pageRes.status}`);
+  const startTime = Date.now();
+  const pageRes = await fetchWithRetries(
+    fetchFn,
+    FEED_URL,
+    { credentials: 'include', headers: { 'User-Agent': userAgent, 'Accept-Language': 'en-US,en;q=0.9' } },
+    { what: `Fetching ${FEED_URL}`, requestDelayMs, maxRetries, sleepFn },
+  );
   const html = await pageRes.text();
   const data = extractYtInitialData(html);
   if (!data) throw new Error('Could not find ytInitialData in the YouTube response (incomplete or signed-out page).');
@@ -236,6 +299,7 @@ async function exportSubscriptions({ cookies = [], fetchFn = fetch, onProgress =
   let visitorData =
     ytcfg.VISITOR_DATA || ytcfg.INNERTUBE_CONTEXT?.client?.visitorData || data.responseContext?.visitorData || null;
 
+  const totalSubscriptions = findTotalSubscriptions(data);
   const byId = new Map();
   const addFrom = (payload) => {
     let added = 0;
@@ -245,15 +309,26 @@ async function exportSubscriptions({ cookies = [], fetchFn = fetch, onProgress =
     return added;
   };
 
+  const emitProgress = (pageNum) => {
+    const fetched = byId.size;
+    const elapsedMs = Date.now() - startTime;
+    const etaMs =
+      totalSubscriptions != null && fetched > 0
+        ? Math.round((Math.max(totalSubscriptions - fetched, 0) / fetched) * elapsedMs)
+        : null;
+    onProgress({ page: pageNum, fetched, totalSubscriptions, elapsedMs, etaMs });
+  };
+
   let page = 1;
   addFrom(data);
-  onProgress({ page, total: byId.size });
+  emitProgress(page);
   let token = findContinuationToken(data);
   const seenTokens = new Set();
 
   while (token && page < maxPages) {
     if (seenTokens.has(token)) break;
     seenTokens.add(token);
+    if (requestDelayMs > 0) await sleepFn(requestDelayMs);
     const context = buildContext(ytcfg, visitorData);
     const headers = {
       'Content-Type': 'application/json',
@@ -267,18 +342,17 @@ async function exportSubscriptions({ cookies = [], fetchFn = fetch, onProgress =
     const auth = await buildSidAuthorizationHeader(cookies);
     if (auth) headers.Authorization = auth;
 
-    const res = await fetchFn(`${API_URL}?key=${encodeURIComponent(apiKey)}&prettyPrint=false`, {
-      method: 'POST',
-      credentials: 'include',
-      headers,
-      body: JSON.stringify({ context, continuation: token }),
-    });
-    if (!res.ok) throw new Error(`Continuation request failed on page ${page + 1}: HTTP ${res.status}`);
+    const res = await fetchWithRetries(
+      fetchFn,
+      `${API_URL}?key=${encodeURIComponent(apiKey)}&prettyPrint=false`,
+      { method: 'POST', credentials: 'include', headers, body: JSON.stringify({ context, continuation: token }) },
+      { what: `Continuation request (page ${page + 1})`, requestDelayMs, maxRetries, sleepFn },
+    );
     const payload = await res.json();
     visitorData = payload.responseContext?.visitorData || visitorData;
     page++;
     addFrom(payload);
-    onProgress({ page, total: byId.size });
+    emitProgress(page);
     token = findContinuationToken(payload);
   }
 
@@ -305,6 +379,7 @@ const api = {
   parseCount,
   buildContext,
   buildSidAuthorizationHeader,
+  findTotalSubscriptions,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
