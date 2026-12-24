@@ -40,7 +40,8 @@ services:
         domain: "127.0.0.1"
         external_port: ${INVIDIOUS_PORT:-3000}
     depends_on:
-      - invidious-db
+      invidious-db:
+        condition: service_healthy
 
   invidious-db:
     # Repo dev-compose pins postgres:14 (docker-compose.yml:45). Newer majors

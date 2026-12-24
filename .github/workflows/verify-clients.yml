@@ -159,6 +159,89 @@ jobs:
           done
           echo "::error::yt-dlp live check failed after 2 attempts for real URL $first_url"
           exit 1
+      # UULF probe (same first live channel as above): our noshorts OPML
+      # uses playlist_id=UULF<rest-of-UC-id>, so prove that feed form still
+      # works while the plain channel_id form works. Only a proven-broken
+      # UULF (404, or 200 with zero entries, against a working channel_id
+      # feed) fails; bot-wall/throttle/network flakes on either side are
+      # inconclusive warnings, never failures.
+      - name: UULF probe (channel_id vs playlist_id=UULF live feeds, bot-wall tolerant)
+        run: |
+          set -uo pipefail
+          channel_id=$(python3 -c "import json; c=json.load(open('tools/verification/core/live-channels.json'))[0]; print(c.get('id') or c['channel_url'].rstrip('/').split('/')[-1])")
+          if [ "${#channel_id}" -ne 24 ]; then
+            echo "::warning::UULF probe inconclusive: first live channel id '$channel_id' is not UC+22 chars; skipping"
+            exit 0
+          fi
+          uulf_id="UULF${channel_id#UC}"
+          channel_url="https://www.youtube.com/feeds/videos.xml?channel_id=$channel_id"
+          uulf_url="https://www.youtube.com/feeds/videos.xml?playlist_id=$uulf_id"
+          ua="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          c_body="$RUNNER_TEMP/uulf-channel.xml"
+          u_body="$RUNNER_TEMP/uulf-playlist.xml"
+          fetch() {
+            # $1=url $2=outfile; prints HTTP code (000 on curl failure), retries once on 000
+            local code="" attempt
+            for attempt in 1 2; do
+              code=$(curl -sS -m 30 -A "$ua" -o "$2" -w '%{http_code}' "$1" 2>"$2.err" || true)
+              [ -z "$code" ] && code="000"
+              [ "$code" != "000" ] && break
+              echo "curl attempt $attempt for $1 failed (HTTP 000: timeout/DNS/network); retrying once after 5s" >&2
+              cat "$2.err" >&2 || true
+              sleep 5
+            done
+            printf '%s' "$code"
+          }
+          entry_count() {
+            python3 - "$1" <<'PY' 2>/dev/null || printf '0'
+          import sys
+          import xml.etree.ElementTree as ET
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+              n = sum(1 for el in root.iter() if el.tag.rsplit("}", 1)[-1] == "entry")
+          except Exception:
+              n = 0
+          print(n)
+          PY
+          }
+          shorts_count() {
+            local n
+            n=$(grep -o '/shorts/' "$1" 2>/dev/null | wc -l || true)
+            n=$(printf '%s' "$n" | tr -d '[:space:]')
+            printf '%s' "${n:-0}"
+          }
+          echo "UULF probe channel_id=$channel_id playlist_id=$uulf_id"
+          c_code=$(fetch "$channel_url" "$c_body")
+          u_code=$(fetch "$uulf_url" "$u_body")
+          c_entries=$(entry_count "$c_body")
+          u_entries=$(entry_count "$u_body")
+          case "$c_entries" in ''|*[!0-9]*) c_entries=0 ;; esac
+          case "$u_entries" in ''|*[!0-9]*) u_entries=0 ;; esac
+          echo "channel_id feed: HTTP $c_code entries=$c_entries shorts_occurrences=$(shorts_count "$c_body") url=$channel_url"
+          echo "UULF feed:       HTTP $u_code entries=$u_entries shorts_occurrences=$(shorts_count "$u_body") url=$uulf_url"
+          echo "channel_id body head: $(head -c 200 "$c_body" 2>/dev/null | tr '\n\r' '  ')"
+          echo "UULF body head:       $(head -c 200 "$u_body" 2>/dev/null | tr '\n\r' '  ')"
+          # Proven pass: UULF returns a real Atom feed (expected <= channel_id count).
+          if [ "$u_code" = "200" ] && [ "$u_entries" -gt 0 ]; then
+            if [ "$u_entries" -le "$c_entries" ]; then
+              echo "::notice::UULF probe PASS: UULF HTTP 200 with $u_entries entries (<= channel_id $c_entries entries)"
+            else
+              echo "::notice::UULF probe PASS: UULF HTTP 200 with $u_entries entries (channel_id $c_entries entries; counts differ but UULF demonstrably works)"
+            fi
+            exit 0
+          fi
+          # Both sides bot-walled/throttled: inconclusive, not a format bug.
+          if { [ "$c_code" = "503" ] || [ "$c_code" = "429" ]; } && { [ "$u_code" = "503" ] || [ "$u_code" = "429" ]; }; then
+            echo "::warning::UULF probe inconclusive: both feeds bot-walled/throttled (channel_id HTTP $c_code, UULF HTTP $u_code); passing"
+            exit 0
+          fi
+          # Genuine upstream breakage: channel_id works, UULF is 404 or empty.
+          if [ "$c_code" = "200" ] && [ "$c_entries" -gt 0 ] && { [ "$u_code" = "404" ] || { [ "$u_code" = "200" ] && [ "$u_entries" -eq 0 ]; }; }; then
+            echo "::error::UULF probe FAIL: channel_id feed works (HTTP 200, $c_entries entries) but UULF feed is broken upstream (HTTP $u_code, $u_entries entries)"
+            exit 1
+          fi
+          echo "::warning::UULF probe inconclusive (channel_id HTTP $c_code entries=$c_entries, UULF HTTP $u_code entries=$u_entries); passing — only a proven 404/empty UULF against a working channel_id feed fails"
+          exit 0
 
   # ---------------------------------------------------------------- invidious
   invidious:
@@ -264,7 +347,14 @@ jobs:
             docker compose -f docker-compose.yml logs --tail=200 || true
             exit 1
           fi
-      - name: Run Piped import harness (real verify.mjs; backend has no file import, harness converts fixtures to ID arrays)
+      - name: Download LIVE verification fixtures (real channels: Piped materializes subscriptions by fetching metadata)
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out-live
+          path: verification-out-live
+      - name: Run Piped import harness (real verify.mjs, live fixtures; backend has no file import, harness converts fixtures to ID arrays)
+        env:
+          FIXTURES_DIR: ${{ github.workspace }}/verification-out-live
         run: node tools/verification/clients/piped/verify.mjs
       - name: Dump Piped stack logs on failure
         if: failure()
@@ -404,6 +494,80 @@ jobs:
             status=1
           fi
           exit "$status"
+
+  # ------------------------------------------------------------------ libretube
+  # Real-parser execution harness (modeled on freetube-newpipe): clones
+  # LibreTube at the pinned commit proven locally (2026-12-23;
+  # preview-mockup/libretube-exec/REPORT.md), drops in the proven
+  # ImportHelperFixtureExecTest + generated fixtures + the clone-only
+  # Mockito test dep, and runs upstream's real
+  # ImportHelper.getChannelsFromUri via Gradle unit test. Any drift or
+  # failure fails the job loudly - no placeholder pass. See
+  # tools/verification/clients/libretube/README.md.
+  libretube:
+    name: libretube
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FIXTURES_DIR: ${{ github.workspace }}/verification-out
+      LIBRETUBE_PIN: fdaac35017df039df00f74571d5375d9e0d9c6e8
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Set up Android SDK (platforms;android-36 + build-tools;36.0.0; upstream compileSdk = 36)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0"
+      - name: Accept Android SDK licenses
+        run: |
+          test -n "${ANDROID_HOME:-}" || { echo "::error::ANDROID_HOME unset (setup-android did not export it)"; exit 1; }
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+      - name: Clone LibreTube at pinned commit and inject test, fixtures, Mockito dep
+        run: |
+          set -euo pipefail
+          export LIBRETUBE_DIR="$RUNNER_TEMP/LibreTube"
+          git clone --depth 1 --no-checkout https://github.com/libre-tube/LibreTube.git "$LIBRETUBE_DIR"
+          git -C "$LIBRETUBE_DIR" fetch --depth 1 origin "$LIBRETUBE_PIN"
+          git -C "$LIBRETUBE_DIR" checkout --detach FETCH_HEAD
+          actual="$(git -C "$LIBRETUBE_DIR" rev-parse HEAD)"
+          if [ "$actual" != "$LIBRETUBE_PIN" ]; then
+            echo "::error::LibreTube HEAD is $actual, expected pinned $LIBRETUBE_PIN"
+            exit 1
+          fi
+          mkdir -p "$LIBRETUBE_DIR/app/src/test/resources/fixtures" "$LIBRETUBE_DIR/app/src/test/java/com/github/libretube"
+          cp "$FIXTURES_DIR/subscriptions.csv" "$FIXTURES_DIR/newpipe-subscriptions.json" "$FIXTURES_DIR/freetube-subscriptions.db" "$FIXTURES_DIR/youtube-subscriptions.opml" "$LIBRETUBE_DIR/app/src/test/resources/fixtures/"
+          cp tools/verification/clients/libretube/ImportHelperFixtureExecTest.java.txt "$LIBRETUBE_DIR/app/src/test/java/com/github/libretube/ImportHelperFixtureExecTest.kt"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          path = Path(os.environ["LIBRETUBE_DIR"]) / "app" / "build.gradle.kts"
+          text = path.read_text(encoding="utf-8")
+          anchor = "testImplementation(libs.junit)"
+          if text.count(anchor) != 1:
+              raise SystemExit(f"expected exactly 1 occurrence of {anchor!r} in {path}, found {text.count(anchor)}")
+          replacement = anchor + '\n    testImplementation("org.mockito:mockito-core:5.11.0")'
+          path.write_text(text.replace(anchor, replacement), encoding="utf-8")
+          print(f"Injected mockito-core test dep into {path} (clone-only; upstream has JUnit only)")
+          PY
+      - name: Run LibreTube ImportHelper fixture test (real upstream parser)
+        run: |
+          if [ -z "${ANDROID_HOME:-}" ]; then
+            echo "::error::ANDROID_HOME unset; android-actions/setup-android should export it to this step"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          cd "$RUNNER_TEMP/LibreTube"
+          ./gradlew --no-daemon :app:testDebugUnitTest --tests "*ImportHelperFixtureExecTest*"
 
   # -------------------------------------------------------- firefox-bookmarks
   # Real harness present: tools/verification/clients/firefox/verify.mjs
@@ -611,7 +775,7 @@ jobs:
   # ------------------------------------------------------------------- report
   report:
     name: report
-    needs: [fixtures, opml-yt-dlp, invidious, piped, tubearchivist, freetube-newpipe, firefox-bookmarks, miniflux, yattee]
+    needs: [fixtures, opml-yt-dlp, invidious, piped, tubearchivist, freetube-newpipe, libretube, firefox-bookmarks, miniflux, yattee]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -627,6 +791,7 @@ jobs:
       PIPED_RESULT: ${{ needs.piped.result }}
       TUBARCHIVIST_RESULT: ${{ needs.tubearchivist.result }}
       FREETUBE_NEWPIPE_RESULT: ${{ needs.freetube-newpipe.result }}
+      LIBRETUBE_RESULT: ${{ needs.libretube.result }}
       FIREFOX_BOOKMARKS_RESULT: ${{ needs.firefox-bookmarks.result }}
       MINIFLUX_RESULT: ${{ needs.miniflux.result }}
       YATTEE_RESULT: ${{ needs.yattee.result }}
@@ -661,12 +826,13 @@ jobs:
             echo "| piped | $PIPED_RESULT |"
             echo "| tubearchivist | $TUBARCHIVIST_RESULT |"
             echo "| freetube-newpipe | $FREETUBE_NEWPIPE_RESULT |"
+            echo "| libretube | $LIBRETUBE_RESULT |"
             echo "| firefox-bookmarks | $FIREFOX_BOOKMARKS_RESULT |"
             echo "| miniflux | $MINIFLUX_RESULT |"
             echo "| yattee | $YATTEE_RESULT |"
           } > "$RUNNER_TEMP/issue-body.md"
           not_success=""
-          for pair in "fixtures=$FIXTURES_RESULT" "opml-yt-dlp=$OPML_YTDLP_RESULT" "invidious=$INVIDIOUS_RESULT" "piped=$PIPED_RESULT" "tubearchivist=$TUBARCHIVIST_RESULT" "freetube-newpipe=$FREETUBE_NEWPIPE_RESULT" "firefox-bookmarks=$FIREFOX_BOOKMARKS_RESULT" "miniflux=$MINIFLUX_RESULT" "yattee=$YATTEE_RESULT"; do
+          for pair in "fixtures=$FIXTURES_RESULT" "opml-yt-dlp=$OPML_YTDLP_RESULT" "invidious=$INVIDIOUS_RESULT" "piped=$PIPED_RESULT" "tubearchivist=$TUBARCHIVIST_RESULT" "freetube-newpipe=$FREETUBE_NEWPIPE_RESULT" "libretube=$LIBRETUBE_RESULT" "firefox-bookmarks=$FIREFOX_BOOKMARKS_RESULT" "miniflux=$MINIFLUX_RESULT" "yattee=$YATTEE_RESULT"; do
             result="${pair#*=}"
             if [ "$result" != "success" ]; then
               not_success="$not_success $pair"
