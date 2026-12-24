@@ -191,6 +191,18 @@ function pickCookie(cookies, name) {
   return (matches.find((c) => String(c.domain || '').includes('youtube')) || matches[0])?.value || null;
 }
 
+/* Signed-out iff the browser has youtube.com cookies but none of the
+ * sign-in cookies (mirrors the check exportSubscriptions has always made). */
+function isSignedOutCookies(cookies) {
+  const list = cookies || [];
+  return (
+    list.length > 0 &&
+    !list.some((c) => c.name === 'LOGIN_INFO') &&
+    !pickCookie(list, 'SAPISID') &&
+    !pickCookie(list, '__Secure-3PAPISID')
+  );
+}
+
 async function sha1Hex(text) {
   const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -224,6 +236,17 @@ function buildContext(ytcfg, visitorData) {
 
 /* ---------------- main export ---------------- */
 
+function cancelledError() {
+  const err = new Error('Export cancelled.');
+  err.name = 'ExportCancelledError';
+  err.code = 'EXPORT_CANCELLED';
+  return err;
+}
+
+function throwIfCancelled(shouldCancel) {
+  if (typeof shouldCancel === 'function' && shouldCancel()) throw cancelledError();
+}
+
 const RETRYABLE_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
 const defaultSleepFn = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -240,11 +263,13 @@ function parseRetryAfterMs(headers) {
   }
 }
 
-async function fetchWithRetries(fetchFn, url, options, { what, requestDelayMs, maxRetries, sleepFn }) {
+async function fetchWithRetries(fetchFn, url, options, { what, requestDelayMs, maxRetries, sleepFn, shouldCancel }) {
   let lastError = null;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    throwIfCancelled(shouldCancel);
     if (attempt > 0) {
       await sleepFn(lastError.retryAfterMs ?? Math.min(requestDelayMs * 2 ** (attempt - 1), 30000));
+      throwIfCancelled(shouldCancel);
     }
     let res;
     try {
@@ -328,6 +353,7 @@ async function exportSubscriptions({
   maxRetries = 3,
   sleepFn = defaultSleepFn,
   fetchGuideTotal = true,
+  shouldCancel = () => false,
 } = {}) {
   if (typeof fetchFn !== 'function') throw new Error('exportSubscriptions requires a fetchFn');
   const userAgent =
@@ -340,17 +366,17 @@ async function exportSubscriptions({
   // come back as empty 200 responses.
   const resolveCookies = typeof cookies === 'function' ? cookies : async () => cookies;
   const initialCookies = (await resolveCookies()) || [];
-  const hasLoginInfo = initialCookies.some((c) => c.name === 'LOGIN_INFO');
-  if (initialCookies.length && !hasLoginInfo && !pickCookie(initialCookies, 'SAPISID') && !pickCookie(initialCookies, '__Secure-3PAPISID')) {
+  if (isSignedOutCookies(initialCookies)) {
     throw new Error('Not signed in to YouTube in this browser (no LOGIN_INFO/SAPISID cookie). Sign in at youtube.com and try again.');
   }
+  throwIfCancelled(shouldCancel);
 
   const startTime = Date.now();
   const pageRes = await fetchWithRetries(
     fetchFn,
     FEED_URL,
     { credentials: 'include', headers: { 'User-Agent': userAgent, 'Accept-Language': 'en-US,en;q=0.9' } },
-    { what: `Fetching ${FEED_URL}`, requestDelayMs, maxRetries, sleepFn },
+    { what: `Fetching ${FEED_URL}`, requestDelayMs, maxRetries, sleepFn, shouldCancel },
   );
   const html = await pageRes.text();
   const data = extractYtInitialData(html);
@@ -401,6 +427,7 @@ async function exportSubscriptions({
     if (!fetchGuideTotal || totalSubscriptions != null) return;
     try {
       if (requestDelayMs > 0) await sleepFn(requestDelayMs);
+      throwIfCancelled(shouldCancel);
       const context = buildContext(ytcfg, visitorData);
       const guideRes = await fetchWithRetries(
         fetchFn,
@@ -411,10 +438,11 @@ async function exportSubscriptions({
           headers: await buildApiHeaders(context),
           body: JSON.stringify({ context }),
         },
-        { what: 'Fetching subscription guide (for total count)', requestDelayMs, maxRetries, sleepFn },
+        { what: 'Fetching subscription guide (for total count)', requestDelayMs, maxRetries, sleepFn, shouldCancel },
       );
       totalSubscriptions = countGuideSubscriptions(await guideRes.json().catch(() => null)) ?? totalSubscriptions;
-    } catch {
+    } catch (e) {
+      if (e && e.code === 'EXPORT_CANCELLED') throw e;
       // Guide total is a progress nicety only; the export continues without it.
     }
   };
@@ -430,7 +458,7 @@ async function exportSubscriptions({
         headers: await buildApiHeaders(context),
         body: JSON.stringify({ context, continuation: token }),
       },
-      { what: `Continuation request (page ${page + 1})`, requestDelayMs, maxRetries, sleepFn },
+      { what: `Continuation request (page ${page + 1})`, requestDelayMs, maxRetries, sleepFn, shouldCancel },
     );
     return res.json();
   };
@@ -444,9 +472,11 @@ async function exportSubscriptions({
   const seenTokens = new Set();
 
   while (token && (maxPages == null || page < maxPages)) {
+    throwIfCancelled(shouldCancel);
     if (seenTokens.has(token)) break;
     seenTokens.add(token);
     if (requestDelayMs > 0) await sleepFn(requestDelayMs);
+    throwIfCancelled(shouldCancel);
     const payload = await fetchContinuationPage(token);
     visitorData = payload.responseContext?.visitorData || visitorData;
     page++;
@@ -620,7 +650,7 @@ async function waitForTabComplete(chromeApi, tabId) {
   });
 }
 
-async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () => {}) {
+async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () => {}, { shouldCancel = () => false } = {}) {
   const tabs = await chromeApi.tabs.query({ url: ['*://*.youtube.com/*'] });
   const existing = tabs.find((t) => t.active) || tabs[0];
   let tabId;
@@ -654,9 +684,11 @@ async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () =
           return [...byName.values()];
         };
         window.__yseProgress = null;
+        window.__yseCancelRequested = false;
         return window.YouTubeSubscriptionsExporter.exportSubscriptions({
           cookies: freshCookies,
           onProgress: (p) => { window.__yseProgress = p; },
+          shouldCancel: () => window.__yseCancelRequested === true,
         });
       },
       args: [snapshotCookies],
@@ -665,10 +697,19 @@ async function exportInYouTubePage(chromeApi, snapshotCookies, onProgress = () =
     // reach this context directly) and forward new pages to onProgress.
     const pollProgress = (async () => {
       let lastPage = 0;
+      let cancelSent = false;
       while (!settled) {
         await new Promise((resolve) => setTimeout(resolve, 500));
         if (settled) break;
         try {
+          if (!cancelSent && shouldCancel()) {
+            cancelSent = true;
+            await chromeApi.scripting.executeScript({
+              target: { tabId },
+              world: 'MAIN',
+              func: () => { window.__yseCancelRequested = true; },
+            });
+          }
           const polled = await chromeApi.scripting.executeScript({
             target: { tabId },
             world: 'MAIN',
@@ -717,6 +758,7 @@ const api = {
   findTotalSubscriptions,
   countGuideSubscriptions,
   exportInYouTubePage,
+  isSignedOutCookies,
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = api;

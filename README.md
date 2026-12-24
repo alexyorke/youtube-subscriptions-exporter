@@ -38,20 +38,27 @@ Available on the [Chrome Extension Webstore](https://chromewebstore.google.com/d
 Since v2.0.0 the exporter uses the same approach as yt-dlp's
 `youtube.com/feed/channels` extraction, in clean-room simplified form:
 
-1. Fetch `https://www.youtube.com/feed/channels` from the popup with the
-   browser's cookies (`credentials: 'include'`).
+1. Fetch `https://www.youtube.com/feed/channels` inside a youtube.com tab
+   (MAIN world, so requests carry the same-origin cookies/Origin YouTube's
+   own client sends; a temporary background tab is created if none is open).
+   A direct popup fetch remains as a fallback.
 2. Parse the embedded `ytInitialData` JSON and walk it for
    `channelRenderer` entries (channel ID, title, handle, follower count,
    thumbnails).
 3. Follow `continuationItemRenderer` tokens against the InnerTube `browse`
    API (`youtubei/v1/browse`), authorizing with a SAPISIDHASH derived from
    the `SAPISID` cookie read via `chrome.cookies`.
-4. De-duplicate by channel ID, sort by title, copy to the clipboard.
+4. De-duplicate by channel ID, sort by title, copy to the clipboard. While
+   an export runs, the Copy button becomes Cancel (it stops between pages;
+   an in-flight request finishes first), and Copy is disabled up front when
+   no `LOGIN_INFO`/`SAPISID` cookie is present (signed out).
 
 Requests are paced 750ms apart (yt-dlp's `--preset sleep` value for
 `--sleep-requests`); transient failures (network errors, 408/429/5xx) are
 retried up to 3 times with exponential backoff, honouring `Retry-After`.
-The popup shows fetched/total, percentage and ETA per page. YouTube exposes
+The popup shows a determinate progress bar when the total is known
+(indeterminate with a fetched count for assistive tech otherwise), plus an
+ETA. YouTube exposes
 no numeric total on the feed/channels page (yt-dlp counts entries only after
 fetching them), so the total is obtained from one extra paced request to
 the guide endpoint the web sidebar uses: its "Subscriptions" section
@@ -61,8 +68,8 @@ the export simply proceeds with fetched-count progress. Paging then follows
 continuations until YouTube ends the feed — there is no arbitrary page cap
 (repeated-token and zero-new-channel stall guards terminate loops instead).
 
-No page navigation or DOM scraping is required any more — the popup can be
-used from any tab.
+No DOM scraping is involved — the popup can be opened from any tab; the
+export itself runs in a youtube.com page context.
 
 ## Export formats
 
@@ -95,8 +102,8 @@ The popup dropdown offers:
   device except as headers on requests this extension itself makes to
   youtube.com; they are not stored, logged, or transmitted anywhere else.
   See `privacy-policy.md`.
-- `host_permissions` for youtube.com / google.com — required by the
-  cookies API and for fetching youtube.com.
+- `host_permissions` for youtube.com only — required by the
+  cookies API, the page-context export, and for fetching youtube.com.
 - `clipboardWrite` — copy the exported list in the popup.
 - `declarativeNetRequest` — set `Origin`/`Referer` on this extension's own
   `youtubei/v1/*` requests to the YouTube page values. Extension pages

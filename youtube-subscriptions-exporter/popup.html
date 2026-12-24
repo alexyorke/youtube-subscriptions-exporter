@@ -3,17 +3,26 @@
     <head>
         <meta charset="utf-8">
         <style>
+            /* Primary design D-B (Conjure-revised): space 4 8 12 16 20 24 ·
+               type 12/16, 14/20, 16/24, 24/32 · radius 8. Colours by role:
+               blue = action, red = danger (cancel/error), grey = text/border. */
             :root {
                 color-scheme: light dark;
                 --bg: #ffffff;
                 --text: #1f1f1f;
                 --border: #767676;
                 --field-bg: #ffffff;
+                --field-disabled-bg: #f8f9fa;
+                --muted: #444746;
                 --accent: #0b57d0;
                 --accent-hover: #0842a0;
                 --accent-active: #063579;
                 --accent-text: #ffffff;
+                --danger: #b3261e;
+                --danger-hover-bg: #fdf0ef;
+                --danger-active-bg: #f9e3e1;
                 --focus: #0b57d0;
+                --track: #e3e6ea;
             }
 
             @media (prefers-color-scheme: dark) {
@@ -22,11 +31,16 @@
                     --text: #e8eaed;
                     --border: #9aa0a6;
                     --field-bg: #292a2d;
+                    --field-disabled-bg: #202124;
+                    --muted: #9aa0a6;
                     --accent: #1a73e8;
                     --accent-hover: #1765cc;
                     --accent-active: #185abc;
-                    --accent-text: #ffffff;
+                    --danger: #f2b8b5;
+                    --danger-hover-bg: #3d2a29;
+                    --danger-active-bg: #4a3331;
                     --focus: #8ab4f8;
+                    --track: #3c4043;
                 }
             }
 
@@ -34,54 +48,45 @@
                 box-sizing: border-box;
             }
 
+            [hidden] {
+                display: none !important;
+            }
+
             body {
                 width: 430px;
                 margin: 0;
-                padding: 18px 20px 16px;
+                padding: 16px 20px;
                 background: var(--bg);
                 color: var(--text);
                 font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-                font-size: 17px;
-                line-height: 1.45;
+                font-size: 16px;
+                line-height: 24px;
             }
 
             h1 {
-                margin: 0 0 10px;
-                font-size: 22px;
-                line-height: 1.25;
+                margin: 0 0 16px;
+                font-size: 24px;
+                line-height: 32px;
                 font-weight: 700;
-            }
-
-            ol.steps {
-                margin: 0;
-                padding-left: 26px;
-            }
-
-            ol.steps li {
-                margin-bottom: 8px;
-                padding-left: 2px;
-            }
-
-            ol.steps li:last-child {
-                margin-bottom: 0;
             }
 
             label {
                 display: block;
-                margin-bottom: 5px;
+                margin-bottom: 4px;
+                font-size: 14px;
+                line-height: 20px;
                 font-weight: 600;
-                line-height: 1.35;
             }
 
             select {
                 display: block;
                 width: 100%;
-                min-height: 44px;
-                margin-bottom: 10px;
-                padding: 6px 10px;
+                min-height: 40px;
+                margin: 0 0 12px;
+                padding: 8px 12px;
                 font: inherit;
                 font-size: 16px;
-                line-height: 1.4;
+                line-height: 24px;
                 color: var(--text);
                 background: var(--field-bg);
                 border: 1px solid var(--border);
@@ -89,82 +94,192 @@
                 cursor: pointer;
             }
 
-            #copy {
+            select:disabled {
+                background: var(--field-disabled-bg);
+                color: var(--text);
+                -webkit-text-fill-color: var(--text);
+                cursor: default;
+            }
+
+            button {
                 display: block;
                 width: 100%;
                 min-height: 48px;
-                padding: 10px 16px;
+                padding: 12px 16px;
                 font: inherit;
-                font-size: 17px;
+                font-size: 16px;
+                line-height: 24px;
                 font-weight: 600;
-                line-height: 1.35;
                 color: var(--accent-text);
                 background: var(--accent);
                 border: 1px solid transparent;
                 border-radius: 8px;
                 cursor: pointer;
-                transition: background-color 120ms ease;
+                transition: background-color 120ms ease-out;
             }
 
-            #copy:hover:not(:disabled) {
+            button:hover:not(:disabled) {
                 background: var(--accent-hover);
             }
 
-            #copy:active:not(:disabled) {
+            button:active:not(:disabled) {
                 background: var(--accent-active);
             }
 
-            #copy:disabled {
+            /* While running, the same button becomes the quiet red Cancel. */
+            button.cancel {
+                background: var(--bg);
+                color: var(--danger);
+                border-color: var(--danger);
+            }
+
+            button.cancel:hover:not(:disabled) {
+                background: var(--danger-hover-bg);
+            }
+
+            button.cancel:active:not(:disabled) {
+                background: var(--danger-active-bg);
+            }
+
+            button:disabled {
                 opacity: 0.55;
                 cursor: default;
             }
 
             select:focus-visible,
-            #copy:focus-visible {
+            button:focus-visible {
                 outline: 3px solid var(--focus);
                 outline-offset: 2px;
             }
 
-            #status {
+            button.cancel:focus-visible {
+                outline-color: var(--danger);
+            }
+
+            .status {
                 margin-top: 12px;
-                min-height: calc(1.45em * 2);
+                min-height: 48px;
                 font-size: 16px;
-                line-height: 1.45;
+                line-height: 24px;
                 overflow-wrap: break-word;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .status.is-progress {
+                min-height: 72px;
+            }
+
+            .bar {
+                height: 8px;
+                border-radius: 8px;
+                background: var(--track);
+                overflow: hidden;
+                margin: 0 0 8px;
+            }
+
+            .bar > span {
+                display: block;
+                height: 100%;
+                background: var(--accent);
+                border-radius: 8px;
+                transition: width 200ms ease-out;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                .bar > span {
+                    background: #8ab4f8;
+                }
+            }
+
+            .bar.indeterminate > span {
+                width: 40%;
+                animation: yse-bar-slide 1.4s linear infinite;
+            }
+
+            @keyframes yse-bar-slide {
+                from { margin-left: -40%; }
+                to { margin-left: 100%; }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                button,
+                .bar > span {
+                    transition: none;
+                }
+                .bar.indeterminate > span {
+                    animation: none;
+                    margin-left: 30%;
+                }
+            }
+
+            .status .row {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            .status .eta {
+                color: var(--muted);
+                white-space: nowrap;
+            }
+
+            .status .consequence {
+                margin-top: 4px;
+                font-size: 14px;
+                line-height: 20px;
+                color: var(--muted);
+            }
+
+            .status .error-lead {
+                color: var(--danger);
+                font-weight: 600;
+            }
+
+            .vh {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+                white-space: nowrap;
             }
 
             .disclaimer {
-                margin-top: 10px;
-                font-size: 13px;
-                line-height: 1.4;
-                color: var(--border);
+                margin-top: 16px;
+                font-size: 12px;
+                line-height: 16px;
+                color: var(--muted);
             }
         </style>
-        <title>YouTube Subscriptions Exporter</title>
+        <title>Subs Exporter for YouTube (Unofficial)</title>
         <script src="exporter.js"></script>
         <script src="popup.js"></script>
     </head>
     <body>
-        <h1>Subs Exporter for YouTube (Unofficial)</h1>
-        <ol class="steps">
-            <li>Make sure you're signed in to youtube.com in this browser</li>
-            <li>
-                <label for="format">Export format:</label>
-                <select id="format">
-                    <option value="text" selected>Text (title, URL)</option>
-                    <option value="urls">URLs only</option>
-                    <option value="csv">CSV (Google Takeout)</option>
-                    <option value="opml">OPML (RSS readers)</option>
-                    <option value="newpipe">NewPipe JSON</option>
-                    <option value="takeout">Takeout JSON (API-like)</option>
-                    <option value="freetube">FreeTube (.db)</option>
-                    <option value="invidious">Invidious JSON</option>
-                </select>
-                <button id="copy" type="button">Copy subscriptions to clipboard</button>
-            </li>
-            <li>Wait until this popup says they were successfully copied</li>
-        </ol>
-        <div id="status" role="status" aria-live="polite"></div>
-        <footer class="disclaimer">Unofficial extension. Not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.</footer>
+        <h1>Export subscriptions</h1>
+        <label for="format">Format</label>
+        <select id="format">
+            <option value="text" selected>Text (title, URL)</option>
+            <option value="urls">URLs only</option>
+            <option value="csv">CSV (Google Takeout)</option>
+            <option value="opml">OPML (RSS readers)</option>
+            <option value="newpipe">NewPipe JSON</option>
+            <option value="takeout">Takeout JSON (API-like)</option>
+            <option value="freetube">FreeTube (.db)</option>
+            <option value="invidious">Invidious JSON</option>
+        </select>
+        <button id="copy" type="button">Copy subscriptions to clipboard</button>
+        <div id="status" class="status" role="status" aria-live="polite">
+            <div id="bar" class="bar" role="progressbar" aria-label="Copying subscriptions" hidden>
+                <span id="barFill"></span>
+            </div>
+            <span id="srProgress" class="vh"></span>
+            <div id="statusRow" class="row" hidden>
+                <span id="statusMain"></span><span id="statusEta" class="eta"></span>
+            </div>
+            <div id="statusDetail" class="consequence" hidden></div>
+            <div id="plainStatus"></div>
+        </div>
+        <footer class="disclaimer">Unofficial. Not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.</footer>
     </body>
 </html>
