@@ -26,12 +26,13 @@ const FORMATTERS = {
     invidious: 'formatInvidiousJson',
 };
 
-async function runExport(statusEl, copyEl, formatEl) {
+async function runExport(statusEl, copyEl, format) {
+    const exporterApi = globalThis.YouTubeSubscriptionsExporter;
     copyEl.style.pointerEvents = 'none';
     try {
         statusEl.textContent = 'Fetching subscriptions from YouTube…';
         const cookies = await chrome.cookies.getAll({ domain: 'youtube.com' });
-        const subscriptions = await globalThis.YouTubeSubscriptionsExporter.exportSubscriptions({
+        const subscriptions = await exporterApi.exportSubscriptions({
             cookies,
             onProgress: ({ page, fetched, totalSubscriptions, etaMs }) => {
                 statusEl.textContent =
@@ -41,11 +42,10 @@ async function runExport(statusEl, copyEl, formatEl) {
                         : `Fetching… page ${page}: ${fetched} subscriptions`;
             },
         });
-        const format = formatEl?.value || 'text';
-        const formatterName = FORMATTERS[format] || FORMATTERS.text;
-        const text = globalThis.YouTubeSubscriptionsExporter[formatterName](subscriptions);
+        const formatName = FORMATTERS[format] ? format : 'text';
+        const text = exporterApi[FORMATTERS[formatName]](subscriptions);
         await copyToClipboard(text);
-        statusEl.textContent = `Copied ${subscriptions.length} subscriptions (${format}) to the clipboard.`;
+        statusEl.textContent = `Copied ${subscriptions.length} subscriptions (${formatName}) to the clipboard.`;
     } catch (e) {
         statusEl.textContent = `Failed: ${e.message}`;
     } finally {
@@ -56,5 +56,5 @@ async function runExport(statusEl, copyEl, formatEl) {
 document.addEventListener('DOMContentLoaded', function () {
     const copyEl = document.getElementById('copy');
     const statusEl = document.getElementById('status');
-    copyEl.addEventListener('click', () => runExport(statusEl, copyEl, document.getElementById('format')));
+    copyEl.addEventListener('click', () => runExport(statusEl, copyEl, document.getElementById('format')?.value));
 });

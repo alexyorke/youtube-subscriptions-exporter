@@ -60,6 +60,10 @@ function handleFromUrl(url) {
   return m ? m[1] : null;
 }
 
+function channelTitle(channel) {
+  return channel.title || channel.channel || '';
+}
+
 function extractChannel(renderer) {
   const channelId = renderer && renderer.channelId;
   if (typeof channelId !== 'string' || !channelId) return null;
@@ -79,9 +83,9 @@ function extractChannel(renderer) {
     id: channelId,
     channel: title,
     title,
-    channel_url: `https://www.youtube.com/channel/${channelId}`,
+    channel_url: `${ORIGIN}/channel/${channelId}`,
     uploader_id: handle,
-    uploader_url: handle ? `https://www.youtube.com/${handle}` : null,
+    uploader_url: handle ? `${ORIGIN}/${handle}` : null,
     channel_follower_count: parseCount(subscriberText) ?? parseCount(videoText),
     playlist_count: subscriberText ? parseCount(videoText) : null,
     description: textOf(renderer.descriptionSnippet),
@@ -189,10 +193,11 @@ async function sha1Hex(text) {
 }
 
 async function buildSidAuthorizationHeader(cookies) {
+  const threePSapisid = pickCookie(cookies, '__Secure-3PAPISID');
   const sidValues = [
-    ['SAPISIDHASH', pickCookie(cookies, 'SAPISID') || pickCookie(cookies, '__Secure-3PAPISID')],
+    ['SAPISIDHASH', pickCookie(cookies, 'SAPISID') || threePSapisid],
     ['SAPISID1PHASH', pickCookie(cookies, '__Secure-1PAPISID')],
-    ['SAPISID3PHASH', pickCookie(cookies, '__Secure-3PAPISID')],
+    ['SAPISID3PHASH', threePSapisid],
   ].filter(([, v]) => v);
   if (!sidValues.length) return null;
   const ts = String(Math.round(Date.now() / 1000));
@@ -381,10 +386,8 @@ async function exportSubscriptions({
     return headers;
   };
 
-  let page = 1;
-  addFrom(data);
-
-  if (fetchGuideTotal && totalSubscriptions == null) {
+  const fetchGuideTotalCount = async () => {
+    if (!fetchGuideTotal || totalSubscriptions != null) return;
     try {
       if (requestDelayMs > 0) await sleepFn(requestDelayMs);
       const context = buildContext(ytcfg, visitorData);
@@ -403,8 +406,28 @@ async function exportSubscriptions({
     } catch {
       // Guide total is a progress nicety only; the export continues without it.
     }
-  }
+  };
 
+  const fetchContinuationPage = async (token) => {
+    const context = buildContext(ytcfg, visitorData);
+    const res = await fetchWithRetries(
+      fetchFn,
+      `${API_URL}?key=${encodeURIComponent(apiKey)}&prettyPrint=false`,
+      {
+        method: 'POST',
+        credentials: 'include',
+        headers: await buildApiHeaders(context),
+        body: JSON.stringify({ context, continuation: token }),
+      },
+      { what: `Continuation request (page ${page + 1})`, requestDelayMs, maxRetries, sleepFn },
+    );
+    return res.json();
+  };
+
+  let page = 1;
+  addFrom(data);
+
+  await fetchGuideTotalCount();
   emitProgress(page);
   let token = findContinuationToken(data);
   const seenTokens = new Set();
@@ -413,16 +436,7 @@ async function exportSubscriptions({
     if (seenTokens.has(token)) break;
     seenTokens.add(token);
     if (requestDelayMs > 0) await sleepFn(requestDelayMs);
-    const context = buildContext(ytcfg, visitorData);
-    const headers = await buildApiHeaders(context);
-
-    const res = await fetchWithRetries(
-      fetchFn,
-      `${API_URL}?key=${encodeURIComponent(apiKey)}&prettyPrint=false`,
-      { method: 'POST', credentials: 'include', headers, body: JSON.stringify({ context, continuation: token }) },
-      { what: `Continuation request (page ${page + 1})`, requestDelayMs, maxRetries, sleepFn },
-    );
-    const payload = await res.json();
+    const payload = await fetchContinuationPage(token);
     visitorData = payload.responseContext?.visitorData || visitorData;
     page++;
     const added = addFrom(payload);
@@ -437,15 +451,17 @@ async function exportSubscriptions({
   return [...byId.values()];
 }
 
+/* ---------------- export formatters (all title-sorted) ---------------- */
+
 function sortChannels(channels) {
   return [...channels].sort((a, b) =>
-    (a.title || a.channel || '').localeCompare(b.title || b.channel || '', undefined, { sensitivity: 'base' }),
+    channelTitle(a).localeCompare(channelTitle(b), undefined, { sensitivity: 'base' }),
   );
 }
 
 function formatSubscriptionsText(channels) {
   return sortChannels(channels)
-    .map((c) => `${c.title || c.channel}\t${c.channel_url}`)
+    .map((c) => `${channelTitle(c)}\t${c.channel_url}`)
     .join('\n');
 }
 
@@ -465,7 +481,7 @@ function csvCell(value) {
  * NewPipe/FreeTube and spreadsheets). */
 function formatSubscriptionsCsv(channels) {
   const rows = sortChannels(channels).map((c) =>
-    [c.id, c.channel_url, c.title || c.channel || ''].map(csvCell).join(','),
+    [c.id, c.channel_url, channelTitle(c)].map(csvCell).join(','),
   );
   return ['Channel Id,Channel Url,Channel Title', ...rows].join('\n');
 }
@@ -482,8 +498,8 @@ function xmlEscapeAttr(value) {
  * from the channel ID. */
 function formatSubscriptionsOpml(channels) {
   const outlines = sortChannels(channels).map((c) => {
-    const title = xmlEscapeAttr(c.title || c.channel || '');
-    const feed = `https://www.youtube.com/feeds/videos.xml?channel_id=${xmlEscapeAttr(c.id)}`;
+    const title = xmlEscapeAttr(channelTitle(c));
+    const feed = `${ORIGIN}/feeds/videos.xml?channel_id=${xmlEscapeAttr(c.id)}`;
     return `<outline type="rss" text="${title}" title="${title}" xmlUrl="${feed}" htmlUrl="${xmlEscapeAttr(c.channel_url)}" />`;
   });
   return [
@@ -508,7 +524,7 @@ function formatNewPipeJson(channels) {
     subscriptions: sortChannels(channels).map((c) => ({
       service_id: 0,
       url: c.channel_url,
-      name: c.title || c.channel || '',
+      name: channelTitle(c),
     })),
   });
 }
@@ -531,7 +547,7 @@ function formatTakeoutJson(channels) {
       contentDetails: { activityType: 'all', newItemCount: 0, totalItemCount: 0 },
       snippet: {
         channelId: c.id,
-        title: c.title || c.channel || '',
+        title: channelTitle(c),
         description: c.description || '',
         publishedAt: '',
         thumbnails: {
@@ -557,7 +573,7 @@ function formatFreeTubeDb(channels) {
     textColor: '#000000',
     subscriptions: sortChannels(channels).map((c) => ({
       id: c.id,
-      name: c.title || c.channel || '',
+      name: channelTitle(c),
       thumbnail: thumbnailUrl(c, -1),
     })),
   };
