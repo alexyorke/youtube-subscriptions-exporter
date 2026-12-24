@@ -84,6 +84,11 @@ The popup dropdown offers:
 - `host_permissions` for youtube.com / google.com — required by the
   cookies API and for fetching youtube.com.
 - `clipboardWrite` — copy the exported list in the popup.
+- `declarativeNetRequest` — set `Origin`/`Referer` on this extension's own
+  `youtubei/v1/*` requests to the YouTube page values. Extension pages
+  cannot set `Origin` in `fetch()` (browsers send
+  `Origin: chrome-extension://…`), which makes YouTube reject the
+  SAPISIDHASH-authenticated continuation requests with HTTP 403.
 
 ## Tests
 

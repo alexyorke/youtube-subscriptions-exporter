@@ -401,9 +401,15 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   const manifest = JSON.parse(fs.readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
   assert.equal(manifest.manifest_version, 3);
   assert.ok(manifest.permissions.includes('cookies'));
+  assert.ok(manifest.permissions.includes('declarativeNetRequest'));
   assert.ok(manifest.host_permissions.some((h) => h.includes('youtube.com')));
   assert.ok(fs.existsSync(path.join(extDir, manifest.action.default_popup)));
-  for (const f of ['exporter.js', 'popup.js', 'popup.html', 'icon.png']) {
+  const rulesPath = path.join(extDir, manifest.declarative_net_request.rule_resources[0].path);
+  const rules = JSON.parse(fs.readFileSync(rulesPath, 'utf8'));
+  assert.equal(rules[0].action.type, 'modifyHeaders');
+  assert.ok(rules[0].action.requestHeaders.some((h) => h.header === 'Origin' && h.operation === 'set' && h.value === 'https://www.youtube.com'));
+  assert.ok(rules[0].condition.urlFilter.includes('youtubei/v1'));
+  for (const f of ['exporter.js', 'popup.js', 'popup.html', 'icon.png', 'rules.json']) {
     assert.ok(fs.existsSync(path.join(extDir, f)), f);
   }
 });

@@ -1,12 +1,22 @@
 {
   "name": "YouTube Subscriptions Exporter",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Export your YouTube channel subscriptions with links and channel URLs",
   "manifest_version": 3,
   "permissions": [
     "cookies",
-    "clipboardWrite"
+    "clipboardWrite",
+    "declarativeNetRequest"
   ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
   "host_permissions": [
     "https://www.youtube.com/*",
     "https://*.google.com/*"

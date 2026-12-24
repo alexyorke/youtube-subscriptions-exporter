@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://www.youtube.com" },
+        { "header": "Referer", "operation": "set", "value": "https://www.youtube.com/feed/channels" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "*://www.youtube.com/youtubei/v1/*",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  }
+]
