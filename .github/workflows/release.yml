@@ -28,15 +28,52 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: release-tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: echo "tag=${RELEASE_TAG:-$GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+      - name: Validate publish tag (format, version, dispatched ref)
+        if: ${{ github.event_name == 'push' || inputs.dry_run == false }}
+        env:
+          RELEASE_TAG: ${{ steps.release-tag.outputs.tag }}
+        run: |
+          case "$RELEASE_TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "::error::tag must look like vX.Y.Z, got $RELEASE_TAG"; exit 1 ;;
+          esac
+          want="$(node -p "require('./package.json').version")"
+          got="${RELEASE_TAG#v}"; got="${got%%-*}"
+          [ "$got" = "$want" ] || { echo "::error::tag $RELEASE_TAG != package.json version $want"; exit 1; }
+          if [ "$RELEASE_TAG" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Publish requires dispatching this workflow from tag $RELEASE_TAG (currently on $GITHUB_REF_NAME). Re-run dispatch from the tag, or use dry_run."
+            exit 1
+          fi
       - name: Install dependencies
         run: npm ci
       - name: Test
         run: npm test
       - name: Build extension (Vite)
         run: npm run build
+      - name: Generate downstream-verification fixtures from built exporter
+        run: node tools/verification/core/generate-fixtures.mjs
+      - name: Parse fixtures with independent parsers (OPML XML + yt-dlp batch rules)
+        run: |
+          python3 tools/verification/core/check_opml.py verification-out
+          python3 tools/verification/core/check_batch.py verification-out
+      - name: Upload verification fixtures on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-out-${{ github.sha }}
+          path: verification-out
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Build extension zip (manifest at zip root)
         env:
-          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+          RELEASE_TAG: ${{ steps.release-tag.outputs.tag }}
         run: |
           cd build
           zip -r "../youtube-subscriptions-exporter-${RELEASE_TAG}.zip" .
@@ -44,12 +81,15 @@ jobs:
       - name: Upload zip artifact
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-subscriptions-exporter-${{ inputs.tag || github.ref_name }}.zip
-          path: youtube-subscriptions-exporter-${{ inputs.tag || github.ref_name }}.zip
+          name: youtube-subscriptions-exporter-${{ steps.release-tag.outputs.tag }}.zip
+          path: youtube-subscriptions-exporter-${{ steps.release-tag.outputs.tag }}.zip
           if-no-files-found: error
       - uses: softprops/action-gh-release@v2
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ github.event_name == 'push' || inputs.dry_run == false }}
         with:
-          tag_name: ${{ inputs.tag || github.ref_name }}
-          files: youtube-subscriptions-exporter-${{ inputs.tag || github.ref_name }}.zip
+          tag_name: ${{ steps.release-tag.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          files: youtube-subscriptions-exporter-${{ steps.release-tag.outputs.tag }}.zip
+          fail_on_unmatched_files: true
+          prerelease: ${{ contains(steps.release-tag.outputs.tag, '-') }}
           generate_release_notes: true
