@@ -499,10 +499,119 @@ jobs:
         working-directory: tools/verification/clients/miniflux
         run: docker compose -f docker-compose.yml down -v
 
+  # -------------------------------------------------------------------- yattee
+  # Extracted-parser harness: Yattee has no SwiftPM package and its tests are
+  # app-hosted, so the job copies the upstream parser file verbatim at a
+  # pinned ref into a throwaway SwiftPM package (two tiny stubs) and runs
+  # `swift test` headlessly against our fixtures. See
+  # preview-mockup/yattee/REPORT.md for the design + assumptions.
+  yattee:
+    name: yattee
+    needs: fixtures
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download verification fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-out
+          path: verification-out
+      - name: Check out Yattee at pinned ref
+        uses: actions/checkout@v7
+        with:
+          repository: Yattee/yattee
+          ref: 10ea2798eee437b70cb4670a0d1ec2763d52596b
+          path: yattee-src
+      - name: Toolchain evidence
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Assemble extraction harness (verbatim parser + stubs + tests)
+        run: |
+          set -euo pipefail
+          H=yattee-harness
+          mkdir -p "$H/Sources/YatteeParser" "$H/Tests/YatteeParserTests" "$H/Fixtures"
+          cp yattee-src/Yattee/Services/SubscriptionImportExport.swift "$H/Sources/YatteeParser/"
+          cp verification-out/subscriptions.csv verification-out/subscriptions-extended.csv \
+             verification-out/youtube-subscriptions.opml verification-out/youtube-subscriptions-noshorts.opml \
+             "$H/Fixtures/"
+          cp tools/verification/core/fixture-channels.json "$H/Fixtures/"
+          cat > "$H/Package.swift" <<'EOF'
+          // swift-tools-version: 5.9
+          import PackageDescription
+          let package = Package(
+              name: "YatteeParserHarness",
+              platforms: [.macOS(.v13)],
+              targets: [
+                  .target(name: "YatteeParser"),
+                  .testTarget(name: "YatteeParserTests", dependencies: ["YatteeParser"]),
+              ]
+          )
+          EOF
+          cat > "$H/Sources/YatteeParser/Stubs.swift" <<'EOF'
+          final class LoggingService: Sendable {
+              static let shared = LoggingService()
+              private init() {}
+              nonisolated func logSubscriptions(_ message: String, details: String? = nil) {}
+              nonisolated func logSubscriptionsError(_ message: String, error: Error? = nil) {}
+          }
+          final class Subscription {
+              var name = ""
+              var channelID = ""
+          }
+          struct SubscriptionExport: Codable {
+              init(from subscription: Subscription) {}
+          }
+          EOF
+          cat > "$H/Tests/YatteeParserTests/ImporterTests.swift" <<'EOF'
+          import Foundation
+          import Testing
+          @testable import YatteeParser
+
+          @Suite("Yattee import of our fixtures")
+          struct YatteeImportTests {
+              private func fixtureData(_ name: String) throws -> Data {
+                  let root = URL(filePath: #filePath)
+                      .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+                  return try Data(contentsOf: root.appendingPathComponent("Fixtures").appendingPathComponent(name))
+              }
+              private func expectedIDs() throws -> [String] {
+                  let raw = try JSONSerialization.jsonObject(with: fixtureData("fixture-channels.json")) as! [[String: Any]]
+                  return raw.compactMap { $0["id"] as? String }
+              }
+              @Test("Takeout CSV imports all fixture channel IDs")
+              func csv() throws {
+                  let r = try SubscriptionImportExport.parseAuto(fixtureData("subscriptions.csv"))
+                  #expect(r.format == "CSV")
+                  #expect(r.channels.map(\.channelID) == expectedIDs())
+              }
+              @Test("Extended CSV imports all fixture channel IDs")
+              func csvExtended() throws {
+                  let r = try SubscriptionImportExport.parseAuto(fixtureData("subscriptions-extended.csv"))
+                  #expect(r.channels.map(\.channelID) == expectedIDs())
+              }
+              @Test("OPML (with wrapper outline) imports all fixture channel IDs")
+              func opml() throws {
+                  let r = try SubscriptionImportExport.parseAuto(fixtureData("youtube-subscriptions.opml"))
+                  #expect(r.format == "OPML")
+                  #expect(r.channels.map(\.channelID) == expectedIDs())
+              }
+              @Test("Noshorts OPML (playlist_id=UULF) is rejected")
+              func opmlNoshortsRejected() throws {
+                  #expect(throws: (any Error).self) {
+                      try SubscriptionImportExport.parseOPML(fixtureData("youtube-subscriptions-noshorts.opml"))
+                  }
+              }
+          }
+          EOF
+      - name: Run parser against generated fixtures (headless, no app host)
+        run: swift test --package-path yattee-harness
+
   # ------------------------------------------------------------------- report
   report:
     name: report
-    needs: [fixtures, opml-yt-dlp, invidious, piped, tubearchivist, freetube-newpipe, firefox-bookmarks, miniflux]
+    needs: [fixtures, opml-yt-dlp, invidious, piped, tubearchivist, freetube-newpipe, firefox-bookmarks, miniflux, yattee]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -520,6 +629,7 @@ jobs:
       FREETUBE_NEWPIPE_RESULT: ${{ needs.freetube-newpipe.result }}
       FIREFOX_BOOKMARKS_RESULT: ${{ needs.firefox-bookmarks.result }}
       MINIFLUX_RESULT: ${{ needs.miniflux.result }}
+      YATTEE_RESULT: ${{ needs.yattee.result }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -553,9 +663,10 @@ jobs:
             echo "| freetube-newpipe | $FREETUBE_NEWPIPE_RESULT |"
             echo "| firefox-bookmarks | $FIREFOX_BOOKMARKS_RESULT |"
             echo "| miniflux | $MINIFLUX_RESULT |"
+            echo "| yattee | $YATTEE_RESULT |"
           } > "$RUNNER_TEMP/issue-body.md"
           not_success=""
-          for pair in "fixtures=$FIXTURES_RESULT" "opml-yt-dlp=$OPML_YTDLP_RESULT" "invidious=$INVIDIOUS_RESULT" "piped=$PIPED_RESULT" "tubearchivist=$TUBARCHIVIST_RESULT" "freetube-newpipe=$FREETUBE_NEWPIPE_RESULT" "firefox-bookmarks=$FIREFOX_BOOKMARKS_RESULT" "miniflux=$MINIFLUX_RESULT"; do
+          for pair in "fixtures=$FIXTURES_RESULT" "opml-yt-dlp=$OPML_YTDLP_RESULT" "invidious=$INVIDIOUS_RESULT" "piped=$PIPED_RESULT" "tubearchivist=$TUBARCHIVIST_RESULT" "freetube-newpipe=$FREETUBE_NEWPIPE_RESULT" "firefox-bookmarks=$FIREFOX_BOOKMARKS_RESULT" "miniflux=$MINIFLUX_RESULT" "yattee=$YATTEE_RESULT"; do
             result="${pair#*=}"
             if [ "$result" != "success" ]; then
               not_success="$not_success $pair"

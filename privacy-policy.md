@@ -58,9 +58,9 @@ are likewise processed only in memory on your device.
 ## What is not collected
 
 The released extension has no accounts, no analytics, no advertising, no
-trackers and no remote servers. It does not use `chrome.storage` or
-`localStorage` to persist your subscriptions or cookies, creates no log
-files, and makes no network requests other than to youtube.com (and, in
+trackers and no remote servers. Beyond the last-export snapshot described
+above, it persists nothing: no other `chrome.storage`/`localStorage` use,
+no log files, and no network requests other than to youtube.com (and, in
 the optional developer debug build only, to a debug server on your own
 machine at `127.0.0.1`, which logs cookie *names*, progress and counts —
 never cookie values or subscription lists — to a local file).
