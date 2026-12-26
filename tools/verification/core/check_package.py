@@ -29,9 +29,8 @@ EXPECTED_LOCALE_COUNT = 55
 EXPECTED_PERMISSIONS = {
     "cookies",
     "clipboardWrite",
-    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
     "scripting",
-    "tabs",
     "storage",
 }
 EXPECTED_HOST_PERMISSIONS = {"https://*.youtube.com/*"}
@@ -151,6 +150,8 @@ def main(argv):
                 checker.fail(f"manifest.json: contains debug address {DEBUG_STRING!r}")
             if "background" in manifest:
                 checker.fail("manifest.json: unexpected 'background' key")
+            if "declarative_net_request" in manifest or "rules.json" in files:
+                checker.fail("unexpected static request rules in release")
 
             permissions = manifest.get("permissions")
             if (

@@ -662,10 +662,11 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   );
   assert.equal(manifest.action.default_icon['48'], 'icon48.png');
   assert.ok(manifest.permissions.includes('cookies'));
-  assert.ok(manifest.permissions.includes('declarativeNetRequest'));
+  assert.ok(manifest.permissions.includes('declarativeNetRequestWithHostAccess'));
+  assert.ok(!manifest.permissions.includes('declarativeNetRequest'));
   assert.ok(!manifest.permissions.includes('alarms'));
   assert.ok(manifest.permissions.includes('scripting'));
-  assert.ok(manifest.permissions.includes('tabs'));
+  assert.ok(!manifest.permissions.includes('tabs'));
   assert.ok(manifest.permissions.includes('storage'));
   assert.equal(manifest.background, undefined);
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('google.com')));
@@ -707,12 +708,16 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.ok(appTsx.includes('isSignedOutCookies'));
   assert.ok(appTsx.includes('shouldCancel'));
 
-  const rulesPath = path.join(rootDir, 'public', manifest.declarative_net_request.rule_resources[0].path);
+  assert.equal(manifest.declarative_net_request, undefined);
+  const rulesPath = path.join(rootDir, 'src/fallback-rules.json');
   const rules = JSON.parse(fs.readFileSync(rulesPath, 'utf8'));
   assert.equal(rules[0].action.type, 'modifyHeaders');
   assert.ok(rules[0].action.requestHeaders.some((h: any) => h.header === 'Origin' && h.operation === 'set' && h.value === 'https://www.youtube.com'));
-  assert.ok(rules[0].condition.urlFilter.includes('youtubei/v1'));
-  for (const f of ['index.html', 'src/exporter.ts', 'src/i18n.ts', 'src/popup/App.tsx', 'src/popup/main.tsx', 'public/icon.png', 'public/icon16.png', 'public/icon32.png', 'public/icon48.png', 'public/icon128.png', 'public/rules.json']) {
+  assert.deepEqual(rules[0].condition.requestMethods, ['post']);
+  const match = new RegExp(rules[0].condition.regexFilter);
+  assert.ok(match.test('https://www.youtube.com/youtubei/v1/browse?key=test'));
+  assert.ok(!match.test('https://www.youtube.com/youtubei/v1/player'));
+  for (const f of ['index.html', 'src/exporter.ts', 'src/i18n.ts', 'src/popup/App.tsx', 'src/popup/main.tsx', 'public/icon.png', 'public/icon16.png', 'public/icon32.png', 'public/icon48.png', 'public/icon128.png']) {
     assert.ok(fs.existsSync(path.join(rootDir, f)), f);
   }
 });

@@ -46,6 +46,9 @@ async function download(page, dir, format, filename, count = 3) {
   // This is the harness's private temporary downloads directory.
   if (fs.existsSync(file)) fs.unlinkSync(file);
   await page.select('#format', format);
+  // Avoid Chromium's burst limit when exercising the entire menu. Two
+  // OPML files have already been downloaded by the popup smoke test.
+  await sleep(300);
   await page.click('#copy');
   await status(page, 'Saved ' + count + ' subscriptions to ' + filename);
   for (let i = 0; i < 100; i++) {
@@ -217,6 +220,7 @@ export async function checkFeed(page, browser) {
   await tab.close();
 
   await checkDomainRouting(page, browser, html);
+  assert.deepEqual(await page.evaluate(() => chrome.declarativeNetRequest.getSessionRules()), []);
 
   // Simulate unavailable page injection and a short direct response.
   await page.reload();
@@ -228,6 +232,20 @@ export async function checkFeed(page, browser) {
   }, html);
   await page.click('#copy');
   await status(page, 'Export incomplete: fetched 2 of 3');
+  const matches = await page.evaluate(async () => {
+    const dnr = chrome.declarativeNetRequest;
+    const request = {
+      initiator: location.origin, type: 'xmlhttprequest', method: 'post',
+      url: 'https://www.youtube.com/youtubei/v1/browse?prettyPrint=false',
+    };
+    const variants = [{}, {url:'https://www.youtube.com/youtubei/v1/guide'},
+      {initiator:'https://www.youtube.com'}, {initiator:'https://example.org'},
+      {method:'get'}, {url:'https://www.youtube.com/youtubei/v1/player'},
+      {url:'https://www.youtube.com/youtubei/v1/browseExtra'}];
+    return Promise.all(variants.map(async v =>
+      (await dnr.testMatchOutcome({ ...request, ...v })).matchedRules.length));
+  });
+  assert.deepEqual(matches, [1, 1, 0, 0, 0, 0, 0], 'Only extension fallback POSTs should match');
   assert.deepEqual(await page.evaluate(() => window.writes), []);
   assert.deepEqual((await snapshot(page)).channels.map(c => c.id), ids);
   await page.evaluate(id => {
@@ -281,12 +299,10 @@ async function checkDomainRouting(page, browser, html) {
     });
     const count = opened.length;
     await alias.bringToFront();
-    const active = await page.evaluate(async () => {
-      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      document.querySelector('#copy').click();
-      return tab.url;
-    });
-    assert.equal(new URL(active).hostname, host);
+    // Check the active alias from the harness, without requesting access to unrelated tab URLs.
+    assert.equal(await alias.evaluate(() => document.visibilityState), 'visible', host);
+    assert.equal(new URL(alias.url()).hostname, host);
+    await page.evaluate(() => document.querySelector('#copy').click());
     await page.bringToFront();
     await status(page, 'Copied 3 subscriptions');
     assert.equal(await page.evaluate(() => window.writes.pop()), text, host);

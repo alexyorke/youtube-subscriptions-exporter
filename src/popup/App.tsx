@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
   exportInYouTubePage,
   exportSubscriptions,
+  prepareDirectFallback,
   formatBatchTxt,
   formatFreeTubeDb,
   formatInvidiousJson,
@@ -298,6 +299,7 @@ export default function App() {
         // A user-requested cancel must not fall back to a fresh export.
         if (cancelRequestedRef.current || isCancelledError(pageErr)) throw pageErr;
         console.warn('Page-context export failed, falling back to direct fetch:', pageErr);
+        await prepareDirectFallback();
         subscriptions = await exportSubscriptions({
           cookies: () => chrome.cookies.getAll({ url: 'https://www.youtube.com/' }) as Promise<CookieLike[]>,
           onProgress: updateProgress,

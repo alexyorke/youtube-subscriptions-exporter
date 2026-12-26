@@ -8,7 +8,7 @@ name: Release
       tag:
         description: "Release tag name for the zip (dry-run default is a dev label)"
         required: true
-        default: "v2.2.0-dev"
+        default: "v2.3.0-dev"
         type: string
       dry_run:
         description: "Build and verify only; do not publish a GitHub Release"

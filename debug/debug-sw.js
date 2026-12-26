@@ -58,6 +58,7 @@ async function runRemoteExport() {
       pathUsed = 'page-context';
     } catch (pageErr) {
       debugLog({ type: 'page-context-failed', message: String(pageErr?.message || pageErr) });
+      await api.prepareDirectFallback();
       subscriptions = await api.exportSubscriptions({
         cookies: () => chrome.cookies.getAll({ url: 'https://www.youtube.com/' }),
         onProgress,

@@ -24,6 +24,20 @@
  */
 
 import { extractHandle } from './handle';
+import fallbackRules from './fallback-rules.json';
+
+// The installed ID varies between unpacked, Chrome and Edge builds. Scope
+// the rule at runtime, only when falling back from the normal page export.
+async function prepareDirectFallback(): Promise<void> {
+  const rules = fallbackRules.map(rule => ({
+    ...rule,
+    condition: { ...rule.condition, initiatorDomains: [chrome.runtime.id] },
+  })) as chrome.declarativeNetRequest.Rule[];
+  await chrome.declarativeNetRequest.updateSessionRules({
+    removeRuleIds: rules.map(rule => rule.id),
+    addRules: rules,
+  });
+}
 
 const FEED_URL = 'https://www.youtube.com/feed/channels';
 const API_URL = 'https://www.youtube.com/youtubei/v1/browse';
@@ -1090,6 +1104,7 @@ async function exportInYouTubePage(
 }
 
 const api = {
+  prepareDirectFallback,
   exportSubscriptions,
   formatSubscriptionsText,
   formatSubscriptionsUrls,
@@ -1121,6 +1136,7 @@ const api = {
 
 export {
   api,
+  prepareDirectFallback,
   exportSubscriptions,
   buildContext,
   buildSidAuthorizationHeader,

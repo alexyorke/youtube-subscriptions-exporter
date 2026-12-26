@@ -5,6 +5,15 @@ All notable changes to Subs Exporter for YouTube are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-26
+
+- Show the file format or tested reader version for each of the 16 export options.
+- Improve channel import, handle parsing and export routing from regional YouTube domains.
+- Remove the broad tabs permission. Limit the fallback request rule to this
+  extension's own browse and guide POSTs.
+- Explain the popup sign-in check in the privacy policy and refresh listing
+  descriptions and screenshots for 55 locales.
+
 ## [2.2.0] - 2026-12-24
 
 Full release notes draft: [`docs/RELEASE-v2.2.0.md`](../../docs/RELEASE-v2.2.0.md).

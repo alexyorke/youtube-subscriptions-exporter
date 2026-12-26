@@ -169,14 +169,8 @@ OPML imports, Invidious CSV row limit) instead of silently truncating.
 
 ## Permissions
 
-- `cookies` — read the `SAPISID`/`LOGIN_INFO` cookies for youtube.com so
-  continuation requests can be authorized. They are re-read before each API
-  request because YouTube rotates SAPISID-family cookies on responses (a
-  stale snapshot hash no longer matches the cookie the browser sends).
-  Cookie values never leave your
-  device except as headers on requests this extension itself makes to
-  youtube.com; they are not stored, logged, or transmitted anywhere else.
-  See `privacy-policy.md`.
+- `cookies` — check sign-in when the popup opens and authorize requests to
+  YouTube during a live export. See the [privacy policy](privacy-policy.md).
 - `host_permissions` for youtube.com and its subdomains — the cookies API
   only returns `.youtube.com` cookies (e.g. `SAPISID`) under a subdomain
   pattern; script injection itself is restricted to www.youtube.com tabs.
@@ -186,13 +180,11 @@ OPML imports, Invidious CSV row limit) instead of silently truncating.
   then. Never transmitted anywhere.
 - `scripting` — inject the export engine into a youtube.com tab (MAIN
   world) and poll its progress/cancellation state.
-- `tabs` — find an existing loaded www.youtube.com tab (or create a
-  temporary background one) to run the page-context export in.
-- `declarativeNetRequest` — set `Origin`/`Referer` on this extension's own
-  `youtubei/v1/*` requests to the YouTube page values. Extension pages
-  cannot set `Origin` in `fetch()` (browsers send
-  `Origin: chrome-extension://…`), which makes YouTube reject the
-  SAPISIDHASH-authenticated continuation requests with HTTP 403.
+- YouTube host access lets the extension find a matching tab or open a
+  temporary one without permission to read unrelated tabs.
+- `declarativeNetRequestWithHostAccess` — on fallback, a session rule sets
+  Origin and Referer only for this extension's POST requests to YouTube's
+  browse and guide endpoints. It excludes requests from websites.
 
 ## Development
 

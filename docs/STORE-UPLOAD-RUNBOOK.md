@@ -31,15 +31,7 @@ or `.crx` — `dist/` may be stale vs current `main`. Rebuild first (§0.3).
 
 ### 0.2 Version decision
 
-- [ ] Check both dashboards: if a **2.2.0 draft already exists** in either
-      store (drafts there cannot be re-uploaded with the same version once
-      reviewed/published), bump to **2.3.0** before rebuilding. Edit exactly:
-  - `package.json` line 4 — `"version": "2.2.0"` → `"2.3.0"`
-  - `package-lock.json` lines 3 and 9 — same change (or run
-    `npm install --package-lock-only` after editing `package.json`)
-  - `manifest.json` line 3 — `"version": "2.2.0"` → `"2.3.0"`
-- [ ] If no 2.2.0 draft exists anywhere, stay on 2.2.0. (Either way the two
-      stores must carry the same version number.)
+- [ ] Check the published and draft versions. The Chrome item already published 2.2.0. Use 2.3.0 for this update and keep the manifest, package and lockfile versions in sync.
 
 ### 0.3 Rebuild fresh zip (+ optional .crx) — always, from current `main`
 
@@ -54,7 +46,7 @@ npm run build            # outputs build/
       `Compress-Archive -Path build\* -DestinationPath dist\youtube-subscriptions-exporter-<VERSION>.zip -Force`
 - [ ] Verify the zip: open it and confirm `manifest.json` is at top level and
       shows the intended version; entries include `index.html`,
-      `exporter.js`, `rules.json`, `assets/…`, `_locales/…` (55 locales).
+      `exporter.js`, `assets/…`, `_locales/…` (55 locales).
 - [ ] Optional `.crx` (self-hosting only — stores take the zip, not the
       `.crx`): `chrome://extensions` → Developer mode → Pack extension →
       select `build/` → key file `dist/youtube-subscriptions-exporter.pem`.
@@ -68,14 +60,10 @@ npm run build            # outputs build/
 
 ## 1. Chrome Web Store
 
-Developer account: one-time **$5 registration fee** at
-`chrome.google.com/webstore/developer/dashboard` (pay once, keep receipt).
-
-- [ ] **New item** → upload the fresh zip from §0.3 → dashboard stays in
-      draft until you submit for review.
+- [ ] Open the existing unlisted item `dhpojdmnffaocepmljcdcongdmkjblan` and use Package → Upload new package. Keep visibility unchanged. Save changes as a draft until the publisher is ready to submit.
 - [ ] Select English as the default and add each supported listing language. Match each row to [the localized assets](marketing/README.md).
 - [ ] Check the name and summary against `listing.json`. Paste the contents of `description.txt` into the detailed description field.
-- [ ] Select Productivity and enter the homepage and support links in [STORE-LISTING §1](STORE-LISTING.md).
+- [ ] Keep Workflow & Planning and enter the homepage and support links in [STORE-LISTING §1](STORE-LISTING.md).
 - [ ] Upload the five localized screenshots in the order shown in the index.
 - [ ] Use the 128 px icon and both text-free promo tiles under `docs/marketing/shared/` for the shared Chrome fields.
 - [ ] **Privacy tab:**
@@ -83,8 +71,8 @@ Developer account: one-time **$5 registration fee** at
         from the dashboard field to confirm it loads
   - [ ] Single-purpose statement → STORE-LISTING §1 "Single-purpose statement"
   - [ ] Permission justifications → STORE-LISTING §1, one box each:
-        `cookies`, `clipboardWrite`, `storage`, `declarativeNetRequest`,
-        `scripting`, `tabs`, host `https://*.youtube.com/*`
+        `cookies`, `clipboardWrite`, `storage`, `declarativeNetRequestWithHostAccess`,
+        `scripting`, host `https://*.youtube.com/*`
   - [ ] Remote code → "No remote code" text (STORE-LISTING §1) — all code is
         packaged; only YouTube data is fetched
   - [ ] User-data disclosure → STORE-LISTING §1 suggested answers (confirm
@@ -99,7 +87,7 @@ Developer account: one-time **$5 registration fee** at
       the progress bar (a temporary background youtube.com/feed/channels tab
       may open and close itself), then confirm the clipboard/download holds
       the full subscription list (title + URL per channel).
-- [ ] **Distribution/pricing:** Free; visibility Public when ready.
+- [ ] **Distribution/pricing:** Free with the current unlisted visibility.
 - [ ] Submit for review; note the submission date in §4's log.
 
 ## 2. Edge Add-ons (Partner Center)

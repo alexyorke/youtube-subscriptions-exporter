@@ -10,7 +10,9 @@
       ]
     },
     "condition": {
-      "urlFilter": "*://www.youtube.com/youtubei/v1/*",
+      "regexFilter": "^https://www\\.youtube\\.com/youtubei/v1/(browse|guide)(\\?|$)",
+      "isUrlFilterCaseSensitive": true,
+      "requestMethods": ["post"],
       "resourceTypes": ["xmlhttprequest"]
     }
   }

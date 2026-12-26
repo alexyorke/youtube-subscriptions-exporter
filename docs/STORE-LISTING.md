@@ -67,7 +67,7 @@ The single purpose of this extension is to export the signed-in user's own YouTu
 `cookies` —
 
 ```text
-When the user clicks Export, the extension reads the SAPISID-family and LOGIN_INFO cookies for youtube.com via the cookies API. LOGIN_INFO/SAPISID presence is used to check the user is signed in before starting, and the SAPISID value is used to build the SAPISIDHASH authorisation header for this extension's own continuation requests to youtubei/v1/browse (the same scheme yt-dlp uses). Cookies are re-read before requests because YouTube rotates SAPISID-family cookies on responses, so a stale value no longer matches. Cookie values are never sent to the developer or any third party, are not stored or logged, and exist only for the duration of the in-memory export; the only network requests carrying them are this extension's own requests to youtube.com, made from the user's device and browser profile.
+Opening the popup checks YouTube sign-in cookies to show whether sign-in is needed. During a live export the extension reads these cookies again to authorize requests to YouTube for the user's subscription list. Values stay in memory and are never logged, stored by the extension, or sent to the developer or third parties.
 ```
 
 `clipboardWrite` —
@@ -82,10 +82,10 @@ Used only when the user clicks the Copy button in the popup, to write the export
 Stores a minimal snapshot of the user's last successful export (channel IDs and titles only) in chrome.storage.local on the user's device. It is used solely to show how many channels were added or removed since that export on the next run. It is overwritten on each successful export, never transmitted anywhere, and is removed when the extension is uninstalled or its storage is cleared.
 ```
 
-`declarativeNetRequest` —
+`declarativeNetRequestWithHostAccess` —
 
 ```text
-A bundled, declarative ruleset (rules.json) sets the Origin and Referer headers to https://www.youtube.com / https://www.youtube.com/feed/channels on this extension's own XMLHTTPRequests to www.youtube.com/youtubei/v1/* only (urlFilter-scoped, xmlhttprequest resource type). Extension pages cannot set Origin via fetch() — the browser sends Origin: chrome-extension://… — and YouTube rejects the SAPISIDHASH-authorised continuation requests with HTTP 403 in that case. The ruleset is static and packaged with the extension; it does not block, redirect or modify any other traffic.
+If in-page export fails, the extension retries directly. Only then does it install a browser session rule to set Origin and Referer for POST requests initiated by this extension to the browse and guide endpoints under https://www.youtube.com/youtubei/v1/. The rule excludes requests from websites.
 ```
 
 `scripting` —
@@ -94,16 +94,10 @@ A bundled, declarative ruleset (rules.json) sets the Origin and Referer headers 
 The export itself runs inside a www.youtube.com page (MAIN world) so that fetches are same-origin and carry the user's cookies, Origin and Sec-Fetch headers exactly like YouTube's own client (popup-context POSTs can return signed-out/empty results). The extension injects only its own packaged exporter.js — no remote code is fetched or executed — into a www.youtube.com tab, and uses further injections to poll progress and pass a cancel signal. Injection is restricted to www.youtube.com tabs.
 ```
 
-`tabs` —
-
-```text
-Used to find an existing loaded www.youtube.com tab to run the in-page export in; if none is open, a temporary background tab to https://www.youtube.com/feed/channels is created, its load is awaited (tabs.onUpdated), and it is closed again when the export finishes. Tab URLs/titles are not read for any other purpose, and no browsing history is collected or transmitted.
-```
-
 Host permission `https://*.youtube.com/*` —
 
 ```text
-Two reasons the scope is the youtube.com subdomain pattern rather than www.youtube.com alone. (1) Cookies API: the SAPISID-family sign-in cookies live on the parent domain (.youtube.com), and chrome.cookies only returns them to an extension holding a matching subdomain host pattern — a www-only pattern does not return .youtube.com cookies, which the export needs (see the cookies justification). (2) Tab discovery/injection: the extension queries for youtube.com tabs and injects its packaged script into the loaded www tab. In code, injection is further restricted to hostname www.youtube.com only; other subdomains are never injected into or read.
+The extension uses YouTube host access to check sign-in, fetch the user's subscriptions and locate a loaded https://www.youtube.com tab. It opens a temporary background tab if needed and closes it afterwards. YouTube uses parent-domain cookies. Script injection is limited to https://www.youtube.com and the extension does not request access to unrelated tabs.
 ```
 
 ### Remote code (Privacy tab)
@@ -121,15 +115,12 @@ user activity only in the sense of the user's own subscription list,
 processed locally. Suggested disclosure text:
 
 ```text
-The extension reads the user's YouTube sign-in cookies (SAPISID family and LOGIN_INFO) locally in the browser, solely to check sign-in state and to authorise, with a SAPISIDHASH header, this extension's own requests to youtube.com on the user's behalf. These values are not collected by the developer, not sold, not shared with or transmitted to the developer or any third party, and are not used for advertising or analytics; they are held only in memory for the duration of a user-initiated export. The exported subscription list is likewise processed locally and only copied to the clipboard or downloaded to the user's device when the user clicks the button.
+When the popup opens, the extension checks for YouTube sign-in cookies. A live export uses these cookies only to authorize requests to YouTube from the user's browser. Imported files are processed locally. The last successful export's channel IDs and titles are stored locally for comparison. The developer receives no cookies or subscription data.
 ```
 
 ### Category suggestion
 
-**Productivity.** It is a backup/migration utility for a list the user
-already owns — not media playback (not Entertainment) and not a
-video-downloader (which reviewers would rightly flag against title
-expectations).
+Keep the existing **Workflow & Planning** category for Chrome.
 
 ### Support / homepage URLs
 
@@ -149,7 +140,7 @@ Unofficial extension; not affiliated with YouTube or Google (stated in the listi
 
 Test steps: sign in at youtube.com in this browser, click the toolbar icon, choose a format, click Download or Copy, wait for the progress bar to finish (a temporary background youtube.com/feed/channels tab may open and close itself — this carries the same-origin export), then check the downloaded file / clipboard contents.
 
-Permissions: cookies (read SAPISID/LOGIN_INFO for youtube.com locally to authorise the extension's own youtubei requests; never transmitted to the developer or stored), clipboardWrite (only on the user's Copy click), storage (local last-export snapshot of IDs+titles for the added/removed diff, never transmitted), declarativeNetRequest (bundled static rules setting Origin/Referer on the extension's own youtubei/v1 requests), scripting (injects only its own packaged exporter.js into a www.youtube.com tab — no remote code), tabs (find/create/close that one temporary YouTube tab). Host scope https://*.youtube.com/* is required for the cookies API to return .youtube.com-domain SAPISID cookies; injection is restricted in code to www.youtube.com. No account, analytics, advertising or tracking functionality.
+The popup checks YouTube sign-in when opened. Live export uses YouTube cookies and host access, and scripting runs the packaged exporter only in a www.youtube.com tab. The fallback uses declarativeNetRequestWithHostAccess to set Origin and Referer on the extension's own browse and guide POST requests. Clipboard writes require a Copy click. Local storage holds the last export's channel IDs and titles for comparison.
 ```
 
 ## 3. Artwork by field

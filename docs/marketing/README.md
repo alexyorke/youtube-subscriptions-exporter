@@ -1,4 +1,4 @@
-# Marketing kit · 2.2.0
+# Marketing kit · 2.3.0
 
 Each language folder contains a plain-text description, listing metadata, five screenshots, three promotional tiles, a social preview and a looping demo. The popup uses sample data. The format selector is expanded as a listbox for capture.
 

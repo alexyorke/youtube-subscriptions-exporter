@@ -1,6 +1,6 @@
 # Privacy Policy — Subs Exporter for YouTube (Unofficial)
 
-Last updated: 2026-12-23
+Last updated: 2026-12-26
 
 Subs Exporter for YouTube (Unofficial) is an unofficial browser extension.
 Not affiliated with, endorsed by, or sponsored by YouTube or Google.
@@ -19,19 +19,17 @@ any third party.
 
 ## Cookies
 
-The extension requests the `cookies` permission and host permissions for
-youtube.com and its subdomains (`*.youtube.com` — the subdomain scope is
-required for the cookies API to return `.youtube.com` cookies at all).
-When you click export, it reads the cookies needed to (a) check that you
-are signed in and (b) obtain the `SAPISID`-family cookies
-(`SAPISID`, `__Secure-1PAPISID`, `__Secure-3PAPISID`, and the presence of
-`LOGIN_INFO`). Cookie values are used only to derive a SAPISIDHASH
-authorization header (a SHA-1 hash of timestamp, cookie value and origin)
-for requests the extension itself makes to youtube.com/youtubei on your
-behalf, from your own device and browser profile. Cookie values are not
-collected by the developer, not transmitted to the developer or any third
-party, not stored beyond the in-memory export operation, and not used for
-advertising or analytics.
+The extension uses the `cookies` permission and access to YouTube and its
+subdomains (`https://*.youtube.com/*`). When you open the popup, it checks
+for YouTube sign-in cookies so it can show whether you need to sign in.
+Opening the popup alone does not fetch your subscriptions.
+
+When you start a live export, the extension reads YouTube cookies again.
+It uses `LOGIN_INFO` and the presence of `SAPISID`-family cookies to check
+sign-in. It uses the latter to authorize requests to YouTube from your
+browser. The extension handles these values in memory and never writes
+them to storage or logs, sends them to the developer or other third
+parties, or uses them for analytics or advertising.
 
 ## Local storage (last-export snapshot)
 
@@ -47,14 +45,18 @@ are likewise processed only in memory on your device.
 
 ## Other permissions
 
-- `scripting` and `tabs` — to run the export inside a (loaded)
-  www.youtube.com tab of your browser session and poll its progress.
+- `scripting` — to run the packaged exporter and check progress in a
+  www.youtube.com tab. The extension uses YouTube host access to find a
+  loaded tab. If needed it opens a temporary background tab and closes
+  that tab when the export ends.
 - `clipboardWrite` — to copy the exported list when you choose a
   clipboard format.
-- `declarativeNetRequest` — to set `Origin`/`Referer` headers on the
-  extension's own youtubei requests to the values YouTube's web client
-  sends; without them YouTube rejects the authenticated continuation
-  requests.
+- `declarativeNetRequestWithHostAccess` — if the in-page export fails,
+  the extension can retry directly. Only then does it install a browser
+  session rule for its own POST requests to the `browse` and `guide`
+  endpoints under `https://www.youtube.com/youtubei/v1/`. This sets the
+  Origin and Referer headers for those requests. The rule excludes
+  requests initiated by websites, including YouTube pages.
 
 ## What is not collected
 

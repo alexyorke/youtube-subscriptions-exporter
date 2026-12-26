@@ -73,6 +73,8 @@ plus a `PASS`/`FAIL` recap at the end.
     in the background and closes after export. The original tab stays intact.
     Browser requests for these hosts are intercepted. The full historical
     domain list is exercised locally in `tests/domains.unit.test.ts`.
+    The test checks the active page from the browser harness and verifies
+    that the fallback rule matches only the two intended extension requests.
     This uses a simulated sign-in flag in the temporary profile. Real-account
     verification is separate in `tests/live.integration.test.ts`.
 16. Zero console errors and zero page errors on the popup page
