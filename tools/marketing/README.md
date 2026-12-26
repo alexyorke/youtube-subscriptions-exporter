@@ -17,7 +17,7 @@ This builds the production popup, captures each locale and writes the kit to `do
 
 ## Update selected locales
 
-Edit [copy.psv](copy.psv) for headlines, instructions, search terms and the explanations of local storage and version numbers. Use one UTF-8 line per locale, pipes between columns and commas between keywords. Regional English locales inherit the English row. Names, summaries, disclaimers, format labels and other popup strings come from [the extension translations](../../public/_locales/). The version numbers come from [format-options.json](../../src/format-options.json). Edit the sources first so regeneration preserves changes.
+Edit [copy.psv](copy.psv) for headlines, instructions, search terms and the explanation of version numbers. Use one UTF-8 line per locale, pipes between columns and commas between keywords. Regional English locales inherit the English row. Names, summaries, disclaimers, format labels and other popup strings come from [the extension translations](../../public/_locales/). The version numbers come from [format-options.json](../../src/format-options.json). Edit the sources first so regeneration preserves changes.
 
 ```powershell
 npm run build

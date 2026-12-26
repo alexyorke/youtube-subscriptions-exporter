@@ -8,8 +8,7 @@
     "cookies",
     "clipboardWrite",
     "declarativeNetRequestWithHostAccess",
-    "scripting",
-    "storage"
+    "scripting"
   ],
   "host_permissions": [
     "https://*.youtube.com/*"

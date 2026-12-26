@@ -6,7 +6,6 @@ import {
   formatSubscriptionsOpml, formatNetscapeBookmarks,
 } from '../src/exporter';
 import {
-  diffChannels,
   filterChannels,
   importChannels,
   parseBookmarksText,
@@ -209,18 +208,7 @@ test('importChannels sniffs content and rejects empty/unsupported input', () => 
   assert.throws(() => importChannels({ text: '{"nope":true}' }), (e: any) => e.code === 'IMPORT_EMPTY');
 });
 
-test('diffChannels and filterChannels', () => {
-  const prev = [
-    { id: UC_A, title: 'Alpha' },
-    { id: UC_B, title: 'Beta' },
-  ];
-  const current: any[] = [
-    { id: UC_B, channel_url: `https://www.youtube.com/channel/${UC_B}` },
-    { id: UC_C, channel_url: `https://www.youtube.com/channel/${UC_C}` },
-  ];
-  assert.deepEqual(diffChannels(prev, current), { added: 1, removed: 1 });
-  assert.deepEqual(diffChannels(prev, prev.map((p) => ({ id: p.id, channel_url: '' }))), { added: 0, removed: 0 });
-
+test('filterChannels', () => {
   const list: any[] = [
     { id: UC_A, title: 'Alpha Channel', uploader_id: '@alpha' },
     { id: UC_B, title: 'Beta', uploader_id: null },

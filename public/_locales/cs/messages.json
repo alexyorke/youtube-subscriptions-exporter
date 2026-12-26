@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Selhalo: $1"
   },
+  "openYouTube": {
+    "message": "Otevřete prosím youtube.com a zkuste export znovu na této kartě."
+  },
   "notSignedInLead": {
     "message": "Nejste přihlášeni k YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "V tomto souboru nebyly nalezeny žádné kanály."
-  },
-  "diffSummary": {
-    "message": "Od posledního exportu: +$1 přidáno, −$2 odebráno."
-  },
-  "diffNone": {
-    "message": "Od posledního exportu žádné změny."
   }
 }

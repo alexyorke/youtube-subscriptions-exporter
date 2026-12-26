@@ -43,6 +43,9 @@
   "failedPrefix": {
     "message": "Failed: $1"
   },
+  "openYouTube": {
+    "message": "Please open youtube.com, then try exporting again from that tab."
+  },
   "notSignedInLead": {
     "message": "Not signed in to YouTube."
   },
@@ -163,12 +166,5 @@
   },
   "importErrorEmpty": {
     "message": "No channels were found in that file."
-  },
-  "diffSummary": {
-    "message": "Since last export: +$1 added, −$2 removed.",
-    "description": "$1 channels added since last export, $2 removed."
-  },
-  "diffNone": {
-    "message": "No changes since the last export."
   }
 }

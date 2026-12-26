@@ -24,14 +24,11 @@ import {
   type CookieLike,
   type ProgressPayload,
 } from '../exporter';
-import type { SnapshotChannel } from '../importer';
 import { initI18n, t } from '../i18n';
 import FORMAT_OPTIONS from '../format-options.json';
 
-const SNAPSHOT_KEY = 'yse:lastExport:v1';
-
-/* The importer (and its fflate unzip dependency) is only needed for an
- * occasional file import / post-export diff, so it is loaded lazily via
+/* The importer (and its fflate unzip dependency) is only needed for
+ * file imports and result filtering, so it is loaded lazily via
  * dynamic import instead of statically — a static runtime import of any
  * importer helper would pull the whole module into the initial chunk. */
 type ImporterModule = typeof import('../importer');
@@ -135,7 +132,6 @@ export default function App() {
   const runningRef = useRef(false);
   const [resultChannels, setResultChannels] = useState<Channel[] | null>(null);
   const [filterQuery, setFilterQuery] = useState('');
-  const priorSnapshotRef = useRef<SnapshotChannel[] | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [loadedImporter, setLoadedImporter] = useState<ImporterModule | null>(null);
   const ensureImporter = async (): Promise<ImporterModule> => {
@@ -150,32 +146,6 @@ export default function App() {
 
   const needsSignIn = signedOut && !resultChannels;
   const exportDisabled = busy || needsSignIn || filteredChannels?.length === 0;
-
-  const diffSuffix = async (list: Channel[]): Promise<string> => {
-    const prior = priorSnapshotRef.current;
-    if (!prior) return '';
-    const { diffChannels } = await loadImporter();
-    const d = diffChannels(prior, list);
-    return (
-      ' ' +
-      (d.added || d.removed
-        ? t('diffSummary', [String(d.added), String(d.removed)])
-        : t('diffNone'))
-    );
-  };
-
-  const saveSnapshot = async (list: Channel[]): Promise<void> => {
-    try {
-      const { makeSnapshot } = await loadImporter();
-      const snap = makeSnapshot(list);
-      await chrome.storage?.local.set({
-        [SNAPSHOT_KEY]: { v: 1, savedAt: new Date().toISOString(), channels: snap },
-      });
-      priorSnapshotRef.current = snap;
-    } catch {
-      /* storage unavailable (preview): diff simply stays unavailable */
-    }
-  };
 
   const updateProgress = (p: ProgressPayload) => {
     if (p.totalSubscriptions != null && p.totalSubscriptions > 0) {
@@ -200,17 +170,6 @@ export default function App() {
     initI18n();
     let cancelled = false;
     (async () => {
-      try {
-        if (typeof chrome !== 'undefined' && chrome.storage?.local) {
-          const stored = (await chrome.storage.local.get(SNAPSHOT_KEY)) as Record<string, any>;
-          const val = stored?.[SNAPSHOT_KEY];
-          if (!cancelled && val && Array.isArray(val.channels)) {
-            priorSnapshotRef.current = val.channels as SnapshotChannel[];
-          }
-        }
-      } catch {
-        /* no snapshot available; diff line is skipped */
-      }
       try {
         if (typeof chrome === 'undefined' || !chrome.cookies?.getAll) return;
         const cookies = (await chrome.cookies.getAll({
@@ -255,9 +214,7 @@ export default function App() {
     if ((formatName === 'csv' || formatName === 'csv-extended') && list.length > 1200) {
       message += ' ' + t('chunkWarningCsv', ['1,200', count]);
     }
-    message += await diffSuffix(list);
     setPlainText(message);
-    await saveSnapshot(list);
   };
 
   const runExport = async () => {
@@ -275,15 +232,26 @@ export default function App() {
       }
       return;
     }
-    cancelRequestedRef.current = false;
-    setSignedOut(false);
+    setBusy(true);
     setPlainText(null);
-    setRunning(true);
-    runningRef.current = true;
-    setCancelling(false);
-    setProgress({ determinate: false, pct: 0, etaText: '', srText: t('srIndeterminate', ['0']) });
-
     try {
+      // Only live exports need a YouTube tab. Check before starting progress
+      // or entering the page export's direct-fetch fallback.
+      const matches = await chrome.tabs.query({
+        active: true, currentWindow: true, url: 'https://*.youtube.com/*',
+      });
+      if (!matches.length) {
+        setPlainText(t('openYouTube'));
+        return;
+      }
+      setBusy(false);
+      cancelRequestedRef.current = false;
+      setSignedOut(false);
+      setRunning(true);
+      runningRef.current = true;
+      setCancelling(false);
+      setProgress({ determinate: false, pct: 0, etaText: '', srText: t('srIndeterminate', ['0']) });
+
       const snapshotCookies = (await chrome.cookies.getAll({
         url: 'https://www.youtube.com/',
       })) as unknown as CookieLike[];
@@ -351,7 +319,7 @@ export default function App() {
       const { channels } = mod.importChannels({ filename: file.name, bytes });
       setResultChannels(channels);
       setFilterQuery('');
-      setPlainText(t('importedSummary', [String(channels.length)]) + (await diffSuffix(channels)));
+      setPlainText(t('importedSummary', [String(channels.length)]));
     } catch (err) {
       const code = (err as { code?: string })?.code;
       setPlainText(
@@ -392,7 +360,7 @@ export default function App() {
       >
         {FORMAT_OPTIONS.map((opt) => (
           <option key={opt.value} value={opt.value}>
-            {`${t(opt.labelKey)} · ${opt.version}`}
+            {t(opt.labelKey)}{opt.version && ` · ${opt.version}`}
           </option>
         ))}
       </select>

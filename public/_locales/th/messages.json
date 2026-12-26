@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "ล้มเหลว: $1"
   },
+  "openYouTube": {
+    "message": "โปรดเปิด youtube.com แล้วลองส่งออกอีกครั้งจากแท็บนั้น"
+  },
   "notSignedInLead": {
     "message": "คุณยังไม่ได้ลงชื่อเข้าใช้ YouTube"
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "ไม่พบช่องใดในไฟล์นั้น"
-  },
-  "diffSummary": {
-    "message": "ตั้งแต่การส่งออกครั้งล่าสุด: เพิ่ม +$1, ลบ −$2"
-  },
-  "diffNone": {
-    "message": "ไม่มีการเปลี่ยนแปลงตั้งแต่การส่งออกครั้งล่าสุด"
   }
 }

@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Fehler: $1"
   },
+  "openYouTube": {
+    "message": "Öffne bitte youtube.com und versuche den Export in diesem Tab erneut."
+  },
   "notSignedInLead": {
     "message": "Nicht bei YouTube angemeldet."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "In dieser Datei wurden keine Kanäle gefunden."
-  },
-  "diffSummary": {
-    "message": "Seit dem letzten Export: +$1 hinzugefügt, −$2 entfernt."
-  },
-  "diffNone": {
-    "message": "Keine Änderungen seit dem letzten Export."
   }
 }

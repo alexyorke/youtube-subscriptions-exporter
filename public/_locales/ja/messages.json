@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "失敗しました: $1"
   },
+  "openYouTube": {
+    "message": "youtube.com を開き、そのタブからもう一度エクスポートしてください。"
+  },
   "notSignedInLead": {
     "message": "YouTube にサインインしていません。"
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "このファイルにはチャンネルが見つかりませんでした。"
-  },
-  "diffSummary": {
-    "message": "前回のエクスポート以降: +$1 件追加、−$2 件削除。"
-  },
-  "diffNone": {
-    "message": "前回のエクスポート以降、変更はありません。"
   }
 }

@@ -1,6 +1,6 @@
 // Popup E2E (CI-ready): built extension popup in headless Chromium/Edge via puppeteer-core.
 // Fresh temp profile, --load-extension=<repo>/build. Adapted from preview-mockup/e2e-popup/run-e2e.mjs
-// (manual Edg spawn + puppeteer.connect) to puppeteer.launch + temp dirs + snapshot-diff step.
+// (manual Edg spawn + puppeteer.connect) to puppeteer.launch + temp dirs + repeat-download step.
 // Exit: 0 pass, 1 assertion/blocker failure, 2 preflight (missing build/ or browser binary).
 import fs from 'node:fs';
 import os from 'node:os';
@@ -14,7 +14,6 @@ const REPO = path.resolve(HERE, '..', '..', '..');
 const BUILD_DIR = path.join(REPO, 'build');
 const FILTER_QUERY = 'Beta'; // matches only "Beta, The Gardener" (comma-quoted CSV title)
 const FILTER_COUNT_TEXT = '1 of 3 shown';
-const DIFF_RE = /No changes since the last export\.|Since last export: \+\d+ added, [−-]\d+ removed\./;
 const TOTAL = 19; // launch, discovery, 16 checks, cleanup
 const CHROME_EXE_NAMES = new Set(['chrome.exe', 'chrome', 'msedge.exe', 'msedge', 'chromium', 'chromium.exe']);
 
@@ -326,8 +325,9 @@ try {
   const expected = JSON.parse(fs.readFileSync(path.join(REPO, 'src/format-options.json'), 'utf8'));
   const options = await page.$$eval('#format option', els => els.map(o => [o.value, o.label]));
   const labelsMatch = options.length === 16 && options.length === expected.length &&
-    options.every(([value, label], i) => value === expected[i].value && label.endsWith(' · ' + expected[i].version));
-  record('16 versioned format options', labelsMatch, JSON.stringify(options));
+    options.every(([value, label], i) => value === expected[i].value &&
+      (expected[i].version ? label.endsWith(' · ' + expected[i].version) : !label.includes(' · ')));
+  record('16 format options with expected labels', labelsMatch, JSON.stringify(options));
 
   const copyAriaDisabled = await page.$eval('#copy', (el) => el.getAttribute('aria-disabled'));
   const copyText = await page.$eval('#copy', (el) => el.textContent.trim());
@@ -426,34 +426,19 @@ try {
   const afterStatus = await page.$eval('#status', (el) => el.textContent.replace(/\s+/g, ' ').trim()).catch(() => '');
   record('status confirms save (1 subscription)', /Saved 1 subscription/.test(afterStatus), JSON.stringify(afterStatus));
 
-  // ---- step 14: second export shows snapshot diff ----
+  // ---- step 14: repeat a filtered download without a comparison ----
   const beforeSecond = dirSnapshot(downloadsDir);
   await page.click('#copy');
-  let secondStatus = '';
-  let secondLanded = null;
-  {
-    const deadline = Date.now() + 30000;
-    let lastBeat2 = Date.now();
-    while (Date.now() < deadline) {
-      secondStatus = await page.$eval('#status', (el) => el.textContent.replace(/\s+/g, ' ').trim()).catch(() => '');
-      if (DIFF_RE.test(secondStatus) && !hasCrdownload(downloadsDir)) {
-        secondLanded = await waitForDownload(downloadsDir, beforeSecond, 5000, 'second .opml download file');
-        if (secondLanded) break;
-      }
-      if (Date.now() - lastBeat2 > 5000) { beat('second-export snapshot diff status'); lastBeat2 = Date.now(); }
-      await sleep(500);
-    }
-  }
-  record(
-    'second export shows snapshot diff text',
-    !!secondLanded && secondStatus.includes('No changes since the last export.'),
-    `status=${JSON.stringify(secondStatus)} secondFile=${secondLanded || '(none seen)'}`,
-  );
+  const secondLanded = await waitForDownload(downloadsDir, beforeSecond, 30000, 'second .opml download file');
+  const secondStatus = await page.$eval('#status', el => el.textContent.trim());
+  record('repeat download reports only the saved file and count',
+    !!secondLanded && secondStatus === 'Saved 1 subscription to youtube-subscriptions.opml.',
+    secondStatus);
 
   await checkFormats(page, downloadsDir, tempRoot, csvPath);
   record('all 16 formats', true, '14 files and both clipboard payloads');
   await checkRecovery(page, tempRoot, csvPath);
-  record('import and export recovery', true, 'ZIP, invalid files, filters, clipboard failure and stored diff');
+  record('import and export recovery', true, 'ZIP, invalid files, filters, clipboard failure and reload');
   await checkFeed(page, browser);
   record('synthetic subscription feed', true, 'page injection, pagination, cancel, retry and incomplete export');
 

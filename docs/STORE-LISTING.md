@@ -29,18 +29,18 @@ Sign in to YouTube and open the extension. Choose a format, then copy the channe
 16 export formats
 Each number identifies the file format version or the version of the app used to test the export. You can export without installing any of these apps.
 
-• Text (title, URL) · Calc 26.8.3.1
+• Text (title, URL)
 • URLs only · yt-dlp 2026.12.12
 • yt-dlp batch (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• CSV extended (Excel-safe) · Calc 26.8.3.1
+• CSV extended (Excel-safe)
 • OPML (RSS readers) · v2.0
 • OPML (no Shorts) · v2.0
 • NewPipe JSON · v0.29.3
-• Rich JSON (full data) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Markdown list · Pandoc 3.10
-• Markdown table · Pandoc 3.10
+• Rich JSON (full data)
+• NDJSON (.jsonl)
+• Markdown list
+• Markdown table
 • HTML bookmarks · Firefox 162.0.2
 • Takeout JSON (API-like) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -48,9 +48,6 @@ Each number identifies the file format version or the version of the app used to
 
 Import a file instead
 Takeout .zip, CSV, JSON, OPML, HTML bookmarks or a plain list — converted locally, nothing is uploaded.
-
-See what changed
-Your browser saves the IDs and names from the last export so you can see how many channels were added or removed. Your subscriptions stay unchanged.
 
 OPML (no Shorts)
 Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds.
@@ -74,12 +71,6 @@ Opening the popup checks YouTube sign-in cookies to show whether sign-in is need
 
 ```text
 Used only when the user clicks the Copy button in the popup, to write the exported subscription list (in the chosen clipboard format) to the clipboard. Nothing is written at any other time, and no clipboard content is ever read.
-```
-
-`storage` —
-
-```text
-Stores a minimal snapshot of the user's last successful export (channel IDs and titles only) in chrome.storage.local on the user's device. It is used solely to show how many channels were added or removed since that export on the next run. It is overwritten on each successful export, never transmitted anywhere, and is removed when the extension is uninstalled or its storage is cleared.
 ```
 
 `declarativeNetRequestWithHostAccess` —
@@ -115,7 +106,7 @@ user activity only in the sense of the user's own subscription list,
 processed locally. Suggested disclosure text:
 
 ```text
-When the popup opens, the extension checks for YouTube sign-in cookies. A live export uses these cookies only to authorize requests to YouTube from the user's browser. Imported files are processed locally. The last successful export's channel IDs and titles are stored locally for comparison. The developer receives no cookies or subscription data.
+When the popup opens, the extension checks for YouTube sign-in cookies. A live export uses these cookies only to authorize requests to YouTube from the user's browser. Imported files are processed locally. The popup keeps the current list in memory until it closes. The developer receives no cookies or subscription data.
 ```
 
 ### Category suggestion
@@ -140,7 +131,7 @@ Unofficial extension; not affiliated with YouTube or Google (stated in the listi
 
 Test steps: sign in at youtube.com in this browser, click the toolbar icon, choose a format, click Download or Copy, wait for the progress bar to finish (a temporary background youtube.com/feed/channels tab may open and close itself — this carries the same-origin export), then check the downloaded file / clipboard contents.
 
-The popup checks YouTube sign-in when opened. Live export uses YouTube cookies and host access, and scripting runs the packaged exporter only in a www.youtube.com tab. The fallback uses declarativeNetRequestWithHostAccess to set Origin and Referer on the extension's own browse and guide POST requests. Clipboard writes require a Copy click. Local storage holds the last export's channel IDs and titles for comparison.
+The popup checks YouTube sign-in when opened. Live export uses YouTube cookies and host access, and scripting runs the packaged exporter only in a www.youtube.com tab. The fallback uses declarativeNetRequestWithHostAccess to set Origin and Referer on the extension's own browse and guide POST requests. Clipboard writes require a Copy click.
 ```
 
 ## 3. Artwork by field

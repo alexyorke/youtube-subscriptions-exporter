@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Nije uspjelo: $1"
   },
+  "openYouTube": {
+    "message": "Otvorite youtube.com i pokušajte ponovno izvesti s te kartice."
+  },
   "notSignedInLead": {
     "message": "Niste prijavljeni na YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "U ovoj datoteci nisu pronađeni kanali."
-  },
-  "diffSummary": {
-    "message": "Od posljednjeg izvoza: +$1 dodano, −$2 uklonjeno."
-  },
-  "diffNone": {
-    "message": "Nema promjena od posljednjeg izvoza."
   }
 }

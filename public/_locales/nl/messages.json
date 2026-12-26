@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Mislukt: $1"
   },
+  "openYouTube": {
+    "message": "Open youtube.com en probeer opnieuw te exporteren vanuit dat tabblad."
+  },
   "notSignedInLead": {
     "message": "Niet aangemeld bij YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Er zijn geen kanalen gevonden in dat bestand."
-  },
-  "diffSummary": {
-    "message": "Sinds de laatste export: +$1 toegevoegd, −$2 verwijderd."
-  },
-  "diffNone": {
-    "message": "Geen wijzigingen sinds de laatste export."
   }
 }

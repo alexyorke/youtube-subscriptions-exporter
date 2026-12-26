@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "अयशस्वी: $1"
   },
+  "openYouTube": {
+    "message": "कृपया youtube.com उघडा आणि त्याच टॅबमधून पुन्हा एक्सपोर्ट करून पाहा."
+  },
   "notSignedInLead": {
     "message": "तुम्ही YouTube वर साइन इन नाही."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "या फाइलमध्ये कोणतीही वाहिनी सापडली नाही."
-  },
-  "diffSummary": {
-    "message": "शेवटच्या निर्यातीनंतर: +$1 जोडले, −$2 काढले."
-  },
-  "diffNone": {
-    "message": "शेवटच्या निर्यातीनंतर कोणतेही बदल नाहीत."
   }
 }

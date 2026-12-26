@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Nepavyko: $1"
   },
+  "openYouTube": {
+    "message": "Atidarykite youtube.com ir tame skirtuke dar kartą pabandykite eksportuoti."
+  },
   "notSignedInLead": {
     "message": "Nesate prisijungę prie „YouTube“."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Šiame faile kanalų nerasta."
-  },
-  "diffSummary": {
-    "message": "Nuo paskutinio eksportavimo: pridėta +$1, pašalinta −$2."
-  },
-  "diffNone": {
-    "message": "Nuo paskutinio eksportavimo pakeitimų nėra."
   }
 }

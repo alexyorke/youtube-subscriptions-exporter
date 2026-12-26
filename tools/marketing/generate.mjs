@@ -106,7 +106,7 @@ async function render(page, data, dir) {
   await photo(2, messages.srDeterminate.replace('$1','64').replace('$2','100').replace('$3','64'));
   await popup.evaluate(() => window.finishExport());
   await popup.waitForSelector('#filter:not(:disabled)');
-  await photo(3, messages.diffSummary.replace('$1','3').replace('$2','0'));
+  await photo(3, messages.fmtText);
   await popup.select('#format','newpipe');
   await popup.evaluate(() => window.importList());
   await popup.waitForFunction(s => document.querySelector('#status').textContent.includes(s),{polling:100},

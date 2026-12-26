@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Eșuat: $1"
   },
+  "openYouTube": {
+    "message": "Deschide youtube.com și încearcă din nou exportul din acea filă."
+  },
   "notSignedInLead": {
     "message": "Nu ești autentificat pe YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Nu s-au găsit canale în acest fișier."
-  },
-  "diffSummary": {
-    "message": "De la ultima exportare: +$1 adăugate, −$2 eliminate."
-  },
-  "diffNone": {
-    "message": "Nicio modificare de la ultimul export."
   }
 }

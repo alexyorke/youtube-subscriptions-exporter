@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Не вдалося: $1"
   },
+  "openYouTube": {
+    "message": "Відкрийте youtube.com і повторіть експорт на цій вкладці."
+  },
   "notSignedInLead": {
     "message": "Ви не ввійшли в YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "У цьому файлі не знайдено каналів."
-  },
-  "diffSummary": {
-    "message": "Із часу останнього експорту: додано +$1, видалено −$2."
-  },
-  "diffNone": {
-    "message": "Із часу останнього експорту змін немає."
   }
 }

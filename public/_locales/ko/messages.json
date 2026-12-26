@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "실패: $1"
   },
+  "openYouTube": {
+    "message": "youtube.com을 열고 해당 탭에서 다시 내보내기를 시도해 주세요."
+  },
   "notSignedInLead": {
     "message": "YouTube에 로그인되어 있지 않습니다."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "이 파일에서 채널을 찾을 수 없습니다."
-  },
-  "diffSummary": {
-    "message": "마지막 내보내기 이후: +$1개 추가됨, −$2개 제거됨."
-  },
-  "diffNone": {
-    "message": "마지막 내보내기 이후 변경 사항이 없습니다."
   }
 }

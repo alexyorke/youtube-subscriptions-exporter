@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Başarısız: $1"
   },
+  "openYouTube": {
+    "message": "Lütfen youtube.com'u açıp o sekmeden tekrar dışa aktarmayı deneyin."
+  },
   "notSignedInLead": {
     "message": "YouTube'a giriş yapmadınız."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Bu dosyada kanal bulunamadı."
-  },
-  "diffSummary": {
-    "message": "Son dışa aktarmadan bu yana: +$1 eklendi, −$2 kaldırıldı."
-  },
-  "diffNone": {
-    "message": "Son dışa aktarmadan bu yana değişiklik yok."
   }
 }

@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Mislykkedes: $1"
   },
+  "openYouTube": {
+    "message": "Åbn youtube.com, og prøv at eksportere igen fra den fane."
+  },
   "notSignedInLead": {
     "message": "Ikke logget ind på YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Der blev ikke fundet nogen kanaler i den fil."
-  },
-  "diffSummary": {
-    "message": "Siden sidste eksport: +$1 tilføjet, −$2 fjernet."
-  },
-  "diffNone": {
-    "message": "Ingen ændringer siden sidste eksport."
   }
 }

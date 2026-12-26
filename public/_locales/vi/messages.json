@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Thất bại: $1"
   },
+  "openYouTube": {
+    "message": "Vui lòng mở youtube.com rồi thử xuất lại từ thẻ đó."
+  },
   "notSignedInLead": {
     "message": "Bạn chưa đăng nhập YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Không tìm thấy kênh nào trong tệp đó."
-  },
-  "diffSummary": {
-    "message": "Kể từ lần xuất trước: đã thêm +$1, đã xóa −$2."
-  },
-  "diffNone": {
-    "message": "Không có thay đổi nào kể từ lần xuất trước."
   }
 }

@@ -7,18 +7,18 @@ Logi YouTube’i sisse ja ava laiendus. Vali vorming ning kopeeri kanalite lingi
 16 ekspordivormingut
 Iga number näitab failivormingu versiooni või ekspordi testimiseks kasutatud rakenduse versiooni. Eksportimiseks ei pea neid rakendusi installima.
 
-• Tekst (pealkiri, URL) · Calc 26.8.3.1
+• Tekst (pealkiri, URL)
 • Ainult URL-id · yt-dlp 2026.12.12
 • yt-dlp pakett (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• Laiendatud CSV (Excel-turvaline) · Calc 26.8.3.1
+• Laiendatud CSV (Excel-turvaline)
 • OPML (RSS-lugejad) · v2.0
 • OPML (ilma Shortsita) · v2.0
 • NewPipe JSON · v0.29.3
-• Rikas JSON (täielikud andmed) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Markdowni loend · Pandoc 3.10
-• Markdowni tabel · Pandoc 3.10
+• Rikas JSON (täielikud andmed)
+• NDJSON (.jsonl)
+• Markdowni loend
+• Markdowni tabel
 • HTML-i järjehoidjad · Firefox 162.0.2
 • Takeout JSON (API-sarnane) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ Iga number näitab failivormingu versiooni või ekspordi testimiseks kasutatud r
 
 Impordi selle asemel fail
 Takeout .zip, CSV, JSON, OPML, HTML-järjehoidjad või tavaline loend — teisendatakse kohalikult, midagi ei laadita üles.
-
-Vaata, mis muutus
-Brauser salvestab viimati eksporditud kanalite nimed ja ID-d, et näidata lisatud ja eemaldatud kanalite arvu. Sinu tellimused ei muutu.
 
 OPML (ilma Shortsita)
 Kasutab YouTube'i dokumenteerimata UULF esitusloendi vooge ainult pikkade videote jaoks. See võib ilma hoiatuseta töötamise lõpetada ja Invidious lükkab UULF-vood tagasi.

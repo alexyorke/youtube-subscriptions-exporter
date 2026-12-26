@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Niepowodzenie: $1"
   },
+  "openYouTube": {
+    "message": "Otwórz youtube.com i spróbuj ponownie wyeksportować subskrypcje z tej karty."
+  },
   "notSignedInLead": {
     "message": "Nie jesteś zalogowany w YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Nie znaleziono kanałów w tym pliku."
-  },
-  "diffSummary": {
-    "message": "Od ostatniego eksportu: +$1 dodanych, −$2 usuniętych."
-  },
-  "diffNone": {
-    "message": "Brak zmian od ostatniego eksportu."
   }
 }

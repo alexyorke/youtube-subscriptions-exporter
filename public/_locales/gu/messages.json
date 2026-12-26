@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "નિષ્ફળ: $1"
   },
+  "openYouTube": {
+    "message": "કૃપા કરીને youtube.com ખોલો અને તે ટૅબમાંથી ફરી નિકાસ કરવાનો પ્રયાસ કરો."
+  },
   "notSignedInLead": {
     "message": "તમે YouTube પર સાઇન ઇન નથી."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "આ ફાઇલમાં કોઈ ચેનલ મળી નથી."
-  },
-  "diffSummary": {
-    "message": "છેલ્લા નિકાસ પછી: +$1 ઉમેર્યા, −$2 દૂર કર્યા."
-  },
-  "diffNone": {
-    "message": "છેલ્લા નિકાસ પછી કોઈ ફેરફાર નથી."
   }
 }

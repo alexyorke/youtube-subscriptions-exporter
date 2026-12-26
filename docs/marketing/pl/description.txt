@@ -7,18 +7,18 @@ Zaloguj się w YouTube i otwórz rozszerzenie. Wybierz format i skopiuj linki do
 16 formatów eksportu
 Każdy numer oznacza wersję formatu pliku lub aplikacji użytej do przetestowania eksportu. Aby wyeksportować subskrypcje, nie musisz instalować tych aplikacji.
 
-• Tekst (tytuł, URL) · Calc 26.8.3.1
+• Tekst (tytuł, URL)
 • Tylko adresy URL · yt-dlp 2026.12.12
 • Partia yt-dlp (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• Rozszerzony CSV (Excel) · Calc 26.8.3.1
+• Rozszerzony CSV (Excel)
 • OPML (czytniki RSS) · v2.0
 • OPML (bez Shorts) · v2.0
 • NewPipe JSON · v0.29.3
-• Pełny JSON (wszystkie dane) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Lista Markdown · Pandoc 3.10
-• Tabela Markdown · Pandoc 3.10
+• Pełny JSON (wszystkie dane)
+• NDJSON (.jsonl)
+• Lista Markdown
+• Tabela Markdown
 • Zakładki HTML · Firefox 162.0.2
 • JSON Takeout · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ Każdy numer oznacza wersję formatu pliku lub aplikacji użytej do przetestowan
 
 Zaimportuj plik zamiast tego
 Archiwum Takeout .zip, CSV, JSON, OPML, zakładki HTML lub zwykła lista — przetwarzane lokalnie, nic nie jest wysyłane.
-
-Sprawdź, co się zmieniło
-Przeglądarka zapisuje nazwy i identyfikatory kanałów z ostatniego eksportu, aby pokazać liczbę dodanych i usuniętych kanałów. Twoje subskrypcje pozostają bez zmian.
 
 OPML (bez Shorts)
 Używa niedokumentowanych kanałów playlist UULF YouTube tylko dla długich filmów. Mogą przestać działać bez ostrzeżenia, a Invidious odrzuca kanały UULF.

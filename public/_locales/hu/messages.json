@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Sikertelen: $1"
   },
+  "openYouTube": {
+    "message": "Nyisd meg a youtube.com oldalt, és próbáld meg újra az exportálást azon a lapon."
+  },
   "notSignedInLead": {
     "message": "Nincs bejelentkezve a YouTube-ra."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Nem találhatók csatornák ebben a fájlban."
-  },
-  "diffSummary": {
-    "message": "Az utolsó exportálás óta: +$1 hozzáadva, −$2 eltávolítva."
-  },
-  "diffNone": {
-    "message": "Nincs változás az utolsó exportálás óta."
   }
 }

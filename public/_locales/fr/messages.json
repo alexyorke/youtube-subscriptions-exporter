@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Échec : $1"
   },
+  "openYouTube": {
+    "message": "Ouvrez youtube.com, puis réessayez l’exportation depuis cet onglet."
+  },
   "notSignedInLead": {
     "message": "Non connecté à YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Aucune chaîne n’a été trouvée dans ce fichier."
-  },
-  "diffSummary": {
-    "message": "Depuis le dernier export : +$1 ajouté(s), −$2 retiré(s)."
-  },
-  "diffNone": {
-    "message": "Aucun changement depuis le dernier export."
   }
 }

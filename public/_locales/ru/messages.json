@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Ошибка: $1"
   },
+  "openYouTube": {
+    "message": "Откройте youtube.com и повторите экспорт на этой вкладке."
+  },
   "notSignedInLead": {
     "message": "Вы не вошли в YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "В этом файле не найдено каналов."
-  },
-  "diffSummary": {
-    "message": "С последнего экспорта: добавлено +$1, удалено −$2."
-  },
-  "diffNone": {
-    "message": "С последнего экспорта изменений нет."
   }
 }

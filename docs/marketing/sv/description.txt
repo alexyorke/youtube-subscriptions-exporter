@@ -7,18 +7,18 @@ Logga in på YouTube och öppna tillägget. Välj ett format och kopiera länkar
 16 exportformat
 Siffrorna visar versionen av filformatet eller appen som användes för att testa exporten. Du kan exportera utan att installera de här apparna.
 
-• Text (titel, URL) · Calc 26.8.3.1
+• Text (titel, URL)
 • Endast URL:er · yt-dlp 2026.12.12
 • yt-dlp-batch (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• Utökad CSV (Excel-säker) · Calc 26.8.3.1
+• Utökad CSV (Excel-säker)
 • OPML (RSS-läsare) · v2.0
 • OPML (utan Shorts) · v2.0
 • NewPipe JSON · v0.29.3
-• Fullständig JSON (alla data) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Markdown-lista · Pandoc 3.10
-• Markdown-tabell · Pandoc 3.10
+• Fullständig JSON (alla data)
+• NDJSON (.jsonl)
+• Markdown-lista
+• Markdown-tabell
 • HTML-bokmärken · Firefox 162.0.2
 • Takeout-JSON (API-liknande) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ Siffrorna visar versionen av filformatet eller appen som användes för att test
 
 Importera en fil i stället
 Takeout-.zip, CSV, JSON, OPML, HTML-bokmärken eller en vanlig lista — konverteras lokalt, ingenting laddas upp.
-
-Se vad som har ändrats
-Webbläsaren sparar kanalnamn och id:n från den senaste exporten så att du kan se hur många kanaler som har lagts till eller tagits bort. Dina prenumerationer ändras inte.
 
 OPML (utan Shorts)
 Använder YouTubes odokumenterade UULF-spellisteflöden endast för långa videor. Kan sluta fungera utan förvarning, och Invidious avvisar UULF-flöden.

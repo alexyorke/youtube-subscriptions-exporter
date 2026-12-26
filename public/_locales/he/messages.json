@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "נכשל: $1"
   },
+  "openYouTube": {
+    "message": "יש לפתוח את youtube.com ולנסות שוב לייצא מאותה כרטיסייה."
+  },
   "notSignedInLead": {
     "message": "אינך מחובר ל-YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "לא נמצאו ערוצים בקובץ הזה."
-  },
-  "diffSummary": {
-    "message": "מאז הייצוא האחרון: נוספו ‎+$1‎, הוסרו ‎−$2‎."
-  },
-  "diffNone": {
-    "message": "אין שינויים מאז הייצוא האחרון."
   }
 }

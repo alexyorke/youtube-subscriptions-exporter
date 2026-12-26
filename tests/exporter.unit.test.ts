@@ -8,11 +8,15 @@ import * as exporter from '../src/exporter';
 import { EN_FALLBACK } from '../src/i18n';
 import formatOptions from '../src/format-options.json';
 
-test('all format labels have versions and match embedded file versions', () => {
+test('format labels omit six reader suffixes and match embedded file versions', () => {
   assert.equal(new Set(formatOptions.map(o => o.value)).size, 16);
   assert.deepEqual(formatOptions.map(o => o.labelKey).sort(), Object.keys(EN_FALLBACK).filter(k => k.startsWith('fmt')).sort());
   const versions = new Map(formatOptions.map(o => [o.value, o.version]));
-  for (const version of versions.values()) assert.match(version, /\d+\.\d+/);
+  const plain = new Set(['text', 'csv-extended', 'richjson', 'jsonl', 'markdown-list', 'markdown-table']);
+  for (const [value, version] of versions) {
+    if (plain.has(value)) assert.equal(version, undefined);
+    else assert.match(version ?? '', /\d+\.\d+/);
+  }
   assert.equal(versions.get('newpipe'), 'v' + JSON.parse(exporter.formatNewPipeJson([])).app_version);
   for (const noShorts of [false, true]) {
     const xml = exporter.formatSubscriptionsOpml([], { noShorts });
@@ -667,7 +671,7 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.ok(!manifest.permissions.includes('alarms'));
   assert.ok(manifest.permissions.includes('scripting'));
   assert.ok(!manifest.permissions.includes('tabs'));
-  assert.ok(manifest.permissions.includes('storage'));
+  assert.ok(!manifest.permissions.includes('storage'));
   assert.equal(manifest.background, undefined);
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('google.com')));
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('127.0.0.1')));

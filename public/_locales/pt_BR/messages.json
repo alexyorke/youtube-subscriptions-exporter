@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Falha: $1"
   },
+  "openYouTube": {
+    "message": "Abra youtube.com e tente exportar novamente nessa guia."
+  },
   "notSignedInLead": {
     "message": "Você não entrou no YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Nenhum canal foi encontrado nesse arquivo."
-  },
-  "diffSummary": {
-    "message": "Desde a última exportação: +$1 adicionados, −$2 removidos."
-  },
-  "diffNone": {
-    "message": "Nenhuma alteração desde a última exportação."
   }
 }

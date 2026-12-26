@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Nabigo: $1"
   },
+  "openYouTube": {
+    "message": "Pakibuksan ang youtube.com at subukang mag-export ulit mula sa tab na iyon."
+  },
   "notSignedInLead": {
     "message": "Hindi ka naka-sign in sa YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Walang nahanap na channel sa file na iyon."
-  },
-  "diffSummary": {
-    "message": "Mula noong huling export: +$1 ang idinagdag, −$2 ang tinanggal."
-  },
-  "diffNone": {
-    "message": "Walang mga pagbabago mula noong huling export."
   }
 }

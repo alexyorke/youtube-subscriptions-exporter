@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "失败：$1"
   },
+  "openYouTube": {
+    "message": "请打开 youtube.com，然后在该标签页中重新尝试导出。"
+  },
   "notSignedInLead": {
     "message": "您尚未登录 YouTube。"
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "在该文件中未找到任何频道。"
-  },
-  "diffSummary": {
-    "message": "自上次导出以来：新增 +$1 个，移除 −$2 个。"
-  },
-  "diffNone": {
-    "message": "自上次导出以来没有变化。"
   }
 }

@@ -7,18 +7,18 @@ Entre no YouTube e abra a extensão. Escolha um formato para copiar os links dos
 16 formatos de exportação
 Cada número indica a versão do formato de arquivo ou do app usado para testar a exportação. Você pode exportar suas inscrições sem instalar esses apps.
 
-• Texto (título, URL) · Calc 26.8.3.1
+• Texto (título, URL)
 • Apenas URLs · yt-dlp 2026.12.12
 • Lote do yt-dlp (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• CSV estendido (Excel) · Calc 26.8.3.1
+• CSV estendido (Excel)
 • OPML (leitores RSS) · v2.0
 • OPML (sem Shorts) · v2.0
 • NewPipe JSON · v0.29.3
-• JSON rico (dados completos) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Lista Markdown · Pandoc 3.10
-• Tabela Markdown · Pandoc 3.10
+• JSON rico (dados completos)
+• NDJSON (.jsonl)
+• Lista Markdown
+• Tabela Markdown
 • Marcadores HTML · Firefox 162.0.2
 • JSON do Takeout (tipo API) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ Cada número indica a versão do formato de arquivo ou do app usado para testar 
 
 Importar um arquivo em vez disso
 ZIP do Takeout, CSV, JSON, OPML, marcadores HTML ou uma lista simples — convertido localmente, nada é enviado.
-
-Veja o que mudou
-O navegador salva os nomes e IDs da última exportação para mostrar quantos canais foram adicionados ou removidos. Suas inscrições não mudam.
 
 OPML (sem Shorts)
 Usa os feeds de playlist UULF não documentados do YouTube apenas para vídeos longos. Eles podem parar de funcionar sem aviso, e o Invidious rejeita feeds UULF.

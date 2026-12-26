@@ -31,7 +31,7 @@ Available on the [Chrome Extension Webstore](https://chromewebstore.google.com/d
 - Load the generated `build/` folder as an unpacked extension
   (`chrome://extensions` or `edge://extensions` → Developer mode →
   Load unpacked). Rebuild after every pull to refresh it.
-- Make sure you're signed in to youtube.com in that browser.
+- Open [YouTube](https://www.youtube.com/) and make sure you're signed in.
 - Click the extension's icon, choose an export format from the dropdown,
   then click the button (it reads "Copy subscriptions to clipboard" for the
   clipboard formats, or "Download subscriptions" for file formats, which
@@ -41,10 +41,12 @@ Available on the [Chrome Extension Webstore](https://chromewebstore.google.com/d
 
 ### YouTube domains
 
-You can start an export from any tab, including a regional YouTube site,
-YouTube Music, Studio, a mobile page, a `youtu.be` link or a
-`youtube-nocookie.com` embed. Sign in to YouTube in the same browser
-profile. The extension uses a loaded `https://www.youtube.com` tab for
+Start a live export from an HTTPS tab on youtube.com or one of its
+subdomains, including YouTube Music, Studio and mobile. On other sites,
+the popup asks you to open youtube.com and try again there. File imports
+and conversions work from any tab.
+
+The extension uses a loaded `https://www.youtube.com` tab for
 the subscription feed. If none is ready, it opens a background tab there
 and closes it afterward. Regional redirects and short links need no
 additional site permissions.
@@ -63,12 +65,10 @@ and importing never subscribes or unsubscribes anything on any account.
 Lists containing only handles can be copied as text or URLs. Both OPML
 variants, Takeout JSON, FreeTube and Invidious require channel IDs for
 every selected channel. If a channel lacks an ID, the popup explains how
-to proceed and keeps the previous snapshot.
+to proceed.
 
-After a successful export the popup remembers that exact delivered list
-(including any filter/import subset) locally
-(channel IDs + titles) and reports `+N added, −M removed` on the next
-export compared with it.
+The popup keeps the current list in memory for filtering and repeat exports.
+Closing it clears the list.
 
 ## How it works
 
@@ -125,9 +125,9 @@ dropdown order: `yt-dlp-batch.txt`, `subscriptions.csv`,
 `youtube-subscriptions.html`, `youtube-takeout-subscriptions.json`,
 `freetube-subscriptions.db`, `invidious-subscriptions.json`:
 
-The number beside each format identifies the file specification or the
+Where shown, the number beside a format identifies the file specification or the
 app version used to check the export. For example, OPML files declare
-version 2.0 and the Markdown exports were read with Pandoc 3.10.
+version 2.0.
 See [what each version means](tools/verification/core/README.md#versions-in-the-format-menu).
 
 - **Text** — `title<TAB>channel URL` per line (the original clipboard format).
@@ -151,7 +151,7 @@ See [what each version means](tools/verification/core/README.md#versions-in-the-
   also accepted by FreeTube/Invidious-style importers. (Some older Piped
   builds reject the top-level version keys — use CSV/OPML there.)
 - **Rich JSON (full data)** — structured snapshot with `exportedAt`, count
-  and per-channel handle/subscriber/RSS fields for jq/Python/diff workflows.
+  and per-channel handle/subscriber/RSS fields for scripts and comparisons.
 - **NDJSON (.jsonl)** — the rich records, one JSON object per line.
 - **Markdown list / Markdown table** — clickable channel lists for notes,
   PKM vaults and published lists.
@@ -175,9 +175,6 @@ OPML imports, Invidious CSV row limit) instead of silently truncating.
   only returns `.youtube.com` cookies (e.g. `SAPISID`) under a subdomain
   pattern; script injection itself is restricted to www.youtube.com tabs.
 - `clipboardWrite` — copy the exported list in the popup.
-- `storage` — remember your last successful export (channel IDs + titles
-  only, stored locally) so the popup can show added/removed counts since
-  then. Never transmitted anywhere.
 - `scripting` — inject the export engine into a youtube.com tab (MAIN
   world) and poll its progress/cancellation state.
 - YouTube host access lets the extension find a matching tab or open a

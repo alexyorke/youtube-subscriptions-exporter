@@ -31,17 +31,11 @@ browser. The extension handles these values in memory and never writes
 them to storage or logs, sends them to the developer or other third
 parties, or uses them for analytics or advertising.
 
-## Local storage (last-export snapshot)
+## How the popup handles lists
 
-With your permission the extension stores a minimal copy of the list your
-last successful export actually delivered (channel IDs and titles only,
-including any filtered or imported subset) in the browser's local
-extension storage (`chrome.storage.local`) on your device. It is used to
-show how many channels were added or removed since that export. It is
-never transmitted anywhere, is overwritten on your next successful export,
-and is removed when you uninstall the extension or clear its storage.
-Imported files (Takeout archives, CSV/JSON/OPML/bookmark files or lists)
-are likewise processed only in memory on your device.
+The popup keeps fetched and imported lists in memory for filtering and
+repeat exports. Closing the popup clears the list. Files you download and
+text you copy remain in your chosen location or on the clipboard.
 
 ## Other permissions
 
@@ -61,9 +55,8 @@ are likewise processed only in memory on your device.
 ## What is not collected
 
 The released extension has no accounts, no analytics, no advertising, no
-trackers and no remote servers. Beyond the last-export snapshot described
-above, it persists nothing: no other `chrome.storage`/`localStorage` use,
-no log files, and no network requests other than to youtube.com (and, in
+trackers and no remote servers. It writes no log files and makes no
+network requests other than to youtube.com (and, in
 the optional developer debug build only, to a debug server on your own
 machine at `127.0.0.1`, which logs cookie *names*, progress and counts —
 never cookie values or subscription lists — to a local file).

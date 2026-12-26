@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Error: $1"
   },
+  "openYouTube": {
+    "message": "Abre youtube.com y vuelve a intentar la exportación desde esa pestaña."
+  },
   "notSignedInLead": {
     "message": "No has iniciado sesión en YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "No se encontraron canales en ese archivo."
-  },
-  "diffSummary": {
-    "message": "Desde la última exportación: +$1 añadidos, −$2 eliminados."
-  },
-  "diffNone": {
-    "message": "Sin cambios desde la última exportación."
   }
 }

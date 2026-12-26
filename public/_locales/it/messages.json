@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Non riuscito: $1"
   },
+  "openYouTube": {
+    "message": "Apri youtube.com e riprova a esportare da quella scheda."
+  },
   "notSignedInLead": {
     "message": "Accesso a YouTube non effettuato."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Nessun canale trovato in quel file."
-  },
-  "diffSummary": {
-    "message": "Dall’ultima esportazione: +$1 aggiunti, −$2 rimossi."
-  },
-  "diffNone": {
-    "message": "Nessuna modifica dall’ultima esportazione."
   }
 }

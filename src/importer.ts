@@ -373,34 +373,6 @@ export function importChannels(input: { filename?: string; bytes?: Uint8Array; t
   return { channels, source };
 }
 
-/* ---------------- snapshot diff + filtering (popup helpers) ---------------- */
-
-export interface SnapshotChannel {
-  id: string;
-  title: string;
-}
-
-export function makeSnapshot(channels: Channel[]): SnapshotChannel[] {
-  return channels.map((c) => ({ id: c.id || c.channel_url, title: c.title }));
-}
-
-export function channelKey(c: { id: string; title?: string }): string {
-  return c.id;
-}
-
-export function diffChannels(
-  previous: SnapshotChannel[],
-  current: Array<Pick<Channel, 'id' | 'channel_url'> & { id: string }>,
-): { added: number; removed: number } {
-  const prevKeys = new Set(previous.map((c) => c.id));
-  const curKeys = new Set(current.map((c) => c.id || c.channel_url));
-  let added = 0;
-  for (const k of curKeys) if (!prevKeys.has(k)) added++;
-  let removed = 0;
-  for (const k of prevKeys) if (!curKeys.has(k)) removed++;
-  return { added, removed };
-}
-
 export function filterChannels(channels: Channel[], query: string): Channel[] {
   const q = query.trim().toLowerCase();
   if (!q) return channels;

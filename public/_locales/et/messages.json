@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Ebaõnnestus: $1"
   },
+  "openYouTube": {
+    "message": "Ava youtube.com ja proovi sellel vahelehel uuesti eksportida."
+  },
   "notSignedInLead": {
     "message": "Te pole YouTube'i sisse logitud."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Sellest failist ei leitud ühtegi kanalit."
-  },
-  "diffSummary": {
-    "message": "Alates viimasest ekspordist: lisatud +$1, eemaldatud −$2."
-  },
-  "diffNone": {
-    "message": "Viimasest ekspordist alates pole muudatusi."
   }
 }

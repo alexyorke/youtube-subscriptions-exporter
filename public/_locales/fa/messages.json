@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "ناموفق: $1"
   },
+  "openYouTube": {
+    "message": "لطفاً youtube.com را باز کنید و از همان برگه دوباره خروجی بگیرید."
+  },
   "notSignedInLead": {
     "message": "وارد YouTube نشده‌اید."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "در این فایل کانالی پیدا نشد."
-  },
-  "diffSummary": {
-    "message": "از زمان آخرین برون‌بری: +$1 اضافه شده، −$2 حذف شده است."
-  },
-  "diffNone": {
-    "message": "از زمان آخرین برون‌بری تغییری وجود ندارد."
   }
 }

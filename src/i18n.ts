@@ -18,6 +18,7 @@ export const EN_FALLBACK: Record<string, string> = {
   copiedOther: 'Copied $1 subscriptions to the clipboard.',
   cancelled: 'Cancelled — nothing was copied.',
   failedPrefix: 'Failed: $1',
+  openYouTube: 'Please open youtube.com, then try exporting again from that tab.',
   notSignedInLead: 'Not signed in to YouTube.',
   notSignedInBody: 'Sign in to youtube.com in this browser, then try again.',
   srDeterminate: '$1 of $2 subscriptions, $3 percent.',
@@ -61,8 +62,6 @@ export const EN_FALLBACK: Record<string, string> = {
   importErrorZip: 'That archive has no subscriptions.csv in it.',
   importErrorUnsupported: "That file type isn't supported yet.",
   importErrorEmpty: 'No channels were found in that file.',
-  diffSummary: 'Since last export: +$1 added, −$2 removed.',
-  diffNone: 'No changes since the last export.',
 };
 
 export function t(key: string, subs?: string | string[]): string {

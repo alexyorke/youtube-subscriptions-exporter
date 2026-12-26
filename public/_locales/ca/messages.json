@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Ha fallat: $1"
   },
+  "openYouTube": {
+    "message": "Obre youtube.com i torna a provar d’exportar des d’aquella pestanya."
+  },
   "notSignedInLead": {
     "message": "No has iniciat sessió a YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "No s’ha trobat cap canal en aquest fitxer."
-  },
-  "diffSummary": {
-    "message": "Des de l’última exportació: +$1 afegits, −$2 eliminats."
-  },
-  "diffNone": {
-    "message": "Sense canvis des de l’última exportació."
   }
 }

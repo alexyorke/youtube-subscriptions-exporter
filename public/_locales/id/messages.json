@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Gagal: $1"
   },
+  "openYouTube": {
+    "message": "Silakan buka youtube.com, lalu coba ekspor lagi dari tab tersebut."
+  },
   "notSignedInLead": {
     "message": "Anda belum masuk ke YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Tidak ditemukan channel di file tersebut."
-  },
-  "diffSummary": {
-    "message": "Sejak ekspor terakhir: +$1 ditambahkan, −$2 dihapus."
-  },
-  "diffNone": {
-    "message": "Tidak ada perubahan sejak ekspor terakhir."
   }
 }

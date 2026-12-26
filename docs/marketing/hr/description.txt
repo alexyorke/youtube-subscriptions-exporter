@@ -7,18 +7,18 @@ Prijavite se na YouTube i otvorite proširenje. Odaberite format i kopirajte pov
 16 formata za izvoz
 Svaki broj označava verziju formata datoteke ili aplikacije kojom je izvoz testiran. Za izvoz ne morate instalirati te aplikacije.
 
-• Tekst (naslov, URL) · Calc 26.8.3.1
+• Tekst (naslov, URL)
 • Samo URL-ovi · yt-dlp 2026.12.12
 • Paket yt-dlp (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• Prošireni CSV (siguran za Excel) · Calc 26.8.3.1
+• Prošireni CSV (siguran za Excel)
 • OPML (RSS čitači) · v2.0
 • OPML (bez Shorts) · v2.0
 • NewPipe JSON · v0.29.3
-• Bogati JSON (potpuni podaci) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Markdown popis · Pandoc 3.10
-• Markdown tablica · Pandoc 3.10
+• Bogati JSON (potpuni podaci)
+• NDJSON (.jsonl)
+• Markdown popis
+• Markdown tablica
 • HTML knjižne oznake · Firefox 162.0.2
 • Takeout JSON (nalik API-ju) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ Svaki broj označava verziju formata datoteke ili aplikacije kojom je izvoz test
 
 Uvezite datoteku umjesto toga
 Takeout .zip, CSV, JSON, OPML, HTML knjižne oznake ili običan popis — pretvara se lokalno, ništa se ne učitava.
-
-Pogledajte što se promijenilo
-Preglednik sprema nazive i ID-ove kanala iz posljednjeg izvoza kako biste vidjeli koliko je kanala dodano ili uklonjeno. Vaše pretplate ostaju nepromijenjene.
 
 OPML (bez Shorts)
 Koristi nedokumentirane UULF feedove popisa za reprodukciju usluge YouTube samo za duge videozapise. Mogu prestati raditi bez upozorenja, a Invidious odbija UULF feedove.

@@ -7,18 +7,18 @@ YouTube にログインして拡張機能を開き、形式を選びます。チ
 16種類の出力形式
 数字はファイル形式のバージョン、またはエクスポートのテストに使用したアプリのバージョンです。エクスポートするためにこれらのアプリをインストールする必要はありません。
 
-• テキスト（タイトル、URL） · Calc 26.8.3.1
+• テキスト（タイトル、URL）
 • URL のみ · yt-dlp 2026.12.12
 • yt-dlp バッチ (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• CSV 拡張版 (Excel対応) · Calc 26.8.3.1
+• CSV 拡張版 (Excel対応)
 • OPML (RSS リーダー) · v2.0
 • OPML (Shorts なし) · v2.0
 • NewPipe JSON · v0.29.3
-• リッチ JSON (全データ) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Markdown リスト · Pandoc 3.10
-• Markdown テーブル · Pandoc 3.10
+• リッチ JSON (全データ)
+• NDJSON (.jsonl)
+• Markdown リスト
+• Markdown テーブル
 • HTML ブックマーク · Firefox 162.0.2
 • Takeout JSON (API 形式) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ YouTube にログインして拡張機能を開き、形式を選びます。チ
 
 代わりにファイルをインポート
 Takeout .zip、CSV、JSON、OPML、HTML ブックマーク、またはプレーンなリスト — ローカルで変換され、アップロードされません。
-
-前回からの変更を確認
-前回書き出したチャンネルの名前と ID をブラウザに保存し、追加・削除されたチャンネルの数を表示します。YouTube のチャンネル登録は変更されません。
 
 OPML (Shorts なし)
 YouTube の文書化されていない UULF プレイリスト フィードを長い動画専用に使います。予告なく動作しなくなることがあり、Invidious は UULF フィードを拒否します。

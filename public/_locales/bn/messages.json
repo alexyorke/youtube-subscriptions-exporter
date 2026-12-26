@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "ব্যর্থ: $1"
   },
+  "openYouTube": {
+    "message": "অনুগ্রহ করে youtube.com খুলে সেই ট্যাব থেকে আবার এক্সপোর্ট করার চেষ্টা করুন।"
+  },
   "notSignedInLead": {
     "message": "আপনি YouTube-এ সাইন ইন নেই।"
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "এই ফাইলে কোনো চ্যানেল পাওয়া যায়নি।"
-  },
-  "diffSummary": {
-    "message": "শেষ রপ্তানির পর থেকে: +$1 যোগ হয়েছে, −$2 সরানো হয়েছে।"
-  },
-  "diffNone": {
-    "message": "শেষ রপ্তানির পর থেকে কোনো পরিবর্তন নেই।"
   }
 }

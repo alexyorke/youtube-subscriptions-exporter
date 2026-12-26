@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "失敗：$1"
   },
+  "openYouTube": {
+    "message": "請開啟 youtube.com，然後在該分頁中再次嘗試匯出。"
+  },
   "notSignedInLead": {
     "message": "您尚未登入 YouTube。"
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "在該檔案中未找到任何頻道。"
-  },
-  "diffSummary": {
-    "message": "自上次匯出以來：新增 +$1 個，移除 −$2 個。"
-  },
-  "diffNone": {
-    "message": "自上次匯出以來沒有變化。"
   }
 }

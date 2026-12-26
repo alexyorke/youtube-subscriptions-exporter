@@ -13,7 +13,7 @@ or `.crx` — `dist/` may be stale vs current `main`. Rebuild first (§0.3).
 
 ### 0.1 Host the privacy policy at a stable public `https://` URL
 
-- [ ] Check the host permissions, cookie use, local snapshot and support
+- [ ] Check the host permissions, cookie use and support
       contact in `privacy-policy.md` against the current extension.
 - [ ] Pick **one** URL and open it in a private/incognito window to confirm
       it renders readably before pasting it anywhere:
@@ -71,7 +71,7 @@ npm run build            # outputs build/
         from the dashboard field to confirm it loads
   - [ ] Single-purpose statement → STORE-LISTING §1 "Single-purpose statement"
   - [ ] Permission justifications → STORE-LISTING §1, one box each:
-        `cookies`, `clipboardWrite`, `storage`, `declarativeNetRequestWithHostAccess`,
+        `cookies`, `clipboardWrite`, `declarativeNetRequestWithHostAccess`,
         `scripting`, host `https://*.youtube.com/*`
   - [ ] Remote code → "No remote code" text (STORE-LISTING §1) — all code is
         packaged; only YouTube data is fetched

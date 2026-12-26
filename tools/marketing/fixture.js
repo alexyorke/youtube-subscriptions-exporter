@@ -9,15 +9,13 @@ chrome.i18n = {
   },
 };
 chrome.cookies = { getAll: async () => [{ name: 'LOGIN_INFO', value: 'fixture' }] };
-chrome.tabs = { query: async () => { throw new Error('Local preview'); } };
+chrome.tabs = { query: async options => {
+  if (options.active) return [{ url: 'https://www.youtube.com/' }];
+  throw new Error('Local preview');
+} };
 chrome.runtime = { id: 'fixture' };
 chrome.declarativeNetRequest = { updateSessionRules: async () => {} };
 const id = n => 'UC' + String(n).padStart(22, '0');
-const previous = Array.from({ length: 97 }, (_, n) => ({ id: id(n), title: 'Studio ' + n }));
-chrome.storage = { local: {
-  get: async key => ({ [key]: { channels: previous } }),
-  set: async () => {},
-} };
 navigator.clipboard.writeText = async () => {};
 const rows = Array.from({ length: 100 }, (_, n) => ({
   channelRenderer: { channelId: id(n), title: { simpleText: 'Studio ' + n } },

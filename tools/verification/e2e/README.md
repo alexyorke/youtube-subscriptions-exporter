@@ -5,7 +5,7 @@ Headless-browser test of the **built** extension popup (`build/`) using
 the manual spike in `preview-mockup/e2e-popup/REPORT.md` (which proved:
 signed-out state, `DOM.setFileInputFiles` import, filter, OPML download
 capture in Edge), hardened into a single self-contained run: fresh temp
-profile, temp download dir, generated CSV fixture, snapshot-diff step,
+profile, temp download dir, generated CSV fixture, repeat-download step,
 progress lines, and cleanup.
 
 ## Prerequisites
@@ -58,19 +58,20 @@ plus a `PASS`/`FAIL` recap at the end.
 9. The OPML contains only the filtered channel (`Beta, The Gardener`, 1 RSS outline).
 10. The OPML excludes the non-matching channels.
 11. Status confirms the save (“Saved 1 subscription to …”).
-12. A second Download click produces another file and reports no changes.
+12. A second Download click produces another file and reports only its filename and count.
 13. All 14 file formats have the expected names and contents. Both clipboard
     formats write the expected text to a test double. Eight downloaded files
     round-trip through the file picker. The 1,201-channel case verifies that
     the OPML and CSV warnings appear and all rows are still delivered.
-14. Reloading preserves the last export. ZIP imports, failed imports, empty
+14. Reloading clears the current list. ZIP imports, failed imports, empty
     filters, denied clipboard writes and handle-only lists exercise recovery.
 15. A synthetic YouTube tab serves intercepted responses to the injected
     exporter. Tests cover progress, cancellation during the last request,
     retry, deduplication, reuse, and a short response on the direct fallback.
-    With a UK, Brazilian mobile, Music, Studio, short-link or privacy-enhanced
-    embed host active, the test also checks that a temporary feed tab opens
-    in the background and closes after export. The original tab stays intact.
+    With GitHub active and YouTube in the background, both Copy and Download
+    must show guidance within three seconds and leave the clipboard untouched.
+    Regional domains, short links and privacy-enhanced embeds also show guidance.
+    Music and Studio still use a temporary feed tab that closes after export.
     Browser requests for these hosts are intercepted. The full historical
     domain list is exercised locally in `tests/domains.unit.test.ts`.
     The test checks the active page from the browser harness and verifies

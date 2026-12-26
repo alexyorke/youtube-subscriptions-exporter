@@ -7,18 +7,18 @@ Prisijunkite prie „YouTube“ ir atidarykite plėtinį. Pasirinkite formatą i
 16 eksporto formatų
 Kiekvienas numeris nurodo failo formato arba programos, kuria išbandytas eksportavimas, versiją. Norint eksportuoti, šių programų diegti nereikia.
 
-• Tekstas (pavadinimas, URL) · Calc 26.8.3.1
+• Tekstas (pavadinimas, URL)
 • Tik URL adresai · yt-dlp 2026.12.12
 • yt-dlp paketas (.txt) · 2026.12.12
 • CSV („Google Takeout“) · FreeTube 0.26.1
-• Išplėstas CSV (saugus Excel) · Calc 26.8.3.1
+• Išplėstas CSV (saugus Excel)
 • OPML (RSS skaitytuvai) · v2.0
 • OPML (be Shorts) · v2.0
 • NewPipe JSON · v0.29.3
-• Išsamus JSON (visi duomenys) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Markdown sąrašas · Pandoc 3.10
-• Markdown lentelė · Pandoc 3.10
+• Išsamus JSON (visi duomenys)
+• NDJSON (.jsonl)
+• Markdown sąrašas
+• Markdown lentelė
 • HTML žymės · Firefox 162.0.2
 • Takeout JSON (panašus į API) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ Kiekvienas numeris nurodo failo formato arba programos, kuria išbandytas ekspor
 
 Vietoj to importuokite failą
 Takeout .zip, CSV, JSON, OPML, HTML žymės arba paprastas sąrašas — konvertuojama vietoje, niekas neįkeliama.
-
-Sužinokite, kas pasikeitė
-Naršyklė išsaugo paskutinį kartą eksportuotų kanalų pavadinimus ir ID, kad matytumėte, kiek kanalų pridėta ar pašalinta. Jūsų prenumeratos nesikeičia.
 
 OPML (be Shorts)
 Naudoja nedokumentuotus YouTube UULF grojaraščių srautus tik ilgiems vaizdo įrašams. Jie gali nustoti veikti be įspėjimo, o Invidious atmeta UULF srautus.

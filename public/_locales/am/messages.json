@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "አልተሳካም፡ $1"
   },
+  "openYouTube": {
+    "message": "እባክዎ youtube.com ይክፈቱ፣ ከዚያ ከዚያ ትር እንደገና ወደ ውጭ ለመላክ ይሞክሩ።"
+  },
   "notSignedInLead": {
     "message": "ወደ YouTube አልገቡም።"
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "በዚያ ፋይል ውስጥ ምንም ቻናል አልተገኘም።"
-  },
-  "diffSummary": {
-    "message": "ከመጨረሻው መላክ ጀምሮ፦ +$1 ተጨምሯል፣ −$2 ተወግዷል።"
-  },
-  "diffNone": {
-    "message": "ከመጨረሻው መላክ ጀምሮ ምንም ለውጥ የለም።"
   }
 }

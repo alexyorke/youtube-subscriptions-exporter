@@ -31,7 +31,6 @@ EXPECTED_PERMISSIONS = {
     "clipboardWrite",
     "declarativeNetRequestWithHostAccess",
     "scripting",
-    "storage",
 }
 EXPECTED_HOST_PERMISSIONS = {"https://*.youtube.com/*"}
 FORBIDDEN_ROOTS = ("src", "tests", "node_modules", "tools", ".git")

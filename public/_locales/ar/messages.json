@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "فشل: $1"
   },
+  "openYouTube": {
+    "message": "يُرجى فتح youtube.com ثم محاولة التصدير مجددًا من علامة التبويب تلك."
+  },
   "notSignedInLead": {
     "message": "لست مسجلاً الدخول إلى YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "لم يتم العثور على أي قنوات في هذا الملف."
-  },
-  "diffSummary": {
-    "message": "منذ آخر تصدير: تمت إضافة +$1، وإزالة −$2."
-  },
-  "diffNone": {
-    "message": "لا توجد تغييرات منذ آخر تصدير."
   }
 }

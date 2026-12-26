@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Gagal: $1"
   },
+  "openYouTube": {
+    "message": "Sila buka youtube.com dan cuba eksport semula daripada tab itu."
+  },
   "notSignedInLead": {
     "message": "Anda belum log masuk ke YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Tiada saluran ditemui dalam fail itu."
-  },
-  "diffSummary": {
-    "message": "Sejak eksport terakhir: +$1 ditambah, −$2 dialih keluar."
-  },
-  "diffNone": {
-    "message": "Tiada perubahan sejak eksport terakhir."
   }
 }

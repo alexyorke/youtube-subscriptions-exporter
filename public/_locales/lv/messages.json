@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Neizdevās: $1"
   },
+  "openYouTube": {
+    "message": "Atveriet youtube.com un šajā cilnē vēlreiz mēģiniet eksportēt."
+  },
   "notSignedInLead": {
     "message": "Neesat pierakstījies vietnē YouTube."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Šajā failā netika atrasts neviens kanāls."
-  },
-  "diffSummary": {
-    "message": "Kopš pēdējās eksporta reizes: pievienoti +$1, noņemti −$2."
-  },
-  "diffNone": {
-    "message": "Kopš pēdējās eksporta reizes izmaiņu nav."
   }
 }

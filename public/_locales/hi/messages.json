@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "विफल: $1"
   },
+  "openYouTube": {
+    "message": "कृपया youtube.com खोलें और उसी टैब से फिर से एक्सपोर्ट करने की कोशिश करें।"
+  },
   "notSignedInLead": {
     "message": "आप YouTube पर साइन इन नहीं हैं।"
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "इस फ़ाइल में कोई चैनल नहीं मिला।"
-  },
-  "diffSummary": {
-    "message": "पिछले निर्यात के बाद से: +$1 जोड़े गए, −$2 हटाए गए।"
-  },
-  "diffNone": {
-    "message": "पिछले निर्यात के बाद से कोई परिवर्तन नहीं।"
   }
 }

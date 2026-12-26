@@ -7,18 +7,18 @@ Accede a YouTube y abre la extensión. Elige un formato para copiar los vínculo
 16 formatos de exportación
 Cada número indica la versión del formato de archivo o de la app que se usó para probar la exportación. Puedes exportar sin instalar esas apps.
 
-• Texto (título, URL) · Calc 26.8.3.1
+• Texto (título, URL)
 • Solo URLs · yt-dlp 2026.12.12
 • Lote de yt-dlp (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• CSV extendido (Excel) · Calc 26.8.3.1
+• CSV extendido (Excel)
 • OPML (lectores RSS) · v2.0
 • OPML (sin Shorts) · v2.0
 • NewPipe JSON · v0.29.3
-• JSON enriquecido (datos completos) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Lista Markdown · Pandoc 3.10
-• Tabla Markdown · Pandoc 3.10
+• JSON enriquecido (datos completos)
+• NDJSON (.jsonl)
+• Lista Markdown
+• Tabla Markdown
 • Marcadores HTML · Firefox 162.0.2
 • JSON de Takeout (tipo API) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ Cada número indica la versión del formato de archivo o de la app que se usó p
 
 Importar un archivo en su lugar
 ZIP de Takeout, CSV, JSON, OPML, marcadores HTML o una lista sencilla: se convierte localmente, no se sube nada.
-
-Revisa los cambios
-El navegador guarda los nombres y los ID de la última exportación para mostrar cuántos canales se agregaron o quitaron. Tus suscripciones no cambian.
 
 OPML (sin Shorts)
 Usa las fuentes de listas UULF no documentadas de YouTube solo para vídeos largos. Pueden dejar de funcionar sin previo aviso, e Invidious rechaza las fuentes UULF.

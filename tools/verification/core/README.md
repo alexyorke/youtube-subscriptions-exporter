@@ -56,17 +56,14 @@ Determinism: `generate-fixtures.mjs` passes a fixed date (`2026-01-15T12:00:00.0
 
 ## Versions in the format menu
 
-The popup and store listings share [format-options.json](../../../src/format-options.json). Use the specification declared in the file or an actual reader build that processed the fixture. These numbers describe the checks performed. Other versions may also work.
+The popup and store listings share [format-options.json](../../../src/format-options.json). Text, extended CSV, Rich JSON, NDJSON and both Markdown formats have plain labels. The other labels show the file specification or a reader build that processed the fixture. These numbers describe the checks performed. Other versions may also work.
 
 | Formats | Version | Scope |
 |---|---|---|
-| Text and extended CSV | LibreOffice Calc 26.8.3.1 | Imported TSV and CSV with explicit delimiters and checked column counts and channel URLs |
 | URLs and yt-dlp batch | yt-dlp 2026.12.12 | Parsed every URL in order with the offline batch reader |
 | CSV, Takeout JSON and FreeTube DB | FreeTube 0.26.1 | Import functions at revision `454d264` retained the ten fixture IDs |
 | Both OPML variants | OPML 2.0 | Checked the version declared in the XML and the outline URLs |
 | NewPipe JSON | NewPipe 0.29.3 | The app parser at `8e15d04` read and round-tripped the backup. The file declares the same version |
-| Rich JSON and NDJSON | jq 1.8.1 | Extracted all channel URLs from both representations |
-| Both Markdown variants | Pandoc 3.10 | Parsed the list and table as GitHub Flavored Markdown and checked the channel links and table feeds |
 | HTML bookmarks | Firefox 162.0.2 | Imported into a fresh profile and checked the resulting bookmarks |
 | Invidious JSON | Invidious 2026.11.14-4e9d20d | API import retained ten IDs with channel rows preloaded. Live channel lookup is a separate operation |
 

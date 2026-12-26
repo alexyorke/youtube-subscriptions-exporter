@@ -8,7 +8,6 @@ const ids = ['UCabcdefghijklmnopqrstuv', 'UCABCDEFGHIJKLMNOPQRSTUV', 'UC01234567
 const urls = ids.map(id => 'https://www.youtube.com/channel/' + id);
 const titles = ['Alpha Cooking Channel', 'Beta, The Gardener', 'Gamma Tech Reviews'];
 const text = titles.map((title, i) => title + '\t' + urls[i]).join('\n');
-const snapshot = page => page.evaluate(async () => (await chrome.storage.local.get('yse:lastExport:v1'))['yse:lastExport:v1']);
 
 async function status(page, message) {
   try {
@@ -64,7 +63,6 @@ export async function checkFormats(page, dir, temp, csvPath) {
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.querySelector('#filter').value === '');
   await copy(page, 'text', text);
-  await status(page, '+2 added, −0 removed');
   await copy(page, 'urls', urls.join('\n'));
   const read = (format, filename) => download(page, dir, format, filename);
   const batch = await read('batch', 'yt-dlp-batch.txt');
@@ -122,20 +120,18 @@ export async function checkFormats(page, dir, temp, csvPath) {
 }
 
 export async function checkRecovery(page, temp, csvPath) {
-  const before = await snapshot(page);
-  assert.deepEqual(before.channels.map(c => c.id), ids);
   await page.type('#filter', 'unknown channel');
   assert.equal(await page.$eval('#copy', el => el.ariaDisabled), 'true');
   await page.click('#copy');
-  assert.deepEqual(await snapshot(page), before);
   await page.reload();
   await status(page, 'Not signed in');
+  assert.equal(await page.$('#filter'), null, 'Reload should clear imported results');
   const file = path.join(temp, 'takeout.zip');
   fs.writeFileSync(file, zipSync({ 'README.txt': strToU8('empty') }));
   await upload(page, file, 'no subscriptions.csv');
   assert.equal(await page.$eval('#copy', el => el.ariaDisabled), 'true');
   fs.writeFileSync(file, zipSync({ 'Takeout/subscriptions.csv': fs.readFileSync(csvPath) }));
-  await upload(page, file, 'No changes since the last export.');
+  await upload(page, file, 'Imported 3 channels');
   const bad = path.join(temp, 'bad.json');
   fs.writeFileSync(bad, '{"invalid":"' + ids[0]);
   await upload(page, bad, 'No channels were found');
@@ -147,17 +143,14 @@ export async function checkRecovery(page, temp, csvPath) {
   await page.click('#copy');
   await status(page, 'Failed:');
   assert.equal(await page.$('textarea'), null);
-  assert.deepEqual(await snapshot(page), before);
   await captureClipboard(page);
   await copy(page, 'urls', urls[1]);
-  await status(page, '+0 added, −2 removed');
   const handles = path.join(temp, 'handles.txt');
   fs.writeFileSync(handles, '@日本語\n@café');
   await upload(page, handles, 'Imported 2 channels');
   await page.select('#format', 'opml');
   await page.click('#copy');
   await status(page, 'requires channel IDs');
-  assert.deepEqual((await snapshot(page)).channels.map(c => c.id), [ids[1]]);
 }
 
 // Exercise real chrome.scripting injection in an intercepted, offline tab.
@@ -201,8 +194,28 @@ export async function checkFeed(page, browser) {
   await page.reload();
   await page.waitForSelector('#copy');
   await captureClipboard(page);
-  const before = await snapshot(page);
-  await page.click('#copy');
+  // The popup runs in a separate harness page. Keep the actual site active
+  // while clicking so the extension sees the same tab as a toolbar popup.
+  const github = await browser.newPage();
+  await github.setRequestInterception(true);
+  github.on('request', request => request.respond({ contentType: 'text/html', body: '<title>GitHub</title>' }));
+  await github.goto('https://github.com/');
+  await github.bringToFront();
+  for (const format of ['text', 'opml']) {
+    await page.select('#format', format);
+    await page.evaluate(() => document.querySelector('#copy').click());
+    await page.waitForFunction(() =>
+      document.querySelector('#status').textContent.includes('Please open youtube.com') &&
+      !document.querySelector('#format').disabled, { timeout: 3000, polling: 50 });
+    assert.equal(await page.$('[role="progressbar"]'), null);
+    assert.deepEqual(await page.evaluate(() => window.writes), []);
+  }
+  console.log('  PASS GitHub blocks live copy and download with YouTube in the background');
+  await github.close();
+  await page.select('#format', 'text');
+  await tab.bringToFront();
+  await page.evaluate(() => document.querySelector('#copy').click());
+  await page.bringToFront();
   await page.waitForSelector('[role="progressbar"][aria-valuenow="67"]');
   assert.ok(await page.$eval('#format', el => el.disabled));
   for (let i = 0; i < 100 && !pending; i++) await sleep(50);
@@ -212,8 +225,11 @@ export async function checkFeed(page, browser) {
   await status(page, 'Cancelled');
   assert.equal(await page.$('#filter'), null);
   assert.deepEqual(await page.evaluate(() => window.writes), []);
-  assert.deepEqual(await snapshot(page), before);
-  await copy(page, 'text', text);
+  await tab.bringToFront();
+  await page.evaluate(() => document.querySelector('#copy').click());
+  await page.bringToFront();
+  await status(page, 'Copied ');
+  assert.equal(await page.evaluate(() => window.writes.pop()), text);
   assert.equal(pages, 2);
   await copy(page, 'urls', urls.join('\n'));
   assert.equal(pages, 2, 'retained results must not trigger another fetch');
@@ -227,7 +243,10 @@ export async function checkFeed(page, browser) {
   await page.waitForSelector('#copy');
   await captureClipboard(page);
   await page.evaluate(body => {
-    chrome.tabs.query = async () => { throw new Error('Tab unavailable'); };
+    chrome.tabs.query = async options => {
+      if (options.active) return [{ url: 'https://www.youtube.com/' }];
+      throw new Error('Tab unavailable');
+    };
     window.fetch = async url => url.includes('/feed/channels') ? new Response(body) : Response.json({});
   }, html);
   await page.click('#copy');
@@ -247,7 +266,6 @@ export async function checkFeed(page, browser) {
   });
   assert.deepEqual(matches, [1, 1, 0, 0, 0, 0, 0], 'Only extension fallback POSTs should match');
   assert.deepEqual(await page.evaluate(() => window.writes), []);
-  assert.deepEqual((await snapshot(page)).channels.map(c => c.id), ids);
   await page.evaluate(id => {
     const previous = window.fetch;
     window.fetch = async url => url.includes('/feed/channels') ? previous(url)
@@ -303,6 +321,14 @@ async function checkDomainRouting(page, browser, html) {
     assert.equal(await alias.evaluate(() => document.visibilityState), 'visible', host);
     assert.equal(new URL(alias.url()).hostname, host);
     await page.evaluate(() => document.querySelector('#copy').click());
+    if (!host.endsWith('.youtube.com')) {
+      await page.bringToFront();
+      await status(page, 'Please open youtube.com');
+      assert.equal(opened.length, count, host);
+      assert.deepEqual(await page.evaluate(() => window.writes), []);
+      console.log('  PASS guidance on ' + host);
+      continue;
+    }
     await page.bringToFront();
     await status(page, 'Copied 3 subscriptions');
     assert.equal(await page.evaluate(() => window.writes.pop()), text, host);

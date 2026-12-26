@@ -7,18 +7,18 @@ Log in bij YouTube en open de extensie. Kies een indeling en kopieer de kanaalli
 16 exportindelingen
 Elk nummer geeft de versie aan van de bestandsindeling of van de app waarmee de export is getest. Je kunt exporteren zonder deze apps te installeren.
 
-• Tekst (titel, URL) · Calc 26.8.3.1
+• Tekst (titel, URL)
 • Alleen URL’s · yt-dlp 2026.12.12
 • yt-dlp-batch (.txt) · 2026.12.12
 • CSV (Google Takeout) · FreeTube 0.26.1
-• Uitgebreide CSV (Excel-veilig) · Calc 26.8.3.1
+• Uitgebreide CSV (Excel-veilig)
 • OPML (RSS-readers) · v2.0
 • OPML (zonder Shorts) · v2.0
 • NewPipe JSON · v0.29.3
-• JSON (alle gegevens) · jq 1.8.1
-• NDJSON (.jsonl) · jq 1.8.1
-• Markdown-lijst · Pandoc 3.10
-• Markdown-tabel · Pandoc 3.10
+• JSON (alle gegevens)
+• NDJSON (.jsonl)
+• Markdown-lijst
+• Markdown-tabel
 • HTML-bladwijzers · Firefox 162.0.2
 • Takeout-JSON (API-achtig) · FreeTube 0.26.1
 • FreeTube (.db) · v0.26.1
@@ -26,9 +26,6 @@ Elk nummer geeft de versie aan van de bestandsindeling of van de app waarmee de 
 
 Importeer in plaats daarvan een bestand
 Takeout-.zip, CSV, JSON, OPML, HTML-bladwijzers of een gewone lijst — lokaal geconverteerd, er wordt niets geüpload.
-
-Bekijk wat er is veranderd
-Je browser bewaart de kanaalnamen en ID’s van de laatste export. Zo zie je hoeveel kanalen zijn toegevoegd of verwijderd. Je abonnementen blijven ongewijzigd.
 
 OPML (zonder Shorts)
 Gebruikt YouTube's ongedocumenteerde UULF-playlistfeeds alleen voor lange video's. Kan zonder waarschuwing stoppen met werken, en Invidious weigert UULF-feeds.

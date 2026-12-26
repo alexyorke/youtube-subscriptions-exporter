@@ -41,6 +41,9 @@
   "failedPrefix": {
     "message": "Epäonnistui: $1"
   },
+  "openYouTube": {
+    "message": "Avaa youtube.com ja yritä vientiä uudelleen kyseisellä välilehdellä."
+  },
   "notSignedInLead": {
     "message": "Ei kirjautunut YouTubeen."
   },
@@ -154,11 +157,5 @@
   },
   "importErrorEmpty": {
     "message": "Tiedostosta ei löytynyt kanavia."
-  },
-  "diffSummary": {
-    "message": "Edellisestä viennistä lähtien: +$1 lisätty, −$2 poistettu."
-  },
-  "diffNone": {
-    "message": "Muutoksia edellisen viennin jälkeen ei ole."
   }
 }
