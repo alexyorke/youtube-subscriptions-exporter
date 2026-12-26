@@ -99,7 +99,7 @@
     "message": "Lote de yt-dlp (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "CSV extendido (compatible con Excel)"
+    "message": "CSV extendido (Excel)"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (sin Shorts)"

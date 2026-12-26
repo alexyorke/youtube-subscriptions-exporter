@@ -1,0 +1,34 @@
+Neoficiāls. Nav saistīts ar YouTube vai Google, nav viņu apstiprināts vai sponsorēts. YouTube ir Google LLC preču zīme.
+
+Saglabājiet abonementu kopiju
+
+Pierakstieties pakalpojumā YouTube un atveriet paplašinājumu. Izvēlieties formātu un kopējiet kanālu saites vai lejupielādējiet failu. Varat arī importēt sarakstu un filtrēt to pēc nosaukuma vai lietotājvārda.
+
+16 eksporta formāti
+Katrs numurs norāda faila formāta versiju vai tās lietotnes versiju, ar kuru pārbaudīta eksportēšana. Lai eksportētu, šīs lietotnes nav jāinstalē.
+
+• Teksts (nosaukums, URL) · Calc 26.8.3.1
+• Tikai URL adreses · yt-dlp 2026.12.12
+• yt-dlp sērija (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Paplašināts CSV (drošs Excel) · Calc 26.8.3.1
+• OPML (RSS lasītāji) · v2.0
+• OPML (bez Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Bagātīgs JSON (visi dati) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown saraksts · Pandoc 3.10
+• Markdown tabula · Pandoc 3.10
+• HTML grāmatzīmes · Firefox 162.0.2
+• Takeout JSON (līdzīgs API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importēt failu tā vietā
+Takeout .zip, CSV, JSON, OPML, HTML grāmatzīmes vai vienkāršs saraksts — tiek konvertēts lokāli, nekas netiek augšupielādēts.
+
+Uzziniet, kas mainījies
+Pārlūkprogramma saglabā pēdējā eksportā iekļauto kanālu nosaukumus un ID, lai parādītu pievienoto un noņemto kanālu skaitu. Jūsu abonementi nemainās.
+
+OPML (bez Shorts)
+Tiek izmantotas YouTube nedokumentētās UULF atskaņošanas sarakstu plūsmas tikai garformāta videoklipiem. Tās var pārtraukt darboties bez brīdinājuma, un Invidious noraida UULF plūsmas.

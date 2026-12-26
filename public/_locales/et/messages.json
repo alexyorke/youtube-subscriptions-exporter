@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "YouTube'i tellimuste eksportija (ametlik)"
+    "message": "YouTube’i tellimuste eksport (mitteametlik)"
   },
   "appDescription": {
-    "message": "Ekspordi oma YouTube'i kanali tellimused koos linkide ja URL-idega. Ametlik."
+    "message": "Ekspordi oma YouTube'i kanali tellimused koos linkide ja URL-idega. Mitteametlik."
   },
   "heading": {
     "message": "Ekspordi tellimused"
@@ -57,7 +57,7 @@
     "message": "Tellimuste kopeerimine"
   },
   "disclaimer": {
-    "message": "Ametlik. Ei ole seotud, heaks kiidetud ega sponsoreeritud YouTube'i või Google'i poolt. YouTube on Google LLC kaubamärk."
+    "message": "Mitteametlik. Ei ole seotud, heaks kiidetud ega sponsoreeritud YouTube'i või Google'i poolt. YouTube on Google LLC kaubamärk."
   },
   "fmtText": {
     "message": "Tekst (pealkiri, URL)"

@@ -3,16 +3,16 @@
     "message": "Exportador do YouTube (não oficial)"
   },
   "appDescription": {
-    "message": "Exporte as subscricões dos seus canais do YouTube com ligações e URLs. Não oficial."
+    "message": "Exporte as subscrições dos seus canais do YouTube com ligações e URLs. Não oficial."
   },
   "heading": {
-    "message": "Exportar subscricões"
+    "message": "Exportar subscrições"
   },
   "formatLabel": {
     "message": "Formato"
   },
   "copyButton": {
-    "message": "Copiar subscricões para a área de transferência"
+    "message": "Copiar subscrições para a área de transferência"
   },
   "cancelButton": {
     "message": "Cancelar"
@@ -21,7 +21,7 @@
     "message": "A cancelar…"
   },
   "copying": {
-    "message": "A copiar subscricões…"
+    "message": "A copiar subscrições…"
   },
   "etaLeft": {
     "message": "Faltam ~$1 s"
@@ -30,10 +30,10 @@
     "message": "Cancelar elimina a lista parcial — nada é copiado."
   },
   "copiedOne": {
-    "message": "$1 subscricão copiada para a área de transferência."
+    "message": "$1 subscrição copiada para a área de transferência."
   },
   "copiedOther": {
-    "message": "$1 subscricões copiadas para a área de transferência."
+    "message": "$1 subscrições copiadas para a área de transferência."
   },
   "cancelled": {
     "message": "Cancelado — nada foi copiado."
@@ -48,13 +48,13 @@
     "message": "Inicie sessão em youtube.com neste navegador e tente novamente."
   },
   "srDeterminate": {
-    "message": "$1 de $2 subscricões, $3 por cento."
+    "message": "$1 de $2 subscrições, $3 por cento."
   },
   "srIndeterminate": {
-    "message": "$1 subscricões obtidas até agora."
+    "message": "$1 subscrições obtidas até agora."
   },
   "ariaCopying": {
-    "message": "A copiar subscricões"
+    "message": "A copiar subscrições"
   },
   "disclaimer": {
     "message": "Não oficial. Sem afiliação, apoio ou patrocínio do YouTube ou da Google. YouTube é uma marca da Google LLC."
@@ -84,22 +84,22 @@
     "message": "Invidious JSON"
   },
   "incomplete": {
-    "message": "Exportação incompleta: obtidas $1 de $2 subscricões antes do fim do feed. Nada foi copiado — tente novamente."
+    "message": "Exportação incompleta: obtidas $1 de $2 subscrições antes do fim do feed. Nada foi copiado — tente novamente."
   },
   "downloadButton": {
-    "message": "Transferir subscricões"
+    "message": "Transferir subscrições"
   },
   "savedOne": {
-    "message": "$1 subscricão guardada em $2."
+    "message": "$1 subscrição guardada em $2."
   },
   "savedOther": {
-    "message": "$1 subscricões guardadas em $2."
+    "message": "$1 subscrições guardadas em $2."
   },
   "fmtBatch": {
     "message": "Lote do yt-dlp (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "CSV alargado (compatível com Excel)"
+    "message": "CSV alargado (Excel)"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (sem Shorts)"
@@ -120,10 +120,10 @@
     "message": "Marcadores HTML"
   },
   "chunkWarningOpml": {
-    "message": "Nota: o plano gratuito do Feedly importa no máximo $1 feeds, e os feeds OPML mostram apenas os 15 vídeos mais recentes por canal. Esta exportação tem $2 subscricões."
+    "message": "Nota: o plano gratuito do Feedly importa no máximo $1 feeds, e os feeds OPML mostram apenas os 15 vídeos mais recentes por canal. Esta exportação tem $2 subscrições."
   },
   "chunkWarningCsv": {
-    "message": "Nota: o Invidious importa no máximo $1 linhas CSV de cada vez. Esta exportação tem $2 subscricões."
+    "message": "Nota: o Invidious importa no máximo $1 linhas CSV de cada vez. Esta exportação tem $2 subscrições."
   },
   "noShortsHint": {
     "message": "Usa os feeds de playlist UULF não documentados do YouTube apenas para vídeos longos. Podem deixar de funcionar sem aviso, e o Invidious rejeita feeds UULF."
@@ -147,7 +147,7 @@
     "message": "Falha na importação: $1"
   },
   "importErrorZip": {
-    "message": "Esse arquivo compactado não contém subscriptions.csv."
+    "message": "Este ficheiro comprimido não contém subscriptions.csv."
   },
   "importErrorUnsupported": {
     "message": "Esse tipo de ficheiro ainda não é suportado."

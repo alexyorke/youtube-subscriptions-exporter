@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { strToU8, zipSync } from 'fflate';
 import {
+  formatRichJson, formatSubscriptionsCsvExtended, formatSubscriptionsText,
+  formatSubscriptionsOpml, formatNetscapeBookmarks,
+} from '../src/exporter';
+import {
   diffChannels,
   filterChannels,
   importChannels,
@@ -17,6 +21,68 @@ import {
 const UC_A = 'UCaaaaaaaaaaaaaaaaaaaaaa';
 const UC_B = 'UCbbbbbbbbbbbbbbbbbbbbbb';
 const UC_C = 'UCcccccccccccccccccccccc';
+
+test('clipboard TSV keeps all titles and IDs even with commas, quotes and comment prefixes', () => {
+  const rows = [UC_A, UC_B, UC_C].map((id, i) => ({
+    channelId: id, title: ['#A, "B", C', 'Alpha &amp; Beta', 'Zed'][i],
+  }));
+  const text = formatSubscriptionsText(parseJsonText(JSON.stringify(rows)));
+  const result = importChannels({ filename: 'list.txt', text });
+  assert.equal(result.source, 'list');
+  assert.deepEqual(result.channels.map(c => [c.id, c.title]), rows.map(c => [c.channelId, c.title]));
+});
+
+test('plain URL lists preserve mixed IDs, handles and Unicode', () => {
+  const text = ['https://www.youtube.com/channel/' + UC_A, '@café', 'https://www.youtube.com/@日本語'].join('\n');
+  const { channels } = importChannels({ text });
+  assert.deepEqual(channels.map(c => c.id || c.uploader_id), [UC_A, '@café', '@日本語']);
+});
+
+test('rich JSON and extended CSV retain handles and subscriber counts including zero', () => {
+  const channels = parseTakeoutCsv(UC_A + ',https://www.youtube.com/@alpha,Alpha');
+  channels[0].channel_follower_count = 0;
+  for (const format of [formatRichJson, formatSubscriptionsCsvExtended]) {
+    const result = importChannels({ text: format(channels) }).channels;
+    assert.equal(result[0].uploader_id, '@alpha');
+    assert.equal(result[0].channel_follower_count, 0);
+  }
+});
+
+test('decode markup once and leave literal entities in CSV and JSON unchanged', () => {
+  const title = 'A &amp; B &#39;';
+  const list = parseTakeoutCsv(UC_A + ',https://www.youtube.com/@alpha,' + title);
+  assert.equal(list[0].title, title);
+  for (const format of [formatRichJson, formatSubscriptionsOpml, formatNetscapeBookmarks]) {
+    assert.equal(importChannels({ text: format(list) }).channels[0].title, title);
+  }
+});
+
+test('localized Takeout ZIP locates subscriptions among unrelated CSVs', () => {
+  const zip = zipSync({
+    'Takeout/other.csv': strToU8('Date,Video\n01,hello'),
+    'Takeout/Abos/Abos.csv': strToU8('Kanal-ID,Kanal-URL,Kanaltitel\n' + UC_B + ',https://www.youtube.com/@beta,Beta'),
+  });
+  assert.equal(importChannels({ bytes: zip }).channels[0].id, UC_B);
+});
+
+test('unrelated structured files and malformed JSON are not imported as plain text', () => {
+  for (const text of ['{"broken":"' + UC_A, '[{"id":"abc","title":"video"}]',
+    '<opml><outline htmlUrl="https://example.org/news" /></opml>', 'Title\tURL\nfoo\tbar']) {
+    assert.throws(() => importChannels({ text }), (e: ImportError) => e.code === 'IMPORT_EMPTY');
+  }
+});
+
+test('an unterminated CSV field cannot swallow the following subscriptions', () => {
+  const text = [UC_A + ',url,"Alpha', UC_B + ',url,Beta'].join('\n');
+  assert.throws(() => importChannels({ text }), (e: ImportError) => e.code === 'IMPORT_EMPTY');
+});
+
+test('a leading Markdown link with escaped brackets is a list, not a JSON array', () => {
+  const text = '[A \\[Test\\]](https://www.youtube.com/channel/' + UC_A + ') — @alpha';
+  const [channel] = importChannels({ text }).channels;
+  assert.equal(channel.title, 'A [Test]');
+  assert.equal(channel.uploader_id, '@alpha');
+});
 
 test('parseTakeoutCsv: positional, quoted commas, dedupe, localized header skipped', () => {
   const csv = [

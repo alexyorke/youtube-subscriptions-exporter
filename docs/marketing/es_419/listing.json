@@ -1,0 +1,22 @@
+{
+  "locale": "es_419",
+  "name": "Exportador de YouTube (no oficial)",
+  "summary": "Exporta tus suscripciones de canales de YouTube con enlaces y URLs. No oficial.",
+  "description": "No oficial. Sin afiliación, respaldo ni patrocinio de YouTube o Google. YouTube es una marca de Google LLC.\n\nRespalda tus suscripciones\n\nAccede a YouTube y abre la extensión. Elige un formato para copiar los vínculos de los canales o descargar un archivo. También puedes importar una lista y filtrarla por nombre o identificador.\n\n16 formatos de exportación\nCada número indica la versión del formato de archivo o de la app que se usó para probar la exportación. Puedes exportar sin instalar esas apps.\n\n• Texto (título, URL) · Calc 26.8.3.1\n• Solo URLs · yt-dlp 2026.12.12\n• Lote de yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• CSV extendido (Excel) · Calc 26.8.3.1\n• OPML (lectores RSS) · v2.0\n• OPML (sin Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• JSON enriquecido (datos completos) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Lista Markdown · Pandoc 3.10\n• Tabla Markdown · Pandoc 3.10\n• Marcadores HTML · Firefox 162.0.2\n• JSON de Takeout (tipo API) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nImportar un archivo en su lugar\nZIP de Takeout, CSV, JSON, OPML, marcadores HTML o una lista sencilla: se convierte localmente, no se sube nada.\n\nRevisa los cambios\nEl navegador guarda los nombres y los ID de la última exportación para mostrar cuántos canales se agregaron o quitaron. Tus suscripciones no cambian.\n\nOPML (sin Shorts)\nUsa las fuentes de listas UULF no documentadas de YouTube solo para vídeos largos. Pueden dejar de funcionar sin previo aviso, e Invidious rechaza las fuentes UULF.",
+  "terms": [
+    "suscripciones",
+    "respaldo de canales",
+    "exportar",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Respalda tus suscripciones",
+    "16 formatos de exportación",
+    "Copiando suscripciones…",
+    "Revisa los cambios",
+    "Filtrar por nombre o usuario"
+  ]
+}

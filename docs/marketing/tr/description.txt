@@ -1,0 +1,34 @@
+Resmi olmayan. YouTube veya Google ile ilişkili, onaylı ya da sponsorlu değildir. YouTube, Google LLC'nin ticari markasıdır.
+
+Aboneliklerinizi yedekleyin
+
+YouTube’da oturum açıp uzantıyı açın. Bir biçim seçin ve kanal bağlantılarını kopyalayın ya da dosyayı indirin. Bir listeyi içe aktarıp kanal adına veya kullanıcı adına göre de filtreleyebilirsiniz.
+
+16 dışa aktarma biçimi
+Her numara dosya biçiminin veya dışa aktarmayı test etmek için kullanılan uygulamanın sürümünü gösterir. Bu uygulamaları yüklemeden de dışa aktarabilirsiniz.
+
+• Metin (başlık, URL) · Calc 26.8.3.1
+• Yalnızca URL'ler · yt-dlp 2026.12.12
+• yt-dlp toplu (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Genişletilmiş CSV (Excel güvenli) · Calc 26.8.3.1
+• OPML (RSS okuyucuları) · v2.0
+• OPML (Shorts olmadan) · v2.0
+• NewPipe JSON · v0.29.3
+• Zengin JSON (tam veri) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown listesi · Pandoc 3.10
+• Markdown tablosu · Pandoc 3.10
+• HTML yer işaretleri · Firefox 162.0.2
+• Takeout JSON (API benzeri) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Bunun yerine bir dosya içe aktarın
+Takeout .zip, CSV, JSON, OPML, HTML yer işaretleri veya düz bir liste — yerel olarak dönüştürülür, hiçbir şey yüklenmez.
+
+Nelerin değiştiğini görün
+Tarayıcınız son dışa aktarmadaki kanal adlarını ve kimliklerini saklar. Böylece kaç kanalın eklendiğini veya kaldırıldığını görebilirsiniz. Abonelikleriniz değişmez.
+
+OPML (Shorts olmadan)
+Yalnızca uzun biçimli videolar için YouTube belgelenmemiş UULF oynatma listesi beslemelerini kullanır. Bildirim olmadan çalışmayı durdurabilir ve Invidious UULF beslemelerini reddeder.

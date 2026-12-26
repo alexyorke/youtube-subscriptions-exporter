@@ -1,0 +1,34 @@
+No oficial. Sense afiliació, aprovació ni patrocini de YouTube o Google. YouTube és una marca de Google LLC.
+
+Desa una còpia de les subscripcions
+
+Inicia la sessió a YouTube i obre l’extensió. Tria un format per copiar els enllaços dels canals o baixar un fitxer. També pots importar una llista i filtrar-la per nom o identificador.
+
+16 formats d’exportació
+Cada número indica la versió del format de fitxer o de l’aplicació amb què s’ha provat l’exportació. Pots exportar les subscripcions sense instal·lar aquestes aplicacions.
+
+• Text (títol, URL) · Calc 26.8.3.1
+• Només URL · yt-dlp 2026.12.12
+• Lot de yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV estès (compatible amb Excel) · Calc 26.8.3.1
+• OPML (lectors RSS) · v2.0
+• OPML (sense Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON complet (dades completes) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Llista Markdown · Pandoc 3.10
+• Taula Markdown · Pandoc 3.10
+• Adreces d’interès HTML · Firefox 162.0.2
+• JSON de Takeout (tipus API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importa un fitxer en lloc seu
+Takeout .zip, CSV, JSON, OPML, marcadors d’HTML o una llista senzilla — es converteix localment, no es puja res.
+
+Consulta els canvis
+El navegador desa els noms i els identificadors de l’última exportació per mostrar quants canals s’han afegit o suprimit. Les subscripcions es mantenen intactes.
+
+OPML (sense Shorts)
+Fa servir els feeds de llista de reproducció UULF no documentats de YouTube només per a vídeos llargs. Poden deixar de funcionar sense avís, i Invidious rebutja els feeds UULF.

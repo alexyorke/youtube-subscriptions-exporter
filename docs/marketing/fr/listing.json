@@ -1,0 +1,22 @@
+{
+  "locale": "fr",
+  "name": "Exportateur YouTube (non officiel)",
+  "summary": "Exportez vos abonnements de chaînes YouTube avec liens et URLs. Non officiel.",
+  "description": "Non officiel. Ni affilié à, ni approuvé par, ni sponsorisé par YouTube ou Google. YouTube est une marque de Google LLC.\n\nSauvegardez vos abonnements\n\nConnectez-vous à YouTube et ouvrez l’extension. Choisissez un format pour copier les liens des chaînes ou télécharger un fichier. Vous pouvez aussi importer une liste et la filtrer par nom ou par identifiant.\n\n16 formats d’export\nChaque numéro indique la version du format de fichier ou de l’application utilisée pour tester l’export. Vous pouvez exporter vos abonnements sans installer ces applications.\n\n• Texte (titre, URL) · Calc 26.8.3.1\n• URLs uniquement · yt-dlp 2026.12.12\n• Lot yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• CSV étendu (compatible Excel) · Calc 26.8.3.1\n• OPML (lecteurs RSS) · v2.0\n• OPML (sans Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• JSON riche (données complètes) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Liste Markdown · Pandoc 3.10\n• Tableau Markdown · Pandoc 3.10\n• Signets HTML · Firefox 162.0.2\n• JSON Takeout (type API) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nImporter plutôt un fichier\nZIP Takeout, CSV, JSON, OPML, signets HTML ou liste simple — converti localement, rien n’est envoyé.\n\nRepérez les changements\nLe navigateur conserve les noms et les identifiants du dernier export pour indiquer le nombre de chaînes ajoutées ou retirées. Vos abonnements restent inchangés.\n\nOPML (sans Shorts)\nUtilise les flux de playlist UULF non documentés de YouTube pour les vidéos longues uniquement. Peut cesser de fonctionner sans préavis, et Invidious refuse les flux UULF.",
+  "terms": [
+    "abonnements",
+    "sauvegarde des chaînes",
+    "exporter",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Sauvegardez vos abonnements",
+    "16 formats d’export",
+    "Copie des abonnements…",
+    "Repérez les changements",
+    "Filtrer par nom ou handle"
+  ]
+}

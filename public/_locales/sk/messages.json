@@ -99,7 +99,7 @@
     "message": "Dávka yt-dlp (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "Rozšírený CSV (bezpečný pre Excel)"
+    "message": "Rozšírený CSV (Excel)"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (bez Shorts)"

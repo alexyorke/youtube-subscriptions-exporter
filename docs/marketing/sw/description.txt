@@ -1,0 +1,34 @@
+Isiyo rasmi. Haishiriki, haidhinishwi au haidhaminiwi na YouTube au Google. YouTube ni alama ya biashara ya Google LLC.
+
+Hifadhi nakala ya vituo unavyofuatilia
+
+Ingia kwenye YouTube na ufungue kiendelezi. Chagua muundo, kisha unakili viungo vya vituo au upakue faili. Unaweza pia kuleta orodha na kuichuja kwa jina la kituo au jina la mtumiaji.
+
+Miundo 16 ya kuhamisha
+Kila nambari inaonyesha toleo la umbizo la faili au la programu iliyotumiwa kujaribu uhamishaji. Unaweza kuhamisha orodha yako bila kusakinisha programu hizi.
+
+• Maandishi (kichwa, URL) · Calc 26.8.3.1
+• URL pekee · yt-dlp 2026.12.12
+• Batch ya yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV iliyopanuliwa (Excel) · Calc 26.8.3.1
+• OPML (visomaji vya RSS) · v2.0
+• OPML (bila Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON iliyoboreshwa (data kamili) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Orodha ya Markdown · Pandoc 3.10
+• Jedwali la Markdown · Pandoc 3.10
+• Alama za HTML · Firefox 162.0.2
+• Takeout JSON (kama API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Ingiza faili badala yake
+Faili .zip za Takeout, CSV, JSON, OPML, alamisho za HTML au orodha rahisi — hubadilishwa kwenye kifaa, hakuna kinachopakiwa.
+
+Angalia kilichobadilika
+Kivinjari huhifadhi majina na vitambulisho vya vituo ulivyohamisha mara ya mwisho ili uone idadi ya vituo vilivyoongezwa au kuondolewa. Usajili wako haubadiliki.
+
+OPML (bila Shorts)
+Hutumia feed za orodha ya kucheza za UULF zisizoandikwa za YouTube kwa video ndefu pekee. Inaweza kuacha kufanya kazi bila ilani, na Invidious hukataa feed za UULF.

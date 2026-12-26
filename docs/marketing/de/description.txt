@@ -1,0 +1,34 @@
+Inoffiziell. Nicht verbunden mit, unterstützt oder gesponsert von YouTube oder Google. YouTube ist eine Marke von Google LLC.
+
+Sichere deine Kanalabos
+
+Melde dich bei YouTube an und öffne die Erweiterung. Wähle ein Format und kopiere die Kanallinks oder lade eine Datei herunter. Du kannst auch eine Liste importieren und nach Namen oder Alias filtern.
+
+16 Exportformate
+Die Nummern geben die Version des Dateiformats oder der App an, mit der der Export getestet wurde. Für den Export musst du diese Apps nicht installieren.
+
+• Text (Titel, URL) · Calc 26.8.3.1
+• Nur URLs · yt-dlp 2026.12.12
+• yt-dlp-Batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV erweitert (Excel-sicher) · Calc 26.8.3.1
+• OPML (RSS-Reader) · v2.0
+• OPML (ohne Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON (alle Daten) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-Liste · Pandoc 3.10
+• Markdown-Tabelle · Pandoc 3.10
+• HTML-Lesezeichen · Firefox 162.0.2
+• Takeout-JSON (API-artig) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Stattdessen eine Datei importieren
+Takeout-.zip, CSV, JSON, OPML, HTML-Lesezeichen oder eine einfache Liste — wird lokal konvertiert, nichts wird hochgeladen.
+
+Was hat sich geändert?
+Dein Browser speichert die Kanalnamen und IDs des letzten Exports. So siehst du, wie viele Kanäle hinzugekommen oder weggefallen sind. Deine Abos bleiben unverändert.
+
+OPML (ohne Shorts)
+Verwendet YouTubes undokumentierte UULF-Playlist-Feeds nur für lange Videos. Kann ohne Vorwarnung aufhören zu funktionieren, und Invidious lehnt UULF-Feeds ab.

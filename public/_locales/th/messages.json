@@ -99,7 +99,7 @@
     "message": "Batch ของ yt-dlp (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "CSV แบบขยาย (ปลอดภัยสำหรับ Excel)"
+    "message": "CSV แบบขยาย (Excel)"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (ไม่มี Shorts)"

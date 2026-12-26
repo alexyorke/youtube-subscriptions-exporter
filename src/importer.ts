@@ -10,6 +10,7 @@
  */
 import { unzipSync } from 'fflate';
 import type { Channel } from './exporter';
+import { extractHandle } from './handle';
 
 export class ImportError extends Error {
   code: string;
@@ -21,7 +22,6 @@ export class ImportError extends Error {
 }
 
 const UC_ID_RE = /UC[\w-]{22}/;
-const HANDLE_RE = /(?:^|[\s\/])@([\w.\-]+)/;
 
 function decodeEntities(text: string): string {
   return text
@@ -43,20 +43,16 @@ function extractChannelId(text: string): string | null {
   return m ? m[0] : null;
 }
 
-function extractHandle(text: string): string | null {
-  const m = text.match(HANDLE_RE);
-  return m ? `@${m[1]}` : null;
-}
-
 function makeChannel(partial: {
   id?: string | null;
   title?: string | null;
   handle?: string | null;
   url?: string | null;
+  subscribers?: number | null;
 }): Channel {
-  const id = partial.id || null;
+  const id = partial.id && /^UC[\w-]{22}$/.test(partial.id) ? partial.id : null;
   const handle = partial.handle ? (partial.handle.startsWith('@') ? partial.handle : `@${partial.handle}`) : null;
-  const title = stripNewlines(decodeEntities(partial.title || '')).trim();
+  const title = stripNewlines(partial.title || '').trim();
   const channelUrl = id
     ? `https://www.youtube.com/channel/${id}`
     : handle
@@ -69,7 +65,8 @@ function makeChannel(partial: {
     channel_url: channelUrl,
     uploader_id: handle,
     uploader_url: handle ? `https://www.youtube.com/${handle}` : null,
-    channel_follower_count: null,
+    channel_follower_count: partial.subscribers != null && Number.isSafeInteger(partial.subscribers)
+      && partial.subscribers >= 0 ? partial.subscribers : null,
     playlist_count: null,
     description: null,
     thumbnails: [],
@@ -81,6 +78,7 @@ function dedupeChannels(channels: Channel[]): Channel[] {
   const seen = new Set<string>();
   const out: Channel[] = [];
   for (const c of channels) {
+    if (!c.id && !c.uploader_id) continue;
     const key = c.id || c.channel_url.toLowerCase();
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -124,7 +122,8 @@ function parseCsvRows(text: string): string[][] {
       cell += ch;
     }
   }
-  if (inQuotes || cell !== '' || row.length) {
+  if (inQuotes) return []; // A truncated quoted row could swallow the rest of the list.
+  if (cell !== '' || row.length) {
     row.push(cell);
     rows.push(row);
   }
@@ -134,14 +133,15 @@ function parseCsvRows(text: string): string[][] {
 export function parseTakeoutCsv(text: string): Channel[] {
   const rows = parseCsvRows(text).filter((r) => r.some((c) => c.trim() !== ''));
   const channels: Channel[] = [];
-  rows.forEach((cells, idx) => {
+  const extended = rows[0]?.[3] === 'Handle' && rows[0]?.[4] === 'Subscribers';
+  rows.forEach((cells) => {
+    if (cells.length < 2) return;
     const id = extractChannelId(cells[0] || '') || extractChannelId(cells[1] || '');
-    const isHeader = !id && !/youtube\.com/.test(cells[1] || '');
-    if (isHeader && idx === 0) return; // localized header row — positional parse below
-    if (!id && !extractHandle(cells[1] || '')) return;
-    channels.push(
-      makeChannel({ id, title: cells[2] || '', handle: extractHandle(cells[1] || ''), url: cells[1] }),
-    );
+    const handle = extractHandle(cells[1]) ||
+      (extended ? extractHandle((cells[3] || '').replace(/^'@/, '@')) : null);
+    if (!id && !handle) return;
+    const subscribers = extended && /^\d+$/.test(cells[4]) ? Number(cells[4]) : null;
+    channels.push(makeChannel({ id, title: cells[2], handle, subscribers }));
   });
   return dedupeChannels(channels);
 }
@@ -150,7 +150,7 @@ export function parsePlainList(text: string): Channel[] {
   const channels: Channel[] = [];
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
-    if (!line || /^[\s#;\]]/.test(rawLine)) continue;
+    if (!line || (!line.includes('\t') && /^[#;\]]/.test(line))) continue;
     // Our own TSV text format: Title<TAB>URL
     const tabIdx = line.indexOf('\t');
     let title = '';
@@ -160,16 +160,17 @@ export function parsePlainList(text: string): Channel[] {
       rest = line.slice(tabIdx + 1).trim();
     }
     // Markdown list item: - [Title](URL)
-    const md = rest.match(/\[([^\]]*)\]\(([^)\s]+)\)/) || line.match(/\[([^\]]*)\]\(([^)\s]+)\)/);
+    const md = rest.match(/\[((?:\\.|[^\]\\])*)\]\(([^)\s]+)\)/);
+    const trailingHandle = md ? extractHandle(rest.slice((md.index ?? 0) + md[0].length)) : null;
     if (md) {
-      title = decodeEntities(md[1]);
+      title = md[1].replace(/\\([\\[\]<>|])/g, '$1');
       rest = md[2];
     }
     const urlToken = rest.split(/\s+/).find((tok) => /youtube\.com|youtu\.be|^@|UC[\w-]{22}/.test(tok)) || rest;
     const url = urlToken.replace(/^[([{<]+|[)\]}>.,;]+$/g, '');
-    const id = extractChannelId(url) || extractChannelId(line);
-    const handle = extractHandle(url) || extractHandle(line);
-    if (!id && !handle && !title) continue;
+    const id = extractChannelId(url);
+    const handle = extractHandle(url) || trailingHandle;
+    if (!id && !handle) continue;
     channels.push(makeChannel({ id, title: title || handle || id || '', handle, url }));
   }
   return dedupeChannels(channels);
@@ -182,9 +183,6 @@ export function parseJsonText(text: string): Channel[] {
   } catch {
     return [];
   }
-  const fromUrlName = (url: string, name?: string): Channel =>
-    makeChannel({ id: extractChannelId(url), title: name || '', handle: extractHandle(url), url });
-
   if (Array.isArray(data)) {
     // Takeout/API JSON array, bare ID strings, or mixed.
     const channels: Channel[] = [];
@@ -229,7 +227,7 @@ export function parseJsonText(text: string): Channel[] {
       // Rich JSON envelope (this extension's own format).
       return dedupeChannels(
         obj.channels.map((c: any) =>
-          makeChannel({ id: c.channelId, title: c.title, handle: c.handle, url: c.channelUrl }),
+          makeChannel({ id: c.channelId, title: c.title, handle: c.handle, url: c.channelUrl, subscribers: c.subscribers }),
         ),
       );
     }
@@ -291,17 +289,23 @@ export function parseBookmarksText(text: string): Channel[] {
 export function unzipTakeoutCsv(bytes: Uint8Array): string {
   let files: Record<string, Uint8Array>;
   try {
-    files = unzipSync(bytes);
+    files = unzipSync(bytes, { filter: file => /\.csv$/i.test(file.name) && file.originalSize <= MAX_IMPORT_BYTES });
   } catch {
     throw new ImportError('IMPORT_UNSUPPORTED', 'That archive could not be read.');
   }
   const names = Object.keys(files);
-  const preferred =
-    names.find((n) => /(^|\/)subscriptions\.csv$/i.test(n)) || names.find((n) => /\.csv$/i.test(n));
-  if (!preferred) {
+  if (!names.length) {
     throw new ImportError('IMPORT_NO_CSV_IN_ZIP', 'That archive has no subscriptions.csv in it.');
   }
-  return new TextDecoder().decode(files[preferred]);
+  const decoder = new TextDecoder();
+  const preferred = names.find(n => /(^|\/)subscriptions\.csv$/i.test(n));
+  if (preferred) return decoder.decode(files[preferred]);
+  // Takeout localizes both folder and file names. Other CSVs can precede subscriptions.
+  for (const name of names) {
+    const text = decoder.decode(files[name]);
+    if (parseTakeoutCsv(text).length) return text;
+  }
+  throw new ImportError('IMPORT_EMPTY', 'No channels were found in that file.');
 }
 
 export interface ImportResult {
@@ -338,7 +342,10 @@ export function importChannels(input: { filename?: string; bytes?: Uint8Array; t
   const head = text.slice(0, 4000).trimStart().toLowerCase();
   let channels: Channel[] = [];
   let source = 'list';
-  if (head.startsWith('<')) {
+  const isTsv = /^[^\r\n]*\t(?:https?:\/\/|@|UC[\w-]{22})/i.test(head);
+  if (isTsv || /^\[[^\r\n]*\]\(https?:\/\//.test(head)) {
+    channels = parsePlainList(text);
+  } else if (head.startsWith('<')) {
     if (head.includes('<opml') || head.includes('<outline')) {
       channels = parseOpmlText(text);
       source = 'opml';
@@ -350,15 +357,10 @@ export function importChannels(input: { filename?: string; bytes?: Uint8Array; t
     channels = parseJsonText(text);
     source = 'json';
   } else {
-    const firstDataLine = text
-      .split(/\r?\n/)
-      .map((l) => l.trim())
-      .find((l) => l && !/^[#;\]]/.test(l));
-    const looksCsv =
-      !!firstDataLine &&
-      (firstDataLine.split(',').length >= 3 ||
-        /channel\s*id/i.test(firstDataLine) ||
-        UC_ID_RE.test(firstDataLine.split(',')[0] || ''));
+    const firstDataLine = text.split(/\r?\n/).find(l => l.trim() && !/^\s*[#;\]]/.test(l)) || '';
+    const columns = firstDataLine.split(',');
+    const looksCsv = !firstDataLine.includes('\t') &&
+      (columns.length >= 3 || (columns.length === 2 && UC_ID_RE.test(columns[0])));
     if (looksCsv) {
       channels = parseTakeoutCsv(text);
       source = 'csv';
@@ -366,11 +368,6 @@ export function importChannels(input: { filename?: string; bytes?: Uint8Array; t
       channels = parsePlainList(text);
       source = 'list';
     }
-  }
-  if (!channels.length) {
-    // Sniffing can misfire; try the other text parsers before giving up.
-    channels = parsePlainList(text);
-    if (channels.length) source = 'list';
   }
   if (!channels.length) throw new ImportError('IMPORT_EMPTY', 'No channels were found in that file.');
   return { channels, source };

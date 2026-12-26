@@ -23,6 +23,8 @@
  * testable without a browser.
  */
 
+import { extractHandle } from './handle';
+
 const FEED_URL = 'https://www.youtube.com/feed/channels';
 const API_URL = 'https://www.youtube.com/youtubei/v1/browse';
 const GUIDE_URL = 'https://www.youtube.com/youtubei/v1/guide';
@@ -77,19 +79,28 @@ export interface ExportOptions {
 }
 
 /** Minimal structural subset of chrome.tabs/chrome.scripting used below. */
+interface ExportTab {
+  id?: number;
+  active?: boolean;
+  url?: string;
+  status?: string;
+  discarded?: boolean;
+  pendingUrl?: string;
+}
+
 export interface ChromeApiLike {
   tabs: {
-    query: (query: { url: string[] }) => Promise<Array<{ id?: number; active?: boolean; url?: string; status?: string }>>;
+    query: (query: { url: string[] }) => Promise<ExportTab[]>;
     create: (props: { url: string; active: boolean }) => Promise<{ id?: number }>;
     remove: (tabId: number) => Promise<void>;
-    get: (tabId: number) => Promise<{ status?: string }>;
+    get: (tabId: number) => Promise<ExportTab>;
     onUpdated: {
       addListener: (fn: (id: number, info: { status?: string }) => void) => void;
       removeListener: (fn: (id: number, info: { status?: string }) => void) => void;
     };
   };
   scripting: {
-    executeScript: (opts: Record<string, unknown>) => Promise<Array<{ result?: unknown }>>;
+    executeScript: (opts: Record<string, unknown>) => Promise<Array<{ result?: unknown; documentId?: string }>>;
   };
 }
 
@@ -146,12 +157,6 @@ function parseCount(text: unknown): number | null {
   return Number.isFinite(value) ? Math.round(value * mult) : null;
 }
 
-function handleFromUrl(url: unknown): string | null {
-  if (!url) return null;
-  const m = String(url).match(/\/(@[\w.\-]+)(?:[/?#]|$)/);
-  return m ? m[1] : null;
-}
-
 function channelTitle(channel: Pick<Channel, 'title' | 'channel'>): string {
   return channel.title || channel.channel || '';
 }
@@ -160,16 +165,14 @@ function extractChannel(renderer: any): Channel | null {
   const channelId = renderer && renderer.channelId;
   if (typeof channelId !== 'string' || !channelId) return null;
   const title = textOf(renderer.title) || '';
-  const navUrl =
-    renderer.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl ||
-    renderer.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url ||
-    null;
-  const handle =
-    handleFromUrl(navUrl) || handleFromUrl(renderer.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url) ||
-    (textOf(renderer.subscriberCountText) || '').match(/^@[\w.\-]+/)?.[0] ||
-    null;
+  const endpoint = renderer.navigationEndpoint;
   const subscriberText = textOf(renderer.subscriberCountText);
   const videoText = textOf(renderer.videoCountText);
+  // Some feed layouts put the handle in subscriberCountText and the
+  // subscriber count in videoCountText. Digits in a handle are not a count.
+  const handleInCount = subscriberText?.startsWith('@') ? extractHandle(subscriberText) : null;
+  const handle = extractHandle(endpoint?.browseEndpoint?.canonicalBaseUrl || '')
+    || extractHandle(endpoint?.commandMetadata?.webCommandMetadata?.url || '') || handleInCount;
   const badges = renderer.ownerBadges || renderer.badges || [];
   return {
     id: channelId,
@@ -178,8 +181,8 @@ function extractChannel(renderer: any): Channel | null {
     channel_url: `${ORIGIN}/channel/${channelId}`,
     uploader_id: handle,
     uploader_url: handle ? `${ORIGIN}/${handle}` : null,
-    channel_follower_count: parseCount(subscriberText) ?? parseCount(videoText),
-    playlist_count: subscriberText ? parseCount(videoText) : null,
+    channel_follower_count: handleInCount ? parseCount(videoText) : parseCount(subscriberText) ?? parseCount(videoText),
+    playlist_count: subscriberText && !handleInCount ? parseCount(videoText) : null,
     description: textOf(renderer.descriptionSnippet),
     thumbnails: (renderer.thumbnail?.thumbnails || [])
       .filter((t: any) => t && t.url)
@@ -500,6 +503,7 @@ async function exportSubscriptions({
     { what: `Fetching ${FEED_URL}`, requestDelayMs, maxRetries, sleepFn, shouldCancel },
   );
   const html = await pageRes.text();
+  throwIfCancelled(shouldCancel);
   const data = extractYtInitialData(html);
   if (!data) throw new Error('Could not find ytInitialData in the YouTube response (incomplete or signed-out page).');
 
@@ -604,6 +608,7 @@ async function exportSubscriptions({
     if (requestDelayMs > 0) await sleepFn(requestDelayMs);
     throwIfCancelled(shouldCancel);
     const payload = await fetchContinuationPage(token);
+    throwIfCancelled(shouldCancel);
     visitorData = payload.responseContext?.visitorData || visitorData;
     page++;
     const added = addFrom(payload);
@@ -612,6 +617,7 @@ async function exportSubscriptions({
     token = findContinuationToken(payload);
   }
 
+  throwIfCancelled(shouldCancel);
   if (!byId.size) {
     throw new Error('No subscriptions found — sign in to YouTube in this browser and try again.');
   }
@@ -828,8 +834,8 @@ function richChannelRecord(c: Channel): Record<string, unknown> {
     handle: c.uploader_id,
     channelUrl: c.channel_url,
     handleUrl: c.uploader_url,
-    rssUrl: rssUrlForChannelId(c.id),
-    rssNoShortsUrl: rssUrlForChannelId(c.id, true),
+    rssUrl: c.id ? rssUrlForChannelId(c.id) : null,
+    rssNoShortsUrl: c.id ? rssUrlForChannelId(c.id, true) : null,
     subscribers: c.channel_follower_count,
   };
 }
@@ -887,7 +893,7 @@ function formatMarkdownTable(channels: Channel[]): string {
     '|---|---|---:|---|',
     ...sortChannels(channels).map(
       (c) =>
-        `| [${escapeMarkdownCell(channelTitle(c))}](${c.channel_url}) | ${escapeMarkdownCell(c.uploader_id || '')} | ${c.channel_follower_count ?? ''} | ${rssUrlForChannelId(c.id)} |`,
+        `| [${escapeMarkdownCell(channelTitle(c))}](${c.channel_url}) | ${escapeMarkdownCell(c.uploader_id || '')} | ${c.channel_follower_count ?? ''} | ${c.id ? rssUrlForChannelId(c.id) : ''} |`,
     ),
   ];
   return lines.join('\n') + '\n';
@@ -946,46 +952,59 @@ async function waitForTabComplete(chromeApi: ChromeApiLike, tabId: number): Prom
   });
 }
 
+function isFeedTab(tab: ExportTab): boolean {
+  if (tab.discarded || tab.pendingUrl || tab.status === 'unloaded' || tab.status === 'loading') return false;
+  try {
+    const url = new URL(tab.url || '');
+    return url.protocol === 'https:' && url.origin === ORIGIN;
+  } catch {
+    return false;
+  }
+}
+
 async function exportInYouTubePage(
   chromeApi: ChromeApiLike,
   snapshotCookies: CookieLike[],
   onProgress: (p: ProgressPayload) => void = () => {},
   { shouldCancel = () => false }: { shouldCancel?: () => boolean } = {},
 ): Promise<Channel[]> {
-  const tabs = await chromeApi.tabs.query({ url: ['*://*.youtube.com/*'] });
-  // Only www.youtube.com tabs are injected into (host_permissions covers
-  // subdomains now, but www is where the logged-in feed lives); other
-  // subdomains (music., m.) find nothing usable here. Discarded tabs
-  // (status 'unloaded') refuse injection with a misleading host-permission
-  // error; skip them in favour of a loaded www tab.
-  const wwwTabs = tabs.filter((t) => {
-    try { return new URL(t.url || '').hostname === 'www.youtube.com'; } catch { return false; }
-  });
-  const usableTabs = wwwTabs.filter((t) => t.status !== 'unloaded');
+  // A country-domain redirect, short link or Music tab may be active.
+  // The signed-in feed always runs at its own HTTPS origin.
+  const tabs = await chromeApi.tabs.query({ url: [ORIGIN + '/*'] });
+  const usableTabs = tabs.filter(t => t.id != null && isFeedTab(t));
   const existing = usableTabs.find((t) => t.active) || usableTabs[0];
-  let tabId: number;
-  let created = false;
-  if (existing?.id != null) {
-    tabId = existing.id;
-  } else {
+  let createdId: number | undefined;
+  const openFeed = async () => {
     const tab = await chromeApi.tabs.create({ url: FEED_URL, active: false });
-    tabId = tab.id as number;
-    created = true;
-    await waitForTabComplete(chromeApi, tabId);
-  }
+    if (tab.id == null) throw new Error('Could not open the subscriptions tab.');
+    createdId = tab.id;
+    await waitForTabComplete(chromeApi, tab.id);
+    if (!isFeedTab(await chromeApi.tabs.get(tab.id))) {
+      throw new Error('The subscriptions tab did not finish loading on YouTube.');
+    }
+    return tab.id;
+  };
+  const inject = (tabId: number) => chromeApi.scripting.executeScript({
+    target: { tabId }, world: 'MAIN', files: ['exporter.js'],
+  });
   try {
+    let tabId = existing?.id ?? await openFeed();
+    throwIfCancelled(shouldCancel);
+    let injected;
     try {
-      await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
+      injected = await inject(tabId);
     } catch (injectErr) {
-      if (created) throw injectErr;
+      if (createdId != null) throw injectErr;
       // The chosen tab may have been discarded or navigated since it was
       // picked; retry once in a fresh www tab instead of failing outright.
-      const tab = await chromeApi.tabs.create({ url: FEED_URL, active: false });
-      tabId = tab.id as number;
-      created = true;
-      await waitForTabComplete(chromeApi, tabId);
-      await chromeApi.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['exporter.js'] });
+      tabId = await openFeed();
+      throwIfCancelled(shouldCancel);
+      injected = await inject(tabId);
     }
+    // Keep progress, cancellation and the export on the same document
+    // even if a redirect replaces the page in this tab.
+    const documentId = injected[0]?.documentId;
+    const target = documentId ? { tabId, documentIds: [documentId] } : { tabId };
     let settled = false;
     // Only the cookies the export actually needs cross into the page
     // context (MAIN world): sign-in check + SAPISIDHASH family. Session
@@ -994,9 +1013,12 @@ async function exportInYouTubePage(
       ['SAPISID', '__Secure-1PAPISID', '__Secure-3PAPISID', 'LOGIN_INFO'].includes(c.name),
     );
     const exportPromise = chromeApi.scripting.executeScript({
-      target: { tabId },
+      target,
       world: 'MAIN',
       func: async (cookiesSnapshot: CookieLike[]) => {
+        if (window.location.origin !== 'https://www.youtube.com') {
+          throw new Error('The subscriptions tab navigated away from YouTube.');
+        }
         const freshCookies = (): CookieLike[] => {
           const byName = new Map<string, CookieLike>(
             (cookiesSnapshot || []).map((c) => [c.name, { name: c.name, value: c.value, domain: c.domain || '.youtube.com' }]),
@@ -1033,13 +1055,13 @@ async function exportInYouTubePage(
           if (!cancelSent && shouldCancel()) {
             cancelSent = true;
             await chromeApi.scripting.executeScript({
-              target: { tabId },
+              target,
               world: 'MAIN',
               func: () => { (window as unknown as Record<string, any>).__yseCancelRequested = true; },
             });
           }
           const polled = await chromeApi.scripting.executeScript({
-            target: { tabId },
+            target,
             world: 'MAIN',
             func: () => (window as unknown as Record<string, any>).__yseProgress || null,
           });
@@ -1058,11 +1080,12 @@ async function exportInYouTubePage(
       settled = true;
       await pollProgress.catch(() => {});
     }
+    throwIfCancelled(shouldCancel);
     const subscriptions = results?.[0]?.result as Channel[] | undefined;
     if (!Array.isArray(subscriptions)) throw new Error('Page-context export returned no result');
     return subscriptions;
   } finally {
-    if (created) chromeApi.tabs.remove(tabId).catch(() => {});
+    if (createdId != null) await chromeApi.tabs.remove(createdId).catch(() => {});
   }
 }
 

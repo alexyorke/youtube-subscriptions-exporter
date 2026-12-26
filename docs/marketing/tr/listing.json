@@ -1,0 +1,22 @@
+{
+  "locale": "tr",
+  "name": "YouTube dışa aktarıcı (resmi olmayan)",
+  "summary": "YouTube kanal aboneliklerinizi bağlantılar ve URL'lerle dışa aktarın. Resmi olmayan.",
+  "description": "Resmi olmayan. YouTube veya Google ile ilişkili, onaylı ya da sponsorlu değildir. YouTube, Google LLC'nin ticari markasıdır.\n\nAboneliklerinizi yedekleyin\n\nYouTube’da oturum açıp uzantıyı açın. Bir biçim seçin ve kanal bağlantılarını kopyalayın ya da dosyayı indirin. Bir listeyi içe aktarıp kanal adına veya kullanıcı adına göre de filtreleyebilirsiniz.\n\n16 dışa aktarma biçimi\nHer numara dosya biçiminin veya dışa aktarmayı test etmek için kullanılan uygulamanın sürümünü gösterir. Bu uygulamaları yüklemeden de dışa aktarabilirsiniz.\n\n• Metin (başlık, URL) · Calc 26.8.3.1\n• Yalnızca URL'ler · yt-dlp 2026.12.12\n• yt-dlp toplu (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• Genişletilmiş CSV (Excel güvenli) · Calc 26.8.3.1\n• OPML (RSS okuyucuları) · v2.0\n• OPML (Shorts olmadan) · v2.0\n• NewPipe JSON · v0.29.3\n• Zengin JSON (tam veri) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown listesi · Pandoc 3.10\n• Markdown tablosu · Pandoc 3.10\n• HTML yer işaretleri · Firefox 162.0.2\n• Takeout JSON (API benzeri) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nBunun yerine bir dosya içe aktarın\nTakeout .zip, CSV, JSON, OPML, HTML yer işaretleri veya düz bir liste — yerel olarak dönüştürülür, hiçbir şey yüklenmez.\n\nNelerin değiştiğini görün\nTarayıcınız son dışa aktarmadaki kanal adlarını ve kimliklerini saklar. Böylece kaç kanalın eklendiğini veya kaldırıldığını görebilirsiniz. Abonelikleriniz değişmez.\n\nOPML (Shorts olmadan)\nYalnızca uzun biçimli videolar için YouTube belgelenmemiş UULF oynatma listesi beslemelerini kullanır. Bildirim olmadan çalışmayı durdurabilir ve Invidious UULF beslemelerini reddeder.",
+  "terms": [
+    "abonelikler",
+    "kanal yedeği",
+    "dışa aktarma",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Aboneliklerinizi yedekleyin",
+    "16 dışa aktarma biçimi",
+    "Abonelikler kopyalanıyor…",
+    "Nelerin değiştiğini görün",
+    "Ad veya kullanıcı adına göre filtrele"
+  ]
+}

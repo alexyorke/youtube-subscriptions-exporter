@@ -99,7 +99,7 @@
     "message": "yt-dlp బ్యాచ్ (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "CSV విస్తరించినది (Excel-సురక్షితం)"
+    "message": "CSV విస్తరించినది (Excel)"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (Shorts లేకుండా)"

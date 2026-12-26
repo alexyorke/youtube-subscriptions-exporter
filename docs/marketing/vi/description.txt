@@ -1,0 +1,34 @@
+Không chính thức. Không liên kết, không được YouTube hoặc Google phê duyệt hay tài trợ. YouTube là thương hiệu của Google LLC.
+
+Sao lưu danh sách kênh đã đăng ký
+
+Đăng nhập vào YouTube rồi mở tiện ích. Chọn định dạng để sao chép đường liên kết đến các kênh hoặc tải tệp xuống. Bạn cũng có thể nhập danh sách rồi lọc theo tên kênh hoặc tên người dùng.
+
+16 định dạng xuất
+Mỗi số cho biết phiên bản của định dạng tệp hoặc ứng dụng dùng để kiểm tra kết quả xuất. Bạn có thể xuất danh sách mà không cần cài đặt các ứng dụng này.
+
+• Văn bản (tiêu đề, URL) · Calc 26.8.3.1
+• Chỉ URL · yt-dlp 2026.12.12
+• Batch yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV mở rộng (an toàn cho Excel) · Calc 26.8.3.1
+• OPML (trình đọc RSS) · v2.0
+• OPML (không có Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON chi tiết (đầy đủ dữ liệu) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Danh sách Markdown · Pandoc 3.10
+• Bảng Markdown · Pandoc 3.10
+• Dấu trang HTML · Firefox 162.0.2
+• Takeout JSON (giống API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Thay vào đó, hãy nhập tệp
+Tệp .zip từ Takeout, CSV, JSON, OPML, dấu trang HTML hoặc danh sách thuần — được chuyển đổi cục bộ, không tải lên bất cứ thứ gì.
+
+Xem các thay đổi
+Trình duyệt lưu tên và mã kênh của lần xuất gần nhất để bạn biết có bao nhiêu kênh được thêm hoặc xóa. Các kênh bạn đăng ký trên YouTube vẫn giữ nguyên.
+
+OPML (không có Shorts)
+Chỉ sử dụng nguồn cấp danh sách phát UULF chưa được ghi chép của YouTube cho video dài. Tính năng này có thể ngừng hoạt động mà không báo trước, và Invidious từ chối nguồn cấp UULF.

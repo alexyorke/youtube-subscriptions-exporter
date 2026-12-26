@@ -1,0 +1,22 @@
+{
+  "locale": "zh_CN",
+  "name": "YouTube 订阅导出工具（非官方）",
+  "summary": "导出您的 YouTube 频道订阅（含链接和网址）。非官方。",
+  "description": "非官方。与 YouTube 或 Google 无关联、未获其批准或赞助。YouTube 是 Google LLC 的商标。\n\n备份你订阅的频道\n\n登录 YouTube 并打开扩展程序。选择格式，然后复制频道链接或下载文件。你也可以导入已有的列表，按频道名称或账号标识筛选，再导出所选频道。\n\n16 种导出格式\n每个版本号表示文件格式的版本或测试导出时所用的应用版本。无需安装这些应用即可导出订阅。\n\n• 文本（标题、网址） · Calc 26.8.3.1\n• 仅网址 · yt-dlp 2026.12.12\n• yt-dlp 批量列表 (.txt) · 2026.12.12\n• CSV（Google Takeout） · FreeTube 0.26.1\n• CSV 扩展版 (Excel 安全) · Calc 26.8.3.1\n• OPML（RSS 阅读器） · v2.0\n• OPML (无 Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• 详细 JSON (完整数据) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown 列表 · Pandoc 3.10\n• Markdown 表格 · Pandoc 3.10\n• HTML 书签 · Firefox 162.0.2\n• Takeout JSON（类 API） · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\n改为导入文件\nTakeout .zip、CSV、JSON、OPML、HTML 书签或纯文本列表——在本地转换，不会上传任何内容。\n\n查看订阅变化\n浏览器会在本机保存上次导出的频道名称和 ID，方便你查看新增和移除的频道数量。导入和导出都不会改变你在 YouTube 上的订阅。\n\nOPML (无 Shorts)\n仅使用 YouTube 未公开的 UULF 播放列表订阅源来获取长视频。它可能会无预告地失效，且 Invidious 会拒绝 UULF 订阅源。",
+  "terms": [
+    "频道订阅",
+    "备份",
+    "导出",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "备份你订阅的频道",
+    "16 种导出格式",
+    "正在复制订阅…",
+    "查看订阅变化",
+    "按名称或用户名筛选"
+  ]
+}

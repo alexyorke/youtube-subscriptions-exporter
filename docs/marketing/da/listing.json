@@ -1,0 +1,22 @@
+{
+  "locale": "da",
+  "name": "Abonnementseksport til YouTube (uofficiel)",
+  "summary": "Eksportér dine YouTube-kanalabonnementer med links og URL’er. Uofficiel.",
+  "description": "Uofficiel. Ikke tilknyttet, godkendt af eller sponsoreret af YouTube eller Google. YouTube er et varemærke tilhørende Google LLC.\n\nGem en kopi af dine abonnementer\n\nLog ind på YouTube, og åbn udvidelsen. Vælg et format, og kopiér links til kanalerne, eller download en fil. Du kan også importere en liste og filtrere efter navn eller kaldenavn.\n\n16 eksportformater\nTallene viser versionen af filformatet eller den app, som eksporten blev testet med. Du kan eksportere uden at installere disse apps.\n\n• Tekst (titel, URL) · Calc 26.8.3.1\n• Kun URL’er · yt-dlp 2026.12.12\n• yt-dlp-batch (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• Udvidet CSV (Excel-sikker) · Calc 26.8.3.1\n• OPML (RSS-læsere) · v2.0\n• OPML (uden Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• Fyldig JSON (alle data) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown-liste · Pandoc 3.10\n• Markdown-tabel · Pandoc 3.10\n• HTML-bogmærker · Firefox 162.0.2\n• Takeout-JSON (API-lignende) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nImporter i stedet en fil\nTakeout-.zip, CSV, JSON, OPML, HTML-bogmærker eller en almindelig liste — konverteres lokalt, intet uploades.\n\nSe, hvad der er ændret\nBrowseren gemmer kanalnavne og id’er fra sidste eksport, så du kan se, hvor mange kanaler der er tilføjet eller fjernet. Dine abonnementer ændres ikke.\n\nOPML (uden Shorts)\nBruger YouTubes udokumenterede UULF-playlistfeeds kun til lange videoer. Kan holde op med at virke uden varsel, og Invidious afviser UULF-feeds.",
+  "terms": [
+    "abonnementer",
+    "sikkerhedskopi",
+    "eksport",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Gem en kopi af dine abonnementer",
+    "16 eksportformater",
+    "Kopierer abonnementer…",
+    "Se, hvad der er ændret",
+    "Filtrer efter navn eller handle"
+  ]
+}

@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
+import { checkFormats, checkRecovery, checkFeed } from './workflows.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..', '..', '..');
@@ -14,7 +15,7 @@ const BUILD_DIR = path.join(REPO, 'build');
 const FILTER_QUERY = 'Beta'; // matches only "Beta, The Gardener" (comma-quoted CSV title)
 const FILTER_COUNT_TEXT = '1 of 3 shown';
 const DIFF_RE = /No changes since the last export\.|Since last export: \+\d+ added, [−-]\d+ removed\./;
-const TOTAL = 16; // 2 phases + 13 assertions + console-errors + cleanup (see prog calls below)
+const TOTAL = 19; // launch, discovery, 16 checks, cleanup
 const CHROME_EXE_NAMES = new Set(['chrome.exe', 'chrome', 'msedge.exe', 'msedge', 'chromium', 'chromium.exe']);
 
 const T0 = Date.now();
@@ -243,7 +244,7 @@ let EXT_ID = null;
 
 try {
   console.log(`popup-e2e start ${STARTED_AT} | node=${process.version} | platform=${process.platform}`);
-  console.log(`work: ${TOTAL} steps, 13 assertions | build=${BUILD_DIR}`);
+  console.log(`work: ${TOTAL} steps | build=${BUILD_DIR}`);
 
   // Preflight: built extension must exist (run `npm run build` at repo root first).
   const manifestPath = path.join(BUILD_DIR, 'manifest.json');
@@ -322,8 +323,11 @@ try {
   const heading = await page.$eval('h1', (el) => el.textContent.trim());
   record('heading renders ("Export subscriptions")', heading === 'Export subscriptions', JSON.stringify(heading));
 
-  const options = await page.$$eval('#format option', (els) => els.map((o) => o.value));
-  record('16 format options', options.length === 16, `count=${options.length} values=${options.join(',')}`);
+  const expected = JSON.parse(fs.readFileSync(path.join(REPO, 'src/format-options.json'), 'utf8'));
+  const options = await page.$$eval('#format option', els => els.map(o => [o.value, o.label]));
+  const labelsMatch = options.length === 16 && options.length === expected.length &&
+    options.every(([value, label], i) => value === expected[i].value && label.endsWith(' · ' + expected[i].version));
+  record('16 versioned format options', labelsMatch, JSON.stringify(options));
 
   const copyAriaDisabled = await page.$eval('#copy', (el) => el.getAttribute('aria-disabled'));
   const copyText = await page.$eval('#copy', (el) => el.textContent.trim());
@@ -442,11 +446,18 @@ try {
   }
   record(
     'second export shows snapshot diff text',
-    DIFF_RE.test(secondStatus),
+    !!secondLanded && secondStatus.includes('No changes since the last export.'),
     `status=${JSON.stringify(secondStatus)} secondFile=${secondLanded || '(none seen)'}`,
   );
 
-  // ---- step 15: zero console errors (favicon 404 ignored) ----
+  await checkFormats(page, downloadsDir, tempRoot, csvPath);
+  record('all 16 formats', true, '14 files and both clipboard payloads');
+  await checkRecovery(page, tempRoot, csvPath);
+  record('import and export recovery', true, 'ZIP, invalid files, filters, clipboard failure and stored diff');
+  await checkFeed(page, browser);
+  record('synthetic subscription feed', true, 'page injection, pagination, cancel, retry and incomplete export');
+
+  // ---- step 18: zero console errors (favicon 404 ignored) ----
   await sleep(500);
   const isFaviconNoise = (e) => /favicon/i.test(e.url || '') || /favicon\.ico/i.test(e.text || '');
   const realConsoleErrors = consoleErrors.filter((e) => !isFaviconNoise(e));
@@ -463,7 +474,7 @@ try {
     try { await page.screenshot({ path: path.join(tempRoot || HERE, 'failure.png'), fullPage: true }); console.log(`failure screenshot: ${path.join(tempRoot || HERE, 'failure.png')}`); } catch { /* best effort */ }
   }
 } finally {
-  // ---- step 16: cleanup ----
+  // ---- step 19: cleanup ----
   if (step < TOTAL) { step = TOTAL - 1; }
   cleanupProged = true;
   prog('cleanup: close browser and remove temp profile/downloads');
@@ -484,7 +495,6 @@ try {
   const totalDurS = (Date.now() - T0) / 1000;
   console.log(`SUMMARY ${STARTED_AT} -> ${new Date().toISOString()} | duration ${fmtDur(totalDurS)} | assertions ${passed}/${assertions.length} passed | failed=${fails} | blocker=${blocker ? 'yes' : 'no'}`);
   for (const a of assertions) console.log(`  ${a.pass ? 'PASS' : 'FAIL'} ${a.id} :: ${a.detail}`);
-  if (!blocker && fails === 0 && assertions.length === 13) exitCode = 0;
-  else if (!blocker && fails > 0) exitCode = 1;
+  if (!blocker) exitCode = fails === 0 && assertions.length === TOTAL - 3 ? 0 : 1;
   process.exitCode = exitCode;
 }

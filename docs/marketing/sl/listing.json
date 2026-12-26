@@ -1,0 +1,22 @@
+{
+  "locale": "sl",
+  "name": "Izvoznik naročnin na YouTube (neuradno)",
+  "summary": "Izvozite naročnine na svoje YouTube kanale s povezavami in URL-ji. Neuradno.",
+  "description": "Neuradno. Brez povezave z YouTubom ali Googlom, ki ju ne odobravata ali sponzorirata. YouTube je blagovna znamka družbe Google LLC.\n\nShranite kopijo svojih naročnin\n\nPrijavite se v YouTube in odprite razširitev. Izberite obliko in kopirajte povezave do kanalov ali prenesite datoteko. Seznam lahko tudi uvozite in ga filtrirate po imenu ali uporabniškem imenu.\n\n16 oblik izvoza\nVsaka številka označuje različico zapisa datoteke ali aplikacije, s katero je bil preizkušen izvoz. Za izvoz teh aplikacij ni treba namestiti.\n\n• Besedilo (naslov, URL) · Calc 26.8.3.1\n• Samo URL-ji · yt-dlp 2026.12.12\n• Serija yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• Razširjeni CSV (varen za Excel) · Calc 26.8.3.1\n• OPML (bralniki RSS) · v2.0\n• OPML (brez Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• Bogati JSON (vsi podatki) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Seznam Markdown · Pandoc 3.10\n• Tabela Markdown · Pandoc 3.10\n• Zaznamki HTML · Firefox 162.0.2\n• Takeout JSON (kot API) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nNamesto tega uvozite datoteko\nTakeout .zip, CSV, JSON, OPML, HTML zaznamki ali navaden seznam — pretvorjeno lokalno, nič se ne nalaga.\n\nOglejte si spremembe\nBrskalnik shrani imena in identifikatorje kanalov iz zadnjega izvoza, da prikaže število dodanih in odstranjenih kanalov. Vaše naročnine ostanejo nespremenjene.\n\nOPML (brez Shorts)\nUporablja nedokumentirane vire seznama predvajanja UULF na YouTubu samo za dolge videoposnetke. Lahko preneha delovati brez opozorila, Invidious pa zavrača vire UULF.",
+  "terms": [
+    "naročnine",
+    "varnostna kopija",
+    "izvoz",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Shranite kopijo svojih naročnin",
+    "16 oblik izvoza",
+    "Kopiranje naročnin…",
+    "Oglejte si spremembe",
+    "Filtriraj po imenu ali ročici"
+  ]
+}

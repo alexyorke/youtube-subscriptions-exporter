@@ -13,7 +13,9 @@
     "build:exporter": "vite build --config vite.exporter.config.ts",
     "build:debug": "tsc --noEmit && vite build --mode debug && vite build --config vite.exporter.config.ts",
     "debug:server": "node tools/debug-server.mjs",
-    "test": "vitest run",
+    "test": "vitest run --dir tests",
+    "marketing": "npm run build && node tools/marketing/generate.mjs && node tools/marketing/package.mjs",
+    "marketing:check": "node tools/marketing/package.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

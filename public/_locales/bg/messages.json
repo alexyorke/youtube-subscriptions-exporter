@@ -72,7 +72,7 @@
     "message": "OPML (RSS четци)"
   },
   "fmtTakeout": {
-    "message": "Takeout JSON (подобен на API)"
+    "message": "Takeout JSON"
   },
   "fmtNewPipe": {
     "message": "NewPipe JSON"
@@ -99,7 +99,7 @@
     "message": "Пакет yt-dlp (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "Разширен CSV (безопасен за Excel)"
+    "message": "Разширен CSV (Excel)"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (без Shorts)"

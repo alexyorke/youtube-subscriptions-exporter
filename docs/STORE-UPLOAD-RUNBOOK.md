@@ -4,10 +4,7 @@ One top-to-bottom checklist for manual submission to Chrome Web Store, Edge
 Add-ons, and (later/optional) Firefox AMO. Copy-paste text lives in the source
 docs named at each step — this file only sequences them.
 
-Source docs: `docs/STORE-LISTING.md` (Chrome copy, permission justifications,
-asset table) · `preview-mockup/edge-store/EDGE-SUBMISSION.md` (Edge fields,
-certification notes) · `preview-mockup/amo/REPORT.md` + `BUILD-FIREFOX.md`
-(AMO) · `privacy-policy.md` (repo root, rewritten 2026-12-23).
+Use the [marketing kit](marketing/README.md), [store listing guide](STORE-LISTING.md) and [privacy policy](../privacy-policy.md). Keep the marketing ZIP separate from the installable extension package.
 
 Do **not** upload the existing `dist/youtube-subscriptions-exporter-2.2.0.zip`
 or `.crx` — `dist/` may be stale vs current `main`. Rebuild first (§0.3).
@@ -16,15 +13,13 @@ or `.crx` — `dist/` may be stale vs current `main`. Rebuild first (§0.3).
 
 ### 0.1 Host the privacy policy at a stable public `https://` URL
 
-- [ ] Verify `privacy-policy.md` (root): current text is correct — host
-      permissions are `*.youtube.com` only (lines 22–24), cookies named,
-      in-memory-only use, last-export snapshot, GitHub Issues contact. The
-      old "google.com" wording in `docs/STORE-LISTING.md` §0 is already fixed.
+- [ ] Check the host permissions, cookie use, local snapshot and support
+      contact in `privacy-policy.md` against the current extension.
 - [ ] Pick **one** URL and open it in a private/incognito window to confirm
       it renders readably before pasting it anywhere:
   - **Option A (preferred) — GitHub Pages:** Settings → Pages → deploy from
-    branch `main`, folder `/docs`. Policy is at repo **root**, so copy it to
-    `docs/privacy-policy.md` first (keep copies in sync). URL then
+    branch `main`, folder `/docs`. Keep `docs/privacy-policy.html` in sync with
+    the root policy. Verify the deployed URL at
     `https://alexyorke.github.io/youtube-subscriptions-exporter/privacy-policy.html`
     (confirm exact path after Pages builds). Never publish from repo root —
     that would expose the whole tree including `preview-mockup/`.
@@ -32,7 +27,7 @@ or `.crx` — `dist/` may be stale vs current `main`. Rebuild first (§0.3).
     `https://github.com/alexyorke/youtube-subscriptions-exporter/blob/main/privacy-policy.md`
     Public, stable, renders as Markdown; commonly accepted by Chrome/Edge/AMO.
     Avoid `raw.githubusercontent.com` — plain text, no rendered page.
-- [ ] Record the chosen URL as `PRIVACY_URL` — it is pasted in §1.4, §2.3, §3.
+- [ ] Record the chosen URL as `PRIVACY_URL` for all three stores.
 
 ### 0.2 Version decision
 
@@ -53,6 +48,7 @@ npm ci
 npm run build            # outputs build/
 ```
 
+- [ ] [Rebuild the marketing kit](../tools/marketing/README.md) if the version, copy or popup has changed. Run `npm run marketing:check` to validate existing files.
 - [ ] Zip the **contents** of `build/` (manifest at zip root, not a wrapping
       folder), e.g. in PowerShell:
       `Compress-Archive -Path build\* -DestinationPath dist\youtube-subscriptions-exporter-<VERSION>.zip -Force`
@@ -77,31 +73,11 @@ Developer account: one-time **$5 registration fee** at
 
 - [ ] **New item** → upload the fresh zip from §0.3 → dashboard stays in
       draft until you submit for review.
-- [ ] **Store listing tab** — paste from `docs/STORE-LISTING.md` §1:
-  - [ ] Name → §1 "Name" (`Subs Exporter for YouTube (Unofficial)`)
-  - [ ] Summary → §1 "Summary / short description"
-  - [ ] Detailed description → §1 "Detailed description" (keep the
-        unofficial/not-affiliated disclaimer in the opening lines)
-  - [ ] Category → **Productivity** (§1 "Category suggestion")
-  - [ ] Homepage URL → `https://github.com/alexyorke/youtube-subscriptions-exporter`
-  - [ ] Support URL → same repo (`/issues` if a support page is wanted)
-  - [ ] Language → English (default); add other listing languages later
-        (§4 of STORE-LISTING — UI is localised, listings are not yet)
-- [ ] **Graphic assets tab** — exact files (sizes measured; dashboard
-      rejects wrong sizes):
-  - [ ] Store icon 128×128 → `preview-mockup/store-assets/icon-128.png`
-        (never `public/icon.png`, 720×720)
-  - [ ] Screenshot 1 → `docs/screenshots/popup.png` (1280×800)
-  - [ ] Screenshot 2 → `docs/screenshots/popup-running.png` (1280×800)
-  - [ ] Screenshot 3 → `docs/screenshots/popup-done.png` (1280×800)
-  - [ ] Screenshot 4 → `docs/screenshots/popup-formats.png` (1280×800 —
-        current file passes; old 1280×1520 FAIL note in STORE-LISTING §0 is
-        stale. Fallback: `preview-mockup/store-assets/screenshot-formats-1280x800.png`)
-  - [ ] Small promo tile 440×280 → `docs/screenshots/small-promo-tile.png`
-  - [ ] Marquee promo tile 1400×560 (optional) →
-        `docs/screenshots/edge-large-promo-tile-1400x560.png`
-  - [ ] Large promo tile 920×680 (optional) →
-        `preview-mockup/store-assets/large-promo-tile-920x680.png`
+- [ ] Select English as the default and add each supported listing language. Match each row to [the localized assets](marketing/README.md).
+- [ ] Check the name and summary against `listing.json`. Paste the contents of `description.txt` into the detailed description field.
+- [ ] Select Productivity and enter the homepage and support links in [STORE-LISTING §1](STORE-LISTING.md).
+- [ ] Upload the five localized screenshots in the order shown in the index.
+- [ ] Use the 128 px icon and both text-free promo tiles under `docs/marketing/shared/` for the shared Chrome fields.
 - [ ] **Privacy tab:**
   - [ ] Privacy policy URL → paste `PRIVACY_URL` from §0.1; re-open it once
         from the dashboard field to confirm it loads
@@ -137,44 +113,10 @@ dashboard — historically free for individuals). Reuse the §0.3 zip.
       Markets = all (leave default).
 - [ ] **Properties:** Category **Productivity**; Website = repo URL;
       Support contact = GitHub Issues URL; leave "Mature content" unchecked.
-- [ ] **Privacy page** (paste from `preview-mockup/edge-store/EDGE-SUBMISSION.md`):
-  - [ ] Single Purpose Description → EDGE-SUBMISSION §Privacy page text
-  - [ ] Permission justifications → EDGE-SUBMISSION §"Permission
-        justifications" (shorter variants of the §1 Chrome texts)
-  - [ ] Remote code? → **No** (all JS ships in the package)
-  - [ ] Data usage → tick authentication info + personal content as
-        *accessed*; certify only true statements (matches hosted policy)
-  - [ ] Privacy Policy URL → `PRIVACY_URL` (§0.1)
-- [ ] **Store listings — the 55-locale issue:** Partner Center auto-creates
-      one listing row per `_locales/` language (55) and requires a
-      Description (250–10,000 chars) + logo per row; name/short description
-      auto-fill read-only from the manifest. Options:
-  - [ ] **Recommended for v1: paste the English description into all 55 rows**
-        (STORE-LISTING §1 detailed description, or shorter EDGE-SUBMISSION
-        §"Listing copy" draft — check ≥250 chars). Upload logo/screenshots/
-        tiles once to English, then **Duplicate** to all rows (~15 min).
-        Preserves shipped runtime i18n; no Edge-only package divergence.
-        Trade-off: untranslated text under non-English rows — if
-        certification pushes back, use the next option.
-  - [ ] Alternative: trim `_locales/` to maintained languages for the Edge
-        package only. Fewer rows, but Edge users lose runtime translations
-        outside the kept set and you maintain a diverging Edge build.
-  - [ ] Per-row uploads (either option): logo →
-        `preview-mockup/store-assets/icon-128.png` (128×128 passes the
-        minimum; recommended 300×300 export of `public/icon.png` is a
-        nice-to-have); screenshots (max 6) → the four §1 files in order
-        `popup.png`, `popup-formats.png`, `popup-running.png`,
-        `popup-done.png`; small tile →
-        `docs/screenshots/small-promo-tile.png`;
-        **large tile 1400×560 → `docs/screenshots/edge-large-promo-tile-1400x560.png`**
-        (this file now exists — the 920×680 tile in EDGE-SUBMISSION is the
-        wrong size for Edge, do not upload it there);
-        search terms → EDGE-SUBMISSION §Store listings list; video URL blank.
-  - [ ] Avoid referencing other browsers in the Edge description.
-- [ ] **Submit page — Notes for certification:** paste EDGE-SUBMISSION
-      §"Certification notes" verbatim, replacing the
-      `<PASTE HOSTED POLICY URL HERE>` placeholder with `PRIVACY_URL`
-      (never submit the placeholder literally).
+- [ ] Fill in privacy disclosures, single purpose, permissions, remote code and data usage using [STORE-LISTING §1](STORE-LISTING.md) and the verified privacy URL.
+- [ ] For each listing language, check the manifest name and summary and paste the matching localized description. Add the optional terms from `listing.json`.
+- [ ] Upload `docs/marketing/shared/icon-300.png` as the logo across languages. Select each language’s own five screenshots, 440 × 280 small tile and 1400 × 560 large tile.
+- [ ] Review certification notes in STORE-LISTING §2.
 - [ ] Submit; note the date in §4's log.
 
 ## 3. Firefox AMO (later/optional — do after Chrome/Edge)
@@ -203,7 +145,7 @@ plus `BUILD-FIREFOX.md` (reviewer build steps) and `REPORT.md` (evidence).
 - [ ] Upload at `addons.mozilla.org` → Developer Hub: signed `.xpi` =
       contents of the patched `build/` ("On this computer"/self-distribution
       first if you want to smoke-test) **and** source zip above (required —
-      Vite bundle). Listing: reuse §1 copy/assets; Privacy URL = `PRIVACY_URL`.
+      Vite bundle). Listing: use the matching localized copy and captions from the marketing kit. Privacy URL = `PRIVACY_URL`.
 - [ ] Reviewer notes: paste the ready-made note in `preview-mockup/amo/REPORT.md`
       §1 ("With the user's consent… sends it only to youtube.com/youtubei…")
       and point reviewers to `BUILD-FIREFOX.md` inside the source zip.

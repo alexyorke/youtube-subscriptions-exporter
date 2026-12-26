@@ -1,0 +1,34 @@
+Neoficial. Neafiliat, ne aprobat și nesponsorizat de YouTube sau Google. YouTube este o marcă comercială a Google LLC.
+
+Salvează o copie a abonamentelor
+
+Conectează-te la YouTube și deschide extensia. Alege un format și copiază linkurile canalelor sau descarcă un fișier. Poți și să imporți o listă și să o filtrezi după nume sau identificator.
+
+16 formate de export
+Fiecare număr indică versiunea formatului de fișier sau a aplicației folosite pentru a testa exportul. Poți exporta fără să instalezi aceste aplicații.
+
+• Text (titlu, URL) · Calc 26.8.3.1
+• Numai URL-uri · yt-dlp 2026.12.12
+• Lot yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV extins (sigur pentru Excel) · Calc 26.8.3.1
+• OPML (cititoare RSS) · v2.0
+• OPML (fără Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON complet (date întregi) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Listă Markdown · Pandoc 3.10
+• Tabel Markdown · Pandoc 3.10
+• Semne de carte HTML · Firefox 162.0.2
+• JSON Takeout (tip API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importă un fișier în schimb
+Takeout .zip, CSV, JSON, OPML, marcaje HTML sau o listă simplă — convertite local, nimic nu este încărcat.
+
+Vezi ce s-a schimbat
+Browserul salvează numele și ID-urile canalelor de la ultimul export pentru a arăta câte canale au fost adăugate sau eliminate. Abonamentele tale rămân neschimbate.
+
+OPML (fără Shorts)
+Folosește fluxurile de playlist UULF nedocumentate ale YouTube doar pentru videoclipuri lungi. Pot înceta să funcționeze fără notificare, iar Invidious respinge fluxurile UULF.

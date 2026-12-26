@@ -99,7 +99,7 @@
     "message": "Δέσμη yt-dlp (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "Επεκτεταμένο CSV (ασφαλές για Excel)"
+    "message": "Επεκτεταμένο CSV (Excel)"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (χωρίς Shorts)"

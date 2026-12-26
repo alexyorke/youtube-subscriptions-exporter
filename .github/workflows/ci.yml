@@ -72,7 +72,7 @@ jobs:
         uses: browser-actions/setup-chrome@v2
       - name: Install E2E harness dependencies
         run: npm ci --prefix tools/verification/e2e
-      - name: Run popup E2E (signed-out, import, filter, download, snapshot diff)
+      - name: Run popup E2E (all formats, imports, snapshots, pagination and cancellation)
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: node tools/verification/e2e/popup-e2e.mjs

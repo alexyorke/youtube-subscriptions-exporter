@@ -72,7 +72,7 @@
     "message": "OPML (قارئات RSS)"
   },
   "fmtTakeout": {
-    "message": "Takeout JSON (شبيه بواجهة API)"
+    "message": "Takeout JSON"
   },
   "fmtNewPipe": {
     "message": "NewPipe JSON"

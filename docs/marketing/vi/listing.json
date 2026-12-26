@@ -1,0 +1,22 @@
+{
+  "locale": "vi",
+  "name": "Trình xuất đăng ký YouTube (không chính thức)",
+  "summary": "Xuất đăng ký kênh YouTube của bạn kèm liên kết và URL. Không chính thức.",
+  "description": "Không chính thức. Không liên kết, không được YouTube hoặc Google phê duyệt hay tài trợ. YouTube là thương hiệu của Google LLC.\n\nSao lưu danh sách kênh đã đăng ký\n\nĐăng nhập vào YouTube rồi mở tiện ích. Chọn định dạng để sao chép đường liên kết đến các kênh hoặc tải tệp xuống. Bạn cũng có thể nhập danh sách rồi lọc theo tên kênh hoặc tên người dùng.\n\n16 định dạng xuất\nMỗi số cho biết phiên bản của định dạng tệp hoặc ứng dụng dùng để kiểm tra kết quả xuất. Bạn có thể xuất danh sách mà không cần cài đặt các ứng dụng này.\n\n• Văn bản (tiêu đề, URL) · Calc 26.8.3.1\n• Chỉ URL · yt-dlp 2026.12.12\n• Batch yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• CSV mở rộng (an toàn cho Excel) · Calc 26.8.3.1\n• OPML (trình đọc RSS) · v2.0\n• OPML (không có Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• JSON chi tiết (đầy đủ dữ liệu) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Danh sách Markdown · Pandoc 3.10\n• Bảng Markdown · Pandoc 3.10\n• Dấu trang HTML · Firefox 162.0.2\n• Takeout JSON (giống API) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nThay vào đó, hãy nhập tệp\nTệp .zip từ Takeout, CSV, JSON, OPML, dấu trang HTML hoặc danh sách thuần — được chuyển đổi cục bộ, không tải lên bất cứ thứ gì.\n\nXem các thay đổi\nTrình duyệt lưu tên và mã kênh của lần xuất gần nhất để bạn biết có bao nhiêu kênh được thêm hoặc xóa. Các kênh bạn đăng ký trên YouTube vẫn giữ nguyên.\n\nOPML (không có Shorts)\nChỉ sử dụng nguồn cấp danh sách phát UULF chưa được ghi chép của YouTube cho video dài. Tính năng này có thể ngừng hoạt động mà không báo trước, và Invidious từ chối nguồn cấp UULF.",
+  "terms": [
+    "kênh đăng ký",
+    "sao lưu",
+    "xuất danh sách",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Sao lưu danh sách kênh đã đăng ký",
+    "16 định dạng xuất",
+    "Đang sao chép đăng ký…",
+    "Xem các thay đổi",
+    "Lọc theo tên hoặc handle"
+  ]
+}

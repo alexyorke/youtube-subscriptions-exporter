@@ -1,0 +1,34 @@
+Neoficialus. Nesiejamas, nepatvirtintas ir neremiamas „YouTube“ ar „Google“. „YouTube“ yra „Google LLC“ prekės ženklas.
+
+Išsaugokite prenumeratų kopiją
+
+Prisijunkite prie „YouTube“ ir atidarykite plėtinį. Pasirinkite formatą ir nukopijuokite kanalų nuorodas arba atsisiųskite failą. Taip pat galite importuoti sąrašą ir filtruoti jį pagal pavadinimą ar naudotojo vardą.
+
+16 eksporto formatų
+Kiekvienas numeris nurodo failo formato arba programos, kuria išbandytas eksportavimas, versiją. Norint eksportuoti, šių programų diegti nereikia.
+
+• Tekstas (pavadinimas, URL) · Calc 26.8.3.1
+• Tik URL adresai · yt-dlp 2026.12.12
+• yt-dlp paketas (.txt) · 2026.12.12
+• CSV („Google Takeout“) · FreeTube 0.26.1
+• Išplėstas CSV (saugus Excel) · Calc 26.8.3.1
+• OPML (RSS skaitytuvai) · v2.0
+• OPML (be Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Išsamus JSON (visi duomenys) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown sąrašas · Pandoc 3.10
+• Markdown lentelė · Pandoc 3.10
+• HTML žymės · Firefox 162.0.2
+• Takeout JSON (panašus į API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Vietoj to importuokite failą
+Takeout .zip, CSV, JSON, OPML, HTML žymės arba paprastas sąrašas — konvertuojama vietoje, niekas neįkeliama.
+
+Sužinokite, kas pasikeitė
+Naršyklė išsaugo paskutinį kartą eksportuotų kanalų pavadinimus ir ID, kad matytumėte, kiek kanalų pridėta ar pašalinta. Jūsų prenumeratos nesikeičia.
+
+OPML (be Shorts)
+Naudoja nedokumentuotus YouTube UULF grojaraščių srautus tik ilgiems vaizdo įrašams. Jie gali nustoti veikti be įspėjimo, o Invidious atmeta UULF srautus.

@@ -1,0 +1,1871 @@
+﻿"Locale","Language","Name","Summary","Description","Search terms","popup","popup-formats","popup-running","popup-done","popup-import"
+"am","አማርኛ","የYouTube ደንበኝነት ወደ ውጪ መላኪያ (ይፋዊ ያልሆነ)","የYouTube ቻናል ደንበኝነትዎን ከአገናኞች እና URL ዎች ጋር ወደ ውጪ ይላኩ። ይፋዊ ያልሆነ።","ይፋዊ ያልሆነ። ከ YouTube ወይም Google ጋር የተገናኘ፣ የተፈቀደለት ወይም የተደገፈ አይደለም። YouTube የGoogle LLC የንግድ ምልክት ነው።
+
+የሚከተሏቸውን ቻናሎች ዝርዝር ያስቀምጡ
+
+ወደ YouTube በመለያዎ ይግቡና ቅጥያውን ይክፈቱ። ቅርጸት መርጠው የቻናሎቹን አገናኞች ይቅዱ ወይም ፋይል ያውርዱ። ዝርዝር ማስገባትና በስም ወይም በመለያ ማጣራትም ይችላሉ።
+
+16 የመላኪያ ቅርጸቶች
+እያንዳንዱ ቁጥር የፋይሉን ቅርጸት ስሪት ወይም ወደ ውጭ መላክን ለመፈተሽ ያገለገለውን መተግበሪያ ስሪት ያሳያል። ወደ ውጭ ለመላክ እነዚህን መተግበሪያዎች መጫን አያስፈልግም።
+
+• ጽሑፍ (ርዕስ፣ URL) · Calc 26.8.3.1
+• URL ዎች ብቻ · yt-dlp 2026.12.12
+• የ yt-dlp ባች (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• የተስፋፋ CSV (ለ Excel አስተማማኝ) · Calc 26.8.3.1
+• OPML (RSS አንባቢዎች) · v2.0
+• OPML (ያለ Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• ዝርዝር JSON (ሙሉ መረጃ) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• የ Markdown ዝርዝር · Pandoc 3.10
+• የ Markdown ሠንጠረዥ · Pandoc 3.10
+• የ HTML ምልክቶች · Firefox 162.0.2
+• Takeout JSON (እንደ API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+በምትኩ ፋይል ያስገቡ
+የ Takeout .zip፣ CSV፣ JSON፣ OPML፣ የHTML ዕልባቶች ወይም ቀላል ዝርዝር — በዚህ መሣሪያ ላይ ይቀየራል፣ ምንም ነገር አይላክም።
+
+ምን እንደተቀየረ ይመልከቱ
+አሳሹ ባለፈው ጊዜ ወደ ውጪ የላኳቸውን የቻናል ስሞችና መለያዎች በማስቀመጥ ስንት ቻናሎች እንደታከሉ ወይም እንደተወገዱ ያሳያል። ደንበኝነቶችዎ አይቀየሩም።
+
+OPML (ያለ Shorts)
+ይፋዊ ያልሆነ የ YouTube የ UULF የፕሌይሊስት feedዎችን ለረጅም ቪዲዮዎች ብቻ ይጠቀማል። ያለማስጠንቅቂያ መሥራቱ ሊቆም ይችላል፣ Invidious ደግሞ የ UULF feedዎችን ውድቅ ያደርጋል።","ደንበኝነቶች, ምትኬ, ወደ ውጪ ላክ, CSV, OPML, NewPipe, FreeTube","የሚከተሏቸውን ቻናሎች ዝርዝር ያስቀምጡ","16 የመላኪያ ቅርጸቶች","ደንበኝነቶችን በመቅዳት ላይ…","ምን እንደተቀየረ ይመልከቱ","በስም ወይም በhandle ያጣሩ"
+"ar","العربية","مصدّر اشتراكات YouTube (غير رسمي)","صدّر اشتراكات قنوات YouTube مع الروابط وعناوين URL. غير رسمي.","غير رسمي. غير تابع لـ YouTube أو Google، وغير معتمد أو مرعى منهما. YouTube علامة تجارية لشركة Google LLC.
+
+احفظ نسخة من اشتراكاتك
+
+سجّل الدخول إلى YouTube وافتح الإضافة. اختر صيغة ثم انسخ روابط القنوات أو نزّل ملفًا. يمكنك أيضًا استيراد قائمة وتصفيتها حسب اسم القناة أو المعرّف.
+
+16 صيغة للتصدير
+يشير كل رقم إلى إصدار تنسيق الملف أو إصدار التطبيق الذي استُخدم لاختبار التصدير. يمكنك تصدير اشتراكاتك من دون تثبيت أي من هذه التطبيقات.
+
+• نص (العنوان، URL) · Calc 26.8.3.1
+• عناوين URL فقط · yt-dlp 2026.12.12
+• دفعة yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV موسع (آمن في Excel) · Calc 26.8.3.1
+• OPML (قارئات RSS) · v2.0
+• OPML (بدون Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON غني (بيانات كاملة) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• قائمة Markdown · Pandoc 3.10
+• جدول Markdown · Pandoc 3.10
+• إشارات مرجعية HTML · Firefox 162.0.2
+• Takeout JSON · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+استيراد ملف بدلًا من ذلك
+Takeout .zip, CSV, JSON, OPML, إشارات HTML المرجعية أو قائمة عادية — يتم تحويلها محليًا، ولا يتم تحميل أي شيء.
+
+تعرّف على التغييرات
+يحفظ المتصفّح أسماء القنوات ومعرّفاتها من آخر عملية تصدير ليعرض عدد القنوات المضافة والمحذوفة. تبقى اشتراكاتك كما هي.
+
+OPML (بدون Shorts)
+يستخدم تغذيات قوائم تشغيل UULF غير الموثقة في YouTube لمقاطع الفيديو الطويلة فقط. قد يتوقف عن العمل دون إشعار، ويرفض Invidious تغذيات UULF.","اشتراكات, نسخة احتياطية, تصدير القنوات, CSV, OPML, NewPipe, FreeTube","احفظ نسخة من اشتراكاتك","16 صيغة للتصدير","جارٍ نسخ الاشتراكات…","تعرّف على التغييرات","التصفية بالاسم أو المعرف"
+"bg","български","Експортьор за YouTube (неофициален)","Експортирайте абонаментите си за YouTube канали с връзки и URL адреси. Неофициален.","Неофициален. Не е свързан, одобрен или спонсориран от YouTube или Google. YouTube е търговска марка на Google LLC.
+
+Запазете копие на абонаментите си
+
+Влезте в YouTube и отворете разширението. Изберете формат, за да копирате връзките към каналите или да изтеглите файл. Можете и да импортирате списък и да го филтрирате по име или идентификатор.
+
+16 формата за експортиране
+Всяко число показва версията на файловия формат или на приложението, с което е тествано експортирането. За да експортирате, не е нужно да инсталирате тези приложения.
+
+• Текст (заглавие, URL) · Calc 26.8.3.1
+• Само URL адреси · yt-dlp 2026.12.12
+• Пакет yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Разширен CSV (Excel) · Calc 26.8.3.1
+• OPML (RSS четци) · v2.0
+• OPML (без Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Богат JSON (пълни данни) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Списък Markdown · Pandoc 3.10
+• Таблица Markdown · Pandoc 3.10
+• HTML отметки · Firefox 162.0.2
+• Takeout JSON · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Импортирайте файл вместо това
+Takeout .zip, CSV, JSON, OPML, HTML отметки или обикновен списък — преобразува се локално, нищо не се качва.
+
+Вижте промените
+Браузърът пази имената и идентификаторите от последното експортиране, за да покаже броя на добавените и премахнатите канали. Абонаментите ви остават непроменени.
+
+OPML (без Shorts)
+Използва недокументираните плейлист емисии UULF на YouTube само за дълги видеоклипове. Може да спрат да работят без предизвестие, а Invidious отхвърля UULF емисиите.","абонаменти, резервно копие, експортиране, CSV, OPML, NewPipe, FreeTube","Запазете копие на абонаментите си","16 формата за експортиране","Копиране на абонаментите…","Вижте промените","Филтрирайте по име или потребителско име"
+"bn","বাংলা","YouTube এক্সপোর্টার (অফিসিয়াল নয়)","লিঙ্ক ও URL সহ আপনার YouTube চ্যানেল সাবস্ক্রিপশন এক্সপোর্ট করুন। অফিসিয়াল নয়।","অফিসিয়াল নয়। YouTube বা Google-এর সাথে অনুমোদিত, সমর্থিত বা স্পনসর করা নয়। YouTube, Google LLC-এর ট্রেডমার্ক।
+
+সাবস্ক্রিপশনের ব্যাকআপ রাখুন
+
+YouTube-এ সাইন ইন করে এক্সটেনশনটি খুলুন। ফরম্যাট বেছে নিয়ে চ্যানেলের লিঙ্ক কপি করুন বা ফাইল ডাউনলোড করুন। তালিকা ইমপোর্ট করে নাম বা হ্যান্ডেল দিয়ে ফিল্টারও করতে পারেন।
+
+এক্সপোর্টের জন্য ১৬টি ফরম্যাট
+প্রতিটি সংখ্যা ফাইল ফরম্যাটের সংস্করণ অথবা এক্সপোর্ট পরীক্ষা করতে ব্যবহৃত অ্যাপের সংস্করণ নির্দেশ করে। এক্সপোর্ট করতে এই অ্যাপগুলো ইনস্টল করার দরকার নেই।
+
+• টেক্সট (শিরোনাম, URL) · Calc 26.8.3.1
+• শুধু URL · yt-dlp 2026.12.12
+• yt-dlp ব্যাচ (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV সম্প্রসারিত (Excel-নিরাপদ) · Calc 26.8.3.1
+• OPML (RSS রিডার) · v2.0
+• OPML (Shorts ছাড়া) · v2.0
+• NewPipe JSON · v0.29.3
+• সমৃদ্ধ JSON (সম্পূর্ণ ডেটা) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown তালিকা · Pandoc 3.10
+• Markdown টেবিল · Pandoc 3.10
+• HTML বুকমার্ক · Firefox 162.0.2
+• Takeout JSON (API-এর মতো) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+পরিবর্তে একটি ফাইল আমদানি করুন
+Takeout .zip, CSV, JSON, OPML, HTML বুকমার্ক বা সাধারণ তালিকা — স্থানীয়ভাবে রূপান্তরিত, কিছুই আপলোড করা হয় না।
+
+কী বদলেছে দেখুন
+কতটি চ্যানেল যোগ হয়েছে বা বাদ পড়েছে তা দেখাতে ব্রাউজার শেষবার এক্সপোর্ট করা চ্যানেলগুলোর নাম ও আইডি সংরক্ষণ করে। আপনার সাবস্ক্রিপশন অপরিবর্তিত থাকে।
+
+OPML (Shorts ছাড়া)
+শুধু লম্বা ভিডিওর জন্য YouTube-এর অনথিভুক্ত UULF প্লেলিস্ট ফিড ব্যবহার করে। এটি কোনো পূর্ব সতর্কতা ছাড়াই কাজ করা বন্ধ করতে পারে, এবং Invidious UULF ফিড প্রত্যাখ্যান করে।","সাবস্ক্রিপশন, ব্যাকআপ, এক্সপোর্ট, CSV, OPML, NewPipe, FreeTube","সাবস্ক্রিপশনের ব্যাকআপ রাখুন","এক্সপোর্টের জন্য ১৬টি ফরম্যাট","সাবস্ক্রিপশন কপি হচ্ছে…","কী বদলেছে দেখুন","নাম বা হ্যান্ডেল দিয়ে ফিল্টার করুন"
+"ca","català","Exportador de YouTube (no oficial)","Exporta les subscripcions als teus canals de YouTube amb enllaços i URL. No oficial.","No oficial. Sense afiliació, aprovació ni patrocini de YouTube o Google. YouTube és una marca de Google LLC.
+
+Desa una còpia de les subscripcions
+
+Inicia la sessió a YouTube i obre l’extensió. Tria un format per copiar els enllaços dels canals o baixar un fitxer. També pots importar una llista i filtrar-la per nom o identificador.
+
+16 formats d’exportació
+Cada número indica la versió del format de fitxer o de l’aplicació amb què s’ha provat l’exportació. Pots exportar les subscripcions sense instal·lar aquestes aplicacions.
+
+• Text (títol, URL) · Calc 26.8.3.1
+• Només URL · yt-dlp 2026.12.12
+• Lot de yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV estès (compatible amb Excel) · Calc 26.8.3.1
+• OPML (lectors RSS) · v2.0
+• OPML (sense Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON complet (dades completes) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Llista Markdown · Pandoc 3.10
+• Taula Markdown · Pandoc 3.10
+• Adreces d’interès HTML · Firefox 162.0.2
+• JSON de Takeout (tipus API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importa un fitxer en lloc seu
+Takeout .zip, CSV, JSON, OPML, marcadors d’HTML o una llista senzilla — es converteix localment, no es puja res.
+
+Consulta els canvis
+El navegador desa els noms i els identificadors de l’última exportació per mostrar quants canals s’han afegit o suprimit. Les subscripcions es mantenen intactes.
+
+OPML (sense Shorts)
+Fa servir els feeds de llista de reproducció UULF no documentats de YouTube només per a vídeos llargs. Poden deixar de funcionar sense avís, i Invidious rebutja els feeds UULF.","subscripcions, còpia de seguretat, exportació, CSV, OPML, NewPipe, FreeTube","Desa una còpia de les subscripcions","16 formats d’exportació","S’estan copiant les subscripcions…","Consulta els canvis","Filtra per nom o identificador"
+"cs","čeština","Export odběrů YouTube (neoficiální)","Exportujte odběry svých kanálů YouTube s odkazy a adresami URL. Neoficiální.","Neoficiální. Není přidruženo, schváleno ani sponzorováno společností YouTube nebo Google. YouTube je ochranná známka společnosti Google LLC.
+
+Zálohujte si své odběry
+
+Přihlaste se na YouTube a otevřete rozšíření. Vyberte formát a zkopírujte odkazy na kanály nebo stáhněte soubor. Můžete také importovat seznam a filtrovat ho podle názvu či identifikátoru.
+
+16 formátů exportu
+Čísla označují verzi formátu souboru nebo aplikace použité k otestování exportu. K exportu tyto aplikace nemusíte instalovat.
+
+• Text (název, URL) · Calc 26.8.3.1
+• Pouze adresy URL · yt-dlp 2026.12.12
+• Dávka yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Rozšířený CSV (Excel) · Calc 26.8.3.1
+• OPML (RSS čtečky) · v2.0
+• OPML (bez Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Bohatý JSON (úplná data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Seznam Markdown · Pandoc 3.10
+• Tabulka Markdown · Pandoc 3.10
+• Záložky HTML · Firefox 162.0.2
+• Takeout JSON (podobný API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importovat místo toho soubor
+Takeout .zip, CSV, JSON, OPML, záložky HTML nebo prostý seznam — převede se místně, nic se nenahrává.
+
+Podívejte se, co se změnilo
+Prohlížeč ukládá názvy a ID kanálů z posledního exportu, aby mohl zobrazit počet přidaných a odebraných kanálů. Vaše odběry se nemění.
+
+OPML (bez Shorts)
+Používá nedokumentované feedy playlistů UULF služby YouTube pouze pro dlouhá videa. Mohou bez upozornění přestat fungovat a Invidious feedy UULF odmítá.","odběry, záloha kanálů, export, CSV, OPML, NewPipe, FreeTube","Zálohujte si své odběry","16 formátů exportu","Kopírování odběrů…","Podívejte se, co se změnilo","Filtrovat podle názvu nebo uživatelského jména"
+"da","dansk","Abonnementseksport til YouTube (uofficiel)","Eksportér dine YouTube-kanalabonnementer med links og URL’er. Uofficiel.","Uofficiel. Ikke tilknyttet, godkendt af eller sponsoreret af YouTube eller Google. YouTube er et varemærke tilhørende Google LLC.
+
+Gem en kopi af dine abonnementer
+
+Log ind på YouTube, og åbn udvidelsen. Vælg et format, og kopiér links til kanalerne, eller download en fil. Du kan også importere en liste og filtrere efter navn eller kaldenavn.
+
+16 eksportformater
+Tallene viser versionen af filformatet eller den app, som eksporten blev testet med. Du kan eksportere uden at installere disse apps.
+
+• Tekst (titel, URL) · Calc 26.8.3.1
+• Kun URL’er · yt-dlp 2026.12.12
+• yt-dlp-batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Udvidet CSV (Excel-sikker) · Calc 26.8.3.1
+• OPML (RSS-læsere) · v2.0
+• OPML (uden Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Fyldig JSON (alle data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-liste · Pandoc 3.10
+• Markdown-tabel · Pandoc 3.10
+• HTML-bogmærker · Firefox 162.0.2
+• Takeout-JSON (API-lignende) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importer i stedet en fil
+Takeout-.zip, CSV, JSON, OPML, HTML-bogmærker eller en almindelig liste — konverteres lokalt, intet uploades.
+
+Se, hvad der er ændret
+Browseren gemmer kanalnavne og id’er fra sidste eksport, så du kan se, hvor mange kanaler der er tilføjet eller fjernet. Dine abonnementer ændres ikke.
+
+OPML (uden Shorts)
+Bruger YouTubes udokumenterede UULF-playlistfeeds kun til lange videoer. Kan holde op med at virke uden varsel, og Invidious afviser UULF-feeds.","abonnementer, sikkerhedskopi, eksport, CSV, OPML, NewPipe, FreeTube","Gem en kopi af dine abonnementer","16 eksportformater","Kopierer abonnementer…","Se, hvad der er ændret","Filtrer efter navn eller handle"
+"de","Deutsch","Abo-Exporter für YouTube (Inoffiziell)","Exportieren Sie Ihre YouTube-Kanäle mit Links und Kanal-URLs. Inoffiziell.","Inoffiziell. Nicht verbunden mit, unterstützt oder gesponsert von YouTube oder Google. YouTube ist eine Marke von Google LLC.
+
+Sichere deine Kanalabos
+
+Melde dich bei YouTube an und öffne die Erweiterung. Wähle ein Format und kopiere die Kanallinks oder lade eine Datei herunter. Du kannst auch eine Liste importieren und nach Namen oder Alias filtern.
+
+16 Exportformate
+Die Nummern geben die Version des Dateiformats oder der App an, mit der der Export getestet wurde. Für den Export musst du diese Apps nicht installieren.
+
+• Text (Titel, URL) · Calc 26.8.3.1
+• Nur URLs · yt-dlp 2026.12.12
+• yt-dlp-Batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV erweitert (Excel-sicher) · Calc 26.8.3.1
+• OPML (RSS-Reader) · v2.0
+• OPML (ohne Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON (alle Daten) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-Liste · Pandoc 3.10
+• Markdown-Tabelle · Pandoc 3.10
+• HTML-Lesezeichen · Firefox 162.0.2
+• Takeout-JSON (API-artig) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Stattdessen eine Datei importieren
+Takeout-.zip, CSV, JSON, OPML, HTML-Lesezeichen oder eine einfache Liste — wird lokal konvertiert, nichts wird hochgeladen.
+
+Was hat sich geändert?
+Dein Browser speichert die Kanalnamen und IDs des letzten Exports. So siehst du, wie viele Kanäle hinzugekommen oder weggefallen sind. Deine Abos bleiben unverändert.
+
+OPML (ohne Shorts)
+Verwendet YouTubes undokumentierte UULF-Playlist-Feeds nur für lange Videos. Kann ohne Vorwarnung aufhören zu funktionieren, und Invidious lehnt UULF-Feeds ab.","Abonnements, Kanäle sichern, Export, CSV, OPML, NewPipe, FreeTube","Sichere deine Kanalabos","16 Exportformate","Abonnements werden kopiert…","Was hat sich geändert?","Nach Name oder Handle filtern"
+"el","Ελληνικά","Εξαγωγέας συνδρομών YouTube (ανεπίσημο)","Εξαγάγετε τις συνδρομές σας σε κανάλια YouTube με συνδέσμους και URL. Ανεπίσημο.","Ανεπίσημο. Δεν συνδέεται, δεν εγκρίνεται ούτε χορηγείται από το YouTube ή την Google. Το YouTube είναι εμπορικό σήμα της Google LLC.
+
+Κρατήστε αντίγραφο των εγγραφών σας
+
+Συνδεθείτε στο YouTube και ανοίξτε την επέκταση. Επιλέξτε μορφή και αντιγράψτε τους συνδέσμους των καναλιών ή κατεβάστε ένα αρχείο. Μπορείτε επίσης να εισαγάγετε μια λίστα και να τη φιλτράρετε με βάση το όνομα ή το αναγνωριστικό.
+
+16 μορφές εξαγωγής
+Κάθε αριθμός δείχνει την έκδοση της μορφής αρχείου ή της εφαρμογής που χρησιμοποιήθηκε για τη δοκιμή της εξαγωγής. Μπορείτε να κάνετε εξαγωγή χωρίς να εγκαταστήσετε αυτές τις εφαρμογές.
+
+• Κείμενο (τίτλος, URL) · Calc 26.8.3.1
+• Μόνο URL · yt-dlp 2026.12.12
+• Δέσμη yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Επεκτεταμένο CSV (Excel) · Calc 26.8.3.1
+• OPML (αναγνώστες RSS) · v2.0
+• OPML (χωρίς Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Πλούσιο JSON (πλήρη δεδομένα) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Λίστα Markdown · Pandoc 3.10
+• Πίνακας Markdown · Pandoc 3.10
+• Σελιδοδείκτες HTML · Firefox 162.0.2
+• Takeout JSON (τύπου API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Εισαγάγετε ένα αρχείο αντί αυτού
+Takeout .zip, CSV, JSON, OPML, σελιδοδείκτες HTML ή μια απλή λίστα — μετατρέπονται τοπικά, τίποτα δεν ανεβαίνει.
+
+Δείτε τι άλλαξε
+Το πρόγραμμα περιήγησης αποθηκεύει τα ονόματα και τα αναγνωριστικά της τελευταίας εξαγωγής, ώστε να βλέπετε πόσα κανάλια προστέθηκαν ή αφαιρέθηκαν. Οι εγγραφές σας δεν αλλάζουν.
+
+OPML (χωρίς Shorts)
+Χρησιμοποιεί τις μη τεκμηριωμένες ροές λιστών αναπαραγωγής UULF του YouTube μόνο για βίντεο μεγάλου μήκους. Μπορεί να σταματήσει να λειτουργεί χωρίς προειδοποίηση και το Invidious απορρίπτει ροές UULF.","εγγραφές, αντίγραφο ασφαλείας, εξαγωγή, CSV, OPML, NewPipe, FreeTube","Κρατήστε αντίγραφο των εγγραφών σας","16 μορφές εξαγωγής","Αντιγραφή συνδρομών…","Δείτε τι άλλαξε","Φιλτράρισμα κατά όνομα ή λαβή"
+"en","English","Subs Exporter for YouTube (Unofficial)","Export your YouTube channel subscriptions with links and channel URLs. Unofficial.","Unofficial. Not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+
+Back up the channels you follow
+
+Sign in to YouTube and open the extension. Choose a format, then copy the channel links or download a file. You can also import a list and filter it by name or handle.
+
+16 export formats
+Each number identifies the file format version or the version of the app used to test the export. You can export without installing any of these apps.
+
+• Text (title, URL) · Calc 26.8.3.1
+• URLs only · yt-dlp 2026.12.12
+• yt-dlp batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV extended (Excel-safe) · Calc 26.8.3.1
+• OPML (RSS readers) · v2.0
+• OPML (no Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Rich JSON (full data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown list · Pandoc 3.10
+• Markdown table · Pandoc 3.10
+• HTML bookmarks · Firefox 162.0.2
+• Takeout JSON (API-like) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Import a file instead
+Takeout .zip, CSV, JSON, OPML, HTML bookmarks or a plain list — converted locally, nothing is uploaded.
+
+See what changed
+Your browser saves the IDs and names from the last export so you can see how many channels were added or removed. Your subscriptions stay unchanged.
+
+OPML (no Shorts)
+Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds.","subscriptions, channel backup, export, CSV, OPML, NewPipe, FreeTube","Back up the channels you follow","16 export formats","Copying subscriptions…","See what changed","Filter by name or handle"
+"en_AU","Australian English","Subs Exporter for YouTube (Unofficial)","Export your YouTube channel subscriptions with links and channel URLs. Unofficial.","Unofficial. Not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+
+Back up the channels you follow
+
+Sign in to YouTube and open the extension. Choose a format, then copy the channel links or download a file. You can also import a list and filter it by name or handle.
+
+16 export formats
+Each number identifies the file format version or the version of the app used to test the export. You can export without installing any of these apps.
+
+• Text (title, URL) · Calc 26.8.3.1
+• URLs only · yt-dlp 2026.12.12
+• yt-dlp batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV extended (Excel-safe) · Calc 26.8.3.1
+• OPML (RSS readers) · v2.0
+• OPML (no Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Rich JSON (full data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown list · Pandoc 3.10
+• Markdown table · Pandoc 3.10
+• HTML bookmarks · Firefox 162.0.2
+• Takeout JSON (API-like) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Import a file instead
+Takeout .zip, CSV, JSON, OPML, HTML bookmarks or a plain list — converted locally, nothing is uploaded.
+
+See what changed
+Your browser saves the IDs and names from the last export so you can see how many channels were added or removed. Your subscriptions stay unchanged.
+
+OPML (no Shorts)
+Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds.","subscriptions, channel backup, export, CSV, OPML, NewPipe, FreeTube","Back up the channels you follow","16 export formats","Copying subscriptions…","See what changed","Filter by name or handle"
+"en_GB","British English","Subs Exporter for YouTube (Unofficial)","Export your YouTube channel subscriptions with links and channel URLs. Unofficial.","Unofficial. Not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+
+Back up the channels you follow
+
+Sign in to YouTube and open the extension. Choose a format, then copy the channel links or download a file. You can also import a list and filter it by name or handle.
+
+16 export formats
+Each number identifies the file format version or the version of the app used to test the export. You can export without installing any of these apps.
+
+• Text (title, URL) · Calc 26.8.3.1
+• URLs only · yt-dlp 2026.12.12
+• yt-dlp batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV extended (Excel-safe) · Calc 26.8.3.1
+• OPML (RSS readers) · v2.0
+• OPML (no Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Rich JSON (full data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown list · Pandoc 3.10
+• Markdown table · Pandoc 3.10
+• HTML bookmarks · Firefox 162.0.2
+• Takeout JSON (API-like) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Import a file instead
+Takeout .zip, CSV, JSON, OPML, HTML bookmarks or a plain list — converted locally, nothing is uploaded.
+
+See what changed
+Your browser saves the IDs and names from the last export so you can see how many channels were added or removed. Your subscriptions stay unchanged.
+
+OPML (no Shorts)
+Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds.","subscriptions, channel backup, export, CSV, OPML, NewPipe, FreeTube","Back up the channels you follow","16 export formats","Copying subscriptions…","See what changed","Filter by name or handle"
+"en_US","American English","Subs Exporter for YouTube (Unofficial)","Export your YouTube channel subscriptions with links and channel URLs. Unofficial.","Unofficial. Not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+
+Back up the channels you follow
+
+Sign in to YouTube and open the extension. Choose a format, then copy the channel links or download a file. You can also import a list and filter it by name or handle.
+
+16 export formats
+Each number identifies the file format version or the version of the app used to test the export. You can export without installing any of these apps.
+
+• Text (title, URL) · Calc 26.8.3.1
+• URLs only · yt-dlp 2026.12.12
+• yt-dlp batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV extended (Excel-safe) · Calc 26.8.3.1
+• OPML (RSS readers) · v2.0
+• OPML (no Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Rich JSON (full data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown list · Pandoc 3.10
+• Markdown table · Pandoc 3.10
+• HTML bookmarks · Firefox 162.0.2
+• Takeout JSON (API-like) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Import a file instead
+Takeout .zip, CSV, JSON, OPML, HTML bookmarks or a plain list — converted locally, nothing is uploaded.
+
+See what changed
+Your browser saves the IDs and names from the last export so you can see how many channels were added or removed. Your subscriptions stay unchanged.
+
+OPML (no Shorts)
+Uses YouTube's undocumented UULF playlist feeds for long-form videos only. It can stop working without notice, and Invidious rejects UULF feeds.","subscriptions, channel backup, export, CSV, OPML, NewPipe, FreeTube","Back up the channels you follow","16 export formats","Copying subscriptions…","See what changed","Filter by name or handle"
+"es","español","Exportador de YouTube (no oficial)","Exporta tus suscripciones de canales de YouTube con enlaces y URLs. No oficial.","No oficial. Sin afiliación, respaldo ni patrocinio de YouTube o Google. YouTube es una marca de Google LLC.
+
+Guarda una copia de tus suscripciones
+
+Inicia sesión en YouTube y abre la extensión. Elige un formato para copiar los enlaces de los canales o descargar un archivo. También puedes importar una lista y filtrarla por nombre o identificador.
+
+16 formatos de exportación
+Cada número indica la versión del formato de archivo o de la aplicación con la que se probó la exportación. No necesitas instalar esas aplicaciones para exportar.
+
+• Texto (título, URL) · Calc 26.8.3.1
+• Solo URLs · yt-dlp 2026.12.12
+• Lote de yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV extendido (Excel) · Calc 26.8.3.1
+• OPML (lectores RSS) · v2.0
+• OPML (sin Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON enriquecido (datos completos) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Lista Markdown · Pandoc 3.10
+• Tabla Markdown · Pandoc 3.10
+• Marcadores HTML · Firefox 162.0.2
+• JSON de Takeout (tipo API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importar un archivo en su lugar
+ZIP de Takeout, CSV, JSON, OPML, marcadores HTML o una lista sencilla: se convierte localmente, no se sube nada.
+
+Consulta los cambios
+El navegador guarda los nombres e ID de la última exportación para mostrar cuántos canales se han añadido o eliminado. Tus suscripciones se mantienen intactas.
+
+OPML (sin Shorts)
+Usa las fuentes de listas UULF no documentadas de YouTube solo para vídeos largos. Pueden dejar de funcionar sin previo aviso, e Invidious rechaza las fuentes UULF.","suscripciones, copia de seguridad, exportar, CSV, OPML, NewPipe, FreeTube","Guarda una copia de tus suscripciones","16 formatos de exportación","Copiando suscripciones…","Consulta los cambios","Filtrar por nombre o usuario"
+"es_419","español latinoamericano","Exportador de YouTube (no oficial)","Exporta tus suscripciones de canales de YouTube con enlaces y URLs. No oficial.","No oficial. Sin afiliación, respaldo ni patrocinio de YouTube o Google. YouTube es una marca de Google LLC.
+
+Respalda tus suscripciones
+
+Accede a YouTube y abre la extensión. Elige un formato para copiar los vínculos de los canales o descargar un archivo. También puedes importar una lista y filtrarla por nombre o identificador.
+
+16 formatos de exportación
+Cada número indica la versión del formato de archivo o de la app que se usó para probar la exportación. Puedes exportar sin instalar esas apps.
+
+• Texto (título, URL) · Calc 26.8.3.1
+• Solo URLs · yt-dlp 2026.12.12
+• Lote de yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV extendido (Excel) · Calc 26.8.3.1
+• OPML (lectores RSS) · v2.0
+• OPML (sin Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON enriquecido (datos completos) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Lista Markdown · Pandoc 3.10
+• Tabla Markdown · Pandoc 3.10
+• Marcadores HTML · Firefox 162.0.2
+• JSON de Takeout (tipo API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importar un archivo en su lugar
+ZIP de Takeout, CSV, JSON, OPML, marcadores HTML o una lista sencilla: se convierte localmente, no se sube nada.
+
+Revisa los cambios
+El navegador guarda los nombres y los ID de la última exportación para mostrar cuántos canales se agregaron o quitaron. Tus suscripciones no cambian.
+
+OPML (sin Shorts)
+Usa las fuentes de listas UULF no documentadas de YouTube solo para vídeos largos. Pueden dejar de funcionar sin previo aviso, e Invidious rechaza las fuentes UULF.","suscripciones, respaldo de canales, exportar, CSV, OPML, NewPipe, FreeTube","Respalda tus suscripciones","16 formatos de exportación","Copiando suscripciones…","Revisa los cambios","Filtrar por nombre o usuario"
+"et","eesti","YouTube’i tellimuste eksport (mitteametlik)","Ekspordi oma YouTube'i kanali tellimused koos linkide ja URL-idega. Mitteametlik.","Mitteametlik. Ei ole seotud, heaks kiidetud ega sponsoreeritud YouTube'i või Google'i poolt. YouTube on Google LLC kaubamärk.
+
+Varunda oma kanalitellimused
+
+Logi YouTube’i sisse ja ava laiendus. Vali vorming ning kopeeri kanalite lingid või laadi alla fail. Võid ka loendi importida ja seda nime või kasutajanime järgi filtreerida.
+
+16 ekspordivormingut
+Iga number näitab failivormingu versiooni või ekspordi testimiseks kasutatud rakenduse versiooni. Eksportimiseks ei pea neid rakendusi installima.
+
+• Tekst (pealkiri, URL) · Calc 26.8.3.1
+• Ainult URL-id · yt-dlp 2026.12.12
+• yt-dlp pakett (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Laiendatud CSV (Excel-turvaline) · Calc 26.8.3.1
+• OPML (RSS-lugejad) · v2.0
+• OPML (ilma Shortsita) · v2.0
+• NewPipe JSON · v0.29.3
+• Rikas JSON (täielikud andmed) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdowni loend · Pandoc 3.10
+• Markdowni tabel · Pandoc 3.10
+• HTML-i järjehoidjad · Firefox 162.0.2
+• Takeout JSON (API-sarnane) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Impordi selle asemel fail
+Takeout .zip, CSV, JSON, OPML, HTML-järjehoidjad või tavaline loend — teisendatakse kohalikult, midagi ei laadita üles.
+
+Vaata, mis muutus
+Brauser salvestab viimati eksporditud kanalite nimed ja ID-d, et näidata lisatud ja eemaldatud kanalite arvu. Sinu tellimused ei muutu.
+
+OPML (ilma Shortsita)
+Kasutab YouTube'i dokumenteerimata UULF esitusloendi vooge ainult pikkade videote jaoks. See võib ilma hoiatuseta töötamise lõpetada ja Invidious lükkab UULF-vood tagasi.","tellimused, varukoopia, eksport, CSV, OPML, NewPipe, FreeTube","Varunda oma kanalitellimused","16 ekspordivormingut","Tellimuste kopeerimine…","Vaata, mis muutus","Filtreeri nime või kasutajanime järgi"
+"fa","فارسی","صادرکننده اشتراک‌های YouTube (غیررسمی)","اشتراک‌های کانال YouTube خود را با پیوندها و نشانی‌های URL صادر کنید. غیررسمی.","غیررسمی. وابسته، تأییدشده یا حمایت‌شده توسط YouTube یا Google نیست. YouTube علامت تجاری Google LLC است.
+
+از اشتراک‌هایتان نسخهٔ پشتیبان بگیرید
+
+وارد حساب YouTube شوید و افزونه را باز کنید. قالب را انتخاب کنید و پیوند کانال‌ها را کپی کنید یا فایل را بارگیری کنید. همچنین می‌توانید فهرستی وارد کنید و آن را بر اساس نام یا شناسه فیلتر کنید.
+
+۱۶ قالب برای خروجی
+هر شماره نشان‌دهندهٔ نسخهٔ قالب فایل یا نسخهٔ برنامه‌ای است که برای آزمایش خروجی استفاده شده است. برای گرفتن خروجی نیازی به نصب این برنامه‌ها ندارید.
+
+• متن (عنوان، URL) · Calc 26.8.3.1
+• فقط نشانی‌های URL · yt-dlp 2026.12.12
+• دسته yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV گسترش‌یافته (ایمن برای Excel) · Calc 26.8.3.1
+• OPML (RSS‌خوان‌ها) · v2.0
+• OPML (بدون Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON غنی (داده کامل) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• فهرست Markdown · Pandoc 3.10
+• جدول Markdown · Pandoc 3.10
+• نشانک‌های HTML · Firefox 162.0.2
+• JSON ‏Takeout (شبیه API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+در عوض، یک فایل وارد کنید
+Takeout .zip، CSV، JSON، OPML، نشانه‌های HTML یا یک فهرست ساده — به‌صورت محلی تبدیل می‌شود و هیچ چیزی بارگذاری نمی‌شود.
+
+تغییرات را ببینید
+مرورگر نام و شناسهٔ کانال‌های آخرین خروجی را ذخیره می‌کند تا تعداد کانال‌های اضافه یا حذف‌شده را ببینید. اشتراک‌هایتان تغییری نمی‌کنند.
+
+OPML (بدون Shorts)
+از خوراک‌های فهرست پخش UULF مستندنشدهٔ YouTube فقط برای ویدیوهای بلند استفاده می‌کند. ممکن است بدون اطلاع از کار بیفتد و Invidious خوراک‌های UULF را رد می‌کند.","اشتراک‌ها, نسخه پشتیبان, خروجی, CSV, OPML, NewPipe, FreeTube","از اشتراک‌هایتان نسخهٔ پشتیبان بگیرید","۱۶ قالب برای خروجی","در حال کپی اشتراک‌ها…","تغییرات را ببینید","پالایش بر اساس نام یا شناسه"
+"fi","suomi","YouTuben tilausten viejä (epävirallinen)","Vie YouTube-kanavatilauksesi linkkeineen ja URL-osoitteineen. Epävirallinen.","Epävirallinen. Ei sidoksissa YouTubeen tai Googleen eikä niiden tukema tai sponsoroima. YouTube on Google LLC:n tavaramerkki.
+
+Varmuuskopioi kanavatilauksesi
+
+Kirjaudu YouTubeen ja avaa laajennus. Valitse muoto ja kopioi kanavien linkit tai lataa tiedosto. Voit myös tuoda luettelon ja suodattaa sitä nimen tai tunnuksen perusteella.
+
+16 vientimuotoa
+Numerot kertovat tiedostomuodon tai viennin testaamiseen käytetyn sovelluksen version. Voit viedä tilaukset asentamatta näitä sovelluksia.
+
+• Teksti (otsikko, URL) · Calc 26.8.3.1
+• Vain URL-osoitteet · yt-dlp 2026.12.12
+• yt-dlp-erä (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Laajennettu CSV (Excel) · Calc 26.8.3.1
+• OPML (RSS-lukijat) · v2.0
+• OPML (ei Shortseja) · v2.0
+• NewPipe JSON · v0.29.3
+• Monipuolinen JSON (täydet tiedot) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-lista · Pandoc 3.10
+• Markdown-taulukko · Pandoc 3.10
+• HTML-kirjanmerkit · Firefox 162.0.2
+• Takeout-JSON · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Tuo tiedosto sen sijaan
+Takeout .zip, CSV, JSON, OPML, HTML-kirjanmerkit tai tavallinen luettelo — muunnetaan paikallisesti, mitään ei ladata palvelimelle.
+
+Katso, mikä muuttui
+Selain tallentaa viimeksi vietyjen kanavien nimet ja tunnisteet, jotta näet lisättyjen ja poistettujen kanavien määrän. Tilauksesi eivät muutu.
+
+OPML (ei Shortseja)
+Käyttää YouTuben dokumentoimattomia UULF-soittolistas syötteitä vain pitkiin videoihin. Saattaa lakata toimimasta ilman varoitusta, ja Invidious hylkää UULF-syötteet.","tilaukset, varmuuskopio, vienti, CSV, OPML, NewPipe, FreeTube","Varmuuskopioi kanavatilauksesi","16 vientimuotoa","Kopioidaan tilauksia…","Katso, mikä muuttui","Suodata nimen tai käyttäjänimen mukaan"
+"fil","Filipino","Exporter ng YouTube (hindi opisyal)","I-export ang iyong mga subscription sa YouTube channel kasama ang mga link at URL. Hindi opisyal.","Hindi opisyal. Hindi kaugnay, inaprubahan, o ini-sponsor ng YouTube o Google. Ang YouTube ay trademark ng Google LLC.
+
+Mag-backup ng mga subscription mo
+
+Mag-sign in sa YouTube at buksan ang extension. Pumili ng format, pagkatapos ay kopyahin ang mga link ng channel o mag-download ng file. Puwede ka ring mag-import ng listahan at i-filter ito ayon sa pangalan o handle.
+
+16 na format ng pag-export
+Ipinapakita ng bawat numero ang bersyon ng format ng file o ng app na ginamit sa pagsubok sa pag-export. Puwede kang mag-export nang hindi ini-install ang mga app na ito.
+
+• Teksto (pamagat, URL) · Calc 26.8.3.1
+• Mga URL lang · yt-dlp 2026.12.12
+• Batch ng yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Pinalawak na CSV (ligtas sa Excel) · Calc 26.8.3.1
+• OPML (mga RSS reader) · v2.0
+• OPML (walang Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Rich JSON (buong data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Listahan ng Markdown · Pandoc 3.10
+• Talahanayan ng Markdown · Pandoc 3.10
+• Mga bookmark ng HTML · Firefox 162.0.2
+• Takeout JSON (parang API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Mag-import ng file sa halip
+Takeout .zip, CSV, JSON, OPML, HTML bookmarks o simpleng listahan — iko-convert nang lokal, walang ina-upload.
+
+Tingnan ang mga pagbabago
+Sine-save ng browser ang mga pangalan at ID ng channel mula sa huling pag-export para makita mo kung ilan ang nadagdag o naalis. Hindi magbabago ang mga subscription mo.
+
+OPML (walang Shorts)
+Gumagamit ng hindi dokumentadong UULF playlist feed ng YouTube para lang sa mahahabang video. Maaari itong tumigil sa paggana nang walang abiso, at tinatanggihan ng Invidious ang mga UULF feed.","mga subscription, backup ng channel, pag-export, CSV, OPML, NewPipe, FreeTube","Mag-backup ng mga subscription mo","16 na format ng pag-export","Kinokopya ang mga subscription…","Tingnan ang mga pagbabago","I-filter ayon sa pangalan o handle"
+"fr","français","Exportateur YouTube (non officiel)","Exportez vos abonnements de chaînes YouTube avec liens et URLs. Non officiel.","Non officiel. Ni affilié à, ni approuvé par, ni sponsorisé par YouTube ou Google. YouTube est une marque de Google LLC.
+
+Sauvegardez vos abonnements
+
+Connectez-vous à YouTube et ouvrez l’extension. Choisissez un format pour copier les liens des chaînes ou télécharger un fichier. Vous pouvez aussi importer une liste et la filtrer par nom ou par identifiant.
+
+16 formats d’export
+Chaque numéro indique la version du format de fichier ou de l’application utilisée pour tester l’export. Vous pouvez exporter vos abonnements sans installer ces applications.
+
+• Texte (titre, URL) · Calc 26.8.3.1
+• URLs uniquement · yt-dlp 2026.12.12
+• Lot yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV étendu (compatible Excel) · Calc 26.8.3.1
+• OPML (lecteurs RSS) · v2.0
+• OPML (sans Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON riche (données complètes) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Liste Markdown · Pandoc 3.10
+• Tableau Markdown · Pandoc 3.10
+• Signets HTML · Firefox 162.0.2
+• JSON Takeout (type API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importer plutôt un fichier
+ZIP Takeout, CSV, JSON, OPML, signets HTML ou liste simple — converti localement, rien n’est envoyé.
+
+Repérez les changements
+Le navigateur conserve les noms et les identifiants du dernier export pour indiquer le nombre de chaînes ajoutées ou retirées. Vos abonnements restent inchangés.
+
+OPML (sans Shorts)
+Utilise les flux de playlist UULF non documentés de YouTube pour les vidéos longues uniquement. Peut cesser de fonctionner sans préavis, et Invidious refuse les flux UULF.","abonnements, sauvegarde des chaînes, exporter, CSV, OPML, NewPipe, FreeTube","Sauvegardez vos abonnements","16 formats d’export","Copie des abonnements…","Repérez les changements","Filtrer par nom ou handle"
+"gu","ગુજરાતી","YouTube સબ્સ્ક્રિપ્શન નિર્યાતક (બિનસત્તાવાર)","લિંક અને URL સાથે તમારા YouTube ચૅનલ સબ્સ્ક્રિપ્શન નિકાસ કરો. બિનસત્તાવાર.","બિનસત્તાવાર. YouTube કે Google સાથે સંકળાયેલ, મંજૂર કે પ્રાયોજિત નથી. YouTube એ Google LLC નો ટ્રેડમાર્ક છે.
+
+તમારા સબ્સ્ક્રિપ્શનનું બૅકઅપ લો
+
+YouTubeમાં સાઇન ઇન કરીને એક્સ્ટેન્શન ખોલો. ફૉર્મેટ પસંદ કરીને ચૅનલની લિંક કૉપિ કરો અથવા ફાઇલ ડાઉનલોડ કરો. તમે સૂચિ ઇમ્પોર્ટ કરીને નામ કે હૅન્ડલ પ્રમાણે ફિલ્ટર પણ કરી શકો છો.
+
+એક્સપોર્ટના 16 ફૉર્મેટ
+દરેક નંબર ફાઇલના ફૉર્મેટનું વર્ઝન અથવા એક્સપોર્ટની ચકાસણી કરવા માટે વપરાયેલી ઍપનું વર્ઝન બતાવે છે. એક્સપોર્ટ કરવા માટે આ ઍપ ઇન્સ્ટૉલ કરવાની જરૂર નથી.
+
+• ટેક્સ્ટ (શીર્ષક, URL) · Calc 26.8.3.1
+• ફક્ત URL · yt-dlp 2026.12.12
+• yt-dlp બॅચ (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV વિસ્તૃત (Excel-સુરક્ષિત) · Calc 26.8.3.1
+• OPML (RSS રીડર) · v2.0
+• OPML (Shorts વગર) · v2.0
+• NewPipe JSON · v0.29.3
+• સમૃદ્ધ JSON (સંપૂર્ણ ડેટા) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown સૂચિ · Pandoc 3.10
+• Markdown કોષ્ટક · Pandoc 3.10
+• HTML બુકમાર્ક · Firefox 162.0.2
+• Takeout JSON (API જેવું) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+તેના બદલે ફાઇલ આયાત કરો
+Takeout .zip, CSV, JSON, OPML, HTML બુકમાર્ક્સ અથવા સાદી યાદી — સ્થાનિક રીતે રૂપાંતર થાય છે, કશું અપલોડ થતું નથી.
+
+શું બદલાયું તે જુઓ
+બ્રાઉઝર છેલ્લે એક્સપોર્ટ કરેલી ચૅનલનાં નામ અને આઇડી સાચવે છે જેથી કેટલી ચૅનલ ઉમેરાઈ કે દૂર થઈ તે જોઈ શકો. તમારા સબ્સ્ક્રિપ્શન બદલાતા નથી.
+
+OPML (Shorts વગર)
+ફક્ત લાંબા વિડિયો માટે YouTube ના અદસ્તાવેજીકૃત UULF પ્લેલિસ્ટ ફીડ વાપરે છે. તે સૂચના વિના કામ કરવાનું બંધ કરી શકે છે, અને Invidious UULF ફીડ નકારે છે.","સબ્સ્ક્રિપ્શન, બૅકઅપ, એક્સપોર્ટ, CSV, OPML, NewPipe, FreeTube","તમારા સબ્સ્ક્રિપ્શનનું બૅકઅપ લો","એક્સપોર્ટના 16 ફૉર્મેટ","સબ્સ્ક્રિપ્શન કૉપિ થઈ રહ્યાં છે…","શું બદલાયું તે જુઓ","નામ અથવા હેન્ડલથી ફિલ્ટર કરો"
+"he","עברית","מייצא המנויים של YouTube (לא רשמי)","ייצא את המנויים לערוצי YouTube עם קישורים וכתובות URL. לא רשמי.","לא רשמי. אינו קשור, מאושר או ממומן על ידי YouTube או Google. YouTube הוא סימן מסחרי של Google LLC.
+
+גיבוי רשימת המינויים שלך
+
+נכנסים ל־YouTube ופותחים את התוסף. בוחרים פורמט ומעתיקים את הקישורים לערוצים או מורידים קובץ. אפשר גם לייבא רשימה ולסנן אותה לפי שם הערוץ או הכינוי שלו.
+
+16 פורמטים לייצוא
+כל מספר מציין את גרסת פורמט הקובץ או את גרסת האפליקציה ששימשה לבדיקת הייצוא. אפשר לייצא בלי להתקין את האפליקציות האלה.
+
+• טקסט (כותרת, URL) · Calc 26.8.3.1
+• כתובות URL בלבד · yt-dlp 2026.12.12
+• אצוות yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV מורחב (תואם Excel) · Calc 26.8.3.1
+• OPML (קוראי RSS) · v2.0
+• OPML (ללא Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON עשיר (כל הנתונים) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• רשימת Markdown · Pandoc 3.10
+• טבלת Markdown · Pandoc 3.10
+• סימניות HTML · Firefox 162.0.2
+• Takeout JSON (בסגנון API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+ייבוא קובץ במקום זאת
+‎Takeout ‏‎.zip‎‏, ‏CSV‏, ‏JSON‏, ‏OPML‏, סימניות HTML או רשימה רגילה — מומר מקומית, לא מועלה שום דבר.
+
+מה השתנה מאז הייצוא הקודם?
+הדפדפן שומר את שמות הערוצים והמזהים שלהם מהייצוא האחרון כדי להציג כמה ערוצים נוספו או הוסרו. המינויים שלך נשארים ללא שינוי.
+
+OPML (ללא Shorts)
+משתמש בפידי הפלייליסטים UULF הלא מתועדים של YouTube עבור סרטונים ארוכים בלבד. הפידים עלולים להפסיק לעבוד ללא הודעה מוקדמת, ו-Invidious דוחה פידי UULF.","מינויים, גיבוי ערוצים, ייצוא, CSV, OPML, NewPipe, FreeTube","גיבוי רשימת המינויים שלך","16 פורמטים לייצוא","מעתיק מנויים…","מה השתנה מאז הייצוא הקודם?","סינון לפי שם או ידית"
+"hi","हिन्दी","YouTube सदस्यता निर्यातक (अनौपचारिक)","अपनी YouTube चैनल सदस्यताएँ लिंक और URL के साथ निर्यात करें। अनौपचारिक।","अनौपचारिक। YouTube या Google से संबद्ध, अनुमोदित या प्रायोजित नहीं। YouTube, Google LLC का ट्रेडमार्क है।
+
+अपनी सदस्यताओं का बैकअप लें
+
+YouTube में साइन इन करके एक्सटेंशन खोलें। फ़ॉर्मैट चुनें और चैनलों के लिंक कॉपी करें या फ़ाइल डाउनलोड करें। आप कोई सूची इंपोर्ट करके उसे नाम या हैंडल के आधार पर फ़िल्टर भी कर सकते हैं।
+
+एक्सपोर्ट के लिए 16 फ़ॉर्मैट
+हर नंबर फ़ाइल फ़ॉर्मैट का वर्शन या एक्सपोर्ट की जाँच के लिए इस्तेमाल किए गए ऐप का वर्शन बताता है। एक्सपोर्ट करने के लिए इन ऐप्लिकेशन को इंस्टॉल करना ज़रूरी नहीं है।
+
+• पाठ (शीर्षक, URL) · Calc 26.8.3.1
+• केवल URL · yt-dlp 2026.12.12
+• yt-dlp बैच (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV विस्तारित (Excel-सुरक्षित) · Calc 26.8.3.1
+• OPML (RSS रीडर) · v2.0
+• OPML (Shorts के बिना) · v2.0
+• NewPipe JSON · v0.29.3
+• समृद्ध JSON (पूरा डेटा) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown सूची · Pandoc 3.10
+• Markdown तालिका · Pandoc 3.10
+• HTML बुकमार्क · Firefox 162.0.2
+• Takeout JSON (API जैसी) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+इसके बजाय फ़ाइल आयात करें
+Takeout .zip, CSV, JSON, OPML, HTML बुकमार्क या साधारण सूची — स्थानीय रूप से परिवर्तित, कुछ भी अपलोड नहीं होता।
+
+देखें कि क्या बदला है
+ब्राउज़र पिछले एक्सपोर्ट के चैनलों के नाम और आईडी सेव करता है, ताकि आप देख सकें कि कितने चैनल जुड़े या हटे हैं। आपकी सदस्यताएँ नहीं बदलतीं।
+
+OPML (Shorts के बिना)
+केवल लंबे वीडियो के लिए YouTube के अप्रलेखित UULF प्लेलिस्ट फ़ीड का उपयोग करता है। यह बिना सूचना के काम करना बंद कर सकता है, और Invidious UULF फ़ीड अस्वीकार करता है।","सदस्यताएँ, चैनल बैकअप, एक्सपोर्ट, CSV, OPML, NewPipe, FreeTube","अपनी सदस्यताओं का बैकअप लें","एक्सपोर्ट के लिए 16 फ़ॉर्मैट","सदस्यताएँ कॉपी हो रही हैं…","देखें कि क्या बदला है","नाम या हैंडल से फ़िल्टर करें"
+"hr","hrvatski","Izvoznik pretplata za YouTube (neslužbeni)","Izvezi pretplate na svoje YouTube kanale s poveznicama i URL-ovima. Neslužbeni.","Neslužbeno. Nije povezan, odobren ni sponzoriran od strane YouTubea ili Googlea. YouTube je zaštitni znak tvrtke Google LLC.
+
+Spremite kopiju svojih pretplata
+
+Prijavite se na YouTube i otvorite proširenje. Odaberite format i kopirajte poveznice na kanale ili preuzmite datoteku. Možete i uvesti popis te ga filtrirati prema nazivu ili korisničkom imenu.
+
+16 formata za izvoz
+Svaki broj označava verziju formata datoteke ili aplikacije kojom je izvoz testiran. Za izvoz ne morate instalirati te aplikacije.
+
+• Tekst (naslov, URL) · Calc 26.8.3.1
+• Samo URL-ovi · yt-dlp 2026.12.12
+• Paket yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Prošireni CSV (siguran za Excel) · Calc 26.8.3.1
+• OPML (RSS čitači) · v2.0
+• OPML (bez Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Bogati JSON (potpuni podaci) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown popis · Pandoc 3.10
+• Markdown tablica · Pandoc 3.10
+• HTML knjižne oznake · Firefox 162.0.2
+• Takeout JSON (nalik API-ju) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Uvezite datoteku umjesto toga
+Takeout .zip, CSV, JSON, OPML, HTML knjižne oznake ili običan popis — pretvara se lokalno, ništa se ne učitava.
+
+Pogledajte što se promijenilo
+Preglednik sprema nazive i ID-ove kanala iz posljednjeg izvoza kako biste vidjeli koliko je kanala dodano ili uklonjeno. Vaše pretplate ostaju nepromijenjene.
+
+OPML (bez Shorts)
+Koristi nedokumentirane UULF feedove popisa za reprodukciju usluge YouTube samo za duge videozapise. Mogu prestati raditi bez upozorenja, a Invidious odbija UULF feedove.","pretplate, sigurnosna kopija, izvoz, CSV, OPML, NewPipe, FreeTube","Spremite kopiju svojih pretplata","16 formata za izvoz","Kopiranje pretplata…","Pogledajte što se promijenilo","Filtrirajte prema nazivu ili korisničkom imenu"
+"hu","magyar","YouTube-előfizetés-exportáló (nem hivatalos)","Exportáld YouTube-csatorna-előfizetéseidet linkekkel és URL-ekkel. Nem hivatalos.","Nem hivatalos. Nem kapcsolódik a YouTube-hoz vagy a Google-höz, azok nem hagyták jóvá és nem szponzorálják. A YouTube a Google LLC védjegye.
+
+Készíts másolatot a feliratkozásaidról
+
+Jelentkezz be a YouTube-ra, és nyisd meg a bővítményt. Válassz formátumot, majd másold ki a csatornák linkjeit vagy tölts le egy fájlt. Listát is importálhatsz, és név vagy felhasználónév alapján szűrhetsz.
+
+16 exportálási formátum
+A számok a fájlformátum vagy az exportálás teszteléséhez használt alkalmazás verzióját jelzik. Az exportáláshoz nem kell telepítened ezeket az alkalmazásokat.
+
+• Szöveg (cím, URL) · Calc 26.8.3.1
+• Csak URL-ek · yt-dlp 2026.12.12
+• yt-dlp köteg (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Kiterjesztett CSV (Excel-biztos) · Calc 26.8.3.1
+• OPML (RSS-olvasók) · v2.0
+• OPML (Shorts nélkül) · v2.0
+• NewPipe JSON · v0.29.3
+• Részletes JSON (teljes adatok) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-lista · Pandoc 3.10
+• Markdown-táblázat · Pandoc 3.10
+• HTML-könyvjelzők · Firefox 162.0.2
+• Takeout JSON (API-szerű) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Fájl importálása helyette
+Takeout .zip, CSV, JSON, OPML, HTML-könyvjelzők vagy egyszerű lista — helyben átalakítva, semmi sem töltődik fel.
+
+Nézd meg, mi változott
+A böngésző menti a legutóbb exportált csatornák nevét és azonosítóját, így láthatod, hány csatorna került fel a listára és hány került le róla. A feliratkozásaid nem változnak.
+
+OPML (Shorts nélkül)
+A YouTube nem dokumentált UULF-lejátszási-lista feedjeit használja csak hosszú videókhoz. Figyelmeztetés nélkül leállhat, az Invidious pedig elutasítja a UULF-feedeket.","feliratkozások, biztonsági mentés, exportálás, CSV, OPML, NewPipe, FreeTube","Készíts másolatot a feliratkozásaidról","16 exportálási formátum","Előfizetések másolása…","Nézd meg, mi változott","Szűrés név vagy felhasználónév alapján"
+"id","Indonesia","Eksportir langganan YouTube (tidak resmi)","Ekspor langganan kanal YouTube Anda dengan tautan dan URL. Tidak resmi.","Tidak resmi. Tidak berafiliasi, disetujui, atau disponsori oleh YouTube atau Google. YouTube adalah merek dagang Google LLC.
+
+Cadangkan daftar langganan Anda
+
+Login ke YouTube dan buka ekstensi. Pilih format, lalu salin tautan channel atau unduh file. Anda juga bisa mengimpor daftar dan memfilternya berdasarkan nama atau handle.
+
+16 format ekspor
+Setiap nomor menunjukkan versi format file atau versi aplikasi yang digunakan untuk menguji ekspor. Anda bisa mengekspor tanpa menginstal aplikasi tersebut.
+
+• Teks (judul, URL) · Calc 26.8.3.1
+• Hanya URL · yt-dlp 2026.12.12
+• Batch yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV diperluas (aman untuk Excel) · Calc 26.8.3.1
+• OPML (pembaca RSS) · v2.0
+• OPML (tanpa Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON kaya (data lengkap) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Daftar Markdown · Pandoc 3.10
+• Tabel Markdown · Pandoc 3.10
+• Markah HTML · Firefox 162.0.2
+• Takeout JSON (mirip API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Impor file sebagai gantinya
+File .zip Takeout, CSV, JSON, OPML, bookmark HTML, atau daftar teks biasa — dikonversi secara lokal, tidak ada yang diunggah.
+
+Lihat perubahannya
+Browser menyimpan nama dan ID channel dari ekspor terakhir untuk menampilkan jumlah channel yang ditambahkan atau dihapus. Langganan Anda tetap sama.
+
+OPML (tanpa Shorts)
+Menggunakan feed playlist UULF YouTube yang tidak terdokumentasi hanya untuk video panjang. Feed ini dapat berhenti bekerja tanpa pemberitahuan, dan Invidious menolak feed UULF.","langganan, cadangan channel, ekspor, CSV, OPML, NewPipe, FreeTube","Cadangkan daftar langganan Anda","16 format ekspor","Menyalin langganan…","Lihat perubahannya","Filter menurut nama atau handle"
+"it","italiano","Esportatore YouTube (non ufficiale)","Esporta le iscrizioni ai canali YouTube con link e URL. Non ufficiale.","Non ufficiale. Non affiliato, approvato o sponsorizzato da YouTube o Google. YouTube è un marchio di Google LLC.
+
+Salva una copia delle tue iscrizioni
+
+Accedi a YouTube e apri l’estensione. Scegli un formato per copiare i link dei canali o scaricare un file. Puoi anche importare un elenco e filtrarlo per nome o handle.
+
+16 formati di esportazione
+Ogni numero indica la versione del formato del file o dell’app usata per verificare l’esportazione. Puoi esportare le iscrizioni senza installare queste app.
+
+• Testo (titolo, URL) · Calc 26.8.3.1
+• Solo URL · yt-dlp 2026.12.12
+• Batch yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV esteso (compatibile Excel) · Calc 26.8.3.1
+• OPML (lettori RSS) · v2.0
+• OPML (senza Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON completo (tutti i dati) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Elenco Markdown · Pandoc 3.10
+• Tabella Markdown · Pandoc 3.10
+• Segnalibri HTML · Firefox 162.0.2
+• JSON Takeout (tipo API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importa invece un file
+ZIP di Takeout, CSV, JSON, OPML, segnalibri HTML o un elenco semplice — convertito localmente, nulla viene caricato.
+
+Scopri cosa è cambiato
+Il browser salva i nomi e gli ID dei canali dell’ultima esportazione per mostrarti quanti canali sono stati aggiunti o rimossi. Le tue iscrizioni restano invariate.
+
+OPML (senza Shorts)
+Usa i feed playlist UULF non documentati di YouTube solo per i video lunghi. Potrebbe smettere di funzionare senza preavviso e Invidious rifiuta i feed UULF.","iscrizioni, backup dei canali, esportazione, CSV, OPML, NewPipe, FreeTube","Salva una copia delle tue iscrizioni","16 formati di esportazione","Copia delle iscrizioni…","Scopri cosa è cambiato","Filtra per nome o handle"
+"ja","日本語","YouTube 購読エクスポーター（非公式）","リンクと URL 付きで YouTube チャンネル購読をエクスポートします。非公式。","非公式。YouTube または Google と提携、承認、後援されていません。YouTube は Google LLC の商標です。
+
+登録チャンネルをバックアップ
+
+YouTube にログインして拡張機能を開き、形式を選びます。チャンネルのリンクをコピーしたり、ファイルをダウンロードしたりできます。手元のリストを読み込んで、チャンネル名やハンドルで絞り込むこともできます。
+
+16種類の出力形式
+数字はファイル形式のバージョン、またはエクスポートのテストに使用したアプリのバージョンです。エクスポートするためにこれらのアプリをインストールする必要はありません。
+
+• テキスト（タイトル、URL） · Calc 26.8.3.1
+• URL のみ · yt-dlp 2026.12.12
+• yt-dlp バッチ (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV 拡張版 (Excel対応) · Calc 26.8.3.1
+• OPML (RSS リーダー) · v2.0
+• OPML (Shorts なし) · v2.0
+• NewPipe JSON · v0.29.3
+• リッチ JSON (全データ) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown リスト · Pandoc 3.10
+• Markdown テーブル · Pandoc 3.10
+• HTML ブックマーク · Firefox 162.0.2
+• Takeout JSON (API 形式) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+代わりにファイルをインポート
+Takeout .zip、CSV、JSON、OPML、HTML ブックマーク、またはプレーンなリスト — ローカルで変換され、アップロードされません。
+
+前回からの変更を確認
+前回書き出したチャンネルの名前と ID をブラウザに保存し、追加・削除されたチャンネルの数を表示します。YouTube のチャンネル登録は変更されません。
+
+OPML (Shorts なし)
+YouTube の文書化されていない UULF プレイリスト フィードを長い動画専用に使います。予告なく動作しなくなることがあり、Invidious は UULF フィードを拒否します。","登録チャンネル, バックアップ, エクスポート, CSV, OPML, NewPipe, FreeTube","登録チャンネルをバックアップ","16種類の出力形式","購読をコピーしています…","前回からの変更を確認","名前またはハンドルで絞り込む"
+"kn","ಕನ್ನಡ","YouTube ಚಂದಾದಾರಿಕೆ ರಫ್ತುದಾರ (ಅನಧಿಕೃತ)","ಲಿಂಕ್‌ಗಳು ಮತ್ತು URL ಗಳೊಂದಿಗೆ ನಿಮ್ಮ YouTube ಚಾನೆಲ್ ಚಂದಾದಾರಿಕೆಗಳನ್ನು ರಫ್ತು ಮಾಡಿ. ಅನಧಿಕೃತ.","ಅನಧಿಕೃತ. YouTube ಅಥವಾ Google ನೊಂದಿಗೆ ಸಂಬಂಧ ಹೊಂದಿಲ್ಲ, ಅನುಮೋದಿತವಲ್ಲ ಅಥವಾ ಪ್ರಾಯೋಜಿತವಲ್ಲ. YouTube ಎಂಬುದು Google LLC ಯ ಟ್ರೇಡ್‌ಮಾರ್ಕ್ ಆಗಿದೆ.
+
+ನಿಮ್ಮ ಚಂದಾದಾರಿಕೆಗಳ ಬ್ಯಾಕಪ್ ಇಡಿ
+
+YouTube ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ ಮತ್ತು ವಿಸ್ತರಣೆಯನ್ನು ತೆರೆಯಿರಿ. ಸ್ವರೂಪವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ, ಚಾನಲ್ ಲಿಂಕ್‌ಗಳನ್ನು ನಕಲಿಸಿ ಅಥವಾ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಪಟ್ಟಿಯನ್ನು ಆಮದು ಮಾಡಿ ಹೆಸರು ಅಥವಾ ಹ್ಯಾಂಡಲ್ ಮೂಲಕ ಫಿಲ್ಟರ್ ಮಾಡಬಹುದು.
+
+ರಫ್ತಿಗೆ 16 ಸ್ವರೂಪಗಳು
+ಪ್ರತಿ ಸಂಖ್ಯೆಯು ಫೈಲ್ ಸ್ವರೂಪದ ಆವೃತ್ತಿ ಅಥವಾ ರಫ್ತನ್ನು ಪರೀಕ್ಷಿಸಲು ಬಳಸಿದ ಆ್ಯಪ್‌ನ ಆವೃತ್ತಿಯನ್ನು ಸೂಚಿಸುತ್ತದೆ. ರಫ್ತು ಮಾಡಲು ಈ ಆ್ಯಪ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ.
+
+• ಪಠ್ಯ (ಶೀರ್ಷಿಕೆ, URL) · Calc 26.8.3.1
+• URL ಗಳು ಮಾತ್ರ · yt-dlp 2026.12.12
+• yt-dlp ಬ್ಯಾಚ್ (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV ವಿಸ್ತರಿತ (Excel-ಸುರಕ್ಷಿತ) · Calc 26.8.3.1
+• OPML (RSS ಓದುಗರು) · v2.0
+• OPML (Shorts ಇಲ್ಲದೆ) · v2.0
+• NewPipe JSON · v0.29.3
+• ಸಮೃದ್ಧ JSON (ಪೂರ್ಣ ಡೇಟಾ) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown ಪಟ್ಟಿ · Pandoc 3.10
+• Markdown ಕೋಷ್ಟಕ · Pandoc 3.10
+• HTML ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು · Firefox 162.0.2
+• Takeout JSON (API ಯಂತಹ) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+ಬದಲಾಗಿ ಫೈಲ್ ಆಮದು ಮಾಡಿ
+Takeout .zip, CSV, JSON, OPML, HTML ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು ಅಥವಾ ಸರಳ ಪಟ್ಟಿ — ಸ್ಥಳೀಯವಾಗಿ ಪರಿವರ್ತಿಸಲಾಗುತ್ತದೆ, ಯಾವುದನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.
+
+ಏನು ಬದಲಾಗಿದೆ ಎಂದು ನೋಡಿ
+ಎಷ್ಟು ಚಾನಲ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ ಅಥವಾ ತೆಗೆದುಹಾಕಲಾಗಿದೆ ಎಂಬುದನ್ನು ತೋರಿಸಲು ಬ್ರೌಸರ್ ಕೊನೆಯ ಬಾರಿ ರಫ್ತು ಮಾಡಿದ ಚಾನಲ್‌ಗಳ ಹೆಸರು ಮತ್ತು ಐಡಿಗಳನ್ನು ಉಳಿಸುತ್ತದೆ. ನಿಮ್ಮ ಚಂದಾದಾರಿಕೆಗಳು ಬದಲಾಗುವುದಿಲ್ಲ.
+
+OPML (Shorts ಇಲ್ಲದೆ)
+ದೀರ್ಘ ವಿಡಿಯೋಗಳಿಗಾಗಿ ಮಾತ್ರ YouTube ನ ದಾಖಲಿಸದ UULF ಪ್ಲೇಪಟ್ಟಿ ಫೀಡ್‌ಗಳನ್ನು ಬಳಸುತ್ತದೆ. ಇದು ಸೂಚನೆಯಿಲ್ಲದೆ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಬಹುದು, ಮತ್ತು Invidious UULF ಫೀಡ್‌ಗಳನ್ನು ತಿರಸ್ಕರಿಸುತ್ತದೆ.","ಚಂದಾದಾರಿಕೆ, ಬ್ಯಾಕಪ್, ರಫ್ತು, CSV, OPML, NewPipe, FreeTube","ನಿಮ್ಮ ಚಂದಾದಾರಿಕೆಗಳ ಬ್ಯಾಕಪ್ ಇಡಿ","ರಫ್ತಿಗೆ 16 ಸ್ವರೂಪಗಳು","ಚಂದಾದಾರಿಕೆಗಳನ್ನು ನಕಲಿಸಲಾಗುತ್ತಿದೆ…","ಏನು ಬದಲಾಗಿದೆ ಎಂದು ನೋಡಿ","ಹೆಸರು ಅಥವಾ ಹ್ಯಾಂಡಲ್‌ನಿಂದ ಫಿಲ್ಟರ್ ಮಾಡಿ"
+"ko","한국어","YouTube 구독 내보내기 (비공식)","링크와 URL이 포함된 YouTube 채널 구독을 내보냅니다. 비공식입니다.","비공식. YouTube 또는 Google과 제휴, 승인 또는 후원을 받지 않았습니다. YouTube는 Google LLC의 상표입니다.
+
+구독 채널 목록 백업하기
+
+YouTube에 로그인하고 확장 프로그램을 엽니다. 형식을 선택한 후 채널 링크를 복사하거나 파일을 다운로드하세요. 목록을 가져와 채널 이름이나 핸들로 필터링할 수도 있습니다.
+
+16가지 내보내기 형식
+각 번호는 파일 형식의 버전 또는 내보내기 테스트에 사용한 앱의 버전입니다. 해당 앱을 설치하지 않아도 구독 목록을 내보낼 수 있습니다.
+
+• 텍스트 (제목, URL) · Calc 26.8.3.1
+• URL만 · yt-dlp 2026.12.12
+• yt-dlp 배치 (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV 확장 (Excel 안전) · Calc 26.8.3.1
+• OPML (RSS 리더) · v2.0
+• OPML (Shorts 제외) · v2.0
+• NewPipe JSON · v0.29.3
+• 리치 JSON (전체 데이터) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown 목록 · Pandoc 3.10
+• Markdown 표 · Pandoc 3.10
+• HTML 북마크 · Firefox 162.0.2
+• Takeout JSON (API 형식) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+대신 파일 가져오기
+Takeout .zip, CSV, JSON, OPML, HTML 북마크 또는 일반 목록 — 로컬에서 변환되며 업로드되지 않습니다.
+
+달라진 내용 확인하기
+브라우저에 마지막으로 내보낸 채널 이름과 ID를 저장해 추가되거나 삭제된 채널 수를 보여 줍니다. YouTube의 구독 상태는 바뀌지 않습니다.
+
+OPML (Shorts 제외)
+긴 동영상 전용으로 YouTube의 문서화되지 않은 UULF 재생목록 피드를 사용합니다. 예고 없이 작동이 중단될 수 있으며, Invidious는 UULF 피드를 거부합니다.","채널 구독, 백업, 내보내기, CSV, OPML, NewPipe, FreeTube","구독 채널 목록 백업하기","16가지 내보내기 형식","구독을 복사하는 중…","달라진 내용 확인하기","이름 또는 핸들로 필터"
+"lt","lietuvių","YouTube prenumeratų eksportas (neoficialus)","Eksportuokite „YouTube“ kanalo prenumeratas su nuorodomis ir URL adresais. Neoficialus.","Neoficialus. Nesiejamas, nepatvirtintas ir neremiamas „YouTube“ ar „Google“. „YouTube“ yra „Google LLC“ prekės ženklas.
+
+Išsaugokite prenumeratų kopiją
+
+Prisijunkite prie „YouTube“ ir atidarykite plėtinį. Pasirinkite formatą ir nukopijuokite kanalų nuorodas arba atsisiųskite failą. Taip pat galite importuoti sąrašą ir filtruoti jį pagal pavadinimą ar naudotojo vardą.
+
+16 eksporto formatų
+Kiekvienas numeris nurodo failo formato arba programos, kuria išbandytas eksportavimas, versiją. Norint eksportuoti, šių programų diegti nereikia.
+
+• Tekstas (pavadinimas, URL) · Calc 26.8.3.1
+• Tik URL adresai · yt-dlp 2026.12.12
+• yt-dlp paketas (.txt) · 2026.12.12
+• CSV („Google Takeout“) · FreeTube 0.26.1
+• Išplėstas CSV (saugus Excel) · Calc 26.8.3.1
+• OPML (RSS skaitytuvai) · v2.0
+• OPML (be Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Išsamus JSON (visi duomenys) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown sąrašas · Pandoc 3.10
+• Markdown lentelė · Pandoc 3.10
+• HTML žymės · Firefox 162.0.2
+• Takeout JSON (panašus į API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Vietoj to importuokite failą
+Takeout .zip, CSV, JSON, OPML, HTML žymės arba paprastas sąrašas — konvertuojama vietoje, niekas neįkeliama.
+
+Sužinokite, kas pasikeitė
+Naršyklė išsaugo paskutinį kartą eksportuotų kanalų pavadinimus ir ID, kad matytumėte, kiek kanalų pridėta ar pašalinta. Jūsų prenumeratos nesikeičia.
+
+OPML (be Shorts)
+Naudoja nedokumentuotus YouTube UULF grojaraščių srautus tik ilgiems vaizdo įrašams. Jie gali nustoti veikti be įspėjimo, o Invidious atmeta UULF srautus.","prenumeratos, atsarginė kopija, eksportas, CSV, OPML, NewPipe, FreeTube","Išsaugokite prenumeratų kopiją","16 eksporto formatų","Kopijuojamos prenumeratos…","Sužinokite, kas pasikeitė","Filtruoti pagal pavadinimą arba vardą"
+"lv","latviešu","YouTube abonementu eksportētājs (neoficiāls)","Eksportējiet savu YouTube kanālu abonementus ar saitēm un URL adresēm. Neoficiāls.","Neoficiāls. Nav saistīts ar YouTube vai Google, nav viņu apstiprināts vai sponsorēts. YouTube ir Google LLC preču zīme.
+
+Saglabājiet abonementu kopiju
+
+Pierakstieties pakalpojumā YouTube un atveriet paplašinājumu. Izvēlieties formātu un kopējiet kanālu saites vai lejupielādējiet failu. Varat arī importēt sarakstu un filtrēt to pēc nosaukuma vai lietotājvārda.
+
+16 eksporta formāti
+Katrs numurs norāda faila formāta versiju vai tās lietotnes versiju, ar kuru pārbaudīta eksportēšana. Lai eksportētu, šīs lietotnes nav jāinstalē.
+
+• Teksts (nosaukums, URL) · Calc 26.8.3.1
+• Tikai URL adreses · yt-dlp 2026.12.12
+• yt-dlp sērija (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Paplašināts CSV (drošs Excel) · Calc 26.8.3.1
+• OPML (RSS lasītāji) · v2.0
+• OPML (bez Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Bagātīgs JSON (visi dati) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown saraksts · Pandoc 3.10
+• Markdown tabula · Pandoc 3.10
+• HTML grāmatzīmes · Firefox 162.0.2
+• Takeout JSON (līdzīgs API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importēt failu tā vietā
+Takeout .zip, CSV, JSON, OPML, HTML grāmatzīmes vai vienkāršs saraksts — tiek konvertēts lokāli, nekas netiek augšupielādēts.
+
+Uzziniet, kas mainījies
+Pārlūkprogramma saglabā pēdējā eksportā iekļauto kanālu nosaukumus un ID, lai parādītu pievienoto un noņemto kanālu skaitu. Jūsu abonementi nemainās.
+
+OPML (bez Shorts)
+Tiek izmantotas YouTube nedokumentētās UULF atskaņošanas sarakstu plūsmas tikai garformāta videoklipiem. Tās var pārtraukt darboties bez brīdinājuma, un Invidious noraida UULF plūsmas.","abonementi, rezerves kopija, eksports, CSV, OPML, NewPipe, FreeTube","Saglabājiet abonementu kopiju","16 eksporta formāti","Kopē abonementus…","Uzziniet, kas mainījies","Filtrēt pēc nosaukuma vai roktura"
+"ml","മലയാളം","YouTube എക്‌സ്‌പോർട്ടർ (അനൗദ്യോഗികം)","ലിങ്കുകളും URL-കളും സഹിതം നിങ്ങളുടെ YouTube ചാനൽ സബ്‌സ്‌ക്രിപ്ഷനുകൾ കയറ്റുമതി ചെയ്യുക. അനൗദ്യോഗികം.","അനൗദ്യോഗികം. YouTube-നോടോ Google-നോടോ ബന്ധപ്പെട്ടതോ അംഗീകരിച്ചതോ സ്പോൺസർ ചെയ്തതോ അല്ല. YouTube എന്നത് Google LLC-യുടെ വ്യാപാരമുദ്രയാണ്.
+
+നിങ്ങളുടെ സബ്‌സ്‌ക്രിപ്‌ഷനുകൾ ബാക്കപ്പ് ചെയ്യൂ
+
+YouTube-ൽ സൈൻ ഇൻ ചെയ്‌ത് എക്സ്റ്റൻഷൻ തുറക്കുക. ഫോർമാറ്റ് തിരഞ്ഞെടുത്ത് ചാനൽ ലിങ്കുകൾ പകർത്തുകയോ ഫയൽ ഡൗൺലോഡ് ചെയ്യുകയോ ചെയ്യാം. ഒരു ലിസ്റ്റ് ഇറക്കുമതി ചെയ്‌ത് പേരോ ഹാൻഡിലോ ഉപയോഗിച്ച് ഫിൽട്ടർ ചെയ്യാം.
+
+16 കയറ്റുമതി ഫോർമാറ്റുകൾ
+ഓരോ സംഖ്യയും ഫയൽ ഫോർമാറ്റിന്റെ പതിപ്പോ എക്‌സ്‌പോർട്ട് പരിശോധിക്കാൻ ഉപയോഗിച്ച ആപ്പിന്റെ പതിപ്പോ സൂചിപ്പിക്കുന്നു. എക്‌സ്‌പോർട്ട് ചെയ്യാൻ ഈ ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യേണ്ടതില്ല.
+
+• വാചകം (ശീർഷകം, URL) · Calc 26.8.3.1
+• URL-കൾ മാത്രം · yt-dlp 2026.12.12
+• yt-dlp ബാച്ച് (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV വിപുലീകരിച്ചത് · Calc 26.8.3.1
+• OPML (RSS റീഡറുകൾ) · v2.0
+• OPML (Shorts ഇല്ലാതെ) · v2.0
+• NewPipe JSON · v0.29.3
+• സമൃദ്ധമായ JSON (പൂർണ്ണ ഡാറ്റ) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown പട്ടിക · Pandoc 3.10
+• Markdown ടേബിൾ · Pandoc 3.10
+• HTML ബുക്‌മാർക്കുകൾ · Firefox 162.0.2
+• Takeout JSON (API-പോലെ) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+പകരം ഒരു ഫയൽ ഇറക്കുമതി ചെയ്യുക
+Takeout .zip, CSV, JSON, OPML, HTML ബുക്ക്മാർക്കുകൾ അല്ലെങ്കിൽ ലളിതമായ ഒരു ലിസ്റ്റ് — പ്രാദേശികമായി പരിവർത്തനം ചെയ്യപ്പെടുന്നു, ഒന്നും അപ്‌ലോഡ് ചെയ്യപ്പെടുന്നില്ല.
+
+മാറ്റങ്ങൾ കാണൂ
+അവസാനം കയറ്റുമതി ചെയ്‌ത ചാനലുകളുടെ പേരുകളും ഐഡികളും ബ്രൗസർ സൂക്ഷിക്കും. ചേർത്തതും നീക്കിയതുമായ ചാനലുകളുടെ എണ്ണം കാണാം. നിങ്ങളുടെ സബ്‌സ്‌ക്രിപ്‌ഷനുകൾ മാറില്ല.
+
+OPML (Shorts ഇല്ലാതെ)
+ദൈർഘ്യമേറിയ വീഡിയോകൾക്ക് മാത്രമായി YouTube-ന്റെ രേഖപ്പെടുത്താത്ത UULF പ്ലേലിസ്റ്റ് ഫീഡുകൾ ഉപയോഗിക്കുന്നു. മുന്നറിയിപ്പില്ലാതെ പ്രവർത്തനം നിർത്താൻ കഴിയും, കൂടാതെ Invidious UULF ഫീഡുകൾ നിരസിക്കുന്നു.","സബ്‌സ്‌ക്രിപ്‌ഷൻ, ബാക്കപ്പ്, കയറ്റുമതി, CSV, OPML, NewPipe, FreeTube","നിങ്ങളുടെ സബ്‌സ്‌ക്രിപ്‌ഷനുകൾ ബാക്കപ്പ് ചെയ്യൂ","16 കയറ്റുമതി ഫോർമാറ്റുകൾ","സബ്‌സ്‌ക്രിപ്ഷനുകൾ പകർത്തുന്നു…","മാറ്റങ്ങൾ കാണൂ","പേരോ ഹാൻഡിലോ ഉപയോഗിച്ച് ഫിൽട്ടർ ചെയ്യുക"
+"mr","मराठी","YouTube सदस्यता निर्यातक (अनधिकृत)","तुमच्या YouTube चॅनेल सदस्यता लिंक आणि URL सह निर्यात करा. अनधिकृत.","अनधिकृत. YouTube किंवा Google शी संलग्न, मान्यताप्राप्त किंवा प्रायोजित नाही. YouTube हे Google LLC चे व्यापारचिन्ह आहे.
+
+तुमच्या सदस्यत्वांचा बॅकअप घ्या
+
+YouTube मध्ये साइन इन करून एक्स्टेंशन उघडा. फॉरमॅट निवडा आणि चॅनलच्या लिंक कॉपी करा किंवा फाइल डाउनलोड करा. तुम्ही सूची इंपोर्ट करून नाव किंवा हँडलनुसार फिल्टरही करू शकता.
+
+एक्सपोर्टसाठी १६ फॉरमॅट
+प्रत्येक क्रमांक फाइल फॉरमॅटची आवृत्ती किंवा एक्सपोर्ट तपासण्यासाठी वापरलेल्या ॲपची आवृत्ती दर्शवतो. एक्सपोर्ट करण्यासाठी ही ॲप्स इंस्टॉल करण्याची गरज नाही.
+
+• मजकूर (शीर्षक, URL) · Calc 26.8.3.1
+• फक्त URL · yt-dlp 2026.12.12
+• yt-dlp बॅच (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV विस्तारित (Excel-सुरक्षित) · Calc 26.8.3.1
+• OPML (RSS वाचक) · v2.0
+• OPML (Shorts शिवाय) · v2.0
+• NewPipe JSON · v0.29.3
+• समृद्ध JSON (संपूर्ण डेटा) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown यादी · Pandoc 3.10
+• Markdown तक्ता · Pandoc 3.10
+• HTML बुकमार्क · Firefox 162.0.2
+• Takeout JSON (API सारखे) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+त्याऐवजी फाइल आयात करा
+Takeout .zip, CSV, JSON, OPML, HTML बुकमार्क किंवा साधी यादी — स्थानिकरित्या रूपांतरित केले जाते, काहीही अपलोड होत नाही.
+
+काय बदलले ते पाहा
+किती चॅनल जोडली किंवा काढली ते दाखवण्यासाठी ब्राउझर मागच्या वेळी एक्सपोर्ट केलेल्या चॅनलची नावे आणि आयडी सेव्ह करतो. तुमच्या सदस्यत्वांमध्ये बदल होत नाही.
+
+OPML (Shorts शिवाय)
+केवळ लांब व्हिडिओंसाठी YouTube च्या दस्तऐवज नसलेल्या UULF प्लेलिस्ट फीडचा वापर करते. ते सूचना न देता काम करणे थांबवू शकते, आणि Invidious UULF फीड नाकारते.","सदस्यत्वे, बॅकअप, एक्सपोर्ट, CSV, OPML, NewPipe, FreeTube","तुमच्या सदस्यत्वांचा बॅकअप घ्या","एक्सपोर्टसाठी १६ फॉरमॅट","सदस्यता कॉपी होत आहेत…","काय बदलले ते पाहा","नाव किंवा हँडलने फिल्टर करा"
+"ms","Melayu","Pengeksport langganan YouTube (tidak rasmi)","Eksport langganan saluran YouTube anda dengan pautan dan URL. Tidak rasmi.","Tidak rasmi. Tidak bergabung, diluluskan atau ditaja oleh YouTube atau Google. YouTube ialah tanda dagangan Google LLC.
+
+Sandarkan senarai langganan anda
+
+Log masuk ke YouTube dan buka sambungan. Pilih format, kemudian salin pautan saluran atau muat turun fail. Anda juga boleh mengimport senarai dan menapisnya mengikut nama atau nama pengguna.
+
+16 format eksport
+Setiap nombor menunjukkan versi format fail atau versi aplikasi yang digunakan untuk menguji eksport. Anda boleh mengeksport tanpa memasang aplikasi tersebut.
+
+• Teks (tajuk, URL) · Calc 26.8.3.1
+• URL sahaja · yt-dlp 2026.12.12
+• Batch yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV diperluas (Excel) · Calc 26.8.3.1
+• OPML (pembaca RSS) · v2.0
+• OPML (tanpa Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON kaya (data penuh) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Senarai Markdown · Pandoc 3.10
+• Jadual Markdown · Pandoc 3.10
+• Penanda halaman HTML · Firefox 162.0.2
+• Takeout JSON (seakan API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Import fail sebaliknya
+Fail .zip Takeout, CSV, JSON, OPML, penanda halaman HTML atau senarai biasa — ditukar secara setempat, tiada apa-apa yang dimuat naik.
+
+Lihat perubahan
+Penyemak imbas menyimpan nama dan ID saluran daripada eksport terakhir supaya anda dapat melihat bilangan saluran yang ditambahkan atau dialih keluar. Langganan anda kekal sama.
+
+OPML (tanpa Shorts)
+Menggunakan suapan senarai main UULF YouTube yang tidak didokumenkan hanya untuk video panjang. Ia boleh berhenti berfungsi tanpa notis, dan Invidious menolak suapan UULF.","langganan, sandaran saluran, eksport, CSV, OPML, NewPipe, FreeTube","Sandarkan senarai langganan anda","16 format eksport","Menyalin langganan…","Lihat perubahan","Tapis mengikut nama atau handle"
+"nl","Nederlands","Abonnementexport voor YouTube (onofficieel)","Exporteer je YouTube-kanaalabonnementen met links en URL’s. Onofficieel.","Onofficieel. Niet gelieerd aan, goedgekeurd door of gesponsord door YouTube of Google. YouTube is een handelsmerk van Google LLC.
+
+Maak een back-up van je abonnementen
+
+Log in bij YouTube en open de extensie. Kies een indeling en kopieer de kanaallinks of download een bestand. Je kunt ook een lijst importeren en filteren op naam of handle.
+
+16 exportindelingen
+Elk nummer geeft de versie aan van de bestandsindeling of van de app waarmee de export is getest. Je kunt exporteren zonder deze apps te installeren.
+
+• Tekst (titel, URL) · Calc 26.8.3.1
+• Alleen URL’s · yt-dlp 2026.12.12
+• yt-dlp-batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Uitgebreide CSV (Excel-veilig) · Calc 26.8.3.1
+• OPML (RSS-readers) · v2.0
+• OPML (zonder Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON (alle gegevens) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-lijst · Pandoc 3.10
+• Markdown-tabel · Pandoc 3.10
+• HTML-bladwijzers · Firefox 162.0.2
+• Takeout-JSON (API-achtig) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importeer in plaats daarvan een bestand
+Takeout-.zip, CSV, JSON, OPML, HTML-bladwijzers of een gewone lijst — lokaal geconverteerd, er wordt niets geüpload.
+
+Bekijk wat er is veranderd
+Je browser bewaart de kanaalnamen en ID’s van de laatste export. Zo zie je hoeveel kanalen zijn toegevoegd of verwijderd. Je abonnementen blijven ongewijzigd.
+
+OPML (zonder Shorts)
+Gebruikt YouTube's ongedocumenteerde UULF-playlistfeeds alleen voor lange video's. Kan zonder waarschuwing stoppen met werken, en Invidious weigert UULF-feeds.","abonnementen, kanalen opslaan, exporteren, CSV, OPML, NewPipe, FreeTube","Maak een back-up van je abonnementen","16 exportindelingen","Abonnementen kopiëren…","Bekijk wat er is veranderd","Filter op naam of handle"
+"no","norsk","Abonnementeksport for YouTube (uoffisiell)","Eksporter YouTube-kanalabonnementene dine med lenker og URL-er. Uoffisiell.","Uoffisiell. Ikke tilknyttet, godkjent av eller sponset av YouTube eller Google. YouTube er et varemerke som tilhører Google LLC.
+
+Ta en sikkerhetskopi av abonnementene dine
+
+Logg på YouTube og åpne utvidelsen. Velg et format og kopier lenkene til kanalene eller last ned en fil. Du kan også importere en liste og filtrere etter navn eller brukernavn.
+
+16 eksportformater
+Tallene viser versjonen av filformatet eller appen som ble brukt til å teste eksporten. Du kan eksportere uten å installere disse appene.
+
+• Tekst (tittel, URL) · Calc 26.8.3.1
+• Bare URL-er · yt-dlp 2026.12.12
+• yt-dlp-batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Utvidet CSV (Excel-sikker) · Calc 26.8.3.1
+• OPML (RSS-lesere) · v2.0
+• OPML (uten Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Fullstendig JSON (alle data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-liste · Pandoc 3.10
+• Markdown-tabell · Pandoc 3.10
+• HTML-bokmerker · Firefox 162.0.2
+• Takeout-JSON (API-lignende) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importer en fil i stedet
+Takeout-.zip, CSV, JSON, OPML, HTML-bokmerker eller en vanlig liste — konverteres lokalt, ingenting lastes opp.
+
+Se hva som er endret
+Nettleseren lagrer kanalnavn og ID-er fra forrige eksport, slik at du kan se hvor mange kanaler som er lagt til eller fjernet. Abonnementene dine endres ikke.
+
+OPML (uten Shorts)
+Bruker YouTubes udokumenterte UULF-spillelistefeeds kun for lange videoer. Kan slutte å fungere uten varsel, og Invidious avviser UULF-feeds.","abonnementer, sikkerhetskopi, eksport, CSV, OPML, NewPipe, FreeTube","Ta en sikkerhetskopi av abonnementene dine","16 eksportformater","Kopierer abonnementer…","Se hva som er endret","Filtrer etter navn eller handle"
+"pl","polski","Eksporter subskrypcji YouTube (nieoficjalny)","Eksportuj subskrypcje kanałów YouTube wraz z linkami i adresami URL. Nieoficjalny.","Nieoficjalny. Niepowiązany z YouTube ani Google, przez nie niezatwierdzony ani niesponsorowany. YouTube jest znakiem towarowym Google LLC.
+
+Zrób kopię swoich subskrypcji
+
+Zaloguj się w YouTube i otwórz rozszerzenie. Wybierz format i skopiuj linki do kanałów lub pobierz plik. Możesz też zaimportować listę i filtrować ją według nazwy lub uchwytu kanału.
+
+16 formatów eksportu
+Każdy numer oznacza wersję formatu pliku lub aplikacji użytej do przetestowania eksportu. Aby wyeksportować subskrypcje, nie musisz instalować tych aplikacji.
+
+• Tekst (tytuł, URL) · Calc 26.8.3.1
+• Tylko adresy URL · yt-dlp 2026.12.12
+• Partia yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Rozszerzony CSV (Excel) · Calc 26.8.3.1
+• OPML (czytniki RSS) · v2.0
+• OPML (bez Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Pełny JSON (wszystkie dane) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Lista Markdown · Pandoc 3.10
+• Tabela Markdown · Pandoc 3.10
+• Zakładki HTML · Firefox 162.0.2
+• JSON Takeout · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Zaimportuj plik zamiast tego
+Archiwum Takeout .zip, CSV, JSON, OPML, zakładki HTML lub zwykła lista — przetwarzane lokalnie, nic nie jest wysyłane.
+
+Sprawdź, co się zmieniło
+Przeglądarka zapisuje nazwy i identyfikatory kanałów z ostatniego eksportu, aby pokazać liczbę dodanych i usuniętych kanałów. Twoje subskrypcje pozostają bez zmian.
+
+OPML (bez Shorts)
+Używa niedokumentowanych kanałów playlist UULF YouTube tylko dla długich filmów. Mogą przestać działać bez ostrzeżenia, a Invidious odrzuca kanały UULF.","subskrypcje, kopia zapasowa, eksport kanałów, CSV, OPML, NewPipe, FreeTube","Zrób kopię swoich subskrypcji","16 formatów eksportu","Kopiowanie subskrypcji…","Sprawdź, co się zmieniło","Filtruj po nazwie lub identyfikatorze"
+"pt_BR","português (Brasil)","Exportador do YouTube (não oficial)","Exporte as inscrições dos seus canais do YouTube com links e URLs. Não oficial.","Não oficial. Sem afiliação, endosso ou patrocínio do YouTube ou do Google. YouTube é uma marca da Google LLC.
+
+Faça um backup das suas inscrições
+
+Entre no YouTube e abra a extensão. Escolha um formato para copiar os links dos canais ou baixar um arquivo. Você também pode importar uma lista e filtrá-la por nome ou identificador.
+
+16 formatos de exportação
+Cada número indica a versão do formato de arquivo ou do app usado para testar a exportação. Você pode exportar suas inscrições sem instalar esses apps.
+
+• Texto (título, URL) · Calc 26.8.3.1
+• Apenas URLs · yt-dlp 2026.12.12
+• Lote do yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV estendido (Excel) · Calc 26.8.3.1
+• OPML (leitores RSS) · v2.0
+• OPML (sem Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON rico (dados completos) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Lista Markdown · Pandoc 3.10
+• Tabela Markdown · Pandoc 3.10
+• Marcadores HTML · Firefox 162.0.2
+• JSON do Takeout (tipo API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importar um arquivo em vez disso
+ZIP do Takeout, CSV, JSON, OPML, marcadores HTML ou uma lista simples — convertido localmente, nada é enviado.
+
+Veja o que mudou
+O navegador salva os nomes e IDs da última exportação para mostrar quantos canais foram adicionados ou removidos. Suas inscrições não mudam.
+
+OPML (sem Shorts)
+Usa os feeds de playlist UULF não documentados do YouTube apenas para vídeos longos. Eles podem parar de funcionar sem aviso, e o Invidious rejeita feeds UULF.","inscrições, backup de canais, exportar, CSV, OPML, NewPipe, FreeTube","Faça um backup das suas inscrições","16 formatos de exportação","Copiando inscrições…","Veja o que mudou","Filtrar por nome ou handle"
+"pt_PT","português europeu","Exportador do YouTube (não oficial)","Exporte as subscrições dos seus canais do YouTube com ligações e URLs. Não oficial.","Não oficial. Sem afiliação, apoio ou patrocínio do YouTube ou da Google. YouTube é uma marca da Google LLC.
+
+Guarde uma cópia das suas subscrições
+
+Inicie sessão no YouTube e abra a extensão. Escolha um formato para copiar as ligações dos canais ou transferir um ficheiro. Também pode importar uma lista e filtrá-la por nome ou identificador.
+
+16 formatos de exportação
+Cada número indica a versão do formato de ficheiro ou da aplicação utilizada para testar a exportação. Pode exportar as suas subscrições sem instalar estas aplicações.
+
+• Texto (título, URL) · Calc 26.8.3.1
+• Apenas URLs · yt-dlp 2026.12.12
+• Lote do yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV alargado (Excel) · Calc 26.8.3.1
+• OPML (leitores RSS) · v2.0
+• OPML (sem Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON completo (dados integrais) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Lista Markdown · Pandoc 3.10
+• Tabela Markdown · Pandoc 3.10
+• Marcadores HTML · Firefox 162.0.2
+• JSON do Takeout (tipo API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importar um ficheiro em vez disso
+ZIP do Takeout, CSV, JSON, OPML, marcadores HTML ou uma lista simples — convertido localmente, nada é carregado.
+
+Veja o que mudou
+O navegador guarda os nomes e os ID da última exportação para indicar quantos canais foram adicionados ou removidos. As suas subscrições mantêm-se inalteradas.
+
+OPML (sem Shorts)
+Usa os feeds de playlist UULF não documentados do YouTube apenas para vídeos longos. Podem deixar de funcionar sem aviso, e o Invidious rejeita feeds UULF.","subscrições, cópia de segurança, exportar, CSV, OPML, NewPipe, FreeTube","Guarde uma cópia das suas subscrições","16 formatos de exportação","A copiar subscrições…","Veja o que mudou","Filtrar por nome ou handle"
+"ro","română","Exportator de abonamente YouTube (neoficial)","Exportă abonamentele la canalele tale YouTube cu linkuri și URL-uri. Neoficial.","Neoficial. Neafiliat, ne aprobat și nesponsorizat de YouTube sau Google. YouTube este o marcă comercială a Google LLC.
+
+Salvează o copie a abonamentelor
+
+Conectează-te la YouTube și deschide extensia. Alege un format și copiază linkurile canalelor sau descarcă un fișier. Poți și să imporți o listă și să o filtrezi după nume sau identificator.
+
+16 formate de export
+Fiecare număr indică versiunea formatului de fișier sau a aplicației folosite pentru a testa exportul. Poți exporta fără să instalezi aceste aplicații.
+
+• Text (titlu, URL) · Calc 26.8.3.1
+• Numai URL-uri · yt-dlp 2026.12.12
+• Lot yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV extins (sigur pentru Excel) · Calc 26.8.3.1
+• OPML (cititoare RSS) · v2.0
+• OPML (fără Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON complet (date întregi) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Listă Markdown · Pandoc 3.10
+• Tabel Markdown · Pandoc 3.10
+• Semne de carte HTML · Firefox 162.0.2
+• JSON Takeout (tip API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importă un fișier în schimb
+Takeout .zip, CSV, JSON, OPML, marcaje HTML sau o listă simplă — convertite local, nimic nu este încărcat.
+
+Vezi ce s-a schimbat
+Browserul salvează numele și ID-urile canalelor de la ultimul export pentru a arăta câte canale au fost adăugate sau eliminate. Abonamentele tale rămân neschimbate.
+
+OPML (fără Shorts)
+Folosește fluxurile de playlist UULF nedocumentate ale YouTube doar pentru videoclipuri lungi. Pot înceta să funcționeze fără notificare, iar Invidious respinge fluxurile UULF.","abonamente, copie de rezervă, export, CSV, OPML, NewPipe, FreeTube","Salvează o copie a abonamentelor","16 formate de export","Se copiază abonamentele…","Vezi ce s-a schimbat","Filtrează după nume sau identificator"
+"ru","русский","Экспорт подписок YouTube (неофициально)","Экспортируйте подписки на каналы YouTube со ссылками и URL. Неофициально.","Неофициально. Не связано, не одобрено и не спонсируется YouTube или Google. YouTube является товарным знаком Google LLC.
+
+Сохраните копию подписок
+
+Войдите в аккаунт YouTube и откройте расширение. Выберите формат, затем скопируйте ссылки на каналы или скачайте файл. Можно также импортировать список и отфильтровать его по названию или псевдониму канала.
+
+16 форматов экспорта
+Числа обозначают версию формата файла или приложения, в котором проверили результат экспорта. Для экспорта устанавливать эти приложения не нужно.
+
+• Текст (название, URL) · Calc 26.8.3.1
+• Только URL · yt-dlp 2026.12.12
+• Пакет yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Расширенный CSV (Excel) · Calc 26.8.3.1
+• OPML (RSS-читалки) · v2.0
+• OPML (без Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Богатый JSON (все данные) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Список Markdown · Pandoc 3.10
+• Таблица Markdown · Pandoc 3.10
+• Закладки HTML · Firefox 162.0.2
+• Takeout JSON · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Импортировать файл вместо этого
+Takeout .zip, CSV, JSON, OPML, закладки HTML или обычный список — преобразуется локально, ничего не загружается.
+
+Узнайте, что изменилось
+Браузер сохраняет названия и идентификаторы каналов из последнего экспорта, чтобы показать, сколько каналов добавлено или удалено. Ваши подписки не меняются.
+
+OPML (без Shorts)
+Использует недокументированные ленты плейлистов UULF YouTube только для длинных видео. Они могут перестать работать без предупреждения, а Invidious отклоняет ленты UULF.","подписки, резервная копия, экспорт каналов, CSV, OPML, NewPipe, FreeTube","Сохраните копию подписок","16 форматов экспорта","Копирование подписок…","Узнайте, что изменилось","Фильтр по имени или идентификатору"
+"sk","slovenčina","Export odberov YouTube (neoficiálny)","Exportujte odbery svojich kanálov YouTube s odkazmi a adresami URL. Neoficiálny.","Neoficiálny. Nie je pridružený, schválený ani sponzorovaný spoločnosťou YouTube alebo Google. YouTube je ochranná známka spoločnosti Google LLC.
+
+Zálohujte si odbery
+
+Prihláste sa na YouTube a otvorte rozšírenie. Vyberte formát a skopírujte odkazy na kanály alebo stiahnite súbor. Môžete tiež importovať zoznam a filtrovať ho podľa názvu či identifikátora.
+
+16 formátov exportu
+Čísla označujú verziu formátu súboru alebo aplikácie použitej na otestovanie exportu. Na export nemusíte tieto aplikácie inštalovať.
+
+• Text (názov, URL) · Calc 26.8.3.1
+• Iba adresy URL · yt-dlp 2026.12.12
+• Dávka yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Rozšírený CSV (Excel) · Calc 26.8.3.1
+• OPML (RSS čítačky) · v2.0
+• OPML (bez Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Bohatý JSON (úplné údaje) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Zoznam Markdown · Pandoc 3.10
+• Tabuľka Markdown · Pandoc 3.10
+• Záložky HTML · Firefox 162.0.2
+• Takeout JSON (podobný API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importovať namiesto toho súbor
+Takeout .zip, CSV, JSON, OPML, záložky HTML alebo obyčajný zoznam — prevedie sa lokálne, nič sa nenahráva.
+
+Pozrite si zmeny
+Prehliadač uloží názvy a identifikátory kanálov z posledného exportu, aby zobrazil počet pridaných a odstránených kanálov. Vaše odbery sa nezmenia.
+
+OPML (bez Shorts)
+Používa nedokumentované feedy playlistov UULF služby YouTube iba pre dlhé videá. Môžu bez upozornenia prestat fungovať a Invidious feedy UULF odmieta.","odbery, záloha kanálov, export, CSV, OPML, NewPipe, FreeTube","Zálohujte si odbery","16 formátov exportu","Kopírovanie odberov…","Pozrite si zmeny","Filtrovať podľa názvu alebo používateľského mena"
+"sl","slovenščina","Izvoznik naročnin na YouTube (neuradno)","Izvozite naročnine na svoje YouTube kanale s povezavami in URL-ji. Neuradno.","Neuradno. Brez povezave z YouTubom ali Googlom, ki ju ne odobravata ali sponzorirata. YouTube je blagovna znamka družbe Google LLC.
+
+Shranite kopijo svojih naročnin
+
+Prijavite se v YouTube in odprite razširitev. Izberite obliko in kopirajte povezave do kanalov ali prenesite datoteko. Seznam lahko tudi uvozite in ga filtrirate po imenu ali uporabniškem imenu.
+
+16 oblik izvoza
+Vsaka številka označuje različico zapisa datoteke ali aplikacije, s katero je bil preizkušen izvoz. Za izvoz teh aplikacij ni treba namestiti.
+
+• Besedilo (naslov, URL) · Calc 26.8.3.1
+• Samo URL-ji · yt-dlp 2026.12.12
+• Serija yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Razširjeni CSV (varen za Excel) · Calc 26.8.3.1
+• OPML (bralniki RSS) · v2.0
+• OPML (brez Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Bogati JSON (vsi podatki) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Seznam Markdown · Pandoc 3.10
+• Tabela Markdown · Pandoc 3.10
+• Zaznamki HTML · Firefox 162.0.2
+• Takeout JSON (kot API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Namesto tega uvozite datoteko
+Takeout .zip, CSV, JSON, OPML, HTML zaznamki ali navaden seznam — pretvorjeno lokalno, nič se ne nalaga.
+
+Oglejte si spremembe
+Brskalnik shrani imena in identifikatorje kanalov iz zadnjega izvoza, da prikaže število dodanih in odstranjenih kanalov. Vaše naročnine ostanejo nespremenjene.
+
+OPML (brez Shorts)
+Uporablja nedokumentirane vire seznama predvajanja UULF na YouTubu samo za dolge videoposnetke. Lahko preneha delovati brez opozorila, Invidious pa zavrača vire UULF.","naročnine, varnostna kopija, izvoz, CSV, OPML, NewPipe, FreeTube","Shranite kopijo svojih naročnin","16 oblik izvoza","Kopiranje naročnin…","Oglejte si spremembe","Filtriraj po imenu ali ročici"
+"sr","српски","Извозник претплата за YouTube (незванични)","Извези претплате на своје YouTube канале са линковима и URL адресама. Незванични.","Незванични. Није повезан, одобрен или спонзорисан од стране YouTube-а или Google-а. YouTube је заштитни знак компаније Google LLC.
+
+Сачувајте копију својих претплата
+
+Пријавите се на YouTube и отворите додатак. Изаберите формат и копирајте линкове до канала или преузмите датотеку. Можете и да увезете листу и филтрирате је по називу или корисничком имену.
+
+16 формата за извоз
+Сваки број означава верзију формата датотеке или апликације која је коришћена за тестирање извоза. За извоз не морате да инсталирате ове апликације.
+
+• Текст (наслов, URL) · Calc 26.8.3.1
+• Само URL адресе · yt-dlp 2026.12.12
+• Пакет yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Проширени CSV (Excel) · Calc 26.8.3.1
+• OPML (RSS читачи) · v2.0
+• OPML (без Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Богати JSON (потпуни подаци) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown листа · Pandoc 3.10
+• Markdown табела · Pandoc 3.10
+• HTML обележивачи · Firefox 162.0.2
+• Takeout JSON (сличан API-ју) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Увезите датотеку уместо тога
+Takeout .zip, CSV, JSON, OPML, HTML обележивачи или обична листа — претвара се локално, ништа се не отпрема.
+
+Погледајте шта се променило
+Прегледач чува називе и идентификаторе канала из последњег извоза да би приказао колико је канала додато или уклоњено. Претплате остају непромењене.
+
+OPML (без Shorts)
+Користи недокументоване UULF фидове плејлиста услуге YouTube само за дугачке снимке. Могу престати да раде без упозорења, а Invidious одбија UULF фидове.","претплате, резервна копија, извоз канала, CSV, OPML, NewPipe, FreeTube","Сачувајте копију својих претплата","16 формата за извоз","Копирање претплата…","Погледајте шта се променило","Филтрирајте по називу или корисничком имену"
+"sv","svenska","Prenumerationsexport (inofficiell)","Exportera dina YouTube-kanalprenumerationer med länkar och URL:er. Inofficiell.","Inofficiell. Inte ansluten till, godkänd av eller sponsrad av YouTube eller Google. YouTube är ett varumärke som tillhör Google LLC.
+
+Säkerhetskopiera dina prenumerationer
+
+Logga in på YouTube och öppna tillägget. Välj ett format och kopiera länkarna till kanalerna eller ladda ned en fil. Du kan även importera en lista och filtrera efter namn eller användarnamn.
+
+16 exportformat
+Siffrorna visar versionen av filformatet eller appen som användes för att testa exporten. Du kan exportera utan att installera de här apparna.
+
+• Text (titel, URL) · Calc 26.8.3.1
+• Endast URL:er · yt-dlp 2026.12.12
+• yt-dlp-batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Utökad CSV (Excel-säker) · Calc 26.8.3.1
+• OPML (RSS-läsare) · v2.0
+• OPML (utan Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Fullständig JSON (alla data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-lista · Pandoc 3.10
+• Markdown-tabell · Pandoc 3.10
+• HTML-bokmärken · Firefox 162.0.2
+• Takeout-JSON (API-liknande) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importera en fil i stället
+Takeout-.zip, CSV, JSON, OPML, HTML-bokmärken eller en vanlig lista — konverteras lokalt, ingenting laddas upp.
+
+Se vad som har ändrats
+Webbläsaren sparar kanalnamn och id:n från den senaste exporten så att du kan se hur många kanaler som har lagts till eller tagits bort. Dina prenumerationer ändras inte.
+
+OPML (utan Shorts)
+Använder YouTubes odokumenterade UULF-spellisteflöden endast för långa videor. Kan sluta fungera utan förvarning, och Invidious avvisar UULF-flöden.","prenumerationer, säkerhetskopia, export, CSV, OPML, NewPipe, FreeTube","Säkerhetskopiera dina prenumerationer","16 exportformat","Kopierar prenumerationer…","Se vad som har ändrats","Filtrera efter namn eller handle"
+"sw","Kiswahili","Kihamishaji cha YouTube (isiyo rasmi)","Hamisha usajili wako wa chaneli za YouTube pamoja na viungo na URL. Isiyo rasmi.","Isiyo rasmi. Haishiriki, haidhinishwi au haidhaminiwi na YouTube au Google. YouTube ni alama ya biashara ya Google LLC.
+
+Hifadhi nakala ya vituo unavyofuatilia
+
+Ingia kwenye YouTube na ufungue kiendelezi. Chagua muundo, kisha unakili viungo vya vituo au upakue faili. Unaweza pia kuleta orodha na kuichuja kwa jina la kituo au jina la mtumiaji.
+
+Miundo 16 ya kuhamisha
+Kila nambari inaonyesha toleo la umbizo la faili au la programu iliyotumiwa kujaribu uhamishaji. Unaweza kuhamisha orodha yako bila kusakinisha programu hizi.
+
+• Maandishi (kichwa, URL) · Calc 26.8.3.1
+• URL pekee · yt-dlp 2026.12.12
+• Batch ya yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV iliyopanuliwa (Excel) · Calc 26.8.3.1
+• OPML (visomaji vya RSS) · v2.0
+• OPML (bila Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON iliyoboreshwa (data kamili) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Orodha ya Markdown · Pandoc 3.10
+• Jedwali la Markdown · Pandoc 3.10
+• Alama za HTML · Firefox 162.0.2
+• Takeout JSON (kama API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Ingiza faili badala yake
+Faili .zip za Takeout, CSV, JSON, OPML, alamisho za HTML au orodha rahisi — hubadilishwa kwenye kifaa, hakuna kinachopakiwa.
+
+Angalia kilichobadilika
+Kivinjari huhifadhi majina na vitambulisho vya vituo ulivyohamisha mara ya mwisho ili uone idadi ya vituo vilivyoongezwa au kuondolewa. Usajili wako haubadiliki.
+
+OPML (bila Shorts)
+Hutumia feed za orodha ya kucheza za UULF zisizoandikwa za YouTube kwa video ndefu pekee. Inaweza kuacha kufanya kazi bila ilani, na Invidious hukataa feed za UULF.","usajili, nakala rudufu, hamisha vituo, CSV, OPML, NewPipe, FreeTube","Hifadhi nakala ya vituo unavyofuatilia","Miundo 16 ya kuhamisha","Inanakili usajili…","Angalia kilichobadilika","Chuja kwa jina au handle"
+"ta","தமிழ்","YouTube ஏற்றுமதியாளர் (அதிகாரப்பூர்வமற்றது)","இணைப்புகள் மற்றும் URL களுடன் உங்கள் YouTube சேனல் சந்தாக்களை ஏற்றுமதி செய்யவும். அதிகாரப்பூர்வமற்றது.","அதிகாரப்பூர்வமற்றது. YouTube அல்லது Google உடன் இணைக்கப்படவோ, அங்கீகரிக்கப்படவோ அல்லது ஆதரவளிக்கப்படவோ இல்லை. YouTube என்பது Google LLC இன் வர்த்தக முத்திரை ஆகும்.
+
+உங்கள் சந்தாக்களைக் காப்புப் பிரதி எடுக்கவும்
+
+YouTube இல் உள்நுழைந்து நீட்டிப்பைத் திறக்கவும். வடிவத்தைத் தேர்ந்தெடுத்து சேனல் இணைப்புகளை நகலெடுக்கவும் அல்லது கோப்பைப் பதிவிறக்கவும். பட்டியலை இறக்குமதி செய்து பெயர் அல்லது பயனர் அடையாளம் மூலம் வடிகட்டலாம்.
+
+16 ஏற்றுமதி வடிவங்கள்
+ஒவ்வொரு எண்ணும் கோப்பு வடிவத்தின் பதிப்பையோ ஏற்றுமதியைச் சோதிக்கப் பயன்படுத்திய செயலியின் பதிப்பையோ குறிக்கிறது. ஏற்றுமதி செய்ய இந்தச் செயலிகளை நிறுவ வேண்டியதில்லை.
+
+• உரை (தலைப்பு, URL) · Calc 26.8.3.1
+• URL கள் மட்டும் · yt-dlp 2026.12.12
+• yt-dlp தொகுதி (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV நீட்டிக்கப்பட்டது · Calc 26.8.3.1
+• OPML (RSS வாசகர்கள்) · v2.0
+• OPML (Shorts இல்லாமல்) · v2.0
+• NewPipe JSON · v0.29.3
+• செழுமையான JSON (முழு தரவு) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown பட்டியல் · Pandoc 3.10
+• Markdown அட்டவணை · Pandoc 3.10
+• HTML புத்தகக்குறிகள் · Firefox 162.0.2
+• Takeout JSON · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+அதற்குப் பதிலாக கோப்பை இறக்குமதி செய்யவும்
+Takeout .zip, CSV, JSON, OPML, HTML புக்மார்க்குகள் அல்லது எளிய பட்டியல் — உள்ளூரில் மாற்றப்படுகிறது, எதுவும் பதிவேற்றப்படாது.
+
+மாற்றங்களைக் காணுங்கள்
+கடைசியாக ஏற்றுமதி செய்த சேனல்களின் பெயர்களையும் ஐடிகளையும் உலாவி சேமித்து, சேர்க்கப்பட்ட மற்றும் நீக்கப்பட்ட சேனல்களின் எண்ணிக்கையைக் காட்டும். உங்கள் சந்தாக்கள் மாறாது.
+
+OPML (Shorts இல்லாமல்)
+நீண்ட வீடியோக்களுக்கு மட்டும் YouTube இன் ஆவணப்படுத்தப்படாத UULF பிளேலிஸ்ட் ஊட்டங்களைப் பயன்படுத்துகிறது. அறிவிப்பின்றி செயல்படுவதை நிறுத்தலாம், மேலும் Invidious UULF ஊட்டங்களை நிராகரிக்கிறது.","சந்தாக்கள், காப்புப் பிரதி, ஏற்றுமதி, CSV, OPML, NewPipe, FreeTube","உங்கள் சந்தாக்களைக் காப்புப் பிரதி எடுக்கவும்","16 ஏற்றுமதி வடிவங்கள்","சந்தாக்கள் நகலெடுக்கப்படுகின்றன…","மாற்றங்களைக் காணுங்கள்","பெயர் அல்லது கைப்பிடி மூலம் வடிகட்டவும்"
+"te","తెలుగు","YouTube ఎగుమతిదారు (అధికారికం కానిది)","లింక్‌లు మరియు URL లతో మీ YouTube ఛానెల్ సబ్‌స్క్రిప్షన్‌లను ఎగుమతి చేయండి. అధికారికం కానిది.","అధికారికం కానిది. YouTube లేదా Google తో అనుబంధించబడలేదు, ఆమోదించబడలేదు లేదా స్పాన్సర్ చేయబడలేదు. YouTube అనేది Google LLC యొక్క ట్రేడ్‌మార్క్.
+
+మీ సబ్‌స్క్రిప్షన్‌లను బ్యాకప్ చేసుకోండి
+
+YouTubeలో సైన్ ఇన్ చేసి ఎక్స్‌టెన్షన్‌ను తెరవండి. ఫార్మాట్‌ను ఎంచుకుని ఛానెల్ లింక్‌లను కాపీ చేయండి లేదా ఫైల్‌ను డౌన్‌లోడ్ చేయండి. జాబితాను దిగుమతి చేసి పేరు లేదా హ్యాండిల్ ఆధారంగా ఫిల్టర్ చేయవచ్చు.
+
+ఎగుమతికి 16 ఫార్మాట్‌లు
+ప్రతి సంఖ్య ఫైల్ ఫార్మాట్ వెర్షన్‌ను లేదా ఎగుమతిని పరీక్షించడానికి ఉపయోగించిన యాప్ వెర్షన్‌ను సూచిస్తుంది. ఎగుమతి చేయడానికి ఈ యాప్‌లను ఇన్‌స్టాల్ చేయాల్సిన అవసరం లేదు.
+
+• వచనం (శీర్షిక, URL) · Calc 26.8.3.1
+• URL లు మాత్రమే · yt-dlp 2026.12.12
+• yt-dlp బ్యాచ్ (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV విస్తరించినది (Excel) · Calc 26.8.3.1
+• OPML (RSS రీడర్‌లు) · v2.0
+• OPML (Shorts లేకుండా) · v2.0
+• NewPipe JSON · v0.29.3
+• సంపన్నమైన JSON (పూర్తి డేటా) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown జాబితా · Pandoc 3.10
+• Markdown పట్టిక · Pandoc 3.10
+• HTML బుక్‌మార్క్‌లు · Firefox 162.0.2
+• Takeout JSON (API వంటిది) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+దానికి బదులుగా ఫైల్‌ను దిగుమతి చేయండి
+Takeout .zip, CSV, JSON, OPML, HTML బుక్‌మార్క్‌లు లేదా సరళ జాబితా — స్థానికంగా మార్చబడుతుంది, ఏదీ అప్‌లోడ్ చేయబడదు.
+
+ఏమి మారిందో చూడండి
+ఎన్ని ఛానెల్‌లు జోడించారో లేదా తీసివేశారో చూపడానికి బ్రౌజర్ చివరిసారి ఎగుమతి చేసిన ఛానెల్‌ల పేర్లు, IDలను సేవ్ చేస్తుంది. మీ సబ్‌స్క్రిప్షన్‌లు మారవు.
+
+OPML (Shorts లేకుండా)
+దీర్ఘ వీడియోల కోసం మాత్రమే YouTube యొక్క నమోదు చేయని UULF ప్లేలిస్ట్ ఫీడ్‌లను ఉపయోగిస్తుంది. ఇది నోటీసు లేకుండా పని చేయడం ఆపవచ్చు, మరియు Invidious UULF ఫీడ్‌లను తిరస్కరిస్తుంది.","సబ్‌స్క్రిప్షన్‌లు, బ్యాకప్, ఎగుమతి, CSV, OPML, NewPipe, FreeTube","మీ సబ్‌స్క్రిప్షన్‌లను బ్యాకప్ చేసుకోండి","ఎగుమతికి 16 ఫార్మాట్‌లు","సబ్‌స్క్రిప్షన్‌లు కాపీ చేయబడుతున్నాయి…","ఏమి మారిందో చూడండి","పేరు లేదా హ్యాండిల్ ద్వారా ఫిల్టర్ చేయండి"
+"th","ไทย","ตัวส่งออก YouTube (ไม่เป็นทางการ)","ส่งออกการสมัครสมาชิกช่อง YouTube ของคุณพร้อมลิงก์และ URL ไม่เป็นทางการ","ไม่เป็นทางการ ไม่ได้เป็นพันธมิตร รับรอง หรือสนับสนุนโดย YouTube หรือ Google YouTube เป็นเครื่องหมายการค้าของ Google LLC
+
+สำรองรายชื่อช่องที่ติดตาม
+
+ลงชื่อเข้าใช้ YouTube แล้วเปิดส่วนขยาย เลือกรูปแบบเพื่อคัดลอกลิงก์ช่องหรือดาวน์โหลดไฟล์ คุณยังนำเข้ารายการแล้วกรองตามชื่อช่องหรือแฮนเดิลได้ด้วย
+
+รูปแบบการส่งออก 16 แบบ
+ตัวเลขแต่ละชุดระบุเวอร์ชันของรูปแบบไฟล์หรือแอปที่ใช้ทดสอบการส่งออก คุณส่งออกได้โดยไม่ต้องติดตั้งแอปเหล่านี้
+
+• ข้อความ (ชื่อเรื่อง, URL) · Calc 26.8.3.1
+• URL เท่านั้น · yt-dlp 2026.12.12
+• Batch ของ yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV แบบขยาย (Excel) · Calc 26.8.3.1
+• OPML (โปรแกรมอ่าน RSS) · v2.0
+• OPML (ไม่มี Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON แบบละเอียด (ข้อมูลครบถ้วน) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• รายการ Markdown · Pandoc 3.10
+• ตาราง Markdown · Pandoc 3.10
+• บุ๊กมาร์ก HTML · Firefox 162.0.2
+• Takeout JSON (คล้าย API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+นำเข้าไฟล์แทน
+ไฟล์ .zip จาก Takeout, CSV, JSON, OPML บุ๊กมาร์ก HTML หรือรายการธรรมดา — แปลงบนอุปกรณ์ ไม่มีการอัปโหลดใดๆ
+
+ดูสิ่งที่เปลี่ยนไป
+เบราว์เซอร์จะบันทึกชื่อและรหัสช่องจากการส่งออกครั้งล่าสุดไว้ในเครื่อง เพื่อแสดงจำนวนช่องที่เพิ่มหรือนำออก โดยไม่เปลี่ยนแปลงการติดตามของคุณ
+
+OPML (ไม่มี Shorts)
+ใช้ฟีดเพลย์ลิสต์ UULF ของ YouTube ที่ไม่มีเอกสารประกอบสำหรับวิดีโอยาวเท่านั้น ฟีดนี้อาจหยุดทำงานโดยไม่มีการแจ้งเตือน และ Invidious จะปฏิเสธฟีด UULF","ติดตามช่อง, สำรองข้อมูล, ส่งออก, CSV, OPML, NewPipe, FreeTube","สำรองรายชื่อช่องที่ติดตาม","รูปแบบการส่งออก 16 แบบ","กำลังคัดลอกการสมัครสมาชิก…","ดูสิ่งที่เปลี่ยนไป","กรองตามชื่อหรือแฮนเดิล"
+"tr","Türkçe","YouTube dışa aktarıcı (resmi olmayan)","YouTube kanal aboneliklerinizi bağlantılar ve URL'lerle dışa aktarın. Resmi olmayan.","Resmi olmayan. YouTube veya Google ile ilişkili, onaylı ya da sponsorlu değildir. YouTube, Google LLC'nin ticari markasıdır.
+
+Aboneliklerinizi yedekleyin
+
+YouTube’da oturum açıp uzantıyı açın. Bir biçim seçin ve kanal bağlantılarını kopyalayın ya da dosyayı indirin. Bir listeyi içe aktarıp kanal adına veya kullanıcı adına göre de filtreleyebilirsiniz.
+
+16 dışa aktarma biçimi
+Her numara dosya biçiminin veya dışa aktarmayı test etmek için kullanılan uygulamanın sürümünü gösterir. Bu uygulamaları yüklemeden de dışa aktarabilirsiniz.
+
+• Metin (başlık, URL) · Calc 26.8.3.1
+• Yalnızca URL'ler · yt-dlp 2026.12.12
+• yt-dlp toplu (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Genişletilmiş CSV (Excel güvenli) · Calc 26.8.3.1
+• OPML (RSS okuyucuları) · v2.0
+• OPML (Shorts olmadan) · v2.0
+• NewPipe JSON · v0.29.3
+• Zengin JSON (tam veri) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown listesi · Pandoc 3.10
+• Markdown tablosu · Pandoc 3.10
+• HTML yer işaretleri · Firefox 162.0.2
+• Takeout JSON (API benzeri) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Bunun yerine bir dosya içe aktarın
+Takeout .zip, CSV, JSON, OPML, HTML yer işaretleri veya düz bir liste — yerel olarak dönüştürülür, hiçbir şey yüklenmez.
+
+Nelerin değiştiğini görün
+Tarayıcınız son dışa aktarmadaki kanal adlarını ve kimliklerini saklar. Böylece kaç kanalın eklendiğini veya kaldırıldığını görebilirsiniz. Abonelikleriniz değişmez.
+
+OPML (Shorts olmadan)
+Yalnızca uzun biçimli videolar için YouTube belgelenmemiş UULF oynatma listesi beslemelerini kullanır. Bildirim olmadan çalışmayı durdurabilir ve Invidious UULF beslemelerini reddeder.","abonelikler, kanal yedeği, dışa aktarma, CSV, OPML, NewPipe, FreeTube","Aboneliklerinizi yedekleyin","16 dışa aktarma biçimi","Abonelikler kopyalanıyor…","Nelerin değiştiğini görün","Ad veya kullanıcı adına göre filtrele"
+"uk","українська","Експорт підписок YouTube (неофіційно)","Експортуйте підписки на свої канали YouTube із посиланнями й URL-адресами. Неофіційно.","Неофіційно. Не пов’язано, не схвалено й не спонсорується YouTube або Google. YouTube є товарним знаком Google LLC.
+
+Збережіть копію своїх підписок
+
+Увійдіть в обліковий запис YouTube і відкрийте розширення. Виберіть формат, а потім скопіюйте посилання на канали або завантажте файл. Також можна імпортувати список і відфільтрувати його за назвою чи псевдонімом каналу.
+
+16 форматів експорту
+Числа позначають версію формату файлу або застосунку, у якому перевірили результат експорту. Для експорту не потрібно встановлювати ці застосунки.
+
+• Текст (назва, URL) · Calc 26.8.3.1
+• Лише URL-адреси · yt-dlp 2026.12.12
+• Пакет yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Розширений CSV (Excel) · Calc 26.8.3.1
+• OPML (RSS-читалки) · v2.0
+• OPML (без Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Багатий JSON (повні дані) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Список Markdown · Pandoc 3.10
+• Таблиця Markdown · Pandoc 3.10
+• Закладки HTML · Firefox 162.0.2
+• Takeout JSON · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Натомість імпортувати файл
+Takeout .zip, CSV, JSON, OPML, закладки HTML або звичайний список — перетворюється локально, нічого не завантажується.
+
+Дізнайтеся, що змінилося
+Браузер зберігає назви й ідентифікатори каналів з останнього експорту, щоб показати кількість доданих і вилучених каналів. Ваші підписки не змінюються.
+
+OPML (без Shorts)
+Використовує недокументовані стрічки плейлистів UULF YouTube лише для довгих відео. Вони можуть перестати працювати без попередження, а Invidious відхиляє стрічки UULF.","підписки, резервна копія, експорт каналів, CSV, OPML, NewPipe, FreeTube","Збережіть копію своїх підписок","16 форматів експорту","Копіювання підписок…","Дізнайтеся, що змінилося","Фільтр за назвою або ідентифікатором"
+"vi","Tiếng Việt","Trình xuất đăng ký YouTube (không chính thức)","Xuất đăng ký kênh YouTube của bạn kèm liên kết và URL. Không chính thức.","Không chính thức. Không liên kết, không được YouTube hoặc Google phê duyệt hay tài trợ. YouTube là thương hiệu của Google LLC.
+
+Sao lưu danh sách kênh đã đăng ký
+
+Đăng nhập vào YouTube rồi mở tiện ích. Chọn định dạng để sao chép đường liên kết đến các kênh hoặc tải tệp xuống. Bạn cũng có thể nhập danh sách rồi lọc theo tên kênh hoặc tên người dùng.
+
+16 định dạng xuất
+Mỗi số cho biết phiên bản của định dạng tệp hoặc ứng dụng dùng để kiểm tra kết quả xuất. Bạn có thể xuất danh sách mà không cần cài đặt các ứng dụng này.
+
+• Văn bản (tiêu đề, URL) · Calc 26.8.3.1
+• Chỉ URL · yt-dlp 2026.12.12
+• Batch yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV mở rộng (an toàn cho Excel) · Calc 26.8.3.1
+• OPML (trình đọc RSS) · v2.0
+• OPML (không có Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON chi tiết (đầy đủ dữ liệu) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Danh sách Markdown · Pandoc 3.10
+• Bảng Markdown · Pandoc 3.10
+• Dấu trang HTML · Firefox 162.0.2
+• Takeout JSON (giống API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Thay vào đó, hãy nhập tệp
+Tệp .zip từ Takeout, CSV, JSON, OPML, dấu trang HTML hoặc danh sách thuần — được chuyển đổi cục bộ, không tải lên bất cứ thứ gì.
+
+Xem các thay đổi
+Trình duyệt lưu tên và mã kênh của lần xuất gần nhất để bạn biết có bao nhiêu kênh được thêm hoặc xóa. Các kênh bạn đăng ký trên YouTube vẫn giữ nguyên.
+
+OPML (không có Shorts)
+Chỉ sử dụng nguồn cấp danh sách phát UULF chưa được ghi chép của YouTube cho video dài. Tính năng này có thể ngừng hoạt động mà không báo trước, và Invidious từ chối nguồn cấp UULF.","kênh đăng ký, sao lưu, xuất danh sách, CSV, OPML, NewPipe, FreeTube","Sao lưu danh sách kênh đã đăng ký","16 định dạng xuất","Đang sao chép đăng ký…","Xem các thay đổi","Lọc theo tên hoặc handle"
+"zh_CN","中文（中国）","YouTube 订阅导出工具（非官方）","导出您的 YouTube 频道订阅（含链接和网址）。非官方。","非官方。与 YouTube 或 Google 无关联、未获其批准或赞助。YouTube 是 Google LLC 的商标。
+
+备份你订阅的频道
+
+登录 YouTube 并打开扩展程序。选择格式，然后复制频道链接或下载文件。你也可以导入已有的列表，按频道名称或账号标识筛选，再导出所选频道。
+
+16 种导出格式
+每个版本号表示文件格式的版本或测试导出时所用的应用版本。无需安装这些应用即可导出订阅。
+
+• 文本（标题、网址） · Calc 26.8.3.1
+• 仅网址 · yt-dlp 2026.12.12
+• yt-dlp 批量列表 (.txt) · 2026.12.12
+• CSV（Google Takeout） · FreeTube 0.26.1
+• CSV 扩展版 (Excel 安全) · Calc 26.8.3.1
+• OPML（RSS 阅读器） · v2.0
+• OPML (无 Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• 详细 JSON (完整数据) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown 列表 · Pandoc 3.10
+• Markdown 表格 · Pandoc 3.10
+• HTML 书签 · Firefox 162.0.2
+• Takeout JSON（类 API） · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+改为导入文件
+Takeout .zip、CSV、JSON、OPML、HTML 书签或纯文本列表——在本地转换，不会上传任何内容。
+
+查看订阅变化
+浏览器会在本机保存上次导出的频道名称和 ID，方便你查看新增和移除的频道数量。导入和导出都不会改变你在 YouTube 上的订阅。
+
+OPML (无 Shorts)
+仅使用 YouTube 未公开的 UULF 播放列表订阅源来获取长视频。它可能会无预告地失效，且 Invidious 会拒绝 UULF 订阅源。","频道订阅, 备份, 导出, CSV, OPML, NewPipe, FreeTube","备份你订阅的频道","16 种导出格式","正在复制订阅…","查看订阅变化","按名称或用户名筛选"
+"zh_TW","中文（台灣）","YouTube 訂閱匯出工具（非官方）","匯出您的 YouTube 頻道訂閱（含連結和網址）。非官方。","非官方。與 YouTube 或 Google 無關聯、未獲其核准或贊助。YouTube 是 Google LLC 的商標。
+
+備份你訂閱的頻道
+
+登入 YouTube 並開啟擴充功能。選擇格式後，複製頻道連結或下載檔案。你也可以匯入現有清單，依頻道名稱或帳號代碼篩選，再匯出選取的頻道。
+
+16 種匯出格式
+各版本號代表檔案格式的版本，或測試匯出功能時所用的應用程式版本。無須安裝這些應用程式即可匯出訂閱項目。
+
+• 文字（標題、網址） · Calc 26.8.3.1
+• 僅網址 · yt-dlp 2026.12.12
+• yt-dlp 批次 (.txt) · 2026.12.12
+• CSV（Google Takeout） · FreeTube 0.26.1
+• CSV 擴充版 (Excel 安全) · Calc 26.8.3.1
+• OPML（RSS 閱讀器） · v2.0
+• OPML (無 Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• 詳細 JSON (完整資料) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown 清單 · Pandoc 3.10
+• Markdown 表格 · Pandoc 3.10
+• HTML 書籤 · Firefox 162.0.2
+• Takeout JSON（類 API） · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+改為匯入檔案
+Takeout .zip、CSV、JSON、OPML、HTML 書籤或純文字清單——在本機轉換，不會上傳任何內容。
+
+查看訂閱變化
+瀏覽器會在本機儲存上次匯出的頻道名稱和 ID，方便你查看新增及移除的頻道數量。匯入和匯出都不會變更你在 YouTube 上的訂閱。
+
+OPML (無 Shorts)
+僅使用 YouTube 未公開的 UULF 播放清單訂閱源來取得長影片。它可能會無預告地失效，且 Invidious 會拒絕 UULF 訂閱源。","頻道訂閱, 備份, 匯出, CSV, OPML, NewPipe, FreeTube","備份你訂閱的頻道","16 種匯出格式","正在複製訂閱…","查看訂閱變化","依名稱或使用者名稱篩選"

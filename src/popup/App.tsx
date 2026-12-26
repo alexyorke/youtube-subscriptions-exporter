@@ -25,6 +25,7 @@ import {
 } from '../exporter';
 import type { SnapshotChannel } from '../importer';
 import { initI18n, t } from '../i18n';
+import FORMAT_OPTIONS from '../format-options.json';
 
 const SNAPSHOT_KEY = 'yse:lastExport:v1';
 
@@ -77,25 +78,6 @@ const DOWNLOAD_FILES: Record<string, { filename: string; mime: string }> = {
   invidious: { filename: 'invidious-subscriptions.json', mime: 'application/json' },
 };
 
-const FORMAT_OPTIONS: Array<{ value: string; labelKey: string }> = [
-  { value: 'text', labelKey: 'fmtText' },
-  { value: 'urls', labelKey: 'fmtUrls' },
-  { value: 'batch', labelKey: 'fmtBatch' },
-  { value: 'csv', labelKey: 'fmtCsv' },
-  { value: 'csv-extended', labelKey: 'fmtCsvExtended' },
-  { value: 'opml', labelKey: 'fmtOpml' },
-  { value: 'opml-noshorts', labelKey: 'fmtOpmlNoShorts' },
-  { value: 'newpipe', labelKey: 'fmtNewPipe' },
-  { value: 'richjson', labelKey: 'fmtRichJson' },
-  { value: 'jsonl', labelKey: 'fmtJsonl' },
-  { value: 'markdown-list', labelKey: 'fmtMarkdownList' },
-  { value: 'markdown-table', labelKey: 'fmtMarkdownTable' },
-  { value: 'bookmarks', labelKey: 'fmtBookmarks' },
-  { value: 'takeout', labelKey: 'fmtTakeout' },
-  { value: 'freetube', labelKey: 'fmtFreeTube' },
-  { value: 'invidious', labelKey: 'fmtInvidious' },
-];
-
 function downloadTextFile(text: string, filename: string, mime: string): void {
   const blob = new Blob([text], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -121,8 +103,11 @@ async function copyToClipboard(text: string): Promise<void> {
   input.value = text;
   document.body.appendChild(input);
   input.select();
-  document.execCommand('Copy');
-  document.body.removeChild(input);
+  try {
+    if (!document.execCommand('Copy')) throw new Error('Could not write to the clipboard.');
+  } finally {
+    input.remove();
+  }
 }
 
 function isCancelledError(e: unknown): boolean {
@@ -141,13 +126,13 @@ export default function App() {
   const [format, setFormat] = useState('text');
   const [signedOut, setSignedOut] = useState(false);
   const [running, setRunning] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [progress, setProgress] = useState<ProgressView | null>(null);
   const [plainText, setPlainText] = useState<string | null>(null);
   const cancelRequestedRef = useRef(false);
   const runningRef = useRef(false);
   const [resultChannels, setResultChannels] = useState<Channel[] | null>(null);
-  const resultChannelsRef = useRef<Channel[] | null>(null);
   const [filterQuery, setFilterQuery] = useState('');
   const priorSnapshotRef = useRef<SnapshotChannel[] | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -162,10 +147,8 @@ export default function App() {
     [resultChannels, filterQuery, loadedImporter],
   );
 
-  const setResult = (channels: Channel[] | null) => {
-    resultChannelsRef.current = channels;
-    setResultChannels(channels);
-  };
+  const needsSignIn = signedOut && !resultChannels;
+  const exportDisabled = busy || needsSignIn || filteredChannels?.length === 0;
 
   const diffSuffix = async (list: Channel[]): Promise<string> => {
     const prior = priorSnapshotRef.current;
@@ -244,6 +227,10 @@ export default function App() {
 
   const deliver = async (list: Channel[]): Promise<void> => {
     const formatName = FORMATTERS[format] ? format : 'text';
+    if (['opml', 'opml-noshorts', 'takeout', 'freetube', 'invidious'].includes(formatName)
+      && list.some(c => !c.id)) {
+      throw new Error('This format requires channel IDs. Import a list with IDs or choose a URL format.');
+    }
     const text = FORMATTERS[formatName](list);
     const download = DOWNLOAD_FILES[formatName];
     if (download) {
@@ -275,12 +262,15 @@ export default function App() {
   const runExport = async () => {
     // Retained list (fetched earlier this popup session or imported):
     // export the current filtered subset without refetching.
-    if (resultChannelsRef.current) {
+    if (filteredChannels) {
+      setBusy(true);
       setPlainText(null);
       try {
-        await deliver((await ensureImporter()).filterChannels(resultChannelsRef.current, filterQuery));
+        await deliver(filteredChannels);
       } catch (e) {
         setPlainText(t('failedPrefix', [(e as { message?: string })?.message || String(e)]));
+      } finally {
+        setBusy(false);
       }
       return;
     }
@@ -314,10 +304,17 @@ export default function App() {
           shouldCancel: () => cancelRequestedRef.current,
         });
       }
-      const mod = await ensureImporter();
-      resultChannelsRef.current = subscriptions;
+      await ensureImporter();
+      if (cancelRequestedRef.current) {
+        setProgress(null);
+        setPlainText(t('cancelled'));
+        return;
+      }
+      setRunning(false);
+      runningRef.current = false;
+      setBusy(true);
       setResultChannels(subscriptions);
-      await deliver(mod.filterChannels(subscriptions, filterQuery));
+      await deliver(subscriptions);
     } catch (e) {
       setProgress(null);
       const message = (e as { message?: string })?.message || String(e);
@@ -332,6 +329,7 @@ export default function App() {
         );
       }
     } finally {
+      setBusy(false);
       setRunning(false);
       runningRef.current = false;
       setCancelling(false);
@@ -341,17 +339,15 @@ export default function App() {
   const onImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
-    if (!file) return;
-    setSignedOut(false);
+    if (!file || running || busy) return;
+    setBusy(true);
     setPlainText(null);
     setProgress(null);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const mod = await import('../importer');
-      importerPromise = Promise.resolve(mod);
-      setLoadedImporter(mod);
+      const mod = await ensureImporter();
       const { channels } = mod.importChannels({ filename: file.name, bytes });
-      setResult(channels);
+      setResultChannels(channels);
       setFilterQuery('');
       setPlainText(t('importedSummary', [String(channels.length)]) + (await diffSuffix(channels)));
     } catch (err) {
@@ -365,6 +361,8 @@ export default function App() {
               ? t('importErrorUnsupported')
               : t('importFailed', [(err as Error)?.message || String(err)]),
       );
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -376,7 +374,7 @@ export default function App() {
       setCancelling(true);
       return;
     }
-    if (signedOut) return; // aria-disabled: visible reason is in the status region
+    if (exportDisabled) return;
     void runExport();
   };
 
@@ -387,12 +385,12 @@ export default function App() {
       <select
         id="format"
         value={format}
-        disabled={running}
+        disabled={running || busy}
         onChange={(e) => setFormat(e.target.value)}
       >
         {FORMAT_OPTIONS.map((opt) => (
           <option key={opt.value} value={opt.value}>
-            {t(opt.labelKey)}
+            {`${t(opt.labelKey)} · ${opt.version}`}
           </option>
         ))}
       </select>
@@ -406,10 +404,10 @@ export default function App() {
             type="search"
             placeholder={t('searchPlaceholder')}
             value={filterQuery}
-            disabled={running}
+            disabled={running || busy}
             onChange={(e) => setFilterQuery(e.target.value)}
           />
-          <span className="filter-count">
+          <span id="filter-count" className="filter-count">
             {t('filterCount', [String(filteredChannels.length), String(resultChannels.length)])}
           </span>
         </div>
@@ -417,9 +415,9 @@ export default function App() {
       <button
         id="copy"
         type="button"
-        className={running ? 'cancel' : signedOut ? 'disabled-visual' : undefined}
-        aria-disabled={!running && signedOut ? true : undefined}
-        aria-describedby={!running && signedOut ? 'status' : undefined}
+        className={running ? 'cancel' : exportDisabled ? 'disabled-visual' : undefined}
+        aria-disabled={!running && exportDisabled ? true : undefined}
+        aria-describedby={needsSignIn ? 'status' : filteredChannels?.length === 0 ? 'filter-count' : undefined}
         onClick={handleClick}
       >
         {running ? t('cancelButton') : DOWNLOAD_FILES[format] ? t('downloadButton') : t('copyButton')}
@@ -427,7 +425,7 @@ export default function App() {
       <button
         type="button"
         className="quiet"
-        disabled={running}
+        disabled={running || busy}
         onClick={() => fileInputRef.current?.click()}
       >
         {t('importButton')}
@@ -467,12 +465,12 @@ export default function App() {
           </>
         )}
         {!progress &&
-          (signedOut ? (
+          (plainText ? (
+            <div>{plainText}</div>
+          ) : needsSignIn ? (
             <div>
               <span className="error-lead">{t('notSignedInLead')}</span> {t('notSignedInBody')}
             </div>
-          ) : plainText ? (
-            <div>{plainText}</div>
           ) : format === 'opml-noshorts' && !running ? (
             <div className="consequence">{t('noShortsHint')}</div>
           ) : null)}

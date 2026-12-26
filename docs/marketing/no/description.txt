@@ -1,0 +1,34 @@
+Uoffisiell. Ikke tilknyttet, godkjent av eller sponset av YouTube eller Google. YouTube er et varemerke som tilhører Google LLC.
+
+Ta en sikkerhetskopi av abonnementene dine
+
+Logg på YouTube og åpne utvidelsen. Velg et format og kopier lenkene til kanalene eller last ned en fil. Du kan også importere en liste og filtrere etter navn eller brukernavn.
+
+16 eksportformater
+Tallene viser versjonen av filformatet eller appen som ble brukt til å teste eksporten. Du kan eksportere uten å installere disse appene.
+
+• Tekst (tittel, URL) · Calc 26.8.3.1
+• Bare URL-er · yt-dlp 2026.12.12
+• yt-dlp-batch (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Utvidet CSV (Excel-sikker) · Calc 26.8.3.1
+• OPML (RSS-lesere) · v2.0
+• OPML (uten Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Fullstendig JSON (alle data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown-liste · Pandoc 3.10
+• Markdown-tabell · Pandoc 3.10
+• HTML-bokmerker · Firefox 162.0.2
+• Takeout-JSON (API-lignende) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importer en fil i stedet
+Takeout-.zip, CSV, JSON, OPML, HTML-bokmerker eller en vanlig liste — konverteres lokalt, ingenting lastes opp.
+
+Se hva som er endret
+Nettleseren lagrer kanalnavn og ID-er fra forrige eksport, slik at du kan se hvor mange kanaler som er lagt til eller fjernet. Abonnementene dine endres ikke.
+
+OPML (uten Shorts)
+Bruker YouTubes udokumenterte UULF-spillelistefeeds kun for lange videoer. Kan slutte å fungere uten varsel, og Invidious avviser UULF-feeds.

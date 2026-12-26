@@ -15,6 +15,9 @@ YouTube is a trademark of Google LLC.
 
 ![Extension popup](docs/screenshots/popup.png)
 
+[Screenshots, demos and store descriptions in all 55 locales](docs/marketing/README.md)
+ · [English demo](docs/screenshots/popup-demo.gif)
+
 ## How to use
 
 ### From Chrome's Extension Webstore
@@ -36,6 +39,16 @@ Available on the [Chrome Extension Webstore](https://chromewebstore.google.com/d
   `youtube-subscriptions.opml`, `newpipe-subscriptions.json`) and wait for
   the popup to report the count.
 
+### YouTube domains
+
+You can start an export from any tab, including a regional YouTube site,
+YouTube Music, Studio, a mobile page, a `youtu.be` link or a
+`youtube-nocookie.com` embed. Sign in to YouTube in the same browser
+profile. The extension uses a loaded `https://www.youtube.com` tab for
+the subscription feed. If none is ready, it opens a background tab there
+and closes it afterward. Regional redirects and short links need no
+additional site permissions.
+
 ## Importing and converting
 
 The quiet **Import a file instead** button under the main action converts
@@ -46,6 +59,11 @@ Netscape HTML bookmarks, and plain URL/TSV/@handle lists. The imported
 channels become the current result set — pick any export format (or filter
 by name/handle first) and copy or download as usual. Nothing is uploaded,
 and importing never subscribes or unsubscribes anything on any account.
+
+Lists containing only handles can be copied as text or URLs. Both OPML
+variants, Takeout JSON, FreeTube and Invidious require channel IDs for
+every selected channel. If a channel lacks an ID, the popup explains how
+to proceed and keeps the previous snapshot.
 
 After a successful export the popup remembers that exact delivered list
 (including any filter/import subset) locally
@@ -106,6 +124,11 @@ dropdown order: `yt-dlp-batch.txt`, `subscriptions.csv`,
 `youtube-subscriptions.md` (both Markdown formats),
 `youtube-subscriptions.html`, `youtube-takeout-subscriptions.json`,
 `freetube-subscriptions.db`, `invidious-subscriptions.json`:
+
+The number beside each format identifies the file specification or the
+app version used to check the export. For example, OPML files declare
+version 2.0 and the Markdown exports were read with Pandoc 3.10.
+See [what each version means](tools/verification/core/README.md#versions-in-the-format-menu).
 
 - **Text** — `title<TAB>channel URL` per line (the original clipboard format).
 - **URLs only** — one channel URL per line.
@@ -179,8 +202,9 @@ a standalone `exporter.js` for MAIN-world injection into youtube.com tabs.
 `npm run dev` previews the popup in a browser (English fallback strings;
 real locales come from `chrome.i18n` inside the extension). The extension is
 localized into all 55 Chrome locales under `public/_locales/`; any missing
-string falls back to English. Store listing text/screenshots still need
-separate per-language dashboard entries.
+string falls back to English. [Rebuild the marketing kit](tools/marketing/README.md)
+after changing translations or the popup. Each store language has its own
+[listing and screenshots](docs/marketing/README.md) for manual upload.
 
 For live debugging in a real browser, `npm run build:debug` additionally
 embeds a loopback-only debug service worker (`debug/debug-sw.js`,

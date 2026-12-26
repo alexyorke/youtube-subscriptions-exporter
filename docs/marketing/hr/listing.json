@@ -1,0 +1,22 @@
+{
+  "locale": "hr",
+  "name": "Izvoznik pretplata za YouTube (neslužbeni)",
+  "summary": "Izvezi pretplate na svoje YouTube kanale s poveznicama i URL-ovima. Neslužbeni.",
+  "description": "Neslužbeno. Nije povezan, odobren ni sponzoriran od strane YouTubea ili Googlea. YouTube je zaštitni znak tvrtke Google LLC.\n\nSpremite kopiju svojih pretplata\n\nPrijavite se na YouTube i otvorite proširenje. Odaberite format i kopirajte poveznice na kanale ili preuzmite datoteku. Možete i uvesti popis te ga filtrirati prema nazivu ili korisničkom imenu.\n\n16 formata za izvoz\nSvaki broj označava verziju formata datoteke ili aplikacije kojom je izvoz testiran. Za izvoz ne morate instalirati te aplikacije.\n\n• Tekst (naslov, URL) · Calc 26.8.3.1\n• Samo URL-ovi · yt-dlp 2026.12.12\n• Paket yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• Prošireni CSV (siguran za Excel) · Calc 26.8.3.1\n• OPML (RSS čitači) · v2.0\n• OPML (bez Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• Bogati JSON (potpuni podaci) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown popis · Pandoc 3.10\n• Markdown tablica · Pandoc 3.10\n• HTML knjižne oznake · Firefox 162.0.2\n• Takeout JSON (nalik API-ju) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nUvezite datoteku umjesto toga\nTakeout .zip, CSV, JSON, OPML, HTML knjižne oznake ili običan popis — pretvara se lokalno, ništa se ne učitava.\n\nPogledajte što se promijenilo\nPreglednik sprema nazive i ID-ove kanala iz posljednjeg izvoza kako biste vidjeli koliko je kanala dodano ili uklonjeno. Vaše pretplate ostaju nepromijenjene.\n\nOPML (bez Shorts)\nKoristi nedokumentirane UULF feedove popisa za reprodukciju usluge YouTube samo za duge videozapise. Mogu prestati raditi bez upozorenja, a Invidious odbija UULF feedove.",
+  "terms": [
+    "pretplate",
+    "sigurnosna kopija",
+    "izvoz",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Spremite kopiju svojih pretplata",
+    "16 formata za izvoz",
+    "Kopiranje pretplata…",
+    "Pogledajte što se promijenilo",
+    "Filtrirajte prema nazivu ili korisničkom imenu"
+  ]
+}

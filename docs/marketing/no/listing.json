@@ -1,0 +1,22 @@
+{
+  "locale": "no",
+  "name": "Abonnementeksport for YouTube (uoffisiell)",
+  "summary": "Eksporter YouTube-kanalabonnementene dine med lenker og URL-er. Uoffisiell.",
+  "description": "Uoffisiell. Ikke tilknyttet, godkjent av eller sponset av YouTube eller Google. YouTube er et varemerke som tilhører Google LLC.\n\nTa en sikkerhetskopi av abonnementene dine\n\nLogg på YouTube og åpne utvidelsen. Velg et format og kopier lenkene til kanalene eller last ned en fil. Du kan også importere en liste og filtrere etter navn eller brukernavn.\n\n16 eksportformater\nTallene viser versjonen av filformatet eller appen som ble brukt til å teste eksporten. Du kan eksportere uten å installere disse appene.\n\n• Tekst (tittel, URL) · Calc 26.8.3.1\n• Bare URL-er · yt-dlp 2026.12.12\n• yt-dlp-batch (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• Utvidet CSV (Excel-sikker) · Calc 26.8.3.1\n• OPML (RSS-lesere) · v2.0\n• OPML (uten Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• Fullstendig JSON (alle data) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown-liste · Pandoc 3.10\n• Markdown-tabell · Pandoc 3.10\n• HTML-bokmerker · Firefox 162.0.2\n• Takeout-JSON (API-lignende) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nImporter en fil i stedet\nTakeout-.zip, CSV, JSON, OPML, HTML-bokmerker eller en vanlig liste — konverteres lokalt, ingenting lastes opp.\n\nSe hva som er endret\nNettleseren lagrer kanalnavn og ID-er fra forrige eksport, slik at du kan se hvor mange kanaler som er lagt til eller fjernet. Abonnementene dine endres ikke.\n\nOPML (uten Shorts)\nBruker YouTubes udokumenterte UULF-spillelistefeeds kun for lange videoer. Kan slutte å fungere uten varsel, og Invidious avviser UULF-feeds.",
+  "terms": [
+    "abonnementer",
+    "sikkerhetskopi",
+    "eksport",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Ta en sikkerhetskopi av abonnementene dine",
+    "16 eksportformater",
+    "Kopierer abonnementer…",
+    "Se hva som er endret",
+    "Filtrer etter navn eller handle"
+  ]
+}

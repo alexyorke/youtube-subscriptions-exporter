@@ -11,9 +11,10 @@ progress lines, and cleanup.
 ## Prerequisites
 
 - Node `>=20.19` (matches the repo-root `engines`).
-- The extension built at the repo root — **run this first**:
+- Install root dependencies (including `fflate` for ZIP fixtures) and build the extension first.
 
   ```sh
+  npm ci
   npm run build        # from the repo root; produces build/manifest.json + build/index.html
   ```
 
@@ -35,11 +36,11 @@ npm test               # equivalent: node popup-e2e.mjs
 CHROME_BIN="C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" npm test
 ```
 
-Exit codes: `0` all 13 assertions pass · `1` an assertion or blocker failed ·
+Exit codes: `0` all 16 checks pass · `1` an assertion or blocker failed ·
 `2` preflight failure (missing `build/` or no browser binary found).
 
 Output is timestamped progress per step, e.g.
-`2026-12-24 09:12:03 | 7/16 (43.8%) | 0.52/s | elapsed 0m13s | ETA 0m17s (09:12:20) | failed 0 | …`,
+`2026-12-24 09:12:03 | 7/19 (36.8%) | 0.52/s | elapsed 0m13s | ETA 0m23s (09:12:26) | failed 0 | …`,
 plus a `PASS`/`FAIL` recap at the end.
 
 ### What it asserts
@@ -57,10 +58,24 @@ plus a `PASS`/`FAIL` recap at the end.
 9. The OPML contains only the filtered channel (`Beta, The Gardener`, 1 RSS outline).
 10. The OPML excludes the non-matching channels.
 11. Status confirms the save (“Saved 1 subscription to …”).
-12. A second Download click shows the snapshot-diff status
-    (“No changes since the last export.” or “Since last export: +N added, −M removed.”)
-    and produces a second download file.
-13. Zero console errors and zero page errors on the popup page
+12. A second Download click produces another file and reports no changes.
+13. All 14 file formats have the expected names and contents. Both clipboard
+    formats write the expected text to a test double. Eight downloaded files
+    round-trip through the file picker. The 1,201-channel case verifies that
+    the OPML and CSV warnings appear and all rows are still delivered.
+14. Reloading preserves the last export. ZIP imports, failed imports, empty
+    filters, denied clipboard writes and handle-only lists exercise recovery.
+15. A synthetic YouTube tab serves intercepted responses to the injected
+    exporter. Tests cover progress, cancellation during the last request,
+    retry, deduplication, reuse, and a short response on the direct fallback.
+    With a UK, Brazilian mobile, Music, Studio, short-link or privacy-enhanced
+    embed host active, the test also checks that a temporary feed tab opens
+    in the background and closes after export. The original tab stays intact.
+    Browser requests for these hosts are intercepted. The full historical
+    domain list is exercised locally in `tests/domains.unit.test.ts`.
+    This uses a simulated sign-in flag in the temporary profile. Real-account
+    verification is separate in `tests/live.integration.test.ts`.
+16. Zero console errors and zero page errors on the popup page
     (favicon 404s are ignored).
 
 ### Cleanup

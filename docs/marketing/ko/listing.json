@@ -1,0 +1,22 @@
+{
+  "locale": "ko",
+  "name": "YouTube 구독 내보내기 (비공식)",
+  "summary": "링크와 URL이 포함된 YouTube 채널 구독을 내보냅니다. 비공식입니다.",
+  "description": "비공식. YouTube 또는 Google과 제휴, 승인 또는 후원을 받지 않았습니다. YouTube는 Google LLC의 상표입니다.\n\n구독 채널 목록 백업하기\n\nYouTube에 로그인하고 확장 프로그램을 엽니다. 형식을 선택한 후 채널 링크를 복사하거나 파일을 다운로드하세요. 목록을 가져와 채널 이름이나 핸들로 필터링할 수도 있습니다.\n\n16가지 내보내기 형식\n각 번호는 파일 형식의 버전 또는 내보내기 테스트에 사용한 앱의 버전입니다. 해당 앱을 설치하지 않아도 구독 목록을 내보낼 수 있습니다.\n\n• 텍스트 (제목, URL) · Calc 26.8.3.1\n• URL만 · yt-dlp 2026.12.12\n• yt-dlp 배치 (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• CSV 확장 (Excel 안전) · Calc 26.8.3.1\n• OPML (RSS 리더) · v2.0\n• OPML (Shorts 제외) · v2.0\n• NewPipe JSON · v0.29.3\n• 리치 JSON (전체 데이터) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown 목록 · Pandoc 3.10\n• Markdown 표 · Pandoc 3.10\n• HTML 북마크 · Firefox 162.0.2\n• Takeout JSON (API 형식) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\n대신 파일 가져오기\nTakeout .zip, CSV, JSON, OPML, HTML 북마크 또는 일반 목록 — 로컬에서 변환되며 업로드되지 않습니다.\n\n달라진 내용 확인하기\n브라우저에 마지막으로 내보낸 채널 이름과 ID를 저장해 추가되거나 삭제된 채널 수를 보여 줍니다. YouTube의 구독 상태는 바뀌지 않습니다.\n\nOPML (Shorts 제외)\n긴 동영상 전용으로 YouTube의 문서화되지 않은 UULF 재생목록 피드를 사용합니다. 예고 없이 작동이 중단될 수 있으며, Invidious는 UULF 피드를 거부합니다.",
+  "terms": [
+    "채널 구독",
+    "백업",
+    "내보내기",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "구독 채널 목록 백업하기",
+    "16가지 내보내기 형식",
+    "구독을 복사하는 중…",
+    "달라진 내용 확인하기",
+    "이름 또는 핸들로 필터"
+  ]
+}

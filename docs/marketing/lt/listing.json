@@ -1,0 +1,22 @@
+{
+  "locale": "lt",
+  "name": "YouTube prenumeratų eksportas (neoficialus)",
+  "summary": "Eksportuokite „YouTube“ kanalo prenumeratas su nuorodomis ir URL adresais. Neoficialus.",
+  "description": "Neoficialus. Nesiejamas, nepatvirtintas ir neremiamas „YouTube“ ar „Google“. „YouTube“ yra „Google LLC“ prekės ženklas.\n\nIšsaugokite prenumeratų kopiją\n\nPrisijunkite prie „YouTube“ ir atidarykite plėtinį. Pasirinkite formatą ir nukopijuokite kanalų nuorodas arba atsisiųskite failą. Taip pat galite importuoti sąrašą ir filtruoti jį pagal pavadinimą ar naudotojo vardą.\n\n16 eksporto formatų\nKiekvienas numeris nurodo failo formato arba programos, kuria išbandytas eksportavimas, versiją. Norint eksportuoti, šių programų diegti nereikia.\n\n• Tekstas (pavadinimas, URL) · Calc 26.8.3.1\n• Tik URL adresai · yt-dlp 2026.12.12\n• yt-dlp paketas (.txt) · 2026.12.12\n• CSV („Google Takeout“) · FreeTube 0.26.1\n• Išplėstas CSV (saugus Excel) · Calc 26.8.3.1\n• OPML (RSS skaitytuvai) · v2.0\n• OPML (be Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• Išsamus JSON (visi duomenys) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown sąrašas · Pandoc 3.10\n• Markdown lentelė · Pandoc 3.10\n• HTML žymės · Firefox 162.0.2\n• Takeout JSON (panašus į API) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nVietoj to importuokite failą\nTakeout .zip, CSV, JSON, OPML, HTML žymės arba paprastas sąrašas — konvertuojama vietoje, niekas neįkeliama.\n\nSužinokite, kas pasikeitė\nNaršyklė išsaugo paskutinį kartą eksportuotų kanalų pavadinimus ir ID, kad matytumėte, kiek kanalų pridėta ar pašalinta. Jūsų prenumeratos nesikeičia.\n\nOPML (be Shorts)\nNaudoja nedokumentuotus YouTube UULF grojaraščių srautus tik ilgiems vaizdo įrašams. Jie gali nustoti veikti be įspėjimo, o Invidious atmeta UULF srautus.",
+  "terms": [
+    "prenumeratos",
+    "atsarginė kopija",
+    "eksportas",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Išsaugokite prenumeratų kopiją",
+    "16 eksporto formatų",
+    "Kopijuojamos prenumeratos…",
+    "Sužinokite, kas pasikeitė",
+    "Filtruoti pagal pavadinimą arba vardą"
+  ]
+}

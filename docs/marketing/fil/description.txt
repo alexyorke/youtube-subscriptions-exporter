@@ -1,0 +1,34 @@
+Hindi opisyal. Hindi kaugnay, inaprubahan, o ini-sponsor ng YouTube o Google. Ang YouTube ay trademark ng Google LLC.
+
+Mag-backup ng mga subscription mo
+
+Mag-sign in sa YouTube at buksan ang extension. Pumili ng format, pagkatapos ay kopyahin ang mga link ng channel o mag-download ng file. Puwede ka ring mag-import ng listahan at i-filter ito ayon sa pangalan o handle.
+
+16 na format ng pag-export
+Ipinapakita ng bawat numero ang bersyon ng format ng file o ng app na ginamit sa pagsubok sa pag-export. Puwede kang mag-export nang hindi ini-install ang mga app na ito.
+
+• Teksto (pamagat, URL) · Calc 26.8.3.1
+• Mga URL lang · yt-dlp 2026.12.12
+• Batch ng yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• Pinalawak na CSV (ligtas sa Excel) · Calc 26.8.3.1
+• OPML (mga RSS reader) · v2.0
+• OPML (walang Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• Rich JSON (buong data) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Listahan ng Markdown · Pandoc 3.10
+• Talahanayan ng Markdown · Pandoc 3.10
+• Mga bookmark ng HTML · Firefox 162.0.2
+• Takeout JSON (parang API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Mag-import ng file sa halip
+Takeout .zip, CSV, JSON, OPML, HTML bookmarks o simpleng listahan — iko-convert nang lokal, walang ina-upload.
+
+Tingnan ang mga pagbabago
+Sine-save ng browser ang mga pangalan at ID ng channel mula sa huling pag-export para makita mo kung ilan ang nadagdag o naalis. Hindi magbabago ang mga subscription mo.
+
+OPML (walang Shorts)
+Gumagamit ng hindi dokumentadong UULF playlist feed ng YouTube para lang sa mahahabang video. Maaari itong tumigil sa paggana nang walang abiso, at tinatanggihan ng Invidious ang mga UULF feed.

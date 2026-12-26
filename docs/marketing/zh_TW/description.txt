@@ -1,0 +1,34 @@
+非官方。與 YouTube 或 Google 無關聯、未獲其核准或贊助。YouTube 是 Google LLC 的商標。
+
+備份你訂閱的頻道
+
+登入 YouTube 並開啟擴充功能。選擇格式後，複製頻道連結或下載檔案。你也可以匯入現有清單，依頻道名稱或帳號代碼篩選，再匯出選取的頻道。
+
+16 種匯出格式
+各版本號代表檔案格式的版本，或測試匯出功能時所用的應用程式版本。無須安裝這些應用程式即可匯出訂閱項目。
+
+• 文字（標題、網址） · Calc 26.8.3.1
+• 僅網址 · yt-dlp 2026.12.12
+• yt-dlp 批次 (.txt) · 2026.12.12
+• CSV（Google Takeout） · FreeTube 0.26.1
+• CSV 擴充版 (Excel 安全) · Calc 26.8.3.1
+• OPML（RSS 閱讀器） · v2.0
+• OPML (無 Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• 詳細 JSON (完整資料) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Markdown 清單 · Pandoc 3.10
+• Markdown 表格 · Pandoc 3.10
+• HTML 書籤 · Firefox 162.0.2
+• Takeout JSON（類 API） · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+改為匯入檔案
+Takeout .zip、CSV、JSON、OPML、HTML 書籤或純文字清單——在本機轉換，不會上傳任何內容。
+
+查看訂閱變化
+瀏覽器會在本機儲存上次匯出的頻道名稱和 ID，方便你查看新增及移除的頻道數量。匯入和匯出都不會變更你在 YouTube 上的訂閱。
+
+OPML (無 Shorts)
+僅使用 YouTube 未公開的 UULF 播放清單訂閱源來取得長影片。它可能會無預告地失效，且 Invidious 會拒絕 UULF 訂閱源。

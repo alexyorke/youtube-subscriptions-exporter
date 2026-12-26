@@ -24,7 +24,7 @@
     "message": "സബ്‌സ്‌ക്രിപ്ഷനുകൾ പകർത്തുന്നു…"
   },
   "etaLeft": {
-    "message": "~$1 സെക്കൻഡ് ബാക്കി"
+    "message": "~$1 സെ. ബാക്കി"
   },
   "consequence": {
     "message": "റദ്ദാക്കുന്നത് ഭാഗിക പട്ടിക ഉപേക്ഷിക്കുന്നു — ഒന്നും പകർത്തപ്പെടില്ല."
@@ -99,7 +99,7 @@
     "message": "yt-dlp ബാച്ച് (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "CSV വിപുലീകരിച്ചത് (Excel-സുരക്ഷിതം)"
+    "message": "CSV വിപുലീകരിച്ചത്"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (Shorts ഇല്ലാതെ)"

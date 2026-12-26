@@ -144,8 +144,8 @@ async function main() {
       const filePath = join(FIXTURES, FILES[name]);
       if (!existsSync(filePath)) throw new Error(`fixture missing: ${filePath}`);
       const ids = [...new Set(EXTRACTORS[name](readFileSync(filePath, 'utf8')))];
-      if (!setsEqual(new Set(ids), expected)) {
-        log(`[${i + 1}/${selected.length}] ${name}: WARN harness-side extraction gave ${ids.size} IDs vs CSV ${expected.size} (continuing with extracted IDs reversed-checked at the end)`);
+      if (!expected.size || !setsEqual(new Set(ids), expected)) {
+        throw new Error(`Extracted IDs do not match a non-empty CSV fixture (${ids.length} extracted, ${expected.size} expected)`);
       }
       const username = `${process.env.PIPED_USERNAME || 'verifyuser'}-${name}`.slice(0, 24).toLowerCase();
       const token = await registerOrLogin(username);
@@ -160,14 +160,14 @@ async function main() {
       let got = new Set();
       while (Date.now() < deadline) {
         got = await subscriptionIds(token);
-        if (setsEqual(got, new Set(ids))) break;
+        if (setsEqual(got, expected)) break;
         await new Promise((r) => setTimeout(r, POLL_INTERVAL));
       }
-      if (setsEqual(got, new Set(ids))) {
+      if (setsEqual(got, expected)) {
         log(`[${i + 1}/${selected.length}] ${name}: PASS (${got.size} subscriptions, ${((Date.now() - started) / 1000).toFixed(1)}s)`);
       } else {
         failures++;
-        log(`[${i + 1}/${selected.length}] ${name}: FAIL expected ${ids.size}, got ${got.size}` +
+        log(`[${i + 1}/${selected.length}] ${name}: FAIL expected ${expected.size}, got ${got.size}` +
           ` (import is async and unfetchable/fake IDs never appear in /subscriptions - see header)`);
       }
     } catch (err) {

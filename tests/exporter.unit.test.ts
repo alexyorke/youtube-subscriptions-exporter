@@ -6,6 +6,21 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'vitest';
 import * as exporter from '../src/exporter';
 import { EN_FALLBACK } from '../src/i18n';
+import formatOptions from '../src/format-options.json';
+
+test('all format labels have versions and match embedded file versions', () => {
+  assert.equal(new Set(formatOptions.map(o => o.value)).size, 16);
+  assert.deepEqual(formatOptions.map(o => o.labelKey).sort(), Object.keys(EN_FALLBACK).filter(k => k.startsWith('fmt')).sort());
+  const versions = new Map(formatOptions.map(o => [o.value, o.version]));
+  for (const version of versions.values()) assert.match(version, /\d+\.\d+/);
+  assert.equal(versions.get('newpipe'), 'v' + JSON.parse(exporter.formatNewPipeJson([])).app_version);
+  for (const noShorts of [false, true]) {
+    const xml = exporter.formatSubscriptionsOpml([], { noShorts });
+    const version = xml.match(/<opml version="([^"]+)"/)?.[1];
+    assert.ok(version);
+    assert.equal(versions.get(noShorts ? 'opml-noshorts' : 'opml'), 'v' + version);
+  }
+});
 
 const channel = (id, title, extra = {}) => ({
   channelId: id,
@@ -125,6 +140,22 @@ const ytcfg = {
   VISITOR_DATA: 'visitor123',
   LOGGED_IN: true,
 };
+
+test('Unicode handles with digits are preserved without becoming subscriber counts', () => {
+  const [first, second] = exporter.collectChannels([
+    { channelRenderer: channel('UCfirst', 'First', {
+      subscriberCountText: { simpleText: '@東京123' },
+      videoCountText: { simpleText: '42K subscribers' },
+    }) },
+    { channelRenderer: channel('UCsecond', 'Second', {
+      navigationEndpoint: { browseEndpoint: { canonicalBaseUrl: '/@caf%C3%A9' } },
+    }) },
+  ]);
+  assert.equal(first.uploader_id, '@東京123');
+  assert.equal(first.channel_follower_count, 42000);
+  assert.equal(first.playlist_count, null);
+  assert.equal(second.uploader_id, '@café');
+});
 
 test('parseCount', () => {
   assert.equal(exporter.parseCount('3.3M subscribers'), 3300000);
@@ -584,7 +615,7 @@ test('exportInYouTubePage injects exporter into an existing youtube tab', async 
   const fakeChrome = {
     tabs: {
       query: async ({ url }) => {
-        assert.deepEqual(url, ['*://*.youtube.com/*']);
+        assert.deepEqual(url, ['https://www.youtube.com/*']);
         return [{ id: 7, active: true, url: 'https://www.youtube.com/feed/subscriptions' }];
       },
       create: async () => { throw new Error('should not create'); },
@@ -639,7 +670,7 @@ test('manifest is MV3 with cookies/host permissions and referenced files exist',
   assert.equal(manifest.background, undefined);
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('google.com')));
   assert.ok(!manifest.host_permissions.some((h: string) => h.includes('127.0.0.1')));
-  assert.ok(manifest.host_permissions.some((h: string) => h.includes('youtube.com')));
+  assert.deepEqual(manifest.host_permissions, ['https://*.youtube.com/*']);
   assert.ok(fs.existsSync(path.join(rootDir, manifest.action.default_popup)));
 
   // English strings behind the __MSG__ placeholders keep the branding rules.
@@ -912,7 +943,10 @@ test('exportInYouTubePage forwards cancel requests to the page export', async ()
   const prevFetch = globalThis.fetch;
   const prevWindow = globalThis.window;
   const prevDocument = globalThis.document;
-  globalThis.window = globalThis;
+  globalThis.window = {
+    location: { origin: 'https://www.youtube.com' },
+    YouTubeSubscriptionsExporter: exporter,
+  };
   globalThis.document = { cookie: '' };
   let continuationFetches = 0;
   globalThis.fetch = async (url) => {
@@ -957,6 +991,23 @@ test('exportInYouTubePage forwards cancel requests to the page export', async ()
     if (prevDocument === undefined) delete globalThis.document; else globalThis.document = prevDocument;
   }
   assert.equal(continuationFetches, 0);
+});
+
+test('cancelling during the final response discards the completed list', async () => {
+  let cancelled = false;
+  const html = '<script id="yt-initial-data">' + JSON.stringify(page1Data) +
+    '</script><script>ytcfg.set(' + JSON.stringify(ytcfg) + ');</script>';
+  await assert.rejects(exporter.exportSubscriptions({
+    cookies: [{ name: 'LOGIN_INFO', value: 'test' }],
+    requestDelayMs: 0,
+    shouldCancel: () => cancelled,
+    fetchFn: async url => url.includes('/feed/channels')
+      ? { ok: true, text: async () => html }
+      : { ok: true, json: async () => {
+          cancelled = true;
+          return { channelRenderer: channel('UCccc', 'Gamma') };
+        } },
+  }), { code: 'EXPORT_CANCELLED' });
 });
 
 test('exportSubscriptions rejects signed-out cookies', async () => {

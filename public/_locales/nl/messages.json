@@ -105,7 +105,7 @@
     "message": "OPML (zonder Shorts)"
   },
   "fmtRichJson": {
-    "message": "Uitgebreide JSON (volledige gegevens)"
+    "message": "JSON (alle gegevens)"
   },
   "fmtJsonl": {
     "message": "NDJSON (.jsonl)"

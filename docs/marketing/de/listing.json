@@ -1,0 +1,22 @@
+{
+  "locale": "de",
+  "name": "Abo-Exporter für YouTube (Inoffiziell)",
+  "summary": "Exportieren Sie Ihre YouTube-Kanäle mit Links und Kanal-URLs. Inoffiziell.",
+  "description": "Inoffiziell. Nicht verbunden mit, unterstützt oder gesponsert von YouTube oder Google. YouTube ist eine Marke von Google LLC.\n\nSichere deine Kanalabos\n\nMelde dich bei YouTube an und öffne die Erweiterung. Wähle ein Format und kopiere die Kanallinks oder lade eine Datei herunter. Du kannst auch eine Liste importieren und nach Namen oder Alias filtern.\n\n16 Exportformate\nDie Nummern geben die Version des Dateiformats oder der App an, mit der der Export getestet wurde. Für den Export musst du diese Apps nicht installieren.\n\n• Text (Titel, URL) · Calc 26.8.3.1\n• Nur URLs · yt-dlp 2026.12.12\n• yt-dlp-Batch (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• CSV erweitert (Excel-sicher) · Calc 26.8.3.1\n• OPML (RSS-Reader) · v2.0\n• OPML (ohne Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• JSON (alle Daten) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown-Liste · Pandoc 3.10\n• Markdown-Tabelle · Pandoc 3.10\n• HTML-Lesezeichen · Firefox 162.0.2\n• Takeout-JSON (API-artig) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nStattdessen eine Datei importieren\nTakeout-.zip, CSV, JSON, OPML, HTML-Lesezeichen oder eine einfache Liste — wird lokal konvertiert, nichts wird hochgeladen.\n\nWas hat sich geändert?\nDein Browser speichert die Kanalnamen und IDs des letzten Exports. So siehst du, wie viele Kanäle hinzugekommen oder weggefallen sind. Deine Abos bleiben unverändert.\n\nOPML (ohne Shorts)\nVerwendet YouTubes undokumentierte UULF-Playlist-Feeds nur für lange Videos. Kann ohne Vorwarnung aufhören zu funktionieren, und Invidious lehnt UULF-Feeds ab.",
+  "terms": [
+    "Abonnements",
+    "Kanäle sichern",
+    "Export",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Sichere deine Kanalabos",
+    "16 Exportformate",
+    "Abonnements werden kopiert…",
+    "Was hat sich geändert?",
+    "Nach Name oder Handle filtern"
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {"value": "text", "labelKey": "fmtText", "version": "Calc 26.8.3.1"},
+  {"value": "urls", "labelKey": "fmtUrls", "version": "yt-dlp 2026.12.12"},
+  {"value": "batch", "labelKey": "fmtBatch", "version": "2026.12.12"},
+  {"value": "csv", "labelKey": "fmtCsv", "version": "FreeTube 0.26.1"},
+  {"value": "csv-extended", "labelKey": "fmtCsvExtended", "version": "Calc 26.8.3.1"},
+  {"value": "opml", "labelKey": "fmtOpml", "version": "v2.0"},
+  {"value": "opml-noshorts", "labelKey": "fmtOpmlNoShorts", "version": "v2.0"},
+  {"value": "newpipe", "labelKey": "fmtNewPipe", "version": "v0.29.3"},
+  {"value": "richjson", "labelKey": "fmtRichJson", "version": "jq 1.8.1"},
+  {"value": "jsonl", "labelKey": "fmtJsonl", "version": "jq 1.8.1"},
+  {"value": "markdown-list", "labelKey": "fmtMarkdownList", "version": "Pandoc 3.10"},
+  {"value": "markdown-table", "labelKey": "fmtMarkdownTable", "version": "Pandoc 3.10"},
+  {"value": "bookmarks", "labelKey": "fmtBookmarks", "version": "Firefox 162.0.2"},
+  {"value": "takeout", "labelKey": "fmtTakeout", "version": "FreeTube 0.26.1"},
+  {"value": "freetube", "labelKey": "fmtFreeTube", "version": "v0.26.1"},
+  {"value": "invidious", "labelKey": "fmtInvidious", "version": "2026.11.14-4e9d20d"}
+]

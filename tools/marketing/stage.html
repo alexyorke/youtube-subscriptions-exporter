@@ -1,0 +1,110 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#101a32; color:#fff; font: 20px/1.35 "Segoe UI",system-ui,sans-serif; overflow:hidden }
+  main { isolation:isolate; width:100vw; height:100vh; display:flex; position:relative; align-items:center; justify-content:space-between; padding-inline:6%; }
+  main::before { content:""; position:absolute; width:76vw; height:76vw; border-radius:50%; inset-inline-end:-14vw; background:#1945a7; z-index:-2 }
+  main::after { content:""; position:absolute; width:56vw; height:56vw; border-radius:50%; inset-inline-end:-4vw; background:#235bd4; z-index:-1; box-shadow:0 0 0 5vw #2050be,0 0 0 15vw #173985 }
+  header { width:41%; display:flex; flex-direction:column; align-items:flex-start; gap:38px }
+  .brand { display:flex; align-items:center; gap:13px; font-weight:600; font-size:22px; color:#e1eaff }
+  .brand img { width:76px; margin-inline-start:-12px }
+  h1 { font-size:60px; font-weight:740; line-height:1.15; margin:0; text-wrap:balance; overflow-wrap:normal; letter-spacing:-.03em }
+  :lang(ar) h1,:lang(fa) h1,:lang(he) h1,:lang(ta) h1,:lang(ml) h1,:lang(bn) h1,:lang(hi) h1,:lang(kn) h1,:lang(te) h1,:lang(am) h1,:lang(mr) h1,:lang(gu) h1,:lang(th) h1 {letter-spacing:normal; line-height:1.43}
+  .note { color:#ffc250; font-size:26px; font-weight:600; line-height:1.45 }
+  .overview header {gap:16px}
+  .overview .brand {font-size:20px}
+  .overview .brand img {width:58px}
+  ol {display:none}
+  .overview ol {display:block; width:100%; margin:-8px 0 0; padding:0; font-size:22px; line-height:1.33; list-style:none}
+  li {position:relative; padding-inline-start:38px; break-inside:avoid}
+  li::before {content:counter(list-item, decimal-leading-zero); position:absolute; inset-inline-start:0; top:0; color:#ffc250; font-size:.8em; font-weight:600; line-height:1.66; font-variant-numeric:tabular-nums}
+  aside { width:55%; height:100%; display:grid; place-items:center }
+  iframe { width:430px; height:740px; flex:none; border:0; border-radius:14px; box-shadow:0 12px 32px #07133342,0 3px 8px #07133330; background:white }
+  .tile header {width:59%; gap:4vh}
+  .tile .brand, .tile iframe, .tile .note:empty {display:none}
+  .tile .note {font-size:4.6vh}
+  .tile aside {width:40%}
+  .tile main::before {width:55vw;height:55vw;inset-inline-end:-10vw}
+  .tile main::after {width:43vw;height:43vw;inset-inline-end:-4vw;box-shadow:0 0 0 3vw #2050be,0 0 0 9vw #173985}
+  .symbol {width:88%;display:none}
+  .tile .symbol {display:block}
+  .universal header {display:none}
+  .universal aside {width:100%}
+  .universal .symbol {width:min(62vw,80vh)}
+  .universal main::before,.universal main::after {inset-inline-end:auto}
+  .universal main {justify-content:center}
+</style>
+<main>
+  <header>
+    <div class="brand"><img src="/icon.png"><span></span></div>
+    <h1></h1>
+    <div class="note"></div>
+    <ol></ol>
+  </header>
+  <aside>
+    <iframe scrolling="no"></iframe>
+    <svg class="symbol" viewBox="0 0 320 320" fill="none">
+      <rect x="58" y="49" width="208" height="224" rx="24" transform="rotate(13 162 161)" fill="#81b0ff"/>
+      <rect x="57" y="48" width="208" height="224" rx="24" transform="rotate(-10 161 160)" fill="#c0d8ff"/>
+      <rect x="54" y="44" width="208" height="224" rx="24" fill="white"/>
+      <image href="/icon.png" x="74" y="65" width="168" height="168"/>
+      <circle cx="245" cy="238" r="53" fill="#101a32"/>
+      <path d="M245 208v43m-18-18 18 18 18-18m-42 30h48" stroke="#ffc250" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </aside>
+</main>
+<script>
+  const frame = document.querySelector('iframe');
+  window.compose = async (kind, title, note) => {
+    document.body.className = kind;
+    document.querySelector('.brand span').textContent = campaign.messages.appName;
+    document.querySelector('.note').textContent = note;
+    document.querySelector('.note').dir = 'auto';
+    const h = document.querySelector('h1');
+    h.textContent = title;
+    const tile = kind.includes('tile');
+    const overview = kind === 'overview';
+    const list = document.querySelector('ol');
+    if (overview) {
+      const select = frame.contentDocument.querySelector('#format');
+      list.replaceChildren(...Array.from(select.options, option => {
+        const item = document.createElement('li');
+        item.textContent = option.label;
+        return item;
+      }));
+    }
+    let px = tile ? Math.min(innerHeight * 0.13, innerWidth * 0.062) : innerWidth * 0.049;
+    if (overview) px = 46;
+    h.style.fontSize = px + 'px';
+    await document.fonts.ready;
+    const header = document.querySelector('header');
+    if (overview) {
+      for (let size = 22; size > 18 && (header.offsetHeight > innerHeight * .9 || list.scrollWidth > list.clientWidth); size--)
+        list.style.fontSize = (size - 1) + 'px';
+    }
+    while (px > (overview ? 30 : 14) && (h.scrollWidth > header.clientWidth + 1 || header.scrollWidth > header.clientWidth + 1 ||
+      header.offsetHeight > innerHeight * (overview ? .9 : .84) || h.offsetHeight > innerHeight * .58)) {
+      h.style.fontSize = --px + 'px';
+    }
+    if (header.offsetHeight > innerHeight * .9 || header.scrollWidth > header.clientWidth + 1)
+      throw new Error('Headline overflow ' + title);
+    if (tile) return;
+    const doc = frame.contentDocument;
+    await doc.fonts.ready;
+    const height = Math.ceil(doc.body.getBoundingClientRect().height);
+    const scale = Math.min((innerHeight === 800 ? 1.38 : 1.2), (innerHeight - 84) / height);
+    frame.style.height = height + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+    const box = frame.getBoundingClientRect();
+    if (overview && [...list.children].some(item => {
+      const row = item.getBoundingClientRect();
+      return !row.height || row.top < 30 || row.bottom > innerHeight - 30 ||
+        row.left < 30 || row.right > innerWidth - 30 || (row.left < box.right && row.right > box.left);
+    })) throw new Error('Format list overflow ' + campaign.locale);
+    if (box.top < 30 || box.bottom > innerHeight - 30 || doc.body.scrollWidth > 430 ||
+      [...doc.querySelectorAll('button,option,h1,.row,.filter-row')].some(el => el.scrollWidth > el.clientWidth + 2))
+      throw new Error('Popup overflow ' + campaign.locale + ' ' + title + ' ' + [height,box.top,box.bottom,doc.body.scrollWidth] + ' ' +
+        [...doc.querySelectorAll('*')].filter(el => el.scrollWidth > el.clientWidth + 2).map(el => el.tagName + '.' + el.className + ' ' + el.scrollWidth + '/' + el.clientWidth).join(','));
+  };
+</script>

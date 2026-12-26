@@ -1,0 +1,22 @@
+{
+  "locale": "id",
+  "name": "Eksportir langganan YouTube (tidak resmi)",
+  "summary": "Ekspor langganan kanal YouTube Anda dengan tautan dan URL. Tidak resmi.",
+  "description": "Tidak resmi. Tidak berafiliasi, disetujui, atau disponsori oleh YouTube atau Google. YouTube adalah merek dagang Google LLC.\n\nCadangkan daftar langganan Anda\n\nLogin ke YouTube dan buka ekstensi. Pilih format, lalu salin tautan channel atau unduh file. Anda juga bisa mengimpor daftar dan memfilternya berdasarkan nama atau handle.\n\n16 format ekspor\nSetiap nomor menunjukkan versi format file atau versi aplikasi yang digunakan untuk menguji ekspor. Anda bisa mengekspor tanpa menginstal aplikasi tersebut.\n\n• Teks (judul, URL) · Calc 26.8.3.1\n• Hanya URL · yt-dlp 2026.12.12\n• Batch yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• CSV diperluas (aman untuk Excel) · Calc 26.8.3.1\n• OPML (pembaca RSS) · v2.0\n• OPML (tanpa Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• JSON kaya (data lengkap) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Daftar Markdown · Pandoc 3.10\n• Tabel Markdown · Pandoc 3.10\n• Markah HTML · Firefox 162.0.2\n• Takeout JSON (mirip API) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nImpor file sebagai gantinya\nFile .zip Takeout, CSV, JSON, OPML, bookmark HTML, atau daftar teks biasa — dikonversi secara lokal, tidak ada yang diunggah.\n\nLihat perubahannya\nBrowser menyimpan nama dan ID channel dari ekspor terakhir untuk menampilkan jumlah channel yang ditambahkan atau dihapus. Langganan Anda tetap sama.\n\nOPML (tanpa Shorts)\nMenggunakan feed playlist UULF YouTube yang tidak terdokumentasi hanya untuk video panjang. Feed ini dapat berhenti bekerja tanpa pemberitahuan, dan Invidious menolak feed UULF.",
+  "terms": [
+    "langganan",
+    "cadangan channel",
+    "ekspor",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Cadangkan daftar langganan Anda",
+    "16 format ekspor",
+    "Menyalin langganan…",
+    "Lihat perubahannya",
+    "Filter menurut nama atau handle"
+  ]
+}

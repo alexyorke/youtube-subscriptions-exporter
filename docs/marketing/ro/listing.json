@@ -1,0 +1,22 @@
+{
+  "locale": "ro",
+  "name": "Exportator de abonamente YouTube (neoficial)",
+  "summary": "Exportă abonamentele la canalele tale YouTube cu linkuri și URL-uri. Neoficial.",
+  "description": "Neoficial. Neafiliat, ne aprobat și nesponsorizat de YouTube sau Google. YouTube este o marcă comercială a Google LLC.\n\nSalvează o copie a abonamentelor\n\nConectează-te la YouTube și deschide extensia. Alege un format și copiază linkurile canalelor sau descarcă un fișier. Poți și să imporți o listă și să o filtrezi după nume sau identificator.\n\n16 formate de export\nFiecare număr indică versiunea formatului de fișier sau a aplicației folosite pentru a testa exportul. Poți exporta fără să instalezi aceste aplicații.\n\n• Text (titlu, URL) · Calc 26.8.3.1\n• Numai URL-uri · yt-dlp 2026.12.12\n• Lot yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• CSV extins (sigur pentru Excel) · Calc 26.8.3.1\n• OPML (cititoare RSS) · v2.0\n• OPML (fără Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• JSON complet (date întregi) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Listă Markdown · Pandoc 3.10\n• Tabel Markdown · Pandoc 3.10\n• Semne de carte HTML · Firefox 162.0.2\n• JSON Takeout (tip API) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nImportă un fișier în schimb\nTakeout .zip, CSV, JSON, OPML, marcaje HTML sau o listă simplă — convertite local, nimic nu este încărcat.\n\nVezi ce s-a schimbat\nBrowserul salvează numele și ID-urile canalelor de la ultimul export pentru a arăta câte canale au fost adăugate sau eliminate. Abonamentele tale rămân neschimbate.\n\nOPML (fără Shorts)\nFolosește fluxurile de playlist UULF nedocumentate ale YouTube doar pentru videoclipuri lungi. Pot înceta să funcționeze fără notificare, iar Invidious respinge fluxurile UULF.",
+  "terms": [
+    "abonamente",
+    "copie de rezervă",
+    "export",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Salvează o copie a abonamentelor",
+    "16 formate de export",
+    "Se copiază abonamentele…",
+    "Vezi ce s-a schimbat",
+    "Filtrează după nume sau identificator"
+  ]
+}

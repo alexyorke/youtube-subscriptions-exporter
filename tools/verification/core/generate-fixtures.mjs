@@ -94,10 +94,12 @@ function main() {
   const channels = loadFixture();
 
   // filename -> [function name, how to call with (channels)]
-  // Text/Urls have no download filename in the popup, and the Markdown
-  // table shares youtube-subscriptions.md with the list format, so the
-  // 13 download formats below are the complete set written here.
+  // Give clipboard outputs and the Markdown table distinct fixture names
+  // so all 16 options can be checked independently.
   const jobs = [
+    ['subscriptions.tsv', 'formatSubscriptionsText', (chs) => api.formatSubscriptionsText(chs)],
+    ['subscription-urls.txt', 'formatSubscriptionsUrls', (chs) => api.formatSubscriptionsUrls(chs)],
+    ['youtube-subscriptions-table.md', 'formatMarkdownTable', (chs) => api.formatMarkdownTable(chs)],
     ['subscriptions.csv', 'formatSubscriptionsCsv', (chs) => api.formatSubscriptionsCsv(chs)],
     ['subscriptions-extended.csv', 'formatSubscriptionsCsvExtended', (chs) => api.formatSubscriptionsCsvExtended(chs)],
     ['youtube-subscriptions.opml', 'formatSubscriptionsOpml', (chs) => api.formatSubscriptionsOpml(chs)],

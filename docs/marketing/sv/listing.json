@@ -1,0 +1,22 @@
+{
+  "locale": "sv",
+  "name": "Prenumerationsexport (inofficiell)",
+  "summary": "Exportera dina YouTube-kanalprenumerationer med länkar och URL:er. Inofficiell.",
+  "description": "Inofficiell. Inte ansluten till, godkänd av eller sponsrad av YouTube eller Google. YouTube är ett varumärke som tillhör Google LLC.\n\nSäkerhetskopiera dina prenumerationer\n\nLogga in på YouTube och öppna tillägget. Välj ett format och kopiera länkarna till kanalerna eller ladda ned en fil. Du kan även importera en lista och filtrera efter namn eller användarnamn.\n\n16 exportformat\nSiffrorna visar versionen av filformatet eller appen som användes för att testa exporten. Du kan exportera utan att installera de här apparna.\n\n• Text (titel, URL) · Calc 26.8.3.1\n• Endast URL:er · yt-dlp 2026.12.12\n• yt-dlp-batch (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• Utökad CSV (Excel-säker) · Calc 26.8.3.1\n• OPML (RSS-läsare) · v2.0\n• OPML (utan Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• Fullständig JSON (alla data) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Markdown-lista · Pandoc 3.10\n• Markdown-tabell · Pandoc 3.10\n• HTML-bokmärken · Firefox 162.0.2\n• Takeout-JSON (API-liknande) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nImportera en fil i stället\nTakeout-.zip, CSV, JSON, OPML, HTML-bokmärken eller en vanlig lista — konverteras lokalt, ingenting laddas upp.\n\nSe vad som har ändrats\nWebbläsaren sparar kanalnamn och id:n från den senaste exporten så att du kan se hur många kanaler som har lagts till eller tagits bort. Dina prenumerationer ändras inte.\n\nOPML (utan Shorts)\nAnvänder YouTubes odokumenterade UULF-spellisteflöden endast för långa videor. Kan sluta fungera utan förvarning, och Invidious avvisar UULF-flöden.",
+  "terms": [
+    "prenumerationer",
+    "säkerhetskopia",
+    "export",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Säkerhetskopiera dina prenumerationer",
+    "16 exportformat",
+    "Kopierar prenumerationer…",
+    "Se vad som har ändrats",
+    "Filtrera efter namn eller handle"
+  ]
+}

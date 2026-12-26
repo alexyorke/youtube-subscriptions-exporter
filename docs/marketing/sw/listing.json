@@ -1,0 +1,22 @@
+{
+  "locale": "sw",
+  "name": "Kihamishaji cha YouTube (isiyo rasmi)",
+  "summary": "Hamisha usajili wako wa chaneli za YouTube pamoja na viungo na URL. Isiyo rasmi.",
+  "description": "Isiyo rasmi. Haishiriki, haidhinishwi au haidhaminiwi na YouTube au Google. YouTube ni alama ya biashara ya Google LLC.\n\nHifadhi nakala ya vituo unavyofuatilia\n\nIngia kwenye YouTube na ufungue kiendelezi. Chagua muundo, kisha unakili viungo vya vituo au upakue faili. Unaweza pia kuleta orodha na kuichuja kwa jina la kituo au jina la mtumiaji.\n\nMiundo 16 ya kuhamisha\nKila nambari inaonyesha toleo la umbizo la faili au la programu iliyotumiwa kujaribu uhamishaji. Unaweza kuhamisha orodha yako bila kusakinisha programu hizi.\n\n• Maandishi (kichwa, URL) · Calc 26.8.3.1\n• URL pekee · yt-dlp 2026.12.12\n• Batch ya yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• CSV iliyopanuliwa (Excel) · Calc 26.8.3.1\n• OPML (visomaji vya RSS) · v2.0\n• OPML (bila Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• JSON iliyoboreshwa (data kamili) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Orodha ya Markdown · Pandoc 3.10\n• Jedwali la Markdown · Pandoc 3.10\n• Alama za HTML · Firefox 162.0.2\n• Takeout JSON (kama API) · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nIngiza faili badala yake\nFaili .zip za Takeout, CSV, JSON, OPML, alamisho za HTML au orodha rahisi — hubadilishwa kwenye kifaa, hakuna kinachopakiwa.\n\nAngalia kilichobadilika\nKivinjari huhifadhi majina na vitambulisho vya vituo ulivyohamisha mara ya mwisho ili uone idadi ya vituo vilivyoongezwa au kuondolewa. Usajili wako haubadiliki.\n\nOPML (bila Shorts)\nHutumia feed za orodha ya kucheza za UULF zisizoandikwa za YouTube kwa video ndefu pekee. Inaweza kuacha kufanya kazi bila ilani, na Invidious hukataa feed za UULF.",
+  "terms": [
+    "usajili",
+    "nakala rudufu",
+    "hamisha vituo",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Hifadhi nakala ya vituo unavyofuatilia",
+    "Miundo 16 ya kuhamisha",
+    "Inanakili usajili…",
+    "Angalia kilichobadilika",
+    "Chuja kwa jina au handle"
+  ]
+}

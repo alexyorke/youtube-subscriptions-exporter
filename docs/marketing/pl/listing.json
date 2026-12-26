@@ -1,0 +1,22 @@
+{
+  "locale": "pl",
+  "name": "Eksporter subskrypcji YouTube (nieoficjalny)",
+  "summary": "Eksportuj subskrypcje kanałów YouTube wraz z linkami i adresami URL. Nieoficjalny.",
+  "description": "Nieoficjalny. Niepowiązany z YouTube ani Google, przez nie niezatwierdzony ani niesponsorowany. YouTube jest znakiem towarowym Google LLC.\n\nZrób kopię swoich subskrypcji\n\nZaloguj się w YouTube i otwórz rozszerzenie. Wybierz format i skopiuj linki do kanałów lub pobierz plik. Możesz też zaimportować listę i filtrować ją według nazwy lub uchwytu kanału.\n\n16 formatów eksportu\nKażdy numer oznacza wersję formatu pliku lub aplikacji użytej do przetestowania eksportu. Aby wyeksportować subskrypcje, nie musisz instalować tych aplikacji.\n\n• Tekst (tytuł, URL) · Calc 26.8.3.1\n• Tylko adresy URL · yt-dlp 2026.12.12\n• Partia yt-dlp (.txt) · 2026.12.12\n• CSV (Google Takeout) · FreeTube 0.26.1\n• Rozszerzony CSV (Excel) · Calc 26.8.3.1\n• OPML (czytniki RSS) · v2.0\n• OPML (bez Shorts) · v2.0\n• NewPipe JSON · v0.29.3\n• Pełny JSON (wszystkie dane) · jq 1.8.1\n• NDJSON (.jsonl) · jq 1.8.1\n• Lista Markdown · Pandoc 3.10\n• Tabela Markdown · Pandoc 3.10\n• Zakładki HTML · Firefox 162.0.2\n• JSON Takeout · FreeTube 0.26.1\n• FreeTube (.db) · v0.26.1\n• Invidious JSON · 2026.11.14-4e9d20d\n\nZaimportuj plik zamiast tego\nArchiwum Takeout .zip, CSV, JSON, OPML, zakładki HTML lub zwykła lista — przetwarzane lokalnie, nic nie jest wysyłane.\n\nSprawdź, co się zmieniło\nPrzeglądarka zapisuje nazwy i identyfikatory kanałów z ostatniego eksportu, aby pokazać liczbę dodanych i usuniętych kanałów. Twoje subskrypcje pozostają bez zmian.\n\nOPML (bez Shorts)\nUżywa niedokumentowanych kanałów playlist UULF YouTube tylko dla długich filmów. Mogą przestać działać bez ostrzeżenia, a Invidious odrzuca kanały UULF.",
+  "terms": [
+    "subskrypcje",
+    "kopia zapasowa",
+    "eksport kanałów",
+    "CSV",
+    "OPML",
+    "NewPipe",
+    "FreeTube"
+  ],
+  "captions": [
+    "Zrób kopię swoich subskrypcji",
+    "16 formatów eksportu",
+    "Kopiowanie subskrypcji…",
+    "Sprawdź, co się zmieniło",
+    "Filtruj po nazwie lub identyfikatorze"
+  ]
+}

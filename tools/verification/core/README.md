@@ -26,7 +26,7 @@ Prerequisites: Node ≥ 20.19 (repo `engines`), Python 3 (stdlib only; on Window
 
 ```sh
 npm run build                                            # build/exporter.js must exist and be fresh
-node tools/verification/core/generate-fixtures.mjs       # writes verification-out/ (13 files)
+node tools/verification/core/generate-fixtures.mjs       # writes verification-out/ (16 files)
 python tools/verification/core/check_opml.py             # or: py -3 / python3
 python tools/verification/core/check_batch.py
 ```
@@ -35,6 +35,8 @@ Outputs written to `<repo>/verification-out/` (regenerated wholesale each run; s
 
 | File | Formatter |
 |---|---|
+| `subscriptions.tsv` | `formatSubscriptionsText` (clipboard sample) |
+| `subscription-urls.txt` | `formatSubscriptionsUrls` (clipboard sample) |
 | `subscriptions.csv` | `formatSubscriptionsCsv` |
 | `subscriptions-extended.csv` | `formatSubscriptionsCsvExtended` (UTF-8 BOM, formula-guarded) |
 | `youtube-subscriptions.opml` | `formatSubscriptionsOpml` |
@@ -43,15 +45,34 @@ Outputs written to `<repo>/verification-out/` (regenerated wholesale each run; s
 | `youtube-subscriptions.json` | `formatRichJson` |
 | `youtube-subscriptions.jsonl` | `formatRichJsonl` |
 | `youtube-subscriptions.md` | `formatMarkdownList` |
+| `youtube-subscriptions-table.md` | `formatMarkdownTable` (separate filename for testing) |
 | `yt-dlp-batch.txt` | `formatBatchTxt` |
 | `freetube-subscriptions.db` | `formatFreeTubeDb` |
 | `youtube-takeout-subscriptions.json` | `formatTakeoutJson` |
 | `invidious-subscriptions.json` | `formatInvidiousJson` |
 | `youtube-subscriptions.html` | `formatNetscapeBookmarks` |
 
-`formatSubscriptionsText`, `formatSubscriptionsUrls` and `formatMarkdownTable` are not emitted: the first two are clipboard-only formats with no download filename, and the table shares `youtube-subscriptions.md` with the list format.
-
 Determinism: `generate-fixtures.mjs` passes a fixed date (`2026-01-15T12:00:00.000Z`) to the two date-taking formatters (`formatBatchTxt`, `formatRichJson`), so re-runs produce byte-identical outputs. The generator warns (but continues) if `src/exporter.ts` is newer than `build/exporter.js`.
+
+## Versions in the format menu
+
+The popup and store listings share [format-options.json](../../../src/format-options.json). Use the specification declared in the file or an actual reader build that processed the fixture. These numbers describe the checks performed. Other versions may also work.
+
+| Formats | Version | Scope |
+|---|---|---|
+| Text and extended CSV | LibreOffice Calc 26.8.3.1 | Imported TSV and CSV with explicit delimiters and checked column counts and channel URLs |
+| URLs and yt-dlp batch | yt-dlp 2026.12.12 | Parsed every URL in order with the offline batch reader |
+| CSV, Takeout JSON and FreeTube DB | FreeTube 0.26.1 | Import functions at revision `454d264` retained the ten fixture IDs |
+| Both OPML variants | OPML 2.0 | Checked the version declared in the XML and the outline URLs |
+| NewPipe JSON | NewPipe 0.29.3 | The app parser at `8e15d04` read and round-tripped the backup. The file declares the same version |
+| Rich JSON and NDJSON | jq 1.8.1 | Extracted all channel URLs from both representations |
+| Both Markdown variants | Pandoc 3.10 | Parsed the list and table as GitHub Flavored Markdown and checked the channel links and table feeds |
+| HTML bookmarks | Firefox 162.0.2 | Imported into a fresh profile and checked the resulting bookmarks |
+| Invidious JSON | Invidious 2026.11.14-4e9d20d | API import retained ten IDs with channel rows preloaded. Live channel lookup is a separate operation |
+
+For the optional Calc, yt-dlp, jq and Pandoc checks, generate the fixtures first and run `python tools/verification/core/check_readers.py`. Install jq and Pandoc on PATH. Set `SOFFICE` to the LibreOffice command-line executable and `YTDLP_PYTHON` to a Python interpreter with yt-dlp installed if the defaults differ. Calc uses a temporary profile.
+
+For prior app checks see [the client harnesses](../clients/README.md). The Invidious JSON test used the native import API. The regular [Invidious workflow](../clients/invidious/REPORT.md) covers CSV, OPML and NewPipe JSON separately. Refresh the [marketing materials](../../marketing/README.md) after changing the recorded versions.
 
 ## Run in CI
 

@@ -24,7 +24,7 @@
     "message": "சந்தாக்கள் நகலெடுக்கப்படுகின்றன…"
   },
   "etaLeft": {
-    "message": "~$1 வினாடிகள் மீதம்"
+    "message": "~$1 வி. மீதம்"
   },
   "consequence": {
     "message": "ரத்து செய்வது பகுதி பட்டியலை நிராகரிக்கிறது — எதுவும் நகலெடுக்கப்படாது."
@@ -72,7 +72,7 @@
     "message": "OPML (RSS வாசகர்கள்)"
   },
   "fmtTakeout": {
-    "message": "Takeout JSON (API போன்றது)"
+    "message": "Takeout JSON"
   },
   "fmtNewPipe": {
     "message": "NewPipe JSON"
@@ -99,7 +99,7 @@
     "message": "yt-dlp தொகுதி (.txt)"
   },
   "fmtCsvExtended": {
-    "message": "CSV நீட்டிக்கப்பட்டது (Excel-பாதுகாப்பானது)"
+    "message": "CSV நீட்டிக்கப்பட்டது"
   },
   "fmtOpmlNoShorts": {
     "message": "OPML (Shorts இல்லாமல்)"

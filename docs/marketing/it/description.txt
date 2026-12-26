@@ -1,0 +1,34 @@
+Non ufficiale. Non affiliato, approvato o sponsorizzato da YouTube o Google. YouTube è un marchio di Google LLC.
+
+Salva una copia delle tue iscrizioni
+
+Accedi a YouTube e apri l’estensione. Scegli un formato per copiare i link dei canali o scaricare un file. Puoi anche importare un elenco e filtrarlo per nome o handle.
+
+16 formati di esportazione
+Ogni numero indica la versione del formato del file o dell’app usata per verificare l’esportazione. Puoi esportare le iscrizioni senza installare queste app.
+
+• Testo (titolo, URL) · Calc 26.8.3.1
+• Solo URL · yt-dlp 2026.12.12
+• Batch yt-dlp (.txt) · 2026.12.12
+• CSV (Google Takeout) · FreeTube 0.26.1
+• CSV esteso (compatibile Excel) · Calc 26.8.3.1
+• OPML (lettori RSS) · v2.0
+• OPML (senza Shorts) · v2.0
+• NewPipe JSON · v0.29.3
+• JSON completo (tutti i dati) · jq 1.8.1
+• NDJSON (.jsonl) · jq 1.8.1
+• Elenco Markdown · Pandoc 3.10
+• Tabella Markdown · Pandoc 3.10
+• Segnalibri HTML · Firefox 162.0.2
+• JSON Takeout (tipo API) · FreeTube 0.26.1
+• FreeTube (.db) · v0.26.1
+• Invidious JSON · 2026.11.14-4e9d20d
+
+Importa invece un file
+ZIP di Takeout, CSV, JSON, OPML, segnalibri HTML o un elenco semplice — convertito localmente, nulla viene caricato.
+
+Scopri cosa è cambiato
+Il browser salva i nomi e gli ID dei canali dell’ultima esportazione per mostrarti quanti canali sono stati aggiunti o rimossi. Le tue iscrizioni restano invariate.
+
+OPML (senza Shorts)
+Usa i feed playlist UULF non documentati di YouTube solo per i video lunghi. Potrebbe smettere di funzionare senza preavviso e Invidious rifiuta i feed UULF.
