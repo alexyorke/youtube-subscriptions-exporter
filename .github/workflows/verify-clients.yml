@@ -83,7 +83,7 @@ jobs:
         with:
           name: verification-out
           path: verification-out
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install feedparser + yt-dlp
@@ -595,7 +595,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Ensure a usable Firefox binary (PATH, else official Mozilla tarball)
@@ -627,7 +627,7 @@ jobs:
         with:
           name: verification-out
           path: verification-out
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Start Miniflux stack (clients/miniflux compose; throwaway spike creds)
