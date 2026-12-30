@@ -79,7 +79,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
@@ -254,7 +254,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
@@ -283,7 +283,7 @@ jobs:
             exit 1
           fi
       - name: "Download LIVE verification fixtures (real channels: Invidious drops unresolvable IDs)"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out-live
           path: verification-out-live
@@ -314,7 +314,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
@@ -349,7 +349,7 @@ jobs:
             exit 1
           fi
       - name: "Download LIVE verification fixtures (real channels: Piped materializes subscriptions by fetching metadata)"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out-live
           path: verification-out-live
@@ -379,7 +379,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
@@ -411,7 +411,7 @@ jobs:
             exit 1
           fi
       - name: "Download LIVE verification fixtures (real channels: TubeArchivist fetches live metadata)"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out-live
           path: verification-out-live
@@ -456,7 +456,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
@@ -516,7 +516,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
@@ -588,7 +588,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
@@ -623,7 +623,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
@@ -678,7 +678,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Download verification fixtures
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: verification-out
           path: verification-out
